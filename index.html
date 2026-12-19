@@ -90,8 +90,11 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 #steer{position:absolute;left:calc(12px + var(--sl));bottom:calc(66px + var(--sb));width:min(44vw,240px);height:96px;border-radius:48px;background:#2b1038b3;border:2px solid #ffffff80;pointer-events:auto;touch-action:none}
 #steer::before,#steer::after{position:absolute;top:18px;font-size:48px;line-height:1}#steer::before{content:"‹";left:16px}#steer::after{content:"›";right:16px}
 #knob{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;background:#fff;z-index:1;pointer-events:none}
+#tilt{display:none;position:absolute;left:calc(12px + var(--sl));bottom:calc(66px + var(--sb));width:min(40vw,200px);height:54px;border-radius:27px;background:#2b1038b3;border:2px solid #ffffff80;pointer-events:auto;touch-action:none;color:#fff;font:600 12px system-ui,sans-serif;text-align:center;line-height:50px}
+#tiltD{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#fff;pointer-events:none;opacity:.9}#tilt span{position:relative;opacity:.75;pointer-events:none}
+.tilt #tilt{display:block}.tilt #steer,.tilt.btns #padL,.tilt #padL{display:none}
 .ped.on{filter:brightness(1.25);transform:scale(.95);background:#fff;color:#2b1038}.ped.on svg{fill:#2b1038}#gas.on{background:#ffa266}#brk.on{background:#ffd2c4}
-@media (max-height:480px) and (orientation:landscape){#steer{bottom:calc(16px + var(--sb))}.pad{bottom:calc(8px + var(--sb))}#padH{bottom:calc(8px + 150px*var(--k) + 16px + var(--sb))}.big .pad{--k:1.1}#mini{width:96px;height:96px}#tools{grid-auto-flow:column;top:calc(12px + var(--st));right:calc(120px + var(--sr))}#street,#goal{max-width:34%}}
+@media (max-height:480px) and (orientation:landscape){#steer,#tilt{bottom:calc(16px + var(--sb))}.pad{bottom:calc(8px + var(--sb))}#padH{bottom:calc(8px + 150px*var(--k) + 16px + var(--sb))}.big .pad{--k:1.1}#mini{width:96px;height:96px}#tools{grid-auto-flow:column;top:calc(12px + var(--st));right:calc(120px + var(--sr))}#street,#goal{max-width:34%}}
 </style>
 <div id="hud" hidden>
   <div id="street">Neftçilər prospekti</div>
@@ -105,7 +108,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <input type="file" id="ownFiles" accept="audio/*" multiple hidden>
   <div id="speed"><span id="kmh">0</span><small>km/saat</small><div id="fuel" hidden><i></i></div><div id="dmgb" hidden title="Zədə"><i></i></div></div>
   <p id="keys">Oxlar və ya WASD sür, Boşluq əl əyləci, H siqnal, R radio, C kamera, M xəritə, T yola qayıt</p>
-  <div id="touch"><div id="steer"><div id="knob"></div></div><div class="pad" id="padL"><button class="ped" id="bL" tabindex="-1" aria-label="Sola"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></button><button class="ped" id="bR" tabindex="-1" aria-label="Sağa"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></button></div>
+  <div id="touch"><div id="steer"><div id="knob"></div></div><div id="tilt"><div id="tiltD"></div><span>📱 Mərkəz</span></div><div class="pad" id="padL"><button class="ped" id="bL" tabindex="-1" aria-label="Sola"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></button><button class="ped" id="bR" tabindex="-1" aria-label="Sağa"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></button></div>
     <div class="pad" id="padH"><button class="ped" id="hrn" tabindex="-1">Siqnal</button></div>
     <div class="pad" id="padR"><div><button class="ped" id="hbr" tabindex="-1">Drift</button><button class="ped" id="brk" tabindex="-1">Əyləc</button></div><button class="ped" id="gas" tabindex="-1">Qaz</button></div></div>
 </div>
@@ -140,7 +143,7 @@ html.rot{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px);
 html.rot body{position:fixed;left:0;top:0;width:var(--gw);height:var(--gh);transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
 .rot .sheet{left:0;right:auto;bottom:0;top:0;width:min(400px,calc(var(--gw)*.52));border-radius:0;align-content:safe center;gap:7px;padding-top:8px;padding-bottom:8px}
 .rot #menu #blurb,.rot #stats,.rot #cDesc,.rot #dDesc{display:none}.rot #garage button,.rot #drv button{min-height:50px}.rot h1,.rot h2{font-size:30px}.rot .sheet p{font-size:16px}.rot .go{min-height:46px}
-.rot #steer{bottom:calc(16px + var(--sb));width:240px}.rot .pad{bottom:calc(8px + var(--sb))}.rot #padH{bottom:calc(8px + 150px*var(--k) + 16px + var(--sb))}.rot .big .pad{--k:1.1}
+.rot #steer{bottom:calc(16px + var(--sb));width:240px}.rot #tilt{bottom:calc(16px + var(--sb))}.rot .pad{bottom:calc(8px + var(--sb))}.rot #padH{bottom:calc(8px + 150px*var(--k) + 16px + var(--sb))}.rot .big .pad{--k:1.1}
 .rot #mini{width:96px;height:96px}.rot #tools{grid-auto-flow:column;top:calc(12px + var(--st));right:calc(120px + var(--sr))}.rot #street,.rot #goal{max-width:34%}.rot #msg{font-size:36px}
 /* telefon: kompakt yazılar */
 .cmp #street{font-size:15px;padding:3px 9px}.cmp #goal{font-size:13px;top:calc(44px + var(--st))}.cmp #goal b{font-size:21px}
