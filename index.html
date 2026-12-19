@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Bakı sürücüsü</title>
+<meta name="claude:search" content="3D maşın oyunu: Bakının əsas prospektləri üzrə sürüş. Taksi rejimi, Bakı Şəhər Halqasında 22 bolidlik formula yarışı (sürücü və komanda seçimi, asan, orta və çətin rejim, start işıqları, canlı sıralama, qala divarları) və sərbəst gəzinti var; qarajda beş maşından biri seçilir, telefonda yan (landscape) ekranda düymələr, kompüterdə klaviatura ilə idarə olunur. Alov qüllələri, Qız qalası və Xəzər sahili olan açıq şəhər. Browser 3D driving game, open city, crazy taxi and circuit racing in Baku.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--plum:#4a1f5e;--deep:#2b1038;--fire:#ff6b2c;--ink:#fff;--sign:#1557b0;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#2b1038;color:var(--ink);font:500 18px/1.35 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:10px;background:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#clock{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);font:700 15px/1 'Fira Sans Extra Condensed',sans-serif;color:#fff;background:#0007;padding:5px 10px;border-radius:12px;z-index:5;pointer-events:none;letter-spacing:.5px}
+.vol{display:flex;gap:16px;margin:0 0 4px}.vol label{flex:1 1 0;min-width:0;display:grid;grid-template-columns:1fr auto;align-items:center;font-weight:600;font-size:13px}.vol span{white-space:nowrap}.vol b{grid-row:1;grid-column:2}.vol input{grid-column:1/3;width:100%;accent-color:#ff6a2b;height:22px;margin:0}
+</style></head><body>
+<canvas id="gl" aria-label="Oyun səhnəsi"></canvas>
+
+<style>
+.sheet{position:fixed;background:#4a1f5ef5;padding:18px calc(18px + var(--sr)) calc(18px + var(--sb)) calc(18px + var(--sl));z-index:5;left:0;right:0;bottom:0;display:grid;gap:12px;max-height:100%;overflow:auto;touch-action:pan-y}
+h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
+.sheet p{margin:0;font-size:18px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick button{background:var(--deep);padding:10px 8px;text-align:left;line-height:1.15;font-size:16px;display:flex;flex-direction:column}
+.pick b{font-size:20px;font-weight:700;display:block}
+.pick [aria-pressed=true]{background:#fff;color:#2b1038}
+#garage,#drv{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;text-align:center;background:var(--deep);border-radius:12px}
+#garage b,#drv b{display:block;font-size:26px;font-weight:800;line-height:1.1}#drv b{font-size:22px}#garage span,#drv span{font-size:16px;line-height:1.15;display:block}
+#garage button,#drv button{font-size:40px;line-height:1;min-height:64px}#diffSel button{justify-content:center;align-items:center;min-height:44px}#lapsSel button{flex-direction:row;gap:6px;align-items:baseline;justify-content:center;min-height:44px}#lapsSel b{display:inline}
+#lapsSel{grid-template-columns:repeat(4,minmax(0,1fr))}
+#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px}
+#stats i{display:block;height:7px;background:var(--deep);border-radius:4px;overflow:hidden}#stats u{display:block;height:100%;background:#fff}
+#cols{display:flex;gap:4px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}#cols::-webkit-scrollbar{display:none}#cols button{flex:0 0 40px;width:40px;height:40px;padding:0;display:grid;place-items:center}
+#cols button::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);border:2px solid #ffffff80}#cols [aria-pressed=true]::before{border-color:#fff;box-shadow:0 0 0 3px var(--fire)}
+.go{background:var(--fire);color:#250a02;font-weight:800;font-size:24px;min-height:56px;width:100%}
+.go:disabled{opacity:.6}
+@media (min-width:760px){.sheet{left:calc(28px + var(--sl));right:auto;bottom:28px;width:430px;border-radius:18px;padding:24px;max-height:calc(100% - 56px)}}
+@media (max-height:480px) and (orientation:landscape){.sheet{left:0;right:auto;bottom:0;top:0;width:min(400px,52vw);border-radius:0;align-content:safe center;gap:7px;padding-top:8px;padding-bottom:8px}#menu #blurb,#stats,#cDesc,#dDesc{display:none}#garage button,#drv button{min-height:50px}h1,h2{font-size:30px}.sheet p{font-size:16px}.go{min-height:46px}}
+</style>
+<section class="sheet" id="menu">
+  <h1>Bakı sürücüsü</h1>
+  <p id="blurb"></p>
+  <div class="pick" id="modes" role="group" aria-label="Rejim"></div>
+  <div id="garage"><button id="cPrev" aria-label="Əvvəlki maşın">‹</button><div><b id="cName"></b><span id="cDesc"></span></div><button id="cNext" aria-label="Növbəti maşın">›</button></div>
+  <div id="drv"><button id="dPrev" aria-label="Əvvəlki sürücü">‹</button><div><b id="dName"></b><span id="dDesc"></span></div><button id="dNext" aria-label="Növbəti sürücü">›</button></div>
+  <div class="pick" id="lapsSel" role="group" aria-label="Dövrə sayı" hidden></div>
+  <div class="pick" id="diffSel" role="group" aria-label="Çətinlik" hidden></div>
+  <div id="stats"></div>
+  <div id="cols" role="group" aria-label="Rəng"></div>
+  <button class="go" id="go" disabled>Şəhər qurulur…</button>
+  <details style="margin-top:8px;font-size:11px;opacity:.75;line-height:1.35"><summary>Müəlliflər və lisenziyalar</summary>3D maşın modelləri: OpenX Assets, Dogan Ulus (2025), MPL-2.0 və CC BY 4.0. İlkin modellər: razor24, mk2design, Ajay Gawde, Mehdi Lagzouli, myedsu, Lexyc16 (Sketchfab, CC BY 4.0). Dəyişikliklər: loqolar, nömrələr və salon silinib, poliqonlar azaldılıb, materiallar yenidən qurulub. Markalarla əlaqə yoxdur. Lisenziyalar: creativecommons.org/licenses/by/4.0, mozilla.org/MPL/2.0. İnsan modelləri: Kayquer (CC0). Taksi və digər köhnə modellər: Mint (CC0). Avtobus modeli: Microsoft Remix 3D (CC0), Ethereal Engine Open Asset Kit vasitəsilə; uzadılıb, yaşıl variant və şüşələr yenidən rənglənib.</details>
+</section>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;z-index:2;text-shadow:0 1px 3px #0009}
+#hud button{pointer-events:auto}
+#street{position:absolute;left:calc(12px + var(--sl));top:calc(12px + var(--st));background:var(--sign);border:2px solid #fff;outline:2px solid var(--sign);border-radius:6px;padding:5px 12px;font-weight:700;font-size:20px;line-height:1.1;max-width:calc(100% - 170px);text-shadow:none}
+#goal{position:absolute;left:calc(12px + var(--sl));top:calc(60px + var(--st));max-width:min(320px,calc(100% - 170px));font-size:18px;line-height:1.2}
+#goal b{display:block;font-size:30px;font-weight:800;line-height:1}
+#goal .low{color:#ffb199}
+#mini{position:absolute;right:calc(12px + var(--sr));top:calc(12px + var(--st));width:128px;height:128px;border-radius:50%;border:3px solid #fff;pointer-events:auto;cursor:pointer;background:#2b1038}
+#tools{position:absolute;right:calc(12px + var(--sr));top:calc(148px + var(--st));display:grid;gap:8px;justify-items:end}
+#tools button{background:#2b1038cc;padding:0 12px;min-width:48px;font-weight:700;font-size:16px}
+#speed{position:absolute;right:calc(22px + var(--sr));bottom:calc(18px + var(--sb));text-align:right;font-weight:800;font-size:64px;line-height:.85;font-variant-numeric:tabular-nums}
+#speed small{display:block;font-size:17px;font-weight:500;line-height:1.3}
+#fuel{position:relative;width:96px;height:10px;margin:6px 0 0 auto;border-radius:6px;background:#0006;border:1.5px solid #fff8;overflow:hidden}#fuel i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffb81a,#3ccf6e)}#fuel.low i{background:#ff3b2f}.touch #fuel{margin:5px auto 0;width:80px}
+#msg{position:absolute;left:50%;top:30%;transform:translateX(-50%);width:min(90%,560px);text-align:center;font-weight:800;font-size:clamp(28px,7vw,44px);line-height:1.05;opacity:0;transition:opacity .25s}
+#msg.on{opacity:1}
+#msg small{display:block;font-size:20px;font-weight:500;margin-top:6px}
+@media (orientation:portrait){html:not(.rot) #msg{top:max(38%,315px)}}
+#keys{position:absolute;left:calc(14px + var(--sl));bottom:calc(16px + var(--sb));font-size:16px;margin:0}
+#touch{display:none}
+.touch #touch{display:block}.touch #keys{display:none}
+.touch #speed{right:auto;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sb));text-align:center;font-size:42px}
+.touch #speed small{font-size:14px;line-height:1.1}
+.pad{position:absolute;display:flex;gap:10px;pointer-events:auto;touch-action:none;bottom:calc(58px + var(--sb));--k:1;padding:8px}
+.big .pad{--k:1.18}
+@media (max-width:430px){html:not(.rot) .big .pad{--k:1.03}html:not(.rot) .pad{--k:.9}}
+#padL{left:calc(4px + var(--sl))}#padR{right:calc(4px + var(--sr));align-items:end}#padH{right:calc(10px + var(--sr));bottom:calc(58px + 150px*var(--k) + 22px + var(--sb));padding:0}
+.ped{touch-action:none;pointer-events:none!important;font-weight:800!important;font-size:17px!important;border-radius:18px!important;text-shadow:none;display:grid;place-items:center;padding:0;width:calc(76px*var(--k));height:calc(104px*var(--k));background:#2b1038b3;border:2px solid #ffffff73}
+.ped svg{width:46%;fill:#fff;display:block}
+#gas{width:calc(72px*var(--k));height:calc(142px*var(--k));background:var(--fire);color:#250a02;border-color:#fff9}
+#padR>div{display:grid;gap:8px}#brk{width:calc(68px*var(--k));height:calc(86px*var(--k));background:#fff;color:#2b1038}#hbr{width:calc(68px*var(--k));height:calc(46px*var(--k))}
+#hrn{width:72px;height:44px}
+#padL{display:none}.btns #padL{display:flex}.btns #steer{display:none}
+#steer{position:absolute;left:calc(12px + var(--sl));bottom:calc(66px + var(--sb));width:min(44vw,240px);height:96px;border-radius:48px;background:#2b1038b3;border:2px solid #ffffff80;pointer-events:auto;touch-action:none}
+#steer::before,#steer::after{position:absolute;top:18px;font-size:48px;line-height:1}#steer::before{content:"‹";left:16px}#steer::after{content:"›";right:16px}
+#knob{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;background:#fff;z-index:1;pointer-events:none}
+.ped.on{filter:brightness(1.25);transform:scale(.95);background:#fff;color:#2b1038}.ped.on svg{fill:#2b1038}#gas.on{background:#ffa266}#brk.on{background:#ffd2c4}
+@media (max-height:480px) and (orientation:landscape){#steer{bottom:calc(16px + var(--sb))}.pad{bottom:calc(8px + var(--sb))}#padH{bottom:calc(8px + 150px*var(--k) + 16px + var(--sb))}.big .pad{--k:1.1}#mini{width:96px;height:96px}#tools{grid-auto-flow:column;top:calc(12px + var(--st));right:calc(120px + var(--sr))}#street,#goal{max-width:34%}}
+</style>
+<div id="hud" hidden>
+  <div id="street">Neftçilər prospekti</div>
+  <div id="goal"></div>
+  <canvas id="mini" width="256" height="256" role="button" aria-label="Xəritəni aç"></canvas>
+  <div id="tools"><button id="bPause">Fasilə</button><button id="bCam">Kamera</button><button id="bReset">Yola qayıt</button><button id="bRadio">Radio</button><button id="bFoot" hidden>Düş (F)</button><button id="bBack">Arxa (X)</button></div>
+  <div id="msg" role="status"></div><div id="lights" hidden></div><div id="tower" hidden></div>
+  <div id="clock" hidden></div>
+  <input type="file" id="ownFiles" accept="audio/*" multiple hidden>
+  <div id="speed"><span id="kmh">0</span><small>km/saat</small><div id="fuel" hidden><i></i></div></div>
+  <p id="keys">Oxlar və ya WASD sür, Boşluq əl əyləci, H siqnal, R radio, C kamera, M xəritə, T yola qayıt</p>
+  <div id="touch"><div id="steer"><div id="knob"></div></div><div class="pad" id="padL"><button class="ped" id="bL" tabindex="-1" aria-label="Sola"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></button><button class="ped" id="bR" tabindex="-1" aria-label="Sağa"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></button></div>
+    <div class="pad" id="padH"><button class="ped" id="hrn" tabindex="-1">Siqnal</button></div>
+    <div class="pad" id="padR"><div><button class="ped" id="hbr" tabindex="-1">Drift</button><button class="ped" id="brk" tabindex="-1">Əyləc</button></div><button class="ped" id="gas" tabindex="-1">Qaz</button></div></div>
+</div>
+
+<style>
+#mapv{position:fixed;inset:0;background:#2b1038;z-index:6}
+#mapv canvas{position:absolute;inset:0;width:100%;height:100%}
+#mapv header{position:absolute;left:calc(16px + var(--sl));right:calc(12px + var(--sr));top:calc(12px + var(--st));display:flex;justify-content:space-between;align-items:start;gap:12px;pointer-events:none}
+#mapv p{margin:0;background:#2b1038d9;padding:8px 12px;border-radius:8px}
+#mapv button{flex:none;pointer-events:auto;background:#fff;color:#2b1038;font-weight:700;padding:0 18px}
+#pause label{display:grid;gap:4px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row button{background:var(--deep);font-weight:700}
+#pMenu{grid-column:1/-1}
+#score{font-size:56px;font-weight:800;line-height:1}#oP{white-space:pre-line}
+#lights{position:absolute;left:50%;top:calc(14px + var(--st));transform:translateX(-50%);display:flex;gap:8px;padding:8px 10px;background:#0c0c0e;border-radius:10px}#lights i{width:26px;height:26px;border-radius:50%;background:#3a0d0d}#lights i.on{background:#ff2a1a;box-shadow:0 0 14px #ff2a1a}
+#tower{position:absolute;left:calc(12px + var(--sl));top:calc(128px + var(--st));display:grid;gap:2px;font-size:16px;line-height:1.1;width:156px;text-shadow:none}#tower div{display:grid;grid-template-columns:24px 50px minmax(0,1fr);align-items:center;background:#2b1038d9;padding:4px 8px;border-radius:4px}#tower b{border-left:4px solid;padding-left:6px;font-weight:700}#tower span{text-align:right;font-variant-numeric:tabular-nums}#tower .me{background:#fff;color:#2b1038}
+@media (max-height:480px) and (orientation:landscape){#tower{top:calc(146px + var(--st));font-size:14px}#tower div{padding:2px 8px}}.rot #tower{top:calc(146px + var(--st));font-size:14px}.rot #tower div{padding:2px 8px}
+</style>
+<div id="mapv" hidden><canvas id="big"></canvas><header><p id="mapTip"></p><button id="mapYdm" hidden>⛽ Ən yaxın YDM</button><button id="mapX">Bağla</button></header></div>
+<section class="sheet" id="pause" hidden><h2>Fasilə</h2>
+  <div class="pick" id="times" role="group" aria-label="Günün vaxtı"></div>
+  <div class="vol"><label><span>Ətraf səsi</span><input type="range" id="vS" min="0" max="100" step="5"><b id="vSn"></b></label><label><span>Radio</span><input type="range" id="vR" min="0" max="100" step="5"><b id="vRn"></b></label></div>
+  <div class="row"><button id="sSound"></button><button id="sGfx"></button><button id="sHelp"></button><button id="sPad"></button><button id="sBig"></button><button id="sLand"></button><button id="pAgain">Yenidən başla</button><button id="pMenu">Əsas menyu</button></div>
+  <button class="go" id="pGo">Davam et</button></section>
+<section class="sheet" id="over" hidden><h2 id="oT"></h2><div id="score"></div><p id="oP"></p>
+  <button class="go" id="oGo">Bir də sür</button><div class="row" style="grid-template-columns:1fr"><button id="oMenu">Əsas menyu</button></div></section>
+
+<style>
+/* telefon dik tutulanda oyun yan (landscape) göstərilir */
+html.rot{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-left,0px)}
+html.rot body{position:fixed;left:0;top:0;width:var(--gw);height:var(--gh);transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+.rot .sheet{left:0;right:auto;bottom:0;top:0;width:min(400px,calc(var(--gw)*.52));border-radius:0;align-content:safe center;gap:7px;padding-top:8px;padding-bottom:8px}
+.rot #menu #blurb,.rot #stats,.rot #cDesc,.rot #dDesc{display:none}.rot #garage button,.rot #drv button{min-height:50px}.rot h1,.rot h2{font-size:30px}.rot .sheet p{font-size:16px}.rot .go{min-height:46px}
+.rot #steer{bottom:calc(16px + var(--sb));width:240px}.rot .pad{bottom:calc(8px + var(--sb))}.rot #padH{bottom:calc(8px + 150px*var(--k) + 16px + var(--sb))}.rot .big .pad{--k:1.1}
+.rot #mini{width:96px;height:96px}.rot #tools{grid-auto-flow:column;top:calc(12px + var(--st));right:calc(120px + var(--sr))}.rot #street,.rot #goal{max-width:34%}.rot #msg{font-size:36px}
+/* telefon: kompakt yazılar */
+.cmp #street{font-size:15px;padding:3px 9px}.cmp #goal{font-size:13px;top:calc(44px + var(--st))}.cmp #goal b{font-size:21px}
+.cmp #msg{font-size:24px}.cmp #msg small{font-size:14px}.cmp.rot #msg,.cmp #msg{top:26%}
+.cmp .touch #speed,.cmp #speed{font-size:32px}.cmp #speed small{font-size:12px}
+.cmp #tools button{font-size:13px;min-height:38px;padding:0 9px;min-width:40px}.cmp #mini{width:84px;height:84px}.cmp #tools{top:calc(10px + var(--st));right:calc(104px + var(--sr));grid-auto-flow:column}
+.cmp #tower{top:calc(104px + var(--st));font-size:12px;width:128px}.cmp #tower div{padding:2px 6px;grid-template-columns:20px 42px minmax(0,1fr)}
+.cmp #lights{gap:5px;padding:5px 7px}.cmp #lights i{width:17px;height:17px}
+.cmp .ped{font-size:14px!important}
+.cmp h1,.cmp h2{font-size:26px}.cmp .sheet{gap:6px}.cmp .sheet p{font-size:14px}.cmp .pick button{font-size:12px;padding:6px}.cmp .pick b{font-size:15px}
+.cmp #garage b{font-size:19px}.cmp #drv b{font-size:16px}.cmp #garage span,.cmp #drv span{font-size:12px}.cmp #garage button,.cmp #drv button{font-size:30px;min-height:44px}
+.cmp .go{font-size:19px;min-height:44px}.cmp #lapsSel button,.cmp #diffSel button{min-height:36px}.cmp #score{font-size:36px}.cmp #oP{font-size:14px}.cmp .row button{font-size:14px;min-height:40px}
+
+/* fasilə menyusu: kiçik ekranda hamısı sığsın */
+.rot #pause,.cmp #pause{gap:5px;padding-top:6px;padding-bottom:6px;align-content:start}
+.rot #pause h2,.cmp #pause h2{font-size:20px;margin:0}
+.rot #pause #times,.cmp #pause #times{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.rot #pause #times button,.cmp #pause #times button{min-height:30px;padding:4px;font-size:11px;align-items:center;justify-content:center;text-align:center}
+.rot #pause #times button small,.cmp #pause #times button small{display:none}
+.rot #pause .row,.cmp #pause .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.rot #pause .row button,.cmp #pause .row button{min-height:32px;font-size:12px;padding:3px 4px;line-height:1.1}
+.rot #pause #pMenu,.cmp #pause #pMenu{grid-column:auto}
+.rot #pause .vol,.cmp #pause .vol{gap:8px}
+.rot #pause .vol label,.cmp #pause .vol label{font-size:13px;gap:0}
+.rot #pause .go,.cmp #pause .go{min-height:38px}
+</style>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body></html>

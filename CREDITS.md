@@ -1,0 +1,73 @@
+# Müəlliflər və lisenziyalar / Credits and licenses
+
+Bu oyun üçüncü tərəf modellərindən istifadə edir. Hər modelin müəllifi və lisenziyası aşağıdadır. Lisenziya mətnləri `LICENSES/` qovluğundadır.
+
+This game uses third-party assets. Authors and licenses are listed below; full license texts are in `LICENSES/`.
+
+## Minik maşınları / Passenger cars (`cars2/`)
+
+Source: **OpenX Assets** release 2025-08-21, https://github.com/vevalabs/openx-assets  
+License: **MPL-2.0 AND CC-BY-4.0** (`LICENSES/MPL-2.0.txt`, `LICENSES/CC-BY-4.0.txt`)  
+Copyright (c) 2025 Dogan Ulus, plus the original Sketchfab authors listed below (CC BY 4.0).
+
+| Oyun açarı / Game key | Fayl / File | Original model | Original author (CC BY 4.0) |
+| --- | --- | --- | --- |
+| x_rod | cars2/m1_mercedes_sl65amg_2008.json | Mercedes SL65 AMG | (c) 2023 Ajay Gawde, https://sketchfab.com/aagawde |
+| x_ksuv | cars2/m1_audi_q7_2015.json | Audi Q7 | (c) 2019 razor24, https://sketchfab.com/razor24 |
+| x_spr | cars2/m1_audi_tt_2014_roadster.json | Audi TT Roadster | (c) 2019 razor24, https://sketchfab.com/razor24 |
+| x_bsuv | cars2/m1_bmw_x1_2016.json | BMW X1 | (c) 2022 mk2design, https://sketchfab.com/mk2design |
+| x_dus | cars2/m1_dacia_duster_2010.json | Dacia Duster | (c) 2019 razor24, https://sketchfab.com/razor24 |
+| x_seh | cars2/m1_hyundai_tucson_2015.json | Hyundai Tucson | (c) 2019 razor24, https://sketchfab.com/razor24 |
+| x_uni | cars2/m1_mini_countryman_2016.json | Mini Countryman | (c) 2019 razor24, https://sketchfab.com/razor24 |
+| x_el | cars2/m1_volvo_ex30_2024.json | Volvo EX30 | (c) 2023 Mehdi Lagzouli, https://sketchfab.com/LagzDesign |
+| x_ail | cars2/m1_volvo_v60_polestar_2013.json | Volvo V60 Polestar | (c) 2023 myedsu, https://sketchfab.com/myedsu |
+| x_van | cars2/n1_fiat_ducato_2014.json | Fiat Ducato | (c) 2019 razor24, https://sketchfab.com/razor24 |
+| x_pik | cars2/n2_gmc_hummer_2021_pickup.json | GMC Hummer EV Pickup | (c) 2023 Ajay Gawde, https://sketchfab.com/aagawde |
+| x_cyb | cars2/n2_tesla_cybertruck_2024.json | Tesla Cybertruck | (c) 2020 Lexyc16, https://sketchfab.com/Lexyc16 |
+
+Changes made for this game: logos, number plates, badges and interiors removed; polygon count reduced; materials regrouped (paint, glass, metal, dark, lamps, wheels); converted to a compact JSON/base64 binary format. The unmodified source files (MPL-2.0 "Source Code Form") are available from the OpenX Assets release linked above.
+
+The names of real car makes and models are used only to identify the original models. This game is not affiliated with or endorsed by any car manufacturer.
+
+## Köhnə maşın modelləri, taksi / Older car models, taxi (`cars/`)
+
+Source: **Mint — Free CC0 3D models**, https://mint.gg/free-cc0-3d-models  
+License: **CC0 1.0** (`LICENSES/CC0-1.0.txt`)
+
+| Game key | Original model |
+| --- | --- |
+| sedan | Blue Sedan Car |
+| bsed | Black Sedan Car |
+| lux | Champagne Luxury Sedan |
+| kupe | White Sports Car |
+| suv | Brown SUV |
+| taksi | Black City Taxi (recoloured purple) |
+| mini | Green City Car |
+
+Changes: simplified, re-baked into the game's JSON format, paint masks added.
+
+## Avtobuslar / Buses (`cars/bus*`)
+
+Source: **Microsoft Remix 3D** model "PublicBus", distributed in the Ethereal Engine Open Asset Kit (https://github.com/ir-engine/ir-engine-assets-basic, `assets/cars/PublicBus_converted.glb`; that kit lists the Remix 3D items as CC0).  
+License: **CC0 1.0**  
+Changes: lengthened to 12 m, height adjusted, green variant (electric bus) recoloured, window glass darkened.
+
+## İnsanlar / People (`people/`)
+
+Low-poly rigged characters by **Kayquer**, License: **CC0 1.0**. Walk/run animations baked into vertex textures.
+
+## 3D mühərrik / 3D engine
+
+**three.js** r147, Copyright 2010-2022 three.js authors, License: **MIT** (`LICENSES/MIT.txt`), https://threejs.org
+
+## Trek / Track
+
+The race track follows the real Baku City Circuit layout; centreline based on the open f1-circuits dataset by Tomislav Bacinger (https://github.com/bacinger/f1-circuits, MIT). City roads and landmarks are drawn approximately by hand.
+
+## F1 komandaları və sürücülər / F1 teams and drivers
+
+Team names, colours and driver names are used only for a non-commercial fan game. This game is not affiliated with, endorsed by or connected to Formula 1, the FIA, or any team or driver. No official logos are used.
+
+## Musiqi / Music
+
+Radio music is generated in the browser by the game's own code. No recorded or copyrighted music is included. The "Mənim musiqim" station only plays files the player picks from their own device; they are not uploaded or stored.

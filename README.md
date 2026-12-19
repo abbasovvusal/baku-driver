@@ -1,0 +1,28 @@
+# Bakı sürücüsü
+
+Bakı və Abşeron yollarında brauzerdə oynanan 3D maşın oyunu. Kompüterdə və telefonda (landşaft) işləyir.
+
+**Rejimlər:** taksi, Bakı Şəhər Halqası yarışı (F1), sərbəst sürüş (gəzinti).  
+**İdarə:** oxlar və ya WASD, Boşluq əl əyləci, H siqnal, F maşından düş/min, R radio, C kamera, M xəritə, Q/E/X yanlara və arxaya baxmaq, T yola qayıt. Telefonda ekrandakı düymələr.
+
+## Oynamaq
+
+Oyun statik saytdır, quraşdırma tələb etmir.
+
+- **GitHub Pages:** Settings → Pages → "Deploy from a branch" → `main` / `(root)`. Bir neçə dəqiqədən sonra oyun `https://abbasovvusal.github.io/baku-driver/` ünvanında açılır.
+- **Kompüterdə:** qovluqda `python3 -m http.server` işə salıb `http://localhost:8000` açın (fayl birbaşa `file://` ilə açılanda brauzer modelləri yükləməyə icazə verməyə bilər).
+
+## Fayllar
+
+| Fayl | Nədir |
+| --- | --- |
+| `index.html` | menyu, HUD, düymələr |
+| `game.js` | oyunun bütün məntiqi |
+| `three.min.js` | three.js r147 (MIT) |
+| `cars2/` | real minik maşınları (OpenX Assets, MPL-2.0 və CC BY 4.0) |
+| `cars/` | taksi, köhnə maşınlar və avtobuslar (CC0) |
+| `people/` | piyadalar (CC0) |
+
+## Müəlliflər və lisenziyalar
+
+Üçüncü tərəf modellərinin müəllifləri və lisenziyaları [CREDITS.md](CREDITS.md) faylında, lisenziya mətnləri isə [LICENSES/](LICENSES/) qovluğundadır. Bu oyun heç bir avtomobil istehsalçısı, Formula 1, FIA və ya komandalarla əlaqəli deyil.
