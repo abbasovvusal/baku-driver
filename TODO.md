@@ -1,0 +1,16 @@
+# Todo list ("todo listimiz")
+
+Planned features for Bakı sürücüsü, done in parts.
+
+| # | Feature | Status |
+|---|---------|--------|
+| 1 | Missions / career: courier, ambulance, police patrol, bus driver; earn money and buy cars in the garage | todo |
+| 2 | Street races point-to-point in the city against NPC rivals | todo |
+| 3 | Police wanted levels (1-5 stars): more violations bring more police cars and roadblocks | done (round 30) |
+| 4 | Car damage (dents, broken headlights, smoke, weaker engine) and repair at service stations | done (round 30) |
+| 5 | Weather: rain (wet asphalt, slippery, wipers), xəzri wind, fog | todo |
+| 6 | Rush hours: more traffic morning and evening, empty roads at night | todo |
+| 7 | New places: metro entrances, Bulvar walk, Bakı Ağ Şəhər | todo |
+| 8 | Save game: money, cars, discovered places, position | todo |
+| 9 | Phone tilt steering (gyroscope) | todo |
+| 10 | Radio: new songs, Azerbaijani DJ talk and traffic news | todo |
