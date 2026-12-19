@@ -13,6 +13,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#dj{position:fixed;left:calc(12px + var(--sl,0px));top:calc(126px + var(--st,0px));transform:translateX(-8px);width:max-content;max-width:min(40%,440px);background:#14101cdd;border-left:4px solid #e0a43a;border-radius:8px;padding:6px 12px;font:500 15px/1.3 sans-serif;color:#fff;z-index:5;pointer-events:none;opacity:0;transition:opacity .3s,transform .3s}#dj.on{opacity:1;transform:none}#dj b{display:block;font-size:12px;color:#e0a43a;font-weight:700;margin-bottom:2px}.cmp #dj{font-size:13px;top:calc(100px + var(--st,0px))}.cmp #dj b{font-size:11px}
 #stars{position:fixed;top:calc(env(safe-area-inset-top,0px) + 40px);left:50%;transform:translateX(-50%);font:700 20px/1 sans-serif;color:#ffd23a;text-shadow:0 1px 3px #000,0 0 6px #000;z-index:5;pointer-events:none;letter-spacing:3px}#stars.srch{animation:stb .7s steps(2) infinite}@keyframes stb{50%{opacity:.25}}
 #clock{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);font:700 15px/1 'Fira Sans Extra Condensed',sans-serif;color:#fff;background:#0007;padding:5px 10px;border-radius:12px;z-index:5;pointer-events:none;letter-spacing:.5px}
 .vol{display:flex;gap:16px;margin:0 0 4px}.vol label{flex:1 1 0;min-width:0;display:grid;grid-template-columns:1fr auto;align-items:center;font-weight:600;font-size:13px}.vol span{white-space:nowrap}.vol b{grid-row:1;grid-column:2}.vol input{grid-column:1/3;width:100%;accent-color:#ff6a2b;height:22px;margin:0}
@@ -100,6 +101,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div id="msg" role="status"></div><div id="lights" hidden></div><div id="tower" hidden></div>
   <div id="clock" hidden></div>
   <div id="stars" hidden></div>
+  <div id="dj" role="status" aria-live="polite"></div>
   <input type="file" id="ownFiles" accept="audio/*" multiple hidden>
   <div id="speed"><span id="kmh">0</span><small>km/saat</small><div id="fuel" hidden><i></i></div><div id="dmgb" hidden title="Zədə"><i></i></div></div>
   <p id="keys">Oxlar və ya WASD sür, Boşluq əl əyləci, H siqnal, R radio, C kamera, M xəritə, T yola qayıt</p>
@@ -127,7 +129,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 <section class="sheet" id="pause" hidden><h2>Fasilə</h2>
   <div class="pick" id="times" role="group" aria-label="Günün vaxtı"></div>
   <div class="vol"><label><span>Ətraf səsi</span><input type="range" id="vS" min="0" max="100" step="5"><b id="vSn"></b></label><label><span>Radio</span><input type="range" id="vR" min="0" max="100" step="5"><b id="vRn"></b></label></div>
-  <div class="row"><button id="sSound"></button><button id="sGfx"></button><button id="sHelp"></button><button id="sPad"></button><button id="sBig"></button><button id="sLand"></button><button id="pAgain">Yenidən başla</button><button id="pMenu">Əsas menyu</button></div>
+  <div class="row"><button id="sSound"></button><button id="sGfx"></button><button id="sHelp"></button><button id="sPad"></button><button id="sBig"></button><button id="sLand"></button><button id="sDj"></button><button id="pAgain">Yenidən başla</button><button id="pMenu">Əsas menyu</button></div>
   <button class="go" id="pGo">Davam et</button></section>
 <section class="sheet" id="over" hidden><h2 id="oT"></h2><div id="score"></div><p id="oP"></p>
   <button class="go" id="oGo">Bir də sür</button><div class="row" style="grid-template-columns:1fr"><button id="oMenu">Əsas menyu</button></div></section>

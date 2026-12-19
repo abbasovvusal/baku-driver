@@ -13,4 +13,4 @@ Planned features for Bakı sürücüsü, done in parts.
 | 7 | New places: metro entrances, Bulvar walk, Bakı Ağ Şəhər | todo |
 | 8 | Save game: money, cars, discovered places, position | todo |
 | 9 | Phone tilt steering (gyroscope) | todo |
-| 10 | Radio: new songs, Azerbaijani DJ talk and traffic news | todo |
+| 10 | Radio: new songs, Azerbaijani DJ talk and traffic news | done (round 31) |
