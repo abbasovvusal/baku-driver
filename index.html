@@ -48,6 +48,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div id="garage"><button id="cPrev" aria-label="Əvvəlki maşın">‹</button><div><b id="cName"></b><span id="cDesc"></span></div><button id="cNext" aria-label="Növbəti maşın">›</button></div>
   <div id="drv"><button id="dPrev" aria-label="Əvvəlki sürücü">‹</button><div><b id="dName"></b><span id="dDesc"></span></div><button id="dNext" aria-label="Növbəti sürücü">›</button></div>
   <div class="pick" id="lapsSel" role="group" aria-label="Dövrə sayı" hidden></div>
+  <div class="pick" id="srSel" role="group" aria-label="Marşrut" hidden></div>
   <div class="pick" id="diffSel" role="group" aria-label="Çətinlik" hidden></div>
   <div id="stats"></div>
   <div id="cols" role="group" aria-label="Rəng"></div>
@@ -131,6 +132,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 <div id="mapv" hidden><canvas id="big"></canvas><header><p id="mapTip"></p><button id="mapYdm" hidden>⛽ Ən yaxın YDM</button><button id="mapSrv" hidden>🔧 Servis</button><button id="mapX">Bağla</button></header></div>
 <section class="sheet" id="pause" hidden><h2>Fasilə</h2>
   <div class="pick" id="times" role="group" aria-label="Günün vaxtı"></div>
+  <div class="pick" id="wxSel" role="group" aria-label="Hava"></div>
   <div class="vol"><label><span>Ətraf səsi</span><input type="range" id="vS" min="0" max="100" step="5"><b id="vSn"></b></label><label><span>Radio</span><input type="range" id="vR" min="0" max="100" step="5"><b id="vRn"></b></label></div>
   <div class="row"><button id="sSound"></button><button id="sGfx"></button><button id="sHelp"></button><button id="sPad"></button><button id="sBig"></button><button id="sLand"></button><button id="sDj"></button><button id="pAgain">Yenidən başla</button><button id="pMenu">Əsas menyu</button></div>
   <button class="go" id="pGo">Davam et</button></section>
