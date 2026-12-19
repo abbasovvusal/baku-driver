@@ -4,6 +4,12 @@ Bu oyun üçüncü tərəf modellərindən istifadə edir. Hər modelin müəlli
 
 This game uses third-party assets. Authors and licenses are listed below; full license texts are in `LICENSES/`.
 
+## Binalar / Buildings (`osm/center.json`)
+
+- Building footprints in the Baku City Circuit area: © OpenStreetMap contributors, and Microsoft Building Footprints, distributed by the Overture Maps Foundation (release 2026-12-16.0, theme buildings).
+- License: Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/ . `osm/center.json` is a derived database (simplified, reprojected footprints) and is offered under the same ODbL 1.0 license.
+- Floor counts come from the data where present; other heights are estimated by the game.
+
 ## Minik maşınları / Passenger cars (`cars2/`)
 
 Source: **OpenX Assets** release 2025-08-21, https://github.com/vevalabs/openx-assets  
