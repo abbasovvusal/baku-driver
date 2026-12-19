@@ -492,7 +492,7 @@ const osmBuild=J=>{const D={stone:{p:[],n:[],c:[],u:[]},panel:{p:[],n:[],c:[],u:
     const h0=osmHash(cx,cz),oldC=hyp(cx-old.x,cz-old.z)<92;let f=f0||(oldC?2+(h0*2|0):ar<70?1+(h0*2|0):ar<250?2+(h0*3|0):ar<800?4+(h0*4|0):5+(h0*6|0));f=clamp(f,1,40);const H=f*3.2+.5,k=oldC||f<=5?'stone':'panel',d=D[k];
     if(k=='stone')col.setHSL(.09+h0*.03,.22+h0*.15,.8+h0*.14);else if(f<=14)col.setHSL(.08+h0*.06,.1+h0*.2,.78+h0*.16);else col.setHSL(.53,.1+h0*.1,.82+h0*.12);roof.setHSL(.07,.12,.42+h0*.15);
     let sa=0;for(let i=0;i<n;i++){const a=P_[i],c=P_[(i+1)%n];sa+=a[0]*c[1]-c[0]*a[1]}const cw=sa>0;let U=0;
-    for(let i=0;i<n;i++){const a=P_[cw?i:(n-i)%n],c=P_[cw?(i+1)%n:(n-i-1+n)%n],L=hyp(c[0]-a[0],c[1]-a[1]);if(L<.05)continue;const nx=(c[1]-a[1])/L,nz=-(c[0]-a[0])/L,u0=U/25.6,u1=(U+L)/25.6,v1=H/25.6;U+=L;
+    for(let i=0;i<n;i++){const a=P_[cw?i:(n-i)%n],c=P_[cw?(i+1)%n:(n-i-1+n)%n],L=hyp(c[0]-a[0],c[1]-a[1]);if(L<.05)continue;const nx=(c[1]-a[1])/L,nz=-(c[0]-a[0])/L,u0=(2560-U)/25.6,u1=(2560-U-L)/25.6,v1=H/25.6;U+=L;
       const V4=[[a[0],0,a[1],u0,0],[c[0],0,c[1],u1,0],[c[0],H,c[1],u1,v1],[a[0],H,a[1],u0,v1]];for(const j of[0,2,1,0,3,2]){const v=V4[j];d.p.push(v[0],v[1],v[2]);d.n.push(nx,0,nz);d.c.push(col.r,col.g,col.b);d.u.push(v[3],v[4])}}
     const tri=T.ShapeUtils.triangulateShape(P_.map(q=>new T.Vector2(q[0],q[1])),[]);for(const t of tri){const A=P_[t[0]],B_=P_[t[1]],C=P_[t[2]],cr=(B_[0]-A[0])*(C[1]-A[1])-(B_[1]-A[1])*(C[0]-A[0]),o=cr>0?[A,C,B_]:[A,B_,C];for(const v of o){d.p.push(v[0],H,v[1]);d.n.push(0,1,0);d.c.push(roof.r,roof.g,roof.b);d.u.push(0,0)}}
     cBox(cx,cz,bw,bd,br)}
@@ -1383,7 +1383,7 @@ const djSong=(st,prev,nxt)=>{if(!st.bpm)return;dj.n++;dj.nw++;if(dj.nw>=3){djNew
 
 /* ---------- REJİMLƏR ---------- */
 let job=null,money=0,trips=0,lapT=0,lapBest=0,laps=0,count=0,raceS=0,msgT=0,wrong=0;
-const say=(a,b='',t=2)=>{const m=$('msg');m.textContent=a;if(b){const s=document.createElement('small');s.textContent=b;m.append(s)}m.classList.add('on');msgT=t};
+const say=(a,b='',t=2)=>{const m=$('msg');m.textContent=a;if(b){const s=document.createElement('small');s.textContent=b;m.append(s)}m.classList.add('on');msgT=t*2};
 const setTarget=p=>{target=p;field=p?makeField(p.v):null;beam.visible=!!p;if(p)beam.position.set(p.sx,0,p.sz)};
 const reroute=()=>{if(mode=='yaris'){route=[];const i0=pl.ti||0;for(let i=1;i<46;i++){const p=TR.p[(i0+i)%TR.n];route.push({x:p.x+p.rx*p.o,z:p.z+p.rz*p.o,v:p.v})}return}
   if(!field){route=[];return}const n=near(pl.x,pl.z,3);if(!n){route=[];return}let v=field.d[n.s.a]<field.d[n.s.b]?n.s.a:n.s.b;route=[{x:n.x,z:n.z}];let g=0;while(v>=0&&g++<3500){route.push(V[v]);v=field.nx[v]}};
