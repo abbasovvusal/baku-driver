@@ -9,7 +9,7 @@ Planned features for Bakı sürücüsü, done in parts.
 | 3 | Police wanted levels (1-5 stars): more violations bring more police cars and roadblocks | done (round 30) |
 | 4 | Car damage (dents, broken headlights, smoke, weaker engine) and repair at service stations | done (round 30) |
 | 5 | Weather: rain (wet, slippery asphalt), xəzri wind with dust, fog; pause menu "Hava" (auto or fixed). Wipers not done: there is no cockpit view | done |
-| 6 | Rush hours: more traffic morning and evening, empty roads at night | todo |
+| 6 | Rush hours: more traffic morning and evening, empty roads at night | done |
 | 7 | New places: metro entrances, Bulvar walk, Bakı Ağ Şəhər | todo |
 | 8 | Save game: money, cars, discovered places, position | todo |
 | 9 | Phone tilt steering (gyroscope): pause menu → "Sükan: telefonu əy" | done |
