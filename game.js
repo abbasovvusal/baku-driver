@@ -497,7 +497,7 @@ const osmBuild=J=>{const D={stone:{p:[],n:[],c:[],u:[]},panel:{p:[],n:[],c:[],u:
     const tri=T.ShapeUtils.triangulateShape(P_.map(q=>new T.Vector2(q[0],q[1])),[]);for(const t of tri){const A=P_[t[0]],B_=P_[t[1]],C=P_[t[2]],cr=(B_[0]-A[0])*(C[1]-A[1])-(B_[1]-A[1])*(C[0]-A[0]),o=cr>0?[A,C,B_]:[A,B_,C];for(const v of o){d.p.push(v[0],H,v[1]);d.n.push(0,1,0);d.c.push(roof.r,roof.g,roof.b);d.u.push(0,0)}}
     cBox(cx,cz,bw,bd,br)}
   for(const k in D){const d=D[k];if(!d.p.length)continue;const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(d.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(d.n,3));g.setAttribute('color',new T.Float32BufferAttribute(d.c,3));g.setAttribute('uv',new T.Float32BufferAttribute(d.u,2));g.computeBoundingSphere();
-    const m=new T.InstancedMesh(g,MAT[k],1);m.setMatrixAt(0,new T.Matrix4);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.osm=1;scene.add(m)}
+    const m=new T.InstancedMesh(g,MAT[k],1);m.setMatrixAt(0,new T.Matrix4);m.setColorAt(0,new T.Color(1,1,1));m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.osm=1;scene.add(m)}
   return kept};
 let osmN=0;fetch('osm/center.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{osmN=osmBuild(j)}).catch(e=>console.warn('osm',e)).finally(()=>ldStep());
 
