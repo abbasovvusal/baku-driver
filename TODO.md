@@ -14,3 +14,4 @@ Planned features for Bakı sürücüsü, done in parts.
 | 8 | Save game: money, cars, discovered places, position | todo |
 | 9 | Phone tilt steering (gyroscope): pause menu → "Sükan: telefonu əy" | done |
 | 10 | Radio: new songs, Azerbaijani DJ talk and traffic news | done (round 31) |
+| 11 | Real Baku buildings from OpenStreetMap (ODbL): real footprints and heights instead of generated blocks; needs network access to OSM | todo |
