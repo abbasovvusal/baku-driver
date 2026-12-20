@@ -409,7 +409,7 @@ const tlM=new T.InstancedMesh(new T.CircleGeometry(.12,12),new T.MeshBasicMateri
 TLA.forEach((t,i)=>{for(let j=0;j<3;j++){const c=Math.cos(t.h),s=Math.sin(t.h),lz=.15;dm.position.set(t.x+lz*s,3.86-j*.32,t.z+lz*c);dm.rotation.set(0,t.h,0);dm.scale.set(1,1,1);dm.updateMatrix();tlM.setMatrixAt(i*3+j,dm.matrix);tlM.setColorAt(i*3+j,new T.Color(0x222222))}});scene.add(tlM);
 const tlS=(t,tm)=>{const q=(tm+t.off)%26,a=t.grp?(q+13)%26:q;return a<10?0:a<12.5?1:2};
 const TLC=[[0x1d2a1f,0x2a2410,0xff2a1f],[0x1d2a1f,0xffb81a,0x2a1414],[0x22ff7a,0x2a2410,0x2a1414]],tlC=new T.Color;
-if(location.hash=='#test')window.__tl={set BKF(v){BKF=v},get trDens(){return trDens},get OW(){return OWALL},tlKey,tlS,get clock(){return clock},get pat(){return pat},RBN,get nodeOf(){return nodeOf},star:n=>addStar(n,'test'),get WX(){return WX},get FPS(){return {fpsV,drs,hzE,far:cam.far,rain:rainM.geometry.instanceCount}},get drsUpd(){return drsUpd},get wxM(){return {rainM,splM,dustM,debM,bankM,sprM,gdM}},get SRP(){return SRP},get osmN(){return osmN},hit:(v,dx,dz,kind)=>hurt(v,{cx:pl.x+dx,cz:pl.z+dz},kind||'car'),SRV:()=>SRV(),get W(){return {WL,WT,Wfar,Wcat,units:CU.map(u=>(u.act?(u.blk?'B':'C'):u.lv?'L':'-')+(u.act?Math.round(hyp(u.x-pl.x,u.z-pl.z)):''))}}};const tlUpd=tm=>{let ch=false;for(const t of TLA){const s=tlS(t,tm);if(s!==t.ls){t.ls=s;ch=true;const c=TLC[s==0?2:s==1?1:0];for(let j=0;j<3;j++)tlM.setColorAt(t.i*3+j,tlC.set(j==0?(s==2?0xff2a1f:0x3a1412):j==1?(s==1?0xffb81a:0x3a2e10):(s==0?0x22ff7a:0x123a1e)))}}if(ch&&tlM.instanceColor)tlM.instanceColor.needsUpdate=true};
+if(location.hash=='#test')window.__tl={set BKF(v){BKF=v},get trDens(){return trDens},get OW(){return OWALL},tlKey,tlS,get clock(){return clock},get pat(){return pat},RBN,get nodeOf(){return nodeOf},star:n=>addStar(n,'test'),get WX(){return WX},get FPS(){return {fpsV,drs,hzE,far:cam.far,rain:rainM.geometry.instanceCount}},get drsUpd(){return drsUpd},get poolM(){return poolM},get pool(){return {n:poolM.count,o:poolM.material.opacity,v:poolM.visible,L:lampP.length/3}},get wxM(){return {rainM,splM,dustM,debM,bankM,sprM,gdM}},get SRP(){return SRP},get osmN(){return osmN},hit:(v,dx,dz,kind)=>hurt(v,{cx:pl.x+dx,cz:pl.z+dz},kind||'car'),SRV:()=>SRV(),get W(){return {WL,WT,Wfar,Wcat,units:CU.map(u=>(u.act?(u.blk?'B':'C'):u.lv?'L':'-')+(u.act?Math.round(hyp(u.x-pl.x,u.z-pl.z)):''))}}};const tlUpd=tm=>{let ch=false;for(const t of TLA){const s=tlS(t,tm);if(s!==t.ls){t.ls=s;ch=true;const c=TLC[s==0?2:s==1?1:0];for(let j=0;j<3;j++)tlM.setColorAt(t.i*3+j,tlC.set(j==0?(s==2?0xff2a1f:0x3a1412):j==1?(s==1?0xffb81a:0x3a2e10):(s==0?0x22ff7a:0x123a1e)))}}if(ch&&tlM.instanceColor)tlM.instanceColor.needsUpdate=true};
 // piyada körpüləri (geniş prospektlər) və yeraltı keçidlər
 let nOv=0,nUn=0;
 for(const r of roads){if(r.ru)continue;roadAt(r,0,{});for(let s=420;s<r.len-300;s+=r.w>=24?1300:1100){const q=roadAt(r,s,{});if(nearNode(q.x,q.z,90)||trackD(q.x,q.z)<r.w/2+16||menuClear(q.x,q.z)||PLACES.some(p=>hyp(p.x-q.x,p.z-q.z)<70))continue;
@@ -576,6 +576,12 @@ for(const [k,l] of inst){const t=k.split('|')[0],ty=TY[t],g=new T.BufferGeometry
   m.castShadow=true;m.receiveShadow=!!ty.mat;m.userData.c=g.boundingSphere;m.userData.small=!ty.mat;scene.add(m);castM.push(m)}
 const dot=tex(cv(64,64,g=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.2,'#ffffffaa');r.addColorStop(1,'#fff0');g.fillStyle=r;g.fillRect(0,0,64,64)}));
 const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(lampP,3));const lamps=new T.Points(lg,new T.PointsMaterial({map:dot,color:0xffc877,size:7,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.8}));scene.add(lamps);
+/* gecə: hər işıq dirəyinin altında yolda isti işıq ləkəsi (additiv, yalnız kameraya yaxın 420 dirək; real işıq mənbəyi yoxdur, FPS-ə zərər vermir) */
+const poolT=tex(cv(128,128,g=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'#ffffff');r.addColorStop(.38,'#ffffffc8');r.addColorStop(.72,'#ffffff4c');r.addColorStop(1,'#ffffff00');g.fillStyle=r;g.fillRect(0,0,128,128)}));
+const POOLN=420,poolM=new T.InstancedMesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:poolT,color:new T.Color().setRGB(1.5,.98,.5),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0}),POOLN);poolM.frustumCulled=false;poolM.count=0;poolM.renderOrder=-9;scene.add(poolM);
+let poolX=1e9,poolZ=1e9;const poolQ=new T.Matrix4,poolS=new T.Vector3,poolP=new T.Vector3,poolR=new T.Quaternion;
+const poolUpd=force=>{const cx=cam.position.x,cz=cam.position.z;if(!force&&hyp(cx-poolX,cz-poolZ)<30)return;poolX=cx;poolZ=cz;const L=[];for(let i=0;i<lampP.length;i+=3){const dx=lampP[i]-cx,dz=lampP[i+2]-cz,d=dx*dx+dz*dz;if(d<3e5)L.push([d,i])}L.sort((a,b)=>a[0]-b[0]);const n=Math.min(POOLN,L.length);
+  for(let k=0;k<n;k++){const i=L[k][1],y=lampP[i+1],R=y>7?25:18;poolP.set(lampP[i],.07,lampP[i+2]);poolS.set(R,1,R);poolM.setMatrixAt(k,poolQ.compose(poolP,poolR,poolS))}poolM.count=n;poolM.instanceMatrix.needsUpdate=true};
 // ad lövhələri
 const tags=PLACES.map(p=>{const c=cv(512,96,g=>{g.font='700 46px "Fira Sans Extra Condensed","Arial Narrow",sans-serif';const w=Math.min(500,g.measureText(p.name).width+44);g.fillStyle='#1557b0';g.fillRect(256-w/2,10,w,72);g.strokeStyle='#fff';g.lineWidth=4;g.strokeRect(256-w/2+5,15,w-10,62);g.fillStyle='#fff';g.textAlign='center';g.fillText(p.name,256,62,470)});const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;const s=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthWrite:false,fog:false,toneMapped:false}));s.position.set(lerp(p.sx,p.x,.35),15,lerp(p.sz,p.z,.35));s.scale.set(26,4.9,1);scene.add(s);return s});
 
@@ -616,7 +622,7 @@ const tc1=new T.Color,tc2=new T.Color;let dayH=cfg.dayH??8,dayA=0,envB=-9,envGr=
 const dayAt=h=>{let i=1;while(DAYK[i][0]<h)i++;const [h0,a]=DAYK[i-1],[h1,b]=DAYK[i],f=(h-h0)/(h1-h0||1),o={};for(const k in b){if(k=='d'||k=='n')continue;const A=a[k],B=b[k];if(['top','mid','hor','sun','sc','hs','hg','sea','gr'].includes(k))o[k]=tc1.set(A).lerp(tc2.set(B),f).getHex();else o[k]=A+(B-A)*f}
   const sa=(h-6.2)/12.6*Math.PI,el=Math.sin(sa),nf=clamp((.12-el)/.2,0,1),day=[Math.cos(sa)*.9,Math.max(.06,el*.95),.45],nt=TOD.gece.d;o.d=day.map((v,i)=>v+(nt[i]-v)*nf);return o};
 const dayTick=(dt,force)=>{if(cfg.tod!='real')return;dayH=(dayH+dt*24/900)%24;dayA+=dt;if(!force&&dayA<.2)return;dayA=0;const t=dayAt(dayH);todApply(t);const hh=dayH|0,mm=(dayH%1*60)|0,ce=$('clock');if(ce){ce.hidden=false;ce.textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')}
-  if(force||Math.abs(dayH-envB)>1.5&&Math.abs(dayH+24-envB)>1.5){envB=dayH;bakeEnv(new T.Color(t.gr));cfg.dayH=dayH;save()}};
+  if(force||Math.abs(dayH-envB)>3&&Math.abs(dayH+24-envB)>3){envB=dayH;bakeEnv(new T.Color(t.gr));cfg.dayH=dayH;save()}};
 const setTod=k=>{cfg.tod=k;const ce=$('clock');if(ce)ce.hidden=k!='real';if(k=='real'){dayTick(0,true);save();return}const t=TOD[k];todApply(t);bakeEnv(new T.Color(t.gr));save()};
 /* HAVA: yağış (yaş, sürüşkən yol), xəzri (şimal küləyi, toz), duman. cfg.wx: auto | clear | rain | wind | fog */
 const WXK={auto:['Avto','özü dəyişir'],clear:['Açıq',''],rain:['Yağış',''],wind:['Xəzri',''],fog:['Duman','']};
@@ -682,7 +688,7 @@ let wxN=null;const wxSnd=(rn,wd)=>{if(!ac||!audio.nb||!cfg.snd){if(wxN)for(const
   wxN.a.g.gain.setTargetAtTime(on*(rn*.11*WX.ri+wd*.025),t,.3);wxN.a.f.frequency.setTargetAtTime(rn>wd?3400:800,t,.3);
   wxN.b.g.gain.setTargetAtTime(on*wd*(.015+.07*gs*gs),t,.25);wxN.b.f.frequency.setTargetAtTime(380+950*gs,t,.5);
   wxN.c.g.gain.setTargetAtTime(on*(wd*(.05+.09*gs)+rn*.05*WX.ri),t,.4)};
-const WXD=new T.Vector3(.25,0,1).normalize(),rainV=new T.Vector3,tc3=new T.Color;let lnS=-9,lnN=0;
+const on0=()=>state=='play'||state=='pause'||state=='menu',WXD=new T.Vector3(.25,0,1).normalize(),rainV=new T.Vector3,tc3=new T.Color;let lnS=-9,lnN=0;
 const wxStep=dt=>{const au=(cfg.wx||'auto')=='auto',want=au?WX.k:cfg.wx;
   if(au&&state=='play'){WX.t-=dt;if(WX.t<=0){WX.t=MR(150,300);WX.k=wxPick()}}
   if(WX.cur!==want){WX.a=Math.max(0,WX.a-dt/5);if(WX.a<=0){WX.cur=want;WX.storm=Math.random()<.55;if(state=='play'&&want!='clear')say({rain:WX.storm?'⛈ Tufan başlayır':'🌧 Yağış başlayır',wind:'🌬 Xəzri əsir',fog:'🌫 Duman çökür'}[want],{rain:'Yol yaş və sürüşkəndir, əyləc yolu uzanır',wind:'Güclü külək maşını yana itələyir',fog:'Görmə məsafəsi azdır, ehtiyatlı sür'}[want],2.6)}}else WX.a=Math.min(1,WX.a+dt/8);
@@ -701,7 +707,7 @@ const wxStep=dt=>{const au=(cfg.wx||'auto')=='auto',want=au?WX.k:cfg.wx;
   /* görünməyən uzaq obyektlər çəkilmir: kameranın uzaq sərhədi dumana bağlıdır (FPS) */
   {const f=Math.min(5000,scene.fog.far*1.03+40);if(Math.abs(cam.far-f)>f*.02){cam.far=f;cam.updateProjectionMatrix();sky.scale.setScalar(Math.min(1,f*.9/3500))}}
   if(Math.abs(WX.wet-(WX.wl??-1))>.004){WX.wl=WX.wet;for(const [m,c] of WETF)if(!ROADM.includes(m))m.color.copy(c).multiplyScalar(1-.3*WX.wet);for(const m of ROADM){m.roughness=.9-.64*WX.wet;m.envMapIntensity=.22+1.25*WX.wet;m.color.setScalar(1-.34*WX.wet)}}
-  lamps.material.size=7*(1+1.5*fg+.6*rn);WSW.s.value=wd*(.22+.6*WX.gs)+rn*.06;WSW.t.value=clock;
+  lamps.material.size=7*(1+1.5*fg+.6*rn);{const o=lamps.visible?lamps.material.opacity:0;poolM.visible=o>.02&&on0();if(poolM.visible){poolM.material.opacity=Math.min(1,o*1.15*(1+.45*WX.wet+.3*fg));poolUpd()}}WSW.s.value=wd*(.22+.6*WX.gs)+rn*.06;WSW.t.value=clock;
   /* kamera sürəti: yağış zolaqları ona nisbətən uzanır */
   if(dt>0){wxV.subVectors(cam.position,cLast).divideScalar(dt);if(wxV.lengthSq()>1.4e4)wxV.set(0,0,0);cVel.lerp(wxV,1-Math.exp(-8*dt));cLast.copy(cam.position)}
   const on=state=='play'||state=='pause',run=state=='play',cp=cam.position,fc=scene.fog.color,lum=(fc.r+fc.g+fc.b)/3;
@@ -1467,7 +1473,7 @@ const rivalStep=dt=>{if(mode=='kuce')return srStep(dt);if(mode!='yaris')return;c
     r.w-=(r.a*9+r.w*3.2)*dt;r.a=clamp(r.a+r.w*dt,-1.3,1.3);const h0=Math.atan2(o.fx,o.fz),ph=r.h;r.x=o.x+o.rx*r.off;r.z=o.z+o.rz*r.off;r.h=h0-Math.atan2(r.vo,Math.max(r.v,6))+r.a;r.hs=r.hs===undefined?r.h:r.hs+angd(r.hs,r.h)*(1-Math.exp(-10*dt));r.vx=o.fx*r.v+o.rx*r.vo;r.vz=o.fz*r.v+o.rz*r.vo;
     if(Math.abs(r.x-pl.x)<9&&Math.abs(r.z-pl.z)<9){const c=obb(pl,r);if(c){pl.x+=c.nx*c.d*.6;pl.z+=c.nz*c.d*.6;r.off-=(c.nx*o.rx+c.nz*o.rz)*c.d*.45;r.s-=(c.nx*o.fx+c.nz*o.fz)*c.d*.4;const v=impulse(pl,r,c,.22,.3);if(v>.3){r.v=Math.max(0,r.vx*o.fx+r.vz*o.fz);r.vo=r.vx*o.rx+r.vz*o.rz;if(v>5)r.daze=Math.min(1,v*.05);if(v>2.5)react(v,c,'car')}}}
     if(r.c.flap){const k=TR.p[Math.floor(((r.s%TR.len)+TR.len)%TR.len/TR.step)%TR.n];r.c.fa=lerp(r.c.fa,k.xm?0:.45,Math.min(1,dt*6));r.c.flap.rotation.x=r.c.fa}
-    r.c.gr.visible=hyp(r.x-cam.position.x,r.z-cam.position.z)<300;if(!r.c.gr.visible)continue;
+    r.c.gr.visible=hyp(r.x-cam.position.x,r.z-cam.position.z)<(TOUCH?230:300);if(!r.c.gr.visible)continue;
     r.sw=lerp(r.sw||0,clamp(-angd(ph,r.h)/Math.max(dt,.001)*2.8/Math.max(r.v,5),-.35,.35),1-Math.exp(-8*dt));poseCar(r.c,r.x,r.z,r.hs,r.v,r.sw,dt,clamp(o.k*r.v*r.v*.0016,-.05,.05))}};
 
 /* ---------- FİZİKA ---------- */
@@ -1715,13 +1721,16 @@ const tick=dt=>{clock+=dt;time.value=calm?1:clock;if(msgT>0&&(msgT-=dt)<=0)$('ms
     if(mode!='yaris')arrow.offset.y=calm?0:-(clock*1.6%1);else arrow.offset.y=0;$('kmh').textContent=Math.round(Math.abs(pl.vf)*3.6);if(fr%3==0)mini();
     const hK=foot?0:clamp((headI/1.8-.5)/.3,0,1),hbk=pv&&pv.hbk;head.intensity=1.8*hK*(1-.5*(hbk?hbk.size:0));head.position.set(pl.x,2.6,pl.z);{const hl=(pl.hl||2.2)-.3;hBeam.position.set(pl.x+Math.sin(pl.h)*hl,.04,pl.z+Math.cos(pl.h)*hl);hBeam.rotation.y=pl.h;for(const m of hbS)m.material.opacity=hbk&&hbk.has(m.sd)?0:hK}head.target.position.set(pl.x+Math.sin(pl.h)*30,0,pl.z+Math.cos(pl.h)*30)}
   camera(dt);sky.position.copy(cam.position);const mn=state=='menu',c=mn?SHOW:pl,d=skyU.sd.value,sh=mn?14:66,sc=sun.shadow.camera;if(sc.right!=sh){sc.left=sc.bottom=-sh;sc.right=sc.top=sh;sc.updateProjectionMatrix()}const sn=mn?.05:2;sun.target.position.set(Math.round((c.x+(mn?0:Math.sin(pl.h)*36))/sn)*sn,0,Math.round((c.z+(mn?0:Math.cos(pl.h)*36))/sn)*sn);sun.position.copy(sun.target.position).addScaledVector(d,260);
-  if(fr%15==0){for(const m of castM){const q=m.userData.c,e=hyp(q.center.x-cam.position.x,q.center.z-cam.position.z)-q.radius;m.visible=e<Math.min(m.userData.small?cfg.gfx?320:170:cfg.gfx?1500:900,scene.fog.far+60)}PLACES.forEach((p,i)=>{const e=hyp(tags[i].position.x-cam.position.x,tags[i].position.z-cam.position.z);tags[i].visible=!mn&&mode!='yaris'&&e>22&&e<230})}
+  if(fr%15==0){for(const m of castM){const q=m.userData.c,e=hyp(q.center.x-cam.position.x,q.center.z-cam.position.z)-q.radius;m.visible=e<Math.min(m.userData.small?cfg.gfx?(TOUCH?230:320):170:cfg.gfx?(TOUCH?1050:1500):900,scene.fog.far+60)}PLACES.forEach((p,i)=>{const e=hyp(tags[i].position.x-cam.position.x,tags[i].position.z-cam.position.z);tags[i].visible=!mn&&mode!='yaris'&&e>22&&e<230})}
   if(wheelG)wheelG.rotation.z=time.value*.05;if(flag&&fr%2==0&&!calm){const a=flag.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i);a.setZ(i,Math.sin(x*.16-clock*2.6)*x*.07)}a.needsUpdate=true}
   dayTick(dt);wxStep(dt);sound();radioTick();fr++};
 /* FPS: kadr vaxtı hamarlanır (telefonda rAF titrəməsi rəqibləri "donmuş" kimi göstərirdi); FPS sayğacı; FPS düşəndə görüntü ölçüsü avtomatik azalır (şeyder yenidən qurulmur) */
 let sdt=1/60,fpsN=0,fpsT=0,fpsV=0,hzE=60,drsA=0,drsN=0,drsG=0;
 const fpsShow=()=>{const e=$('fps');if(!e)return;const on=(cfg.fps??1)&&(state=='play'||state=='pause');e.hidden=!on;if(on)e.textContent=Math.round(fpsV)+' FPS'+(drs<.99?' · '+Math.round(drs*100)+'%':'')};
-const drsUpd=f=>{hzE=Math.max(f,hzE*.995);const tg=Math.min(hzE,60);let n=drs;if(f<tg*.82)n=Math.max(.55,drs-(f<tg*.6?.15:.08)),drsG=0;else if(f>=tg*.95&&drs<1){if(++drsG>=3){n=Math.min(1,drs+.05);drsG=0}}else drsG=0;if(Math.abs(n-drs)>.001){drs=n;size()}};
+let drsB=0,drsC=-99;const drsUpd=f=>{hzE=Math.max(f,hzE*.995);const tg=Math.min(hzE,60),since=clock-drsC;let n=drs;
+  /* 60 FPS hədəfi: 2 ardıcıl zəif ölçmədən sonra azalır; artım yalnız uzun sabit 60-dan sonra. Ölçü dəyişməsi bufferləri yenidən yaradır, ona görə nadir olur */
+  if(f<tg*.9){drsG=0;if(++drsB>=2&&since>6){n=Math.max(.5,drs-(f<tg*.6?.2:f<tg*.75?.12:.07));drsB=0}}else{drsB=0;if(f>=tg*.97&&drs<1){if(++drsG>=6&&since>30){n=Math.min(1,drs+.06);drsG=0}}else drsG=0}
+  if(Math.abs(n-drs)>.001){drs=n;drsC=clock;size()}};
 const loop=t=>{requestAnimationFrame(loop);const raw=(t-last)/1000;last=t;if(state=='map')return;
   let d=clamp(raw,.001,.05);if(d<.045){sdt+=(d-sdt)*.1;if(Math.abs(d-sdt)<sdt*.45)d=sdt}tick(d);draw();
   fpsN++;fpsT+=raw;if(fpsT>=.5){fpsV=fpsN/fpsT;fpsN=0;fpsT=0;fpsShow()}if(state=='play'&&raw<.3){drsA+=raw;drsN++;if(drsA>=2){drsUpd(drsN/drsA);drsA=drsN=0}}else if(state!='play'){drsA=drsN=0}
