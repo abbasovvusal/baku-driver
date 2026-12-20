@@ -776,7 +776,7 @@ const NT=78,TT=[['sedan',.32],['jiquli',.09],['suv',.2],['taksi',.12],['bus',.08
 const PAINT=[0xf4f4f2,0xf4f4f2,0x15171b,0x9aa1a8,0xc9cdd1,0x7a1818,0x1f3d66,0xcdbb93,0x2f4b41,0x15171b];
 const PCM=[new T.MeshPhysicalMaterial({vertexColors:true,side:2,metalness:.4,roughness:.36,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.25}),CM[1],CM[2]];
 /* əyləc işıqları: [x, y, arxa z] */
-const BLP={bus:[.95,.8,5.5],sedan:[.62,.78,2.47],taksi:[.6,.88,2.3],kupe:[.62,.64,2.25],jiquli:[.6,.5,2.06],suv:[.66,.95,2.35],formula:[0,.3,2.84],hecbek:[.6,.82,2.03],pikap:[.68,.82,2.65],miniven:[.66,.95,2.5]},blM=new T.MeshBasicMaterial({color:0xff1a0a,toneMapped:false,side:2});
+const BLP={bus:[.95,.8,5.5],sedan:[.62,.78,2.47],taksi:[.6,.88,2.3],kupe:[.62,.64,2.25],jiquli:[.6,.5,2.06],suv:[.66,.95,2.35],formula:[0,.3,2.84],hecbek:[.6,.82,2.03],pikap:[.68,.82,2.65],miniven:[.66,.95,2.5]},blM=new T.MeshBasicMaterial({color:0xff1a0a,toneMapped:false,side:2});/* faralar yananda arxa stoplar zəif yanır, əyləcdə parlaq */const blD=new T.MeshBasicMaterial({color:0x8c0c05,toneMapped:false,side:2});
 const geoC={},wheelC={};
 const flapG=new T.BoxGeometry(.93,.024,.17).translate(0,0,-.08),flapM={};
 const numTex=(n,c1,c2)=>tex(cv(128,64,g=>{g.fillStyle=hx(c1);g.fillRect(0,0,128,64);g.fillStyle=hx(c2);g.font='800 54px "Fira Sans Extra Condensed","Arial Narrow",sans-serif';g.textAlign='center';g.fillText(n,64,52)}));
@@ -987,7 +987,7 @@ const statics=b=>{const me=b===pl,hit=(c,kind,e,mu)=>{b.x+=c.nx*c.d;b.z+=c.nz*c.
 
 /* ---------- TRAFİK ---------- */
 const tr=[];const NM=60,eH=new Map,EC=160;for(const e of edges)for(let s=10;s<e.len-10;s+=35){const p=along(e,s,{}),k=Math.floor(p.x/EC)*4096+Math.floor(p.z/EC);if(!eH.has(k))eH.set(k,[]);eH.get(k).push([e,s])}
-const laneFor=(c,e,keep)=>{const r=roads[e.road],n=e.half>=12?3:2,bl=BUS(r),lo=TRAM(r)?1:0,hi=bl?n-2:n-1;if(c.t==4&&bl)return n-1;if(keep>=lo&&keep<=hi)return keep;return lo+Math.floor(Math.random()*(hi-lo+1))};
+const laneFor=(c,e,keep)=>{const r=roads[e.road],n=e.half>=12?3:2,bl=BUS(r),lo=TRAM(r)?1:0,hi=bl?n-2:n-1;/* avtobuslar əsasən ən sağ zolaqla gedir (sola dönəndə laneFor çağırılmır) */if(c.t==4)return bl?n-1:hi;if(keep>=lo&&keep<=hi)return keep;return lo+Math.floor(Math.random()*(hi-lo+1))};
 const laneOff=(e,ln)=>roads[e.road].ring?(ln-.5)*e.half*.84:e.half/(e.half>=12?3:2)*(ln+.5),nxtOp=(c,k)=>{const fr=roads[c.e.road].ring;return nodeE[k].filter(q=>q[0]!==c.e&&(roads[q[0].road].ring?q[1]>0:!(RBN.has(k)&&!fr)))};
 const spawn=(c,min,max)=>{for(let i=0;i<30;i++){const an=MR(0,6.283),rd=MR(min,max),l0=eH.get(Math.floor((pl.x+Math.sin(an)*rd)/EC)*4096+Math.floor((pl.z+Math.cos(an)*rd)/EC));if(!l0)continue;const it=l0[Math.random()*l0.length|0],e=it[0],d=roads[e.road].ring||Math.random()<.5?1:-1,s=clamp(it[1]+MR(-17,17),10,e.len-10);if(e.len<60)continue;const o=along(e,s,{}),q=hyp(o.x-pl.x,o.z-pl.z);if(q<min||q>max)continue;
     const rd_=roads[e.road],bl=BUS(rd_),n=e.half>=12?3:2,lw=e.half/n,ln=c.park?0:laneFor(c,e,-1),off=c.park?e.half+.45:laneOff(e,ln);if(c.park&&(s<35||s>e.len-35||bl||rd_.ru||rd_.ring||MM(rd_)))continue;const x=o.x-o.fz*d*off,z=o.z+o.fx*d*off;if(tr.some(k=>k!==c&&k.on&&hyp(k.x-x,k.z-z)<(c.park?7:13)))continue;if(c.park&&cones.some(k=>hyp(k[0]-x,k[1]-z)<16))continue;
@@ -1476,7 +1476,7 @@ const drive=dt=>{const gas=Math.max(inp.u,inp.tg),brk=Math.max(inp.d,inp.tb),hb=
     const rs=.3+.00042*(xm?.65:1)*a0*a0+(gas?0:1.3+.04*a0);vf-=Math.sign(vf)*Math.min(Math.abs(vf),rs*dt)}else{vf=0;vr=0}
   if(hb)vf-=Math.sign(vf)*Math.min(Math.abs(vf),8*dt);if(offR)vf*=Math.exp(-(Math.abs(vf)>22?1.5:.2)*dt);
   const av=Math.abs(vf),sa=pl.ks*lerp(.58,.085,clamp(av/48,0,1)**.6)*Math.min(1,(50/Math.max(av,1))**1.3)*(hb?1.5:1),cap=(hb?34:Math.max(26,pl.lat))/Math.max(av,4);let yt=-clamp(vf*Math.tan(sa)/2.7,-cap,cap);
-  if(pv.bl)pv.bl.visible=ok&&brk>0&&vf>.3;if(cfg.assist&&!sx&&!hb&&av>7&&vf>0){let a=null;if(mode=='yaris'){const p=TR.p[(pl.ti+Math.round(av*.14/TR.step))%TR.n];a=Math.atan2(p.fx,p.fz)}else if(n&&n.e<0){a=Math.atan2(n.s.bx-n.s.ax,n.s.bz-n.s.az);if(Math.cos(a-pl.h)<0)a+=Math.PI}if(a!==null){const d=angd(pl.h,a);if(Math.abs(d)<.35)yt+=clamp(d*1.8,-cap*.5,cap*.5)}}
+  if(pv.bl){const bOn=ok&&brk>0&&vf>.3;pv.bl.visible=bOn||headI>1;if(pv.bl.br!==bOn){pv.bl.br=bOn;for(const m of pv.bl.children)m.material=bOn?blM:blD}}if(cfg.assist&&!sx&&!hb&&av>7&&vf>0){let a=null;if(mode=='yaris'){const p=TR.p[(pl.ti+Math.round(av*.14/TR.step))%TR.n];a=Math.atan2(p.fx,p.fz)}else if(n&&n.e<0){a=Math.atan2(n.s.bx-n.s.ax,n.s.bz-n.s.az);if(Math.cos(a-pl.h)<0)a+=Math.PI}if(a!==null){const d=angd(pl.h,a);if(Math.abs(d)<.35)yt+=clamp(d*1.8,-cap*.5,cap*.5)}}
   // zərbədən gələn fırlanma sükandan ayrı saxlanır və tez sönür
   pl.sp=clamp((pl.sp||0)+pl.w-(pl.ws||0),-5,5)*Math.exp(-(dz>0?3.2:7)*dt);pl.yw=lerp(pl.yw||0,yt,1-Math.exp(-11*dt));pl.ws=pl.w=pl.yw*ctl+pl.sp;pl.h+=pl.w*dt;
   const gx=Math.sin(pl.h),gz=Math.cos(pl.h),vx=fx*vf-fz*vr,vz=fz*vf+fx*vr;let f2=vx*gx+vz*gz,r2=-vx*gz+vz*gx;
