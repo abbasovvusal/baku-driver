@@ -321,6 +321,42 @@ const wStone=(g,x,y,i,j)=>{g.fillStyle='#0000001e';g.fillRect(x,y+58,64,6);g.fil
  wPanel=(g,x,y,i,j)=>{g.fillStyle='#00000026';g.fillRect(x,y,64,2.5);g.fillRect(x,y,2.5,64);g.fillStyle='#f1ece2';g.fillRect(x+14,y+13,36,36);g.fillStyle='#3b4a56';g.fillRect(x+17,y+16,30,30);g.fillStyle='#9dbccd4d';g.beginPath();g.moveTo(x+17,y+44);g.lineTo(x+38,y+16);g.lineTo(x+46,y+16);g.lineTo(x+22,y+46);g.fill();g.fillStyle='#f1ece2';g.fillRect(x+30,y+16,3,30);if(i%3==1){g.fillStyle='#b9ab96';g.fillRect(x+5,y+38,54,18);g.fillStyle='#00000030';g.fillRect(x+5,y+56,54,4);g.fillStyle='#ffffff2e';g.fillRect(x+5,y+38,54,3)}else if((i*7+j*3)%5==0){g.fillStyle='#e6e6e2';g.fillRect(x+50,y+42,11,8);g.fillStyle='#0003';g.fillRect(x+50,y+50,11,2)}},
  wGlass=(g,x,y,i,j)=>{g.fillStyle=['#4d7c90','#5b8da2','#456f83','#6799ab'][(i*3+j*5)%4];g.fillRect(x+2,y+4,60,58);g.fillStyle='#ffffff14';g.fillRect(x+2,y+4,60,14)};
 const MAT={stone:facade('#dcc59a',wStone,.42,1),panel:facade('#d2c6b3',wPanel,.46,1),glass:facade('#aebcc2',wGlass,.35,0,1)};
+/* BAKI FASADLARI: real binalar (OSM) üçün 5 tip. Hər xana 64 px = 3.2 m (bir mərtəbə). Pəncərələr gecə işığı üçün xananın ortasındadır */
+const wNeft=(g,x,y,i,j)=>{/* XIX-XX əsr neft bumu: sarı əhəng daşı, pilyastrlar, frontonlu/tağlı pəncərələr, dəmir eyvanlar */
+  g.fillStyle='#00000012';for(let k=0;k<4;k++)g.fillRect(x+8,y+k*16+14,56,1.2);g.fillStyle='#fff3d84a';g.fillRect(x,y,8,64);g.fillStyle='#0000001c';g.fillRect(x+8,y,1.6,64);
+  g.fillStyle='#fff2d670';g.fillRect(x,y+55,64,3.4);g.fillStyle='#0000002a';g.fillRect(x,y+58.4,64,2.6);
+  g.fillStyle='#efe0c0';g.fillRect(x+18,y+13,30,40);g.fillStyle='#0000001f';g.fillRect(x+48,y+13,2,40);
+  if((i+j)%3==0){g.fillStyle='#f6e8cb';g.beginPath();g.moveTo(x+15,y+13);g.lineTo(x+33,y+4);g.lineTo(x+51,y+13);g.fill();g.fillStyle='#00000024';g.fillRect(x+15,y+13,36,1.6)}
+  else if((i+j)%3==1){g.fillStyle='#f6e8cb';g.beginPath();g.arc(x+33,y+15,16,Math.PI,0);g.fill()}else{g.fillStyle='#f6e8cb';g.fillRect(x+15,y+8,36,5);g.fillStyle='#d9c39a';g.fillRect(x+30,y+7,6,8)}
+  g.fillStyle='#2c3a44';g.fillRect(x+22,y+17,22,34);g.fillStyle='#9bb7c84a';g.beginPath();g.moveTo(x+22,y+44);g.lineTo(x+38,y+17);g.lineTo(x+44,y+17);g.lineTo(x+26,y+51);g.fill();
+  g.fillStyle='#eadcc0';g.fillRect(x+32,y+17,2,34);g.fillRect(x+22,y+28,22,2);g.fillStyle='#d6c096';g.fillRect(x+16,y+51,34,4);
+  if(j%2==1&&i%4!=0){g.fillStyle='#3a3029';g.fillRect(x+12,y+42,42,2);g.fillRect(x+12,y+53,42,2);for(let k=0;k<9;k++){g.fillRect(x+13+k*4.8,y+43,1.3,10)}g.strokeStyle='#3a3029';g.lineWidth=1;for(let k=0;k<4;k++){g.beginPath();g.arc(x+17+k*10,y+48,3,0,6.3);g.stroke()}}};
+const wStalin=(g,x,y,i,j)=>{/* 1940-50-ci illər: krem daş, düz sıra, profilli çərçivə, balyasinli eyvanlar */
+  g.fillStyle='#00000014';g.fillRect(x,y+60,64,2);g.fillStyle='#ffffff2c';g.fillRect(x,y+58,64,2);
+  g.fillStyle='#f4e8cf';g.fillRect(x+16,y+9,32,46);g.fillStyle='#0000001c';g.fillRect(x+16,y+9,32,2);g.fillStyle='#f9f0dc';g.fillRect(x+13,y+6,38,4);
+  g.fillStyle='#34414b';g.fillRect(x+20,y+13,24,38);g.fillStyle='#a6c0cf44';g.fillRect(x+20,y+13,10,38);g.fillStyle='#f0e6d0';g.fillRect(x+31,y+13,2,38);g.fillRect(x+20,y+24,24,2);
+  if(i%4==1||i%4==2){if(j%2==0){g.fillStyle='#efe3c8';g.fillRect(x+6,y+40,52,4);g.fillRect(x+6,y+53,52,3);for(let k=0;k<9;k++){g.fillStyle='#f7eedb';g.fillRect(x+8+k*5.6,y+44,3,9);g.fillStyle='#00000018';g.fillRect(x+10.4+k*5.6,y+44,.8,9)}g.fillStyle='#0000002a';g.fillRect(x+6,y+56,52,3)}}};
+const wSov=(g,x,y,i,j)=>{/* sovet panel/kərpic binaları: Bakıya xas qapadılmış eyvanlar, kondisionerlər, peyk antenaları */
+  g.fillStyle='#00000024';g.fillRect(x,y,64,2);g.fillRect(x,y,2,64);const r=Math.random();
+  if(r<.42){const fc=['#f2f2ee','#c9ccd0','#8a6a4c','#e8e6df','#9aa3ab'][Math.random()*5|0],gl=Math.random()<.25?'#5f8fb0':'#33424c';
+    g.fillStyle='#00000030';g.fillRect(x+4,y+56,56,4);g.fillStyle=fc;g.fillRect(x+4,y+12,56,44);g.fillStyle=gl;const n=3+(Math.random()*2|0),w=(52-(n-1)*2)/n;for(let k=0;k<n;k++)g.fillRect(x+6+k*(w+2),y+15,w,22);
+    g.fillStyle=Math.random()<.5?'#b9ae9c':fc;g.fillRect(x+4,y+39,56,17);g.fillStyle='#ffffff22';g.fillRect(x+4,y+12,56,2);if(Math.random()<.4){g.fillStyle='#7f8a92';g.fillRect(x+4,y+8,56,4)}}
+  else if(r<.6){g.fillStyle='#d9d2c4';g.fillRect(x+6,y+40,52,16);g.fillStyle='#00000030';g.fillRect(x+6,y+56,52,3);g.fillStyle='#34414b';g.fillRect(x+18,y+10,28,29);if(Math.random()<.5){g.strokeStyle='#ffffffaa';g.lineWidth=1;g.beginPath();g.moveTo(x+8,y+36);g.lineTo(x+56,y+36);g.stroke();for(let k=0;k<4;k++){g.fillStyle=['#c0392b','#2e86c1','#f4f4f4','#f1c40f'][k];g.fillRect(x+12+k*11,y+36,6,7)}}}
+  else{g.fillStyle='#ece6da';g.fillRect(x+17,y+13,30,36);g.fillStyle='#34414b';g.fillRect(x+20,y+16,24,30);g.fillStyle='#9dbccd40';g.fillRect(x+20,y+16,9,30);g.fillStyle='#ece6da';g.fillRect(x+31,y+16,2,30)}
+  if(Math.random()<.22){g.fillStyle='#ecebe6';g.fillRect(x+44,y+44,16,10);g.fillStyle='#0004';g.fillRect(x+46,y+47,12,1);g.fillRect(x+46,y+50,12,1)}
+  if(Math.random()<.08){g.fillStyle='#e9e9e9';g.beginPath();g.arc(x+12,y+12,6,0,6.3);g.fill();g.fillStyle='#0003';g.fillRect(x+11,y+12,2,6)}};
+const wModern=(g,x,y,i,j)=>{/* 2000-2020-ci illərin yaşayış qüllələri: bej keramika, böyük pəncərələr, şüşə məhəccərlər */
+  g.fillStyle='#0000000d';for(let k=0;k<4;k++)g.fillRect(x,y+k*16,64,.8);for(let k=0;k<4;k++)g.fillRect(x+k*16,y,.8,64);
+  if(i%4==0){g.fillStyle='#a8825a';g.fillRect(x,y,64,64);g.fillStyle='#0000001a';g.fillRect(x+31,y,2,64)}
+  g.fillStyle='#24384a';g.fillRect(x+10,y+8,44,44);g.fillStyle='#8fb4cc55';g.beginPath();g.moveTo(x+10,y+40);g.lineTo(x+34,y+8);g.lineTo(x+46,y+8);g.lineTo(x+16,y+52);g.fill();g.fillStyle='#d9d6cf';g.fillRect(x+31,y+8,2,44);
+  if(i%4==2||i%4==3){g.fillStyle='#9fd0d655';g.fillRect(x+6,y+38,52,16);g.fillStyle='#e8e8e8';g.fillRect(x+6,y+37,52,2);g.fillStyle='#0003';g.fillRect(x+6,y+54,52,3)}
+  if((i*5+j*3)%7==0){g.fillStyle='#f0f0ee';g.fillRect(x+46,y+52,14,9)}};
+const wIcheri=(g,x,y,i,j)=>{/* İçərişəhər: qum daşı hörgü, kiçik dərin pəncərələr, taxta eyvanlar */
+  for(let r=0;r<6;r++){const o=(r%2)*9;g.fillStyle='#00000016';g.fillRect(x,y+r*11,64,1);for(let k=0;k<4;k++)g.fillRect(x+o+k*18,y+r*11,1,11)}
+  g.fillStyle='#00000030';g.fillRect(x+22,y+16,22,32);g.fillStyle='#2a221c';g.fillRect(x+24,y+18,18,28);g.fillStyle='#4a3a2c';g.fillRect(x+32,y+18,2,28);g.fillStyle='#c9ad7c';g.beginPath();g.arc(x+33,y+18,11,Math.PI,0);g.fill();g.fillStyle='#2a221c';g.beginPath();g.arc(x+33,y+19,9,Math.PI,0);g.fill();
+  if((i*3+j)%5==0){g.fillStyle='#6b4a2e';g.fillRect(x+8,y+30,48,24);g.strokeStyle='#3d2a1a';g.lineWidth=1.5;for(let k=0;k<6;k++){g.beginPath();g.moveTo(x+8+k*8,y+30);g.lineTo(x+16+k*8,y+54);g.moveTo(x+16+k*8,y+30);g.lineTo(x+8+k*8,y+54);g.stroke()}g.fillStyle='#00000040';g.fillRect(x+8,y+54,48,3)}};
+Object.assign(MAT,{neft:facade('#d9c08e',wNeft,.45,1),stalin:facade('#e2d2ad',wStalin,.48,1),sov:facade('#cfc7b8',wSov,.5,1),modern:facade('#e4d6bd',wModern,.42,1),icheri:facade('#cdb383',wIcheri,.3,0)});
+
 const TY={};
 /* uzaq məsafə üçün sadə forma (LOD): yalnız əsas qutu (ilk 30 təpə), pəncərə teksturası qalır */
 const mkT=(k,mat,w,h,d,f)=>{const g=new G;f(g,w,h,d);const geo=g.geo();let lod=null;const P=geo.attributes.position;if(P.count>300){let y0=1e9,y1=-1e9;for(let i=0;i<30;i++){y0=Math.min(y0,P.getY(i));y1=Math.max(y1,P.getY(i))}if(y0<.3&&y1>h*.7){lod=new T.BufferGeometry();for(const a in geo.attributes){const A=geo.attributes[a];lod.setAttribute(a,new T.Float32BufferAttribute(A.array.slice(0,30*A.itemSize),A.itemSize))}}}TY[k]={geo,mat,w,h,d,lod}};
@@ -497,15 +533,20 @@ for(let i=0;i<900;i++){const a=R(0,6.28),d=Math.sqrt(rnd())*84+4,x=old.x+Math.co
 const osmFree=(x,z)=>{if(!inOZ(x,z)||!onLand(x,z)||view(x,z,1))return false;for(const q of RBS)if(hyp(q.x-x,q.z-z)<q.R+10)return false;if(coastD(x,z)<(x>X(.863)?40:100))return false;for(const p of PARKS)if(hyp(p.x-x,p.z-z)<p.r)return false;
   for(const p of PLACES)if(hyp(p.x-x,p.z-z)<(p.k=='zab'?70:p.k=='socar'?40:p.k=='old'?0:p.k=='maiden'?24:p.k=='stad2'?125:p.k=='stad1'?95:p.k=='fount'?40:p.k=='flame'?60:p.k=='gov'?46:p.k=='hac'?60:36))return false;return true};
 const osmHash=(a,b)=>{const t=Math.sin(a*12.9898+b*78.233)*43758.5453;return t-Math.floor(t)};
-const osmBuild=J=>{const D={stone:{p:[],n:[],c:[],u:[]},panel:{p:[],n:[],c:[],u:[]},glass:{p:[],n:[],c:[],u:[]}},col=new T.Color,roof=new T.Color;let kept=0;
+const osmBuild=J=>{const D={},col=new T.Color,roof=new T.Color,cor=new T.Color;let kept=0;
   for(const b of J){const [f0,ar,cx,cz,bw,bd,br]=b,P_=[];for(let i=7;i<b.length;i+=2)P_.push([b[i],b[i+1]]);const n=P_.length;if(n<3)continue;
     let ok=osmFree(cx,cz);for(let i=0;ok&&i<n;i++){const a=P_[i],c=P_[(i+1)%n],mx=(a[0]+c[0])/2,mz=(a[1]+c[1])/2;for(const q of[a,[mx,mz]]){const r=near(q[0],q[1],1);if(r&&r.e<2.6||trackD(q[0],q[1])<6||!osmFree(q[0],q[1])){ok=false;break}}}
     {const r=near(cx,cz,1);if(r&&r.e<2.6)ok=false}if(ok)for(let i=0;i<n;i++)if(owD(P_[i][0],P_[i][1])<4){ok=false;break}if(!ok)continue;kept++;
-    const h0=osmHash(cx,cz),oldC=hyp(cx-old.x,cz-old.z)<92;let f=f0||(oldC?2+(h0*2|0):ar<70?1+(h0*2|0):ar<250?2+(h0*3|0):ar<800?4+(h0*4|0):5+(h0*6|0));f=clamp(f,1,40);const H=f*3.2+.5,k=oldC||f<=5?'stone':'panel',d=D[k];
-    if(k=='stone')col.setHSL(.09+h0*.03,.22+h0*.15,.8+h0*.14);else if(f<=14)col.setHSL(.08+h0*.06,.1+h0*.2,.78+h0*.16);else col.setHSL(.53,.1+h0*.1,.82+h0*.12);roof.setHSL(.07,.12,.42+h0*.15);
+    const h0=osmHash(cx,cz),oldC=hyp(cx-old.x,cz-old.z)<92;let f=f0||(oldC?2+(h0*2|0):ar<70?1+(h0*2|0):ar<250?2+(h0*3|0):ar<800?4+(h0*4|0):5+(h0*6|0));f=clamp(f,1,40);const H=f*3.2+.5,dc=hyp(cx-C0.x,cz-C0.z),h1=osmHash(cz,cx);
+    /* Bakı tipi: İçərişəhər → neft bumu (mərkəz, alçaq) → Stalin dövrü → sovet panel → yeni qüllələr/şüşə */
+    const k=oldC?'icheri':f<=2&&dc>1500?'icheri':f<=5?(dc<1700?'neft':h1<.5?'stalin':'sov'):f<=9?(dc<1300?(h1<.6?'stalin':'neft'):h1<.7?'sov':'stalin'):f<=16?(h1<.55?'sov':'modern'):(h1<.65?'modern':'glass'),d=D[k]||(D[k]={p:[],n:[],c:[],u:[]});
+    if(k=='icheri')col.setHSL(.1,.3+h0*.1,.82+h0*.12);else if(k=='neft'||k=='stalin')col.setHSL(.1+h0*.025,.18+h0*.22,.86+h0*.12);else if(k=='glass')col.setHSL(.53,.1+h0*.1,.82+h0*.12);else col.setHSL(.08+h0*.05,.05+h0*.12,.86+h0*.12);roof.setHSL(.07,.12,.42+h0*.15);cor.copy(col).multiplyScalar(1.08);
     let sa=0;for(let i=0;i<n;i++){const a=P_[i],c=P_[(i+1)%n];sa+=a[0]*c[1]-c[0]*a[1]}const cw=sa>0;let U=0;
     for(let i=0;i<n;i++){const a=P_[cw?i:(n-i)%n],c=P_[cw?(i+1)%n:(n-i-1+n)%n],L=hyp(c[0]-a[0],c[1]-a[1]);if(L<.05)continue;const nx=(c[1]-a[1])/L,nz=-(c[0]-a[0])/L,u0=(2560-U)/25.6,u1=(2560-U-L)/25.6,v1=H/25.6;U+=L;
-      const V4=[[a[0],0,a[1],u0,0],[c[0],0,c[1],u1,0],[c[0],H,c[1],u1,v1],[a[0],H,a[1],u0,v1]];for(const j of[0,2,1,0,3,2]){const v=V4[j];d.p.push(v[0],v[1],v[2]);d.n.push(nx,0,nz);d.c.push(col.r,col.g,col.b);d.u.push(v[3],v[4])}}
+      const V4=[[a[0],0,a[1],u0,0],[c[0],0,c[1],u1,0],[c[0],H,c[1],u1,v1],[a[0],H,a[1],u0,v1]];for(const j of[0,2,1,0,3,2]){const v=V4[j];d.p.push(v[0],v[1],v[2]);d.n.push(nx,0,nz);d.c.push(col.r,col.g,col.b);d.u.push(v[3],v[4])}
+      if(k=='neft'||k=='stalin'||k=='icheri'){/* karniz: yuxarıda çıxıntılı daş zolaq + parapet */const o=k=='icheri'?.15:.4,y0=H-.5,y1=H+(k=='icheri'?.5:.9),ax=a[0]+nx*o,az=a[1]+nz*o,bx=c[0]+nx*o,bz=c[1]+nz*o;
+        const C4=[[ax,y0,az],[bx,y0,bz],[bx,y1,bz],[ax,y1,az]];for(const j of[0,2,1,0,3,2]){const v=C4[j];d.p.push(v[0],v[1],v[2]);d.n.push(nx,0,nz);d.c.push(cor.r,cor.g,cor.b);d.u.push(.002,.998)}
+        const B4=[[a[0],y0,a[1]],[c[0],y0,c[1]],[bx,y0,bz],[ax,y0,az]];for(const j of[0,1,2,0,2,3]){const v=B4[j];d.p.push(v[0],v[1],v[2]);d.n.push(0,-1,0);d.c.push(cor.r*.7,cor.g*.7,cor.b*.7);d.u.push(.002,.998)}}}
     const tri=T.ShapeUtils.triangulateShape(P_.map(q=>new T.Vector2(q[0],q[1])),[]);for(const t of tri){const A=P_[t[0]],B_=P_[t[1]],C=P_[t[2]],cr=(B_[0]-A[0])*(C[1]-A[1])-(B_[1]-A[1])*(C[0]-A[0]),o=cr>0?[A,C,B_]:[A,B_,C];for(const v of o){d.p.push(v[0],H,v[1]);d.n.push(0,1,0);d.c.push(roof.r,roof.g,roof.b);d.u.push(0,0)}}
     cBox(cx,cz,bw,bd,br)}
   for(const k in D){const d=D[k];if(!d.p.length)continue;const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(d.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(d.n,3));g.setAttribute('color',new T.Float32BufferAttribute(d.c,3));g.setAttribute('uv',new T.Float32BufferAttribute(d.u,2));g.computeBoundingSphere();
