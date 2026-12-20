@@ -19,24 +19,25 @@ mn1:[.505,.92],zab:[.487,.94],blx:[.466,.917],kur:[.535,.915],pir:[.562,.882],bi
 hl1:[.452,.995],zh1:[.42,1.015],md1:[.483,1.105],sq0:[.48,.755],sq1:[.46,.768],nv1:[.47,.828],
 tb1:[.395,.815],bb1:[.3905,.879],sv:[.3905,.8505],yy1:[.374,.799],mt1:[.403,.7935],tbz:[.397,.858],hae:[.395,.8712],hcf:[.39608,.8685],zbm:[.4065,.824]};
 const ROADS=[
-['Neftçilər prospekti',28,['bayil',[.346,.8362],'b2',[.3555,.8337],[.3595,.8337],'azn',[.36318,.8353],[.36411,.83595],[.36539,.83775],[.36672,.83833],'t7n',[.36861,.84116],'t6',[.36977,.84428],'rbn',[.37211,.85144],[.37269,.85325],'t1','port']],
-['Puşkin küçəsi',18,['t1',[.37365,.85512],[.37522,.85419],'t2']],
-['Üzeyir Hacıbəyli küçəsi',18,['t2','azs']],
-['Xaqani küçəsi',18,['azs',[.37502,.84972],'rbx','t3']],
-['Bülbül prospekti',16,['t3','t4']],
-['Zərifə Əliyeva küçəsi',16,['t4',[.37049,.84324],[.36988,.84193],'t6']],
-['Əziz Əliyev küçəsi',14,['t7n',[.3672,.83805],[.36852,.83744],[.36878,.8371],[.36885,.8365],[.36905,.83612],'t11']],
-['İstiqlaliyyət küçəsi',16,['t11',[.36904,.83438],[.36807,.83195],[.36769,.83154],[.36612,.83094],'ni']],
-['Niyazi küçəsi',14,['ni',[.36296,.83348],'azn']],
-['Azərbaycan prospekti',16,['t11',[.3725,.8354],'ist3']],
+["Neftçilər prospekti",28,["bayil",[.346,.8362],"b2",[.3555,.8337],[.3595,.8337],"q48"]],
+["Neftçilər prospekti",28,["q64","port"]],
+// (mərkəzdə real küçələrlə əvəz olundu) ['Puşkin küçəsi',18,['t1',[.37365,.85512
+// (mərkəzdə real küçələrlə əvəz olundu) ['Üzeyir Hacıbəyli küçəsi',18,['t2','azs
+// (mərkəzdə real küçələrlə əvəz olundu) ['Xaqani küçəsi',18,['azs',[.37502,.8497
+// (mərkəzdə real küçələrlə əvəz olundu) ['Bülbül prospekti',16,['t3','t4']],
+// (mərkəzdə real küçələrlə əvəz olundu) ['Zərifə Əliyeva küçəsi',16,['t4',[.3704
+// (mərkəzdə real küçələrlə əvəz olundu) ['Əziz Əliyev küçəsi',14,['t7n',[.3672,.
+// (mərkəzdə real küçələrlə əvəz olundu) ['İstiqlaliyyət küçəsi',16,['t11',[.3690
+// (mərkəzdə real küçələrlə əvəz olundu) ['Niyazi küçəsi',14,['ni',[.36296,.83348
+// (mərkəzdə real küçələrlə əvəz olundu) ['Azərbaycan prospekti',16,['t11',[.3725
 ['Nobel prospekti',26,['port','nob1','nob2','ag1','nob3',[.388,.912],'bae']],
-['Azadlıq prospekti',24,['azs',[.3775,.8502],'may','aza',[.392,.8432],'gen0',[.404,.8412],'zb2',[.418,.8418],'azm']],
-['Füzuli küçəsi',20,['may','rbf','ist3','nzm']],
-['Rəşid Behbudov küçəsi',18,['rbn','rbx',[.3765,.8445],'rbf','aza']],
-['Parlament prospekti',20,['ni',[.361,.8303],[.3578,.8285],[.359,.8235],[.365,.817],'elm']],
+["Azadlıq prospekti",24,["q10","may","aza",[.392,.8432],"gen0",[.404,.8412],"zb2",[.418,.8418],"azm"]],
+["Füzuli küçəsi",20,["may","q31"]],
+["Rəşid Behbudov küçəsi",18,["q112","aza"]],
+["Parlament prospekti",20,["q323",[.3578,.8285],[.359,.8235],[.365,.817],"elm"]],
 ['Hüseyn Cavid prospekti',22,['elm',[.38,.8095],'ins']],
-['Nəriman Nərimanov prospekti',20,['nzm',[.375,.822],'elm']],
-['Tbilisi prospekti',24,['nzm',[.386,.824],'tb1','yan']],
+["Nəriman Nərimanov prospekti",20,["q163",[.375,.822],"elm"]],
+["Tbilisi prospekti",24,["q261",[.386,.824],"tb1","yan"]],
 ['İnşaatçılar prospekti',22,['ins','yan']],
 ['Moskva prospekti',24,['yan',[.411,.805],'avt']],
 ['Ziya Bünyadov prospekti',26,['yan','zbm','zb2','ata',[.4135,.876],'zb3','kor']],
@@ -63,7 +64,7 @@ const ROADS=[
 ['Ağa Nemətulla küçəsi',20,['nob2',[.384,.881],'bb1',[.397,.883],'hal3']],
 ['Yeni Yasamal yolu',18,['elm',[.369,.806],'yy1',[.381,.797],[.387,.798],'ins']],
 ['Təbriz küçəsi',18,['sv','tbz',[.4015,.8625],'nar']],
-['Həsən bəy Zərdabi prospekti',20,['nzm',[.386,.834],[.393,.838],'gen0']],
+["Həsən bəy Zərdabi prospekti",20,["q261",[.386,.834],[.393,.838],"gen0"]],
 ['Zabrat – Maştağa yolu',18,['zab',[.486,.952],[.494,.96],'mst'],1],
 ['Sabunçu – Zabrat yolu',18,['zab',[.47,.938],[.452,.94],'son'],1],
 ['Zabrat – Kürdəxanı yolu',16,['zab',[.505,.94],[.52,.935],'kur'],1],
@@ -95,6 +96,8 @@ const ROADS=[
 ['Türkan – Gürgan yolu',16,['tur',[.395,1.24],[.415,1.27],'gur'],1],
 ['Pirallahı bəndi',14,['qal',[.446,1.22],[.442,1.26],'gur',[.452,1.296],'pra',[.484,1.326]],1]
 ];
+/* mərkəz (OZ): real küçə şəbəkəsi osm/roads.js-dən (Overture/OSM) */
+if(window.OSMR){Object.assign(N,OSMR.N);for(const r of OSMR.R)ROADS.push(r)}
 const COAST=[[.29,.838],[.33,.839],[.338,.85],[.3425,.854],[.3465,.8505],[.348,.8435],[.352,.839],[.357,.8378],[.36,.8378],[.3625,.8392],[.3645,.8412],[.3675,.8462],[.3705,.8525],[.3722,.8572],[.3733,.862],[.3738,.87],[.3732,.88],[.3745,.894],[.3768,.906],[.37,.925],[.36,.96],[.35,.999]].map(c=>P(...c));
 const ISL=[[.458,1.3],[.47,1.29],[.49,1.3],[.505,1.325],[.5,1.35],[.485,1.358],[.47,1.342],[.46,1.32]].map(c=>P(...c));
 const LAND=[...COAST,...[[.356,1.04],[.36,1.1],[.356,1.16],[.362,1.21],[.375,1.27],[.39,1.32],[.405,1.36],[.425,1.37],[.44,1.34],[.445,1.3],[.46,1.27],[.488,1.24],[.502,1.21],[.512,1.15],[.53,1.1],[.555,1.065],[.58,1.035],[.59,.99],[.582,.93],[.575,.87],[.56,.8],[.572,.74],[.592,.68],[.612,.63],[.635,.58],[.64,.5],[.29,.5]].map(c=>P(...c))];
@@ -151,7 +154,7 @@ const roads=ROADS.map(([name,w,ctl,ru,ring],ri)=>{
   for(let i=0;i<n;i++){const L=hyp(cp[i+1].x-cp[i].x,cp[i+1].z-cp[i].z),m=Math.max(2,Math.ceil(L/8));
     for(let j=1;j<=m;j++){const p=cur.getPoint((i+j/m)/n);add(p.x,p.z,j==m&&typeof ctl[i+1]=='string'?ctl[i+1]:null)}}
   return{name,w,pts,ru:!!ru,ring:!!ring}});
-const nodeE={};
+segs.forEach((q,i)=>q.i=i);const nodeE={};
 for(const e of edges){e.cum=[0];for(let i=1;i<e.pts.length;i++)e.cum.push(e.cum[i-1]+hyp(e.pts[i].x-e.pts[i-1].x,e.pts[i].z-e.pts[i-1].z));e.len=e.cum.at(-1);
   (nodeE[e.a]=nodeE[e.a]||[]).push([e,1]);(nodeE[e.b]=nodeE[e.b]||[]).push([e,-1])}
 const along=(o,s,out)=>{const c=o.cum;let lo=0,hi=c.length-2;s=clamp(s,0,c.at(-1)-.001);while(lo<hi){const m=(lo+hi+1)>>1;c[m]<=s?lo=m:hi=m-1}
@@ -445,7 +448,7 @@ const YDM=[],ydmPave=new FL;
 flat(ydmPave.geo(),wL(wTex(256,(g,n)=>{asph(g,n,n);g.fillStyle='#ffffff55';for(let i=0;i<4;i++)g.fillRect(20+i*64,0,4,n)}),.09),-14.5);
 // işıqforlar
 const TLG=new G,TLA=[],tlKey=new Map;edges.forEach((e,i)=>e.id=i);
-for(const k in deg){if(deg[k]<3||RBN.has(k))continue;const ap=nodeE[k];if(ap.some(([e])=>roads[e.road].ru))continue;const w=Math.max(...ap.map(a=>a[0].half)),off=Math.random()*26;let a0=null;
+for(const k in deg){if(deg[k]<3||RBN.has(k))continue;const ap=nodeE[k];if(ap.some(([e])=>roads[e.road].ru))continue;if(ap.filter(([e])=>e.half>=7).length<2)continue;const w=Math.max(...ap.map(a=>a[0].half)),off=Math.random()*26;let a0=null;
   for(const [e,sg] of ap){const d=-sg,short=e.len<2*(w+12),sd=short?Math.min(w+8,e.len*.45):w+8,se=e.b==k&&d>0?e.len-sd:sd;const o=along(e,se,{}),gx=o.fx*d,gz=o.fz*d,ang=Math.atan2(gx,gz);if(a0===null)a0=ang;const grp=Math.abs(Math.cos(ang-a0))>.7?0:1;
     /* hər yanaşma işıqforla idarə olunur, dirək qoyula bilməsə belə */const t0={x:o.x,z:o.z,h:0,grp,off,k,ls:-1,i:-1};tlKey.set(e.id+'|'+d,{t:t0,rem:sd-1});
     const x=o.x-gz*(e.half+1.6),z=o.z+gx*(e.half+1.6),h=Math.atan2(-gx,-gz),nn=near(x,z,1);if(short||nn&&nn.e<.6||trackD(x,z)<1)continue;const b=LB(x,z,h,TLG);b(0,0,0,.16,4.4,.16,0x2a2c30);b(0,3.0,-.02,.36,1.05,.28,0x16181b);b(0,3.0,.13,.42,1.12,.03,0x0d0e10);b(0,0,0,.4,.2,.4,0x3a3d42);
@@ -551,7 +554,7 @@ for(const r of roads){const o={pts:r.pts,cum:[0]};for(let i=1;i<r.pts.length;i++
     for(let s=12,i=0;s<len;s+=15,i++){along(o,s,q);const e=r.w/2+(i%3?3.6:2),x=q.x-q.fz*sd*e,z=q.z+q.fx*sd*e,n=near(x,z);if(n.e<1.7)continue;
       if(r.ru&&!vil(q.x,q.z)&&(i%3?rnd()<.75:sd<0||i%6))continue;
       if(i%3==0){const h=Math.atan2(-(-q.fz*sd),-(q.fx*sd));trackD(x,z)>1.2&&lampAt(x,z,h)}
-      else if(rnd()<.6)seatTree(x,z,r.w==28&&sd>0?'palm':rnd()<.25?'pine':'tree')}}}
+      else if(rnd()<.6)seatTree(x,z,/Neftçilər/.test(r.name)&&sd>0?'palm':rnd()<.25?'pine':'tree')}}}
 for(let x=X(.788);x<X(.952);x+=47)for(let z=Z(.442);z<Z(.338);z+=47){const a=x+R(-9,9),b=z+R(-9,9),n=near(a,b,5);if(!n||n.e<24||n.e>260)continue;const k=kind(a,b),t=TY[k],h=Math.atan2(n.s.bx-n.s.ax,n.s.bz-n.s.az)-(rnd()<.5?0:Math.PI/2);
   if(rnd()<.86&&free(a,b,t.w,t.d,h,8))build(k,a,b,h);else if(onLand(a,b)&&coastD(a,b)>14&&hyp(a-old.x,b-old.z)>108&&PLACES.every(p=>hyp(p.x-a,p.z-b)>40))for(let i=0;i<3;i++)seatTree(a+R(-8,8),b+R(-8,8),rnd()<.4?'pine':'tree')}
 for(const p of PARKS)for(let i=0;i<p.r*.7;i++){const a=R(0,6.28),d=Math.sqrt(rnd())*p.r*.95,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;if(near(x,z,2)?.e<5||PLACES.some(q=>hyp(q.x-x,q.z-z)<(q.k=='hac'?58:q.k=='stad1'?52:q.k=='stad2'?80:30)))continue;seatTree(x,z,rnd()<.5?'pine':'tree')}
@@ -1154,10 +1157,10 @@ const statics=b=>{const me=b===pl,hit=(c,kind,e,mu)=>{b.x+=c.nx*c.d;b.z+=c.nz*c.
 
 /* ---------- TRAFİK ---------- */
 const tr=[];const NM=60,eH=new Map,EC=160;for(const e of edges)for(let s=10;s<e.len-10;s+=35){const p=along(e,s,{}),k=Math.floor(p.x/EC)*4096+Math.floor(p.z/EC);if(!eH.has(k))eH.set(k,[]);eH.get(k).push([e,s])}
-const laneFor=(c,e,keep)=>{const r=roads[e.road],n=e.half>=12?3:2,bl=BUS(r),lo=TRAM(r)?1:0,hi=bl?n-2:n-1;/* avtobuslar əsasən ən sağ zolaqla gedir (sola dönəndə laneFor çağırılmır) */if(c.t==4)return bl?n-1:hi;if(keep>=lo&&keep<=hi)return keep;return lo+Math.floor(Math.random()*(hi-lo+1))};
-const laneOff=(e,ln)=>roads[e.road].ring?(ln-.5)*e.half*.84:e.half/(e.half>=12?3:2)*(ln+.5),nxtOp=(c,k)=>{const fr=roads[c.e.road].ring;return nodeE[k].filter(q=>q[0]!==c.e&&(roads[q[0].road].ring?q[1]>0:!(RBN.has(k)&&!fr)))};
+const nLn=h=>h>=12?3:h>=6.5?2:1,laneFor=(c,e,keep)=>{const r=roads[e.road],n=nLn(e.half),bl=BUS(r),lo=TRAM(r)?1:0,hi=bl?n-2:n-1;/* avtobuslar əsasən ən sağ zolaqla gedir (sola dönəndə laneFor çağırılmır) */if(c.t==4)return bl?n-1:hi;if(keep>=lo&&keep<=hi)return keep;return lo+Math.floor(Math.random()*(hi-lo+1))};
+const laneOff=(e,ln)=>roads[e.road].ring?(ln-.5)*e.half*.84:e.half/nLn(e.half)*(ln+.5),nxtOp=(c,k)=>{const fr=roads[c.e.road].ring;return nodeE[k].filter(q=>q[0]!==c.e&&(roads[q[0].road].ring?q[1]>0:!(RBN.has(k)&&!fr)))};
 const spawn=(c,min,max)=>{for(let i=0;i<30;i++){const an=MR(0,6.283),rd=MR(min,max),l0=eH.get(Math.floor((pl.x+Math.sin(an)*rd)/EC)*4096+Math.floor((pl.z+Math.cos(an)*rd)/EC));if(!l0)continue;const it=l0[Math.random()*l0.length|0],e=it[0],d=roads[e.road].ring||Math.random()<.5?1:-1,s=clamp(it[1]+MR(-17,17),10,e.len-10);if(e.len<60)continue;const o=along(e,s,{}),q=hyp(o.x-pl.x,o.z-pl.z);if(q<min||q>max)continue;
-    const rd_=roads[e.road],bl=BUS(rd_),n=e.half>=12?3:2,lw=e.half/n,ln=c.park?0:laneFor(c,e,-1),off=c.park?e.half+.45:laneOff(e,ln);if(c.park&&(s<35||s>e.len-35||bl||rd_.ru||rd_.ring||MM(rd_)))continue;const x=o.x-o.fz*d*off,z=o.z+o.fx*d*off;if(tr.some(k=>k!==c&&k.on&&hyp(k.x-x,k.z-z)<(c.park?7:13)))continue;if(c.park&&cones.some(k=>hyp(k[0]-x,k[1]-z)<16))continue;
+    const rd_=roads[e.road],bl=BUS(rd_),n=nLn(e.half),lw=e.half/n,ln=c.park?0:laneFor(c,e,-1),off=c.park?e.half+.45:laneOff(e,ln);if(c.park&&(s<35||s>e.len-35||bl||rd_.ru||rd_.ring||MM(rd_)))continue;const x=o.x-o.fz*d*off,z=o.z+o.fx*d*off;if(tr.some(k=>k!==c&&k.on&&hyp(k.x-x,k.z-z)<(c.park?7:13)))continue;if(c.park&&cones.some(k=>hyp(k[0]-x,k[1]-z)<16))continue;
     Object.assign(c,{e,d,s:d>0?s:e.len-s,ln,off,co:off,nxt:null,blk:0,bt:0,v:c.park?0:8,vm:roads[e.road].ru?MR(16,23):MR(9,14),h:Math.atan2(o.fx*d,o.fz*d),x,z,vx:0,vz:0,w:0,free:0,yl:0,on:true,wait:0});return}c.on=false};
 for(let i=0;i<NT;i++){const park=i>=NM;let q=Math.random(),t=0;while(t<TT.length-1&&q>TT[t].p)q-=TT[t++].p;if(park&&t==4)t=0;const ty=TT[t];const GV=[['x_uni','x_rod','x_spr','x_ksuv','x_bsuv','x_ail'],['x_seh','x_el','x_ail'],['x_bsuv','x_ksuv','x_dus','x_ail','x_el'],['taksi'],['bus','busE'],['x_seh','x_el','x_dus'],['x_pik','x_cyb'],['x_van']][t],gk=GV?GV[Math.random()*GV.length|0]:null;tr.push({t,gk,park,m:ty.m,hw:gk?(XM[gk]?ty.hw:SPEC[gk].hw):ty.hw,hl:gk?(XM[gk]?ty.l/2:SPEC[gk].hl):ty.l/2,col:new T.Color(t==4?(gk=='busE'?0x1f9a4a:0xb91f27):t==3||gk&&!XM[gk]&&(!GL0[gk]||Math.random()<.45)?0xffffff:t==4?0xb91f27:PAINT[Math.random()*PAINT.length|0]),on:false,x:0,z:0,h:0})}
 const tq={};
@@ -1607,7 +1610,7 @@ const rules=dt=>{
     if(pl.fuel<.18&&!pl.lw){pl.lw=1;const y=[...YDM].sort((a,b)=>hyp(a.x-pl.x,a.z-pl.z)-hyp(b.x-pl.x,b.z-pl.z))[0];if(y&&!cop.on&&!kj){setTarget(y);reroute()}say('Yanacaq azalır','Ən yaxın YDM-ə yol göstərilir',2.6)}
     if(pl.fuel<=0&&!pl.lw2){pl.lw2=1;say('Yanacaq bitdi','Ehtiyat bakla yavaş-yavaş YDM-ə çat',3)}if(pl.fuel>.05)pl.lw2=0;
     {const f=$('fuel');f.hidden=false;const k=Math.round(pl.fuel*100);if(f.k!==k){f.k=k;f.firstChild.style.width=k+'%';f.classList.toggle('low',k<18)}}
-    {const n=pl.n,r=n&&roads[n.s.road],inB=!foot&&r&&BUS(r)&&!['polis','bus','busE'].includes(curK||cfg.car)&&n.d>n.s.half-n.s.half/(n.s.half>=12?3:2)+.4&&n.d<n.s.half+.2&&Math.abs(pl.vf)>3;pl.bt=inB?(pl.bt||0)+dt:0;
+    {const n=pl.n,r=n&&roads[n.s.road],inB=!foot&&r&&BUS(r)&&!['polis','bus','busE'].includes(curK||cfg.car)&&n.d>n.s.half-n.s.half/nLn(n.s.half)+.4&&n.d<n.s.half+.2&&Math.abs(pl.vf)>3;pl.bt=inB?(pl.bt||0)+dt:0;
       if(inB&&pl.bt>1&&!pl.bf){const cm=CAMS.some(c=>c.r===n.s.road&&hyp(c.x-pl.x,c.z-pl.z)<95);if(cm){pl.bf=1;cfg.fine=(cfg.fine||0)+100;if(mode=='kar')kPay(-100);save();ring(523,.18,.25);say('Cərimə: 100 ₼','Avtobus zolağı, nəzarət kamerası. Cəmi cərimələr: '+cfg.fine+' ₼',2.8)}}if(!inB&&pl.bt==0)pl.bf=0}
     for(const p of PLACES)if(!cfg.seen.includes(p.name)&&hyp(p.sx-pl.x,p.sz-pl.z)<26){cfg.seen.push(p.name);save();ding(784,1047);say(p.name,'Kəşf edildi: '+cfg.seen.length+' / '+PLACES.length,2.4)}
     if(target&&!kj&&hyp(target.sx-pl.x,target.sz-pl.z)<17){say('Çatdın',target.name,2);setTarget(null);route=[]}
@@ -1719,10 +1722,14 @@ const mBase=cv(Math.ceil((MX1-MX0)*MS),Math.ceil((MZ1-MZ0)*MS),(g,w,h)=>{const f
 const trLine=(g,f,w)=>{g.lineJoin='round';for(const [c,k] of[['#2b1038',w+4],['#ffd24a',w]]){g.strokeStyle=c;g.lineWidth=k;g.beginPath();TR.p.forEach((p,i)=>g[i?'lineTo':'moveTo'](...f(p)));g.closePath();g.stroke()}};
 const mg=$('mini').getContext('2d');
 const miniSeg=new Set;
+const MCW=640,mC=document.createElement('canvas');mC.width=mC.height=MCW;const mCg=mC.getContext('2d');let mCk=0,mCx=0,mCz=0,mCs=0;
 let mzK=1;const mini=()=>{const g=mg,w=256;mzK=lerp(mzK,1+clamp(Math.abs(pl.vf)-8,0,60)/32,.12);const K=(mode=='yaris'?.51:.646)/mzK,u=1/K;g.setTransform(1,0,0,1,0,0);g.fillStyle='#3d8ea6';g.fillRect(0,0,w,w);g.setTransform(K,0,0,K,w/2-pl.x*K,w/2-pl.z*K);const RY=mode=='yaris',PX0=RY?RC.x+(pl.x-RC.x)/RSC:pl.x,PZ0=RY?RC.z+(pl.z-RC.z)/RSC:pl.z;if(RY){g.translate(RC.x,RC.z);g.scale(RSC,RSC);g.translate(-RC.x,-RC.z)}g.imageSmoothingEnabled=true;g.drawImage(mBase,MX0,MZ0,mBase.width/MS,mBase.height/MS);const f=p=>[p.x,p.z];
   // yaxın yollar vektorla, kəskin
-  miniSeg.clear();const cx=Math.floor(PX0/CELL),cz=Math.floor(PZ0/CELL),rr=Math.ceil(w*.72*u/CELL);for(let i=-rr;i<=rr;i++)for(let j=-rr;j<=rr;j++){const l=segH.get((cx+i)*4096+cz+j);if(l)for(const q of l)miniSeg.add(q)}
-  g.lineCap='round';for(const [c,e] of[['#2b1038',5],['#fff',0]]){g.strokeStyle=c;const by=new Map;for(const q of miniSeg){const k=q.half;if(!by.has(k))by.set(k,[]);by.get(k).push(q)}for(const [h,a] of by){g.lineWidth=Math.max(1.6*u,(h*2+e)*.34*u*1.9*K/.646);g.beginPath();for(const q of a){g.moveTo(q.ax,q.az);g.lineTo(q.bx,q.bz)}g.stroke()}}
+  /* yaxın yollar vektorla, ayrıca kətana keşlənir: yalnız uzaqlaşanda/zoom dəyişəndə yenidən çəkilir */
+  {const span=w*.72*u*2.4;if(!mCk||Math.abs(K/mCk-1)>.15||Math.abs(PX0-mCx)>span*.22||Math.abs(PZ0-mCz)>span*.22){mCk=K;mCx=PX0;mCz=PZ0;mCs=span;const q=mCg,sc=MCW/span;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,MCW,MCW);q.setTransform(sc,0,0,sc,MCW/2-PX0*sc,MCW/2-PZ0*sc);
+  miniSeg.clear();const cx=Math.floor(PX0/CELL),cz=Math.floor(PZ0/CELL),rr=Math.ceil(span*.5/CELL)+1;for(let i=-rr;i<=rr;i++)for(let j=-rr;j<=rr;j++){const l=segH.get((cx+i)*4096+cz+j);if(l)for(const s_ of l)miniSeg.add(s_)}
+  q.lineCap=q.lineJoin='round';const by=new Map;for(const s_ of miniSeg){const k=s_.half;if(!by.has(k))by.set(k,[]);by.get(k).push(s_)}for(const a of by.values())a.sort((x,y)=>x.i-y.i);for(const [c,e] of[['#2b1038',5],['#fff',0]]){q.strokeStyle=c;for(const [h,a] of by){q.lineWidth=Math.max(1.6*u,(h*2+e)*.34*u*1.9*K/.646);q.beginPath();let lb=null;for(const s_ of a){if(!lb||lb.b!==s_.a||lb.road!==s_.road)q.moveTo(s_.ax,s_.az);q.lineTo(s_.bx,s_.bz);lb=s_}q.stroke()}}}
+  g.drawImage(mC,mCx-mCs/2,mCz-mCs/2,mCs,mCs)}
   if(RY)g.setTransform(K,0,0,K,w/2-pl.x*K,w/2-pl.z*K);if(mode=='yaris')trLine(g,f,7.5*u);else if(route.length>1){g.strokeStyle='#ff6b2c';g.lineWidth=9*u;g.lineJoin='round';g.beginPath();route.forEach((p,i)=>g[i?'lineTo':'moveTo'](...f(p)));g.stroke()}
   for(const r of rivals){g.fillStyle='#e8412b';g.beginPath();g.arc(r.x,r.z,8*u,0,7);g.fill()}
   if(cop.on)for(const q of CU)if(q.act){g.fillStyle=(clock*3+q.ix)%2<1?'#2f6bff':'#ff2a2a';g.strokeStyle='#fff';g.lineWidth=2*u;g.beginPath();g.arc(q.x,q.z,9*u,0,7);g.fill();g.stroke()}
