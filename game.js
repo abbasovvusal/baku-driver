@@ -19,8 +19,8 @@ mn1:[.505,.92],zab:[.487,.94],blx:[.466,.917],kur:[.535,.915],pir:[.562,.882],bi
 hl1:[.452,.995],zh1:[.42,1.015],md1:[.483,1.105],sq0:[.48,.755],sq1:[.46,.768],nv1:[.47,.828],
 tb1:[.395,.815],bb1:[.3905,.879],sv:[.3905,.8505],yy1:[.374,.799],mt1:[.403,.7935],tbz:[.397,.858],hae:[.395,.8712],hcf:[.39608,.8685],zbm:[.4065,.824]};
 const ROADS=[
-["Neftçilər prospekti",28,["bayil",[.346,.8362],"b2",[.3555,.8337],[.3595,.8337],"q48"]],
-["Neftçilər prospekti",28,["q64","port"]],
+["Neftçilər prospekti",28,["bayil",[.346,.8362],"b2",[.3555,.8337],[.3595,.8337],"q46"]],
+["Neftçilər prospekti",28,["q63","port"]],
 // (mərkəzdə real küçələrlə əvəz olundu) ['Puşkin küçəsi',18,['t1',[.37365,.85512
 // (mərkəzdə real küçələrlə əvəz olundu) ['Üzeyir Hacıbəyli küçəsi',18,['t2','azs
 // (mərkəzdə real küçələrlə əvəz olundu) ['Xaqani küçəsi',18,['azs',[.37502,.8497
@@ -33,11 +33,11 @@ const ROADS=[
 ['Nobel prospekti',26,['port','nob1','nob2','ag1','nob3',[.388,.912],'bae']],
 ["Azadlıq prospekti",24,["q10","may","aza",[.392,.8432],"gen0",[.404,.8412],"zb2",[.418,.8418],"azm"]],
 ["Füzuli küçəsi",20,["may","q31"]],
-["Rəşid Behbudov küçəsi",18,["q112","aza"]],
-["Parlament prospekti",20,["q323",[.3578,.8285],[.359,.8235],[.365,.817],"elm"]],
+["Rəşid Behbudov küçəsi",18,["q107","aza"]],
+["Parlament prospekti",20,["q302",[.3578,.8285],[.359,.8235],[.365,.817],"elm"]],
 ['Hüseyn Cavid prospekti',22,['elm',[.38,.8095],'ins']],
-["Nəriman Nərimanov prospekti",20,["q163",[.375,.822],"elm"]],
-["Tbilisi prospekti",24,["q261",[.386,.824],"tb1","yan"]],
+["Nəriman Nərimanov prospekti",20,["q144",[.375,.822],"elm"]],
+["Tbilisi prospekti",24,["q237",[.386,.824],"tb1","yan"]],
 ['İnşaatçılar prospekti',22,['ins','yan']],
 ['Moskva prospekti',24,['yan',[.411,.805],'avt']],
 ['Ziya Bünyadov prospekti',26,['yan','zbm','zb2','ata',[.4135,.876],'zb3','kor']],
@@ -64,7 +64,7 @@ const ROADS=[
 ['Ağa Nemətulla küçəsi',20,['nob2',[.384,.881],'bb1',[.397,.883],'hal3']],
 ['Yeni Yasamal yolu',18,['elm',[.369,.806],'yy1',[.381,.797],[.387,.798],'ins']],
 ['Təbriz küçəsi',18,['sv','tbz',[.4015,.8625],'nar']],
-["Həsən bəy Zərdabi prospekti",20,["q261",[.386,.834],[.393,.838],"gen0"]],
+["Həsən bəy Zərdabi prospekti",20,["q237",[.386,.834],[.393,.838],"gen0"]],
 ['Zabrat – Maştağa yolu',18,['zab',[.486,.952],[.494,.96],'mst'],1],
 ['Sabunçu – Zabrat yolu',18,['zab',[.47,.938],[.452,.94],'son'],1],
 ['Zabrat – Kürdəxanı yolu',16,['zab',[.505,.94],[.52,.935],'kur'],1],
@@ -142,18 +142,18 @@ const deg={};for(const r of ROADS)r[2].forEach((c,i,a)=>{if(typeof c=='string')d
 const roads=ROADS.map(([name,w,ctl,ru,ring],ri)=>{
   const cp=ctl.map(c=>typeof c=='string'?P(...N[c]):P(...c));
   const cur=new T.CatmullRomCurve3(cp.map(p=>new T.Vector3(p.x,0,p.z)),false,'centripetal');
-  const pts=[];let prev=-1,ed=null;const n=cp.length-1;
+  const pts=[],nk=[];let prev=-1,ed=null;const n=cp.length-1;
   const add=(x,z,k)=>{let id;if(k&&k in vk)id=vk[k];else{id=V.length;V.push({x,z,adj:[]});if(k)vk[k]=id}
     if(prev>=0){const a=V[prev],d=hyp(a.x-x,a.z-z);if(!ring)a.adj.push([id,d]);V[id].adj.push([prev,d]);
       const s={a:prev,b:id,ax:a.x,az:a.z,bx:x,bz:z,half:w/2,road:ri};segs.push(s);
       for(const key of new Set([hkey(a.x,a.z),hkey(x,z),hkey((x+a.x)/2,(z+a.z)/2)])){if(!segH.has(key))segH.set(key,[]);segH.get(key).push(s)}}
-    prev=id;pts.push({x,z});
+    prev=id;pts.push({x,z});if(k)nk.push([pts.length-1,k]);
     if(ed)ed.pts.push({x,z});
     if(k){if(ed){ed.b=k;edges.push(ed)}ed={road:ri,half:w/2,a:k,pts:[{x,z}]}}};
   add(cp[0].x,cp[0].z,ctl[0]);
   for(let i=0;i<n;i++){const L=hyp(cp[i+1].x-cp[i].x,cp[i+1].z-cp[i].z),m=Math.max(2,Math.ceil(L/8));
     for(let j=1;j<=m;j++){const p=cur.getPoint((i+j/m)/n);add(p.x,p.z,j==m&&typeof ctl[i+1]=='string'?ctl[i+1]:null)}}
-  return{name,w,pts,ru:!!ru,ring:!!ring}});
+  return{name,w,pts,nk,ru:!!ru,ring:!!ring}});
 segs.forEach((q,i)=>q.i=i);const nodeE={};
 for(const e of edges){e.cum=[0];for(let i=1;i<e.pts.length;i++)e.cum.push(e.cum[i-1]+hyp(e.pts[i].x-e.pts[i-1].x,e.pts[i].z-e.pts[i-1].z));e.len=e.cum.at(-1);
   (nodeE[e.a]=nodeE[e.a]||[]).push([e,1]);(nodeE[e.b]=nodeE[e.b]||[]).push([e,-1])}
@@ -296,9 +296,24 @@ const PARKS=[[PL('flame').x-10,PL('flame').z+62,42],[PL('hac').x,PL('hac').z,150
  const q=new FL;q.strip(COAST.slice(2,20),-13,0,1);q.disc(PL('flag').x,PL('flag').z,60);q.disc(PL('crystal').x,PL('crystal').z,62);q.disc(PL('fount').x,PL('fount').z,34);q.disc(PL('old').x,PL('old').z,100);q.disc(P(.3634,.8377).x,P(.3634,.8377).z,13);q.disc(PL('hac').x+16,PL('hac').z+18,52);flat(q.geo(),wL(tPlaza,.12),-17)}
 const sw=new FL,jn=new FL,cw=new FL,rg={};
 const BUS=r=>!r.ru&&r.w>=22,MM=r=>!r.ru&&r.w>=20,mm=new FL;
-for(const r of roads){sw.strip(r.pts,-r.w/2-5,r.w/2+5);const key=r.w+(r.ru?'r':r.ring?'o':BUS(r)?'b':'');(rg[key]=rg[key]||new FL).strip(r.pts,-r.w/2,r.w/2,12);if(MM(r)){mm.strip(r.pts,r.w/2+.4,r.w/2+1.9,6);mm.strip(r.pts,-r.w/2-1.9,-r.w/2-.4,6)}}
-for(const k in deg){const p=P(...N[k]),w=RBN.has(k)?.1:Math.max(...nodeE[k].map(e=>e[0].half));sw.disc(p.x,p.z,w+5);jn.disc(p.x,p.z,w+.6);
-  if(deg[k]>2)for(const [e,d] of nodeE[k]){if(roads[e.road].ring)continue;const o=along(e,d>0?w+5:e.len-w-5,{}),rx=-o.fz,rz=o.fx;for(let q=-e.half+1.5;q<e.half-1;q+=2){const f=(a,b)=>[o.x+rx*a+o.fx*b,o.z+rz*a+o.fz*b];cw.tri(f(q,-2),f(q+1,-2),f(q+1,2));cw.tri(f(q,-2),f(q+1,2),f(q,2))}}}
+/* kəsişmələr: yollar kəsişmə qutusunun kənarında kəsilir, qutu xətsiz asfaltla doldurulur (zolaq xətləri kəsişmədən keçmir) */
+const JX=k=>deg[k]>2&&!RBN.has(k)&&!nodeE[k].some(([e])=>roads[e.road].ring);
+const eDir=(e,d)=>{const P_=e.pts,a=d>0?P_[0]:P_.at(-1),b=d>0?P_[Math.min(3,P_.length-1)]:P_[Math.max(0,P_.length-4)],l=hyp(b.x-a.x,b.z-a.z)||1;return[(b.x-a.x)/l,(b.z-a.z)/l]};
+const jTrim=(k,fx,fz)=>{let m=0;for(const [e,d] of nodeE[k]){const [gx,gz]=eDir(e,d);if(Math.abs(fx*gz-fz*gx)>.42)m=Math.max(m,e.half)}return m?m+1.6:2.5};
+const JT={};for(const k in deg)if(JX(k))JT[k]=nodeE[k].map(([e,d])=>{const [fx,fz]=eDir(e,d);return{e,d,fx,fz,t:Math.min(jTrim(k,fx,fz),e.len*.45)}});
+const subPts=(P_,s0,s1)=>{const out=[];let c=0;for(let i=0;i<P_.length;i++){if(i){const a=P_[i-1],b=P_[i],l=hyp(b.x-a.x,b.z-a.z),c1=c+l;if(c<s0&&c1>s0){const t=(s0-c)/l;out.push({x:lerp(a.x,b.x,t),z:lerp(a.z,b.z,t)})}if(c1>s0&&c1<s1)out.push(b);if(c<s1&&c1>=s1){const t=(s1-c)/l;out.push({x:lerp(a.x,b.x,t),z:lerp(a.z,b.z,t)})}c=c1}else if(s0<=0)out.push(P_[0])}return out};
+for(const r of roads){sw.strip(r.pts,-r.w/2-5,r.w/2+5);const key=r.w+(r.ru?'r':r.ring?'o':BUS(r)?'b':'');
+  const cut=[[0,null],...r.nk.filter(q=>q[0]>0&&q[0]<r.pts.length-1),[r.pts.length-1,null]];if(r.nk.length&&r.nk[0][0]==0)cut[0]=r.nk[0];if(r.nk.length&&r.nk.at(-1)[0]==r.pts.length-1)cut[cut.length-1]=r.nk.at(-1);
+  for(let i=1;i<cut.length;i++){const [ia,ka]=cut[i-1],[ib,kb]=cut[i],P_=r.pts.slice(ia,ib+1);if(P_.length<2)continue;let L_=0;for(let j=1;j<P_.length;j++)L_+=hyp(P_[j].x-P_[j-1].x,P_[j].z-P_[j-1].z);
+    const tf=(k,first)=>{if(!k||!JT[k])return 0;const a=first?P_[0]:P_.at(-1),b=first?P_[Math.min(3,P_.length-1)]:P_[Math.max(0,P_.length-4)],l=hyp(b.x-a.x,b.z-a.z)||1,fx=(b.x-a.x)/l,fz=(b.z-a.z)/l;let best=null,bd=-2;for(const q of JT[k]){const dd=q.fx*fx+q.fz*fz;if(dd>bd){bd=dd;best=q}}return best?best.t:0};
+    const s0=tf(ka,1),s1=L_-tf(kb,0);if(s1-s0<.5)continue;const Q=s0>0||s1<L_?subPts(P_,s0,s1):P_;if(Q.length<2)continue;
+    (rg[key]=rg[key]||new FL).strip(Q,-r.w/2,r.w/2,12);if(MM(r)){mm.strip(Q,r.w/2+.4,r.w/2+1.9,6);mm.strip(Q,-r.w/2-1.9,-r.w/2-.4,6)}}}
+for(const k in deg){const p=P(...N[k]),w=RBN.has(k)?.1:Math.max(...nodeE[k].map(e=>e[0].half));sw.disc(p.x,p.z,w+5);
+  if(!JT[k]){jn.disc(p.x,p.z,w+.6);if(deg[k]>2)for(const [e,d] of nodeE[k]){if(roads[e.road].ring)continue;const o=along(e,d>0?w+5:e.len-w-5,{}),rx=-o.fz,rz=o.fx;for(let q=-e.half+1.5;q<e.half-1;q+=2){const f=(a,b)=>[o.x+rx*a+o.fx*b,o.z+rz*a+o.fz*b];cw.tri(f(q,-2),f(q+1,-2),f(q+1,2));cw.tri(f(q,-2),f(q+1,2),f(q,2))}}continue}
+  /* kəsişmə qutusu: hər yolun kəsilmiş ucunun iki küncü, mərkəz ətrafında bucağa görə düzülür */
+  const C=[];for(const q of JT[k]){const o=along(q.e,q.d>0?q.t:q.e.len-q.t,{}),rx=-q.fz,rz=q.fx,h=q.e.half+.05;C.push([o.x+rx*h,o.z+rz*h],[o.x-rx*h,o.z-rz*h]);
+    if(q.e.len>q.t*2+9&&q.e.half>4.5){const cx=o.x+q.fx*2.6,cz=o.z+q.fz*2.6;for(let a=-q.e.half+1.2;a<q.e.half-1;a+=2){const f=(u,v)=>[cx+rx*u+q.fx*v,cz+rz*u+q.fz*v];cw.tri(f(a,-1.6),f(a+1,-1.6),f(a+1,1.6));cw.tri(f(a,-1.6),f(a+1,1.6),f(a,1.6))}}}
+  C.sort((a,b)=>Math.atan2(a[1]-p.z,a[0]-p.x)-Math.atan2(b[1]-p.z,b[0]-p.x));for(let i=0;i<C.length;i++)jn.tri([p.x,p.z],C[(i+1)%C.length],C[i]);jn.disc(p.x,p.z,Math.min(...JT[k].map(q=>q.e.half))+.3)}
 flat(sw.geo(),wL(tPave,.2),-16);
 const asph=(g,a,b)=>{g.fillStyle='#5d5a62';g.fillRect(0,0,a,b);for(let i=0;i<14000;i++){g.fillStyle=Math.random()<.5?'#ffffff0d':'#0000001c';g.fillRect(Math.random()*a,Math.random()*b,2,2)}};
 for(const w in rg){const W=parseFloat(w),bus=w.endsWith('b'),c=cv(512,512,(g,a,b)=>{asph(g,a,b);const px=u=>u/W*a,n=W>=24?3:2,l=W/2/n;
@@ -315,7 +330,7 @@ for(const w in rg){const W=parseFloat(w),bus=w.endsWith('b'),c=cv(512,512,(g,a,b
 {const an=new FL;for(const r of RBS){const n=96,a0=r.ri-.2,a1=r.R+7.2;for(let i=0;i<n;i++){const a=i/n*6.2832,b=(i+1)/n*6.2832,P1=[r.x+Math.cos(a)*a0,r.z+Math.sin(a)*a0],P2=[r.x+Math.cos(b)*a0,r.z+Math.sin(b)*a0],P3=[r.x+Math.cos(b)*a1,r.z+Math.sin(b)*a1],P4=[r.x+Math.cos(a)*a1,r.z+Math.sin(a)*a1];an.tri(P1,P3,P2);an.tri(P1,P4,P3)}
   for(const k of r.ent){const e0=nodeE[k].find(q=>!roads[q[0].road].ring);if(!e0)continue;const [e,d]=e0,o=along(e,d>0?Math.min(16,e.len):e.len-Math.min(16,e.len),{});const p=P(...N[k]);an.tri([p.x-o.fz*(e.half+3)*1,p.z+o.fx*(e.half+3)],[o.x-o.fz*e.half,o.z+o.fx*e.half],[o.x+o.fz*e.half,o.z-o.fx*e.half]);an.tri([p.x-o.fz*(e.half+3),p.z+o.fx*(e.half+3)],[o.x+o.fz*e.half,o.z-o.fx*e.half],[p.x+o.fz*(e.half+3),p.z-o.fx*(e.half+3)])}}
  flat(an.geo(),wL(wTex(256,(g,n)=>asph(g,n,n)),.09),-15.5)}
-flat(jn.geo(),wL(wTex(256,(g,n)=>asph(g,n,n)),.09),-15.8);flat(cw.geo(),L(0xf3efe6,{side:2}),-13);
+{const g=jn.geo(),P_=g.attributes.position.array,U=new Float32Array(P_.length/3*2);for(let i=0;i<U.length/2;i++){U[i*2]=P_[i*3]*.045;U[i*2+1]=P_[i*3+2]*.045}g.setAttribute('uv',new T.BufferAttribute(U,2));const t=tex(cv(512,512,(g2,a2,b2)=>{asph(g2,a2,b2);g2.fillStyle='#0000001a';g2.fillRect(0,0,a2,b2)}));t.wrapS=t.wrapT=T.RepeatWrapping;flat(g,ROADM[ROADM.push(new T.MeshStandardMaterial({map:t,side:2,roughness:.9,metalness:0,envMapIntensity:.22}))-1],-15.8)}flat(cw.geo(),L(0xf3efe6,{side:2}),-13);
 
 /* toqquşma */
 const colH=new Map(),CC=50,addCol=o=>{const r=o.r||hyp(o.hw,o.hd);for(let i=Math.floor((o.x-r)/CC);i<=Math.floor((o.x+r)/CC);i++)for(let j=Math.floor((o.z-r)/CC);j<=Math.floor((o.z+r)/CC);j++){const k=i*4096+j;if(!colH.has(k))colH.set(k,[]);colH.get(k).push(o)}};
@@ -1158,7 +1173,7 @@ const statics=b=>{const me=b===pl,hit=(c,kind,e,mu)=>{b.x+=c.nx*c.d;b.z+=c.nz*c.
 /* ---------- TRAFİK ---------- */
 const tr=[];const NM=60,eH=new Map,EC=160;for(const e of edges)for(let s=10;s<e.len-10;s+=35){const p=along(e,s,{}),k=Math.floor(p.x/EC)*4096+Math.floor(p.z/EC);if(!eH.has(k))eH.set(k,[]);eH.get(k).push([e,s])}
 const nLn=h=>h>=12?3:h>=6.5?2:1,laneFor=(c,e,keep)=>{const r=roads[e.road],n=nLn(e.half),bl=BUS(r),lo=TRAM(r)?1:0,hi=bl?n-2:n-1;/* avtobuslar əsasən ən sağ zolaqla gedir (sola dönəndə laneFor çağırılmır) */if(c.t==4)return bl?n-1:hi;if(keep>=lo&&keep<=hi)return keep;return lo+Math.floor(Math.random()*(hi-lo+1))};
-const laneOff=(e,ln)=>roads[e.road].ring?(ln-.5)*e.half*.84:e.half/nLn(e.half)*(ln+.5),nxtOp=(c,k)=>{const fr=roads[c.e.road].ring;return nodeE[k].filter(q=>q[0]!==c.e&&(roads[q[0].road].ring?q[1]>0:!(RBN.has(k)&&!fr)))};
+const laneOff=(e,ln)=>roads[e.road].ring?(ln-.5)*e.half*.84:e.half/nLn(e.half)*(ln+.5),nxtOp=(c,k)=>{const fr=roads[c.e.road].ring,o=nodeE[k].filter(q=>q[0]!==c.e&&(roads[q[0].road].ring?q[1]>0:!(RBN.has(k)&&!fr))),th=o.filter(q=>deg[q[1]>0?q[0].b:q[0].a]>1);/* dalana girmə */return th.length?th:o};
 const spawn=(c,min,max)=>{for(let i=0;i<30;i++){const an=MR(0,6.283),rd=MR(min,max),l0=eH.get(Math.floor((pl.x+Math.sin(an)*rd)/EC)*4096+Math.floor((pl.z+Math.cos(an)*rd)/EC));if(!l0)continue;const it=l0[Math.random()*l0.length|0],e=it[0],d=roads[e.road].ring||Math.random()<.5?1:-1,s=clamp(it[1]+MR(-17,17),10,e.len-10);if(e.len<60)continue;const o=along(e,s,{}),q=hyp(o.x-pl.x,o.z-pl.z);if(q<min||q>max)continue;
     const rd_=roads[e.road],bl=BUS(rd_),n=nLn(e.half),lw=e.half/n,ln=c.park?0:laneFor(c,e,-1),off=c.park?e.half+.45:laneOff(e,ln);if(c.park&&(s<35||s>e.len-35||bl||rd_.ru||rd_.ring||MM(rd_)))continue;const x=o.x-o.fz*d*off,z=o.z+o.fx*d*off;if(tr.some(k=>k!==c&&k.on&&hyp(k.x-x,k.z-z)<(c.park?7:13)))continue;if(c.park&&cones.some(k=>hyp(k[0]-x,k[1]-z)<16))continue;
     Object.assign(c,{e,d,s:d>0?s:e.len-s,ln,off,co:off,nxt:null,blk:0,bt:0,v:c.park?0:8,vm:roads[e.road].ru?MR(16,23):MR(9,14),h:Math.atan2(o.fx*d,o.fz*d),x,z,vx:0,vz:0,w:0,free:0,yl:0,on:true,wait:0});return}c.on=false};
@@ -1214,9 +1229,9 @@ let BKF=.35;const traffic=dt=>{if(mode!='yaris')trSep();const cnt=TT.map(()=>0);
       chk(pl.x,pl.z,pl.hl*2);for(const q of parked)if(Math.abs(q.x-c.x)<30&&Math.abs(q.z-c.z)<30)chk(q.x,q.z,q.hl*2);for(const o of tr)if(o!==c&&o.on&&Math.abs(o.x-c.x)<30&&Math.abs(o.z-c.z)<30&&(o.free>0||o.park||Math.cos(o.h-c.h)>-.2)&&!(inJ&&o.v<1&&Math.cos(o.h-c.h)<.6&&!o.park&&!(o.free>0))){if(o.park){const dx=o.x-c.x,dz=o.z-c.z,f=dx*hx+dz*hz;const lt=-dx*hz+dz*hx,nd_=c.hw+o.hw+.7;if(f>-o.hl&&f<26&&lt>-.3&&lt<nd_&&c.e.half>3){c.pa=1.2;c.pao=Math.max(c.pao||0,Math.min(5,nd_-lt+(c.off-c.co)));if(f>0&&f<9&&Math.abs(lt)<nd_-.3)chk(o.x,o.z,o.hl*2);continue}}chk(o.x,o.z,o.hl*2)}
       if(c.v<.5&&!c.red)c.wait+=dt;else if(c.v>2||c.red)c.wait=0;if(c.wait>5){want=Math.min(c.vm,6);if(c.wait>7)c.wait=0}c.red=0;
       if(c.e.len-c.s<28||c.s<16)want=Math.min(want,c.blk?5.5:8);{const L_=tlKey.get(c.e.id+'|'+c.d);if(L_){const rem=c.e.len-c.s-L_.rem-c.hl;if(rem>-1.5&&rem<45){const st=tlS(L_.t,clock);if(st==2||st==1&&rem>6){want=Math.min(want,Math.max(0,(rem-.5)*1.1));c.red=1}else if(rem>0&&rem<12&&c.nxt){const ne=c.nxt[0],nd=c.nxt[1];for(const o of tr)if(o!==c&&o.on&&o.e===ne&&o.d===nd&&o.s<o.hl*2+6&&o.v<1.5){want=Math.min(want,Math.max(0,(rem-.5)*1.1));c.red=1;break}}}}}{c.yw='';const y_=trYield(c);if(y_<want)want=y_;if(c.yw=='left'&&c.v<.6)c.lw=(c.lw||0)+dt}c.v+=clamp(want-c.v,-16*dt,2.6*dt);c.s+=c.v*dt;
-      if(!c.nxt&&c.e.len-c.s<50){const k=c.d>0?c.e.b:c.e.a,op=nxtOp(c,k);c.nxt=op.length?op[Math.random()*op.length|0]:null;c.blk=0;if(c.nxt){const a=along(c.e,c.d>0?c.e.len-1:1,{}),gx=a.fx*c.d,gz=a.fz*c.d,ne=c.nxt[0],nd=c.nxt[1],b=along(ne,nd>0?Math.min(14,ne.len):ne.len-Math.min(14,ne.len),{}),nx=b.fx*nd,nz=b.fz*nd,an=Math.atan2(gx*nz-gz*nx,gx*nx+gz*nz);c.blk=Math.abs(an)>.45?Math.sign(an):0;/* dönəcəyi tərəfin zolağına keç: sola dönən sol (daxili), sağa dönən sağ (kənar) zolağa */const r_=roads[c.e.road];if(!r_.ring&&c.blk&&!roads[ne.road].ring&&c.e.half>3.5){const n_=c.e.half>=12?3:2,lo_=TRAM(r_)?1:0,hi_=c.t==4&&BUS(r_)||c.blk>0&&!BUS(r_)?n_-1:BUS(r_)?n_-2:n_-1;c.ln=c.blk<0?lo_:hi_;c.off=laneOff(c.e,c.ln)}}if(roads[c.e.road].ring){const ex=c.nxt&&!roads[c.nxt[0].road].ring;c.ln=ex?1:0;c.off=laneOff(c.e,c.ln);c.blk=ex?1:0}}
+      if(!c.nxt&&c.e.len-c.s<50){const k=c.d>0?c.e.b:c.e.a,op=nxtOp(c,k);c.nxt=op.length?op[Math.random()*op.length|0]:null;c.blk=0;if(c.nxt){const a=along(c.e,c.d>0?c.e.len-1:1,{}),gx=a.fx*c.d,gz=a.fz*c.d,ne=c.nxt[0],nd=c.nxt[1],b=along(ne,nd>0?Math.min(14,ne.len):ne.len-Math.min(14,ne.len),{}),nx=b.fx*nd,nz=b.fz*nd,an=Math.atan2(gx*nz-gz*nx,gx*nx+gz*nz);c.blk=Math.abs(an)>.45?Math.sign(an):0;/* dönəcəyi tərəfin zolağına keç: sola dönən sol (daxili), sağa dönən sağ (kənar) zolağa */const r_=roads[c.e.road];if(!r_.ring&&c.blk&&!roads[ne.road].ring&&c.e.half>3.5){const n_=nLn(c.e.half),lo_=TRAM(r_)?1:0,hi_=c.t==4&&BUS(r_)||c.blk>0&&!BUS(r_)?n_-1:BUS(r_)?n_-2:n_-1;c.ln=c.blk<0?lo_:hi_;c.off=laneOff(c.e,c.ln)}}if(roads[c.e.road].ring){const ex=c.nxt&&!roads[c.nxt[0].road].ring;c.ln=ex?1:0;c.off=laneOff(c.e,c.ln);c.blk=ex?1:0}}
       if(c.nxt&&c.blk)c.bt=1.8;
-      if(c.s>=c.e.len){const k=c.d>0?c.e.b:c.e.a,op=nxtOp(c,k),q=c.nxt&&op.includes(c.nxt)?c.nxt:op.length?op[Math.random()*op.length|0]:nodeE[k].find(q=>q[0]===c.e);c.nxt=null;c.s=2;c.lw=0;const wr_=roads[c.e.road].ring;if(!op.length)c.d=-c.d;else{c.e=q[0];c.d=q[1]}if(wr_||roads[c.e.road].ring){/* dairəyə giriş/çıxışda yeni yol üzrə mövqeyi maşının real yerinə görə tap (geri dönmə/kəsmə olmasın) */const o_=along(c.e,c.d>0?0:c.e.len,tq),gx_=o_.fx*c.d,gz_=o_.fz*c.d;c.s=clamp((c.x-o_.x)*gx_+(c.z-o_.z)*gz_,.5,Math.max(.5,c.e.len-2))}const n=c.e.half>=12?3:2;c.ln=roads[c.e.road].ring?0:laneFor(c,c.e,c.ln);c.vm=roads[c.e.road].ru?Math.max(c.vm,MR(16,22)):Math.min(c.vm,14);c.off=laneOff(c.e,c.ln)}
+      if(c.s>=c.e.len){const k=c.d>0?c.e.b:c.e.a,op=nxtOp(c,k),q=c.nxt&&op.includes(c.nxt)?c.nxt:op.length?op[Math.random()*op.length|0]:nodeE[k].find(q=>q[0]===c.e);c.nxt=null;c.s=2;c.lw=0;const wr_=roads[c.e.road].ring;if(!op.length){c.d=-c.d;c.h+=Math.PI;c.yr=0;c.v=Math.min(c.v,1)}else{c.e=q[0];c.d=q[1]}if(wr_||roads[c.e.road].ring){/* dairəyə giriş/çıxışda yeni yol üzrə mövqeyi maşının real yerinə görə tap (geri dönmə/kəsmə olmasın) */const o_=along(c.e,c.d>0?0:c.e.len,tq),gx_=o_.fx*c.d,gz_=o_.fz*c.d;c.s=clamp((c.x-o_.x)*gx_+(c.z-o_.z)*gz_,.5,Math.max(.5,c.e.len-2))}const n=nLn(c.e.half);c.ln=roads[c.e.road].ring?0:laneFor(c,c.e,c.ln);c.vm=roads[c.e.road].ru?Math.max(c.vm,MR(16,22)):Math.min(c.vm,14);c.off=laneOff(c.e,c.ln)}
       if(c.yl>0)c.yl-=dt;if(c.bt>0&&!c.nxt)c.bt-=dt;if(c.bt<=0&&!c.nxt)c.blk=0;if(c.pa>0)c.pa-=dt;else c.pao=0;c.co=c.co===undefined?c.off:c.co+((c.yl>0?Math.min(c.off+2.4,c.e.half-c.hw-.3):c.pa>0?Math.max(c.off-(c.pao||0),c.hw+.2-c.e.half):c.off)-c.co)*(1-Math.exp(-(c.pa>0?1.8:1.1)*dt));const off=c.co,o=along(c.e,c.d>0?c.s:c.e.len-c.s,tq),gx=o.fx*c.d,gz=o.fz*c.d;
       /* hamar dönmə: yolun qabağındakı nöqtəyə doğru "pure pursuit", yön sürəti yumşaq dəyişir */
       {const ea=(c.x-(o.x-gz*off))*gx+(c.z-(o.z+gx*off))*gz;if(Math.abs(ea)<6)c.s=clamp(c.s+ea*Math.min(1,2*dt),0,c.e.len+5);
@@ -1684,12 +1699,12 @@ const footToggle=()=>{if(state!='play'||!GZ())return;
   foot=null;walkM.count=0;if(humW)humW.m.count=0;camInit=true;footBtn()};
 const footStep=dt=>{const b=Math.max(inp.d,inp.tb),sx=clamp(inp.r+inp.tr-inp.l-inp.tl+inp.ax,-1,1),run=inp.hb||inp.th||inp.horn||inp.thn,f=b?0:Math.max(inp.u,inp.tg,run?1:0);
   /* insan kimi: dönmə sürəti yumşaq artıb azalır, bədən istiqaməti yavaş-yavaş çevrilir */
-  foot.tr=lerp(foot.tr||0,sx*(f?2.4:2.0),1-Math.exp(-7*dt));pl.h+=foot.tr*dt;const sp=f?(run?6.2:2.7)*f:b?-1.4*b:0;pl.vf=lerp(pl.vf,sp,1-Math.exp(-(sp>Math.abs(pl.vf)?3.2:5.5)*dt));
+  foot.tr=lerp(foot.tr||0,sx*(f?2.4:2.0),1-Math.exp(-7*dt));pl.h-=foot.tr*dt;const sp=f?(run?6.2:2.7)*f:b?-1.4*b:0;pl.vf=lerp(pl.vf,sp,1-Math.exp(-(sp>Math.abs(pl.vf)?3.2:5.5)*dt));
   pl.vx=Math.sin(pl.h)*pl.vf;pl.vz=Math.cos(pl.h)*pl.vf;pl.x+=pl.vx*dt;pl.z+=pl.vz*dt;statics(pl);pl.n=near(pl.x,pl.z,2);foot.ph+=Math.abs(pl.vf)*dt*3.1;
   if(foot.vh===undefined)foot.vh=pl.h;foot.vh+=angd(foot.vh,pl.h)*(1-Math.exp(-9*dt));
   const av=Math.abs(pl.vf),tw=Math.abs(foot.tr),rk=clamp((av-3.6)/1.6,0,1),stp=av<.05&&tw>.25;
   foot.cy=(foot.cy||0)+(av*dt/lerp(1.37,2.6,rk)+(stp?tw*dt*.45:0))*Math.sign(pl.vf||1);
-  const lean=clamp(-foot.tr*av*.012,-.09,.09);foot.ln=lerp(foot.ln||0,lean,1-Math.exp(-6*dt));
+  const lean=clamp(foot.tr*av*.012,-.09,.09);foot.ln=lerp(foot.ln||0,lean,1-Math.exp(-6*dt));
   pdm.position.set(pl.x,0,pl.z);pdm.rotation.set(0,foot.vh,foot.ln,'YXZ');pdm.scale.set(1,1,1);pdm.updateMatrix();
   if(humW){walkM.count=0;humW.m.count=1;humW.m.setMatrixAt(0,pdm.matrix);humW.m.instanceMatrix.needsUpdate=true;humMix(HUM[0],humW.an.array,av,rk,stp?.55:clamp(av/.9,0,1),foot.cy);humW.an.needsUpdate=true;return}
   walkM.geometry.attributes.aPh.array[0]=av>.2?foot.ph:0;walkM.geometry.attributes.aPh.needsUpdate=true;walkM.setMatrixAt(0,pdm.matrix);walkM.instanceMatrix.needsUpdate=true};
