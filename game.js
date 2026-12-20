@@ -1248,101 +1248,30 @@ const sound=()=>{if(!ac||!pl)return;const on=state=='play'&&cfg.snd&&!foot,t=ac.
   if(!audio.sir){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type='sawtooth';f.type='lowpass';f.frequency.value=2200;g.gain.value=0;o.connect(f);f.connect(g);g.connect(audio.out);o.start();audio.sir={o,g}}
   const cd=cop.on?hyp(cop.x-pl.x,cop.z-pl.z):1e9,sv=on&&mode!='yaris'?Math.max(cop.on?.07*clamp(1-cd/520,0,1):0,pz&&(inp.horn||inp.thn)?.07:0):0;audio.sir.g.gain.setTargetAtTime(sv,t,.05);if(sv)audio.sir.o.frequency.setTargetAtTime(cd<9e8&&!(pz&&(inp.horn||inp.thn))?(t%1.2<.6?720:960):650+330*(.5+.5*Math.sin(t*5)),t,.03)};
 
-/* ---------- RADİO: Azərbaycan ruhlu, brauzerdə sintez olunan öz musiqimiz (yazılmış və ya müəllif hüquqlu musiqi yoxdur) ---------- */
-// sp: m = muğam ləzzəti (məqam), r = tonika (MIDI), met = ölçü ('68' və ya '44'), t = dəqiqədə səkkizlik sayı
+/* ---------- RADİO: açıq lisenziyalı (CC BY) real mahnılar, music/ qovluğunda; müəlliflər və lisenziyalar CREDITS.md-də ---------- */
 const RADIO=[{n:'Radio sönülü'},
- {n:'Xəzər Muğam FM',sty:'mug',dj:'Səbinə',dg:'f',tg:'Ruhunuzu oxşayan səslər.',jk:['Muğam dinləyən sürücü tələsməz, deyirlər.','Tar, kamança, qaval... daha nə lazımdır?','Bu musiqini eşidəndə Qarabağ yadıma düşür.'],bpm:1,wet:.3,
-  songs:['Şur təsnifi','Segah gecəsi','Qız qalası rəngi','Çahargah ahəngi','Xəzər sahilində','Humayun nəğməsi','İçərişəhər rəngi','Rast səhəri'],
-  sp:[{m:'shur',r:50,met:'68',t:190},{m:'segah',r:52,met:'68',t:170},{m:'shur',r:50,met:'68',t:290},{m:'cahargah',r:48,met:'68',t:200},{m:'bayati',r:50,met:'44',t:180},{m:'humayun',r:52,met:'68',t:180},{m:'rast',r:48,met:'68',t:300},{m:'rast',r:50,met:'44',t:200}]},
- {n:'Abşeron Etno Bit',sty:'etno',dj:'DJ Murad',dg:'m',tg:'Tar və bit, gecə-gündüz enerji!',jk:['Səsi artırın, Alov qüllələri də bizimlə yanır!','Kamança və bas, Bakı gecəsinin səsi budur.','Bu ritm F1 bolidindən də sürətlidir.'],bpm:1,wet:.18,
-  songs:['Xəzri','Neon Xəzər','Alov qüllələri','Gecə bulvarı','Neft Daşları','Bakı küləyi'],
-  sp:[{m:'shur',r:45,met:'44',t:200},{m:'humayun',r:47,met:'68',t:230},{m:'bayati',r:45,met:'44',t:240},{m:'segah',r:47,met:'44',t:180},{m:'cahargah',r:45,met:'68',t:250},{m:'shur',r:43,met:'44',t:220}]},
- {n:'Bakı Caz-Muğam',sty:'caz',dj:'Elçin',dg:'m',tg:'Caz və muğam bir yerdə.',jk:['Caz da muğam kimi ürəkdən gəlir, deyiblər.','Bulvarda gəzinti, qulağınızda caz-muğam, daha nə lazımdır?','Bakı həmişə cazın şəhəri olub.'],bpm:1,wet:.22,
-  songs:['Caz-muğam axşamı','Torqovıda yağış','Kafe 1907','Segah svinqi','Bulvar balladası'],
-  sp:[{m:'segah',r:50,met:'44',t:250},{m:'shur',r:48,met:'44',t:220},{m:'cahargah',r:50,met:'44',t:270},{m:'segah',r:47,met:'44',t:290},{m:'rast',r:48,met:'44',t:160}]},
+ {n:'Bakı FM',dj:'DJ Murad',dg:'m',tg:'Gecə-gündüz enerji!',jk:['Səsi artırın, Alov qüllələri də bizimlə yanır!','Bu ritm F1 bolidindən də sürətlidir.','Bakı gecəsi, açıq pəncərə, yaxşı musiqi.'],
+  tr:[['music/morning-cruise.mp3','Morning Cruise','Jens Kiilstofte'],['music/aduro.mp3','Aduro','Jens Kiilstofte'],['music/sunday.mp3','Sunday','cdk'],['music/syntheticity.mp3','Syntheticity','Tanner Helland'],['music/thugs.mp3','Thugs','Tanner Helland']]},
+ {n:'Xəzər FM',dj:'Səbinə',dg:'f',tg:'Yol boyu sakit və gözəl melodiyalar.',jk:['Xəzər sahilində gün batır, siz də bizimləsiniz.','Uzun yol, gözəl melodiya, daha nə lazımdır?','Bulvarda gəzinti kimi rahat bir musiqi.'],
+  tr:[['music/familiar-roads.mp3','Familiar Roads','Tanner Helland'],['music/crossroads.mp3','Crossroads','Tanner Helland'],['music/deserve-to-be-loved.mp3','Deserve to be Loved','Tanner Helland'],['music/daybreak.mp3','Daybreak','Tanner Helland'],['music/from-here.mp3','From Here','Tanner Helland']]},
  {n:'Mənim musiqim',own:1}];
-const MOD={rast:[0,2,4,5,7,9,10],shur:[0,2,3,5,7,8,10],segah:[0,1,3,5,7,8,10],cahargah:[0,1,4,5,7,8,11],humayun:[0,1,4,5,7,8,10],bayati:[0,2,3,5,7,8,11]};
+for(const s of RADIO)if(s.tr)s.songs=s.tr.map(t=>t[1]);
 // öz mahnılarım: telefondakı/kompüterdəki səs fayllarını seçib oyunda çal (fayllar heç yerə göndərilmir)
 const own={el:null,src:null,list:[],i:0,pick(){const f=$('ownFiles');if(f){f.value='';f.click()}},play(){if(!this.list.length)return;if(!this.el){this.el=new Audio();this.el.onended=()=>{this.i=(this.i+1)%this.list.length;this.play()}}if(!this.src&&ac&&radio.g){this.src=ac.createMediaElementSource(this.el);this.src.connect(radio.g)}const it=this.list[this.i];if(this.el.src!=it.u)this.el.src=it.u;this.el.play().catch(()=>{});if(state=='play')say('📻 Mənim musiqim','«'+it.n+'»',2.2)},stop(){if(this.el)this.el.pause()}};
-const radio={i:0,t:0,bar:0,song:0,sd:1,g:null,nx:0};
-const mf=m=>440*2**((m-69)/12);
-// simli alətlər (tar, piano, kontrabas): Karplus-Strong, hər nota bir dəfə hesablanır və yadda saxlanır
-const ksC={};
-const ksBuf=(m,k)=>{const key=k+m;if(ksC[key])return ksC[key];const sr=ac.sampleRate,f=mf(m),T={tar:1.5,pno:2.4,bas:1.1}[k],dur=Math.min(T+.3,2.6),L=sr*dur|0,b=ac.createBuffer(1,L,sr),o=b.getChannelData(0);
-  const crs=k=='tar'?[1,1.0028,2.0015]:k=='pno'?[1,1.0012]:[1],br=k=='tar'?.8:k=='pno'?.42:.18,pp=k=='tar'?.13:k=='pno'?.2:.3;
-  crs.forEach((cm,ci)=>{const N=sr/(f*cm)-.5,Ni=N|0,fr=N-Ni,dec=Math.exp(Math.log(.001)/(T*(ci==2?.6:1)*f*cm)),y=new Float32Array(L),E=Ni+3;let lp=0;
-    for(let i=0;i<E&&i<L;i++){lp+=br*((Math.random()*2-1)-lp);y[i]=lp}const P=Math.max(1,E*pp|0);for(let i=E-1;i>=P;i--)y[i]-=y[i-P]*.9;
-    for(let i=E;i<L;i++){const a=i-Ni;y[i]=dec*.5*((y[a]*(1-fr)+y[a-1]*fr)+(y[a-1]*(1-fr)+y[a-2]*fr))}
-    const w=ci==2?.35:ci==1?.8:1;for(let i=0;i<L;i++)o[i]+=y[i]*w});
-  let pk=0;for(let i=0;i<L;i++)pk=Math.max(pk,Math.abs(o[i]));const nf=.9/(pk||1),fo=sr*.25|0;for(let i=0;i<L;i++)o[i]*=nf*(i>L-fo?(L-i)/fo:1);return ksC[key]=b};
-const pluck=(k,m,t,v,d)=>{m=Math.round(m);if(m<24||m>100)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=ksBuf(m,k);g.gain.setValueAtTime(v,t);let e=t+s.buffer.duration;if(d){g.gain.setValueAtTime(v,t+d);g.gain.linearRampToValueAtTime(0,t+d+.07);e=Math.min(e,t+d+.1)}s.connect(g);g.connect(radio.ins[k]);s.start(t);s.stop(e)};
-const trem=(m,t,d,v)=>{const n=Math.max(2,d/.06|0);for(let i=0;i<n;i++)pluck('tar',m,t+i*d/n,v*(i%2?.55:.8)*(1-i/n*.35),i==n-1?.6:d/n+.03)};
-// kamança (kamanlı) və balaban (nəfəsli): osilyator + vibrato + formant süzgəcləri
-const bow=(k,m,t,d,v,from)=>{const f=mf(m),a=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();a.type=k=='bal'?'square':'sawtooth';
-  if(from!=null&&Math.abs(from-m)<=5){a.frequency.setValueAtTime(mf(from),t);a.frequency.exponentialRampToValueAtTime(f,t+Math.min(.11,d*.35))}else a.frequency.setValueAtTime(f,t);
-  l.frequency.value=k=='bal'?5:5.6+Math.random()*.6;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*(k=='bal'?.004:.009),t+Math.min(.35,d*.6));l.connect(lg);lg.connect(a.frequency);
-  const at=k=='bal'?.04:.07;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.linearRampToValueAtTime(v*.82,t+Math.max(at+.01,d*.7));g.gain.linearRampToValueAtTime(0,t+d+.12);
-  a.connect(g);g.connect(radio.ins[k]);a.start(t);l.start(t);a.stop(t+d+.15);l.stop(t+d+.15)};
-const pad=(ms,t,d,v)=>{for(const m of ms)for(const dt of[-7,7]){const a=ac.createOscillator(),g=ac.createGain();a.type='sawtooth';a.frequency.value=mf(m);a.detune.value=dt;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d+.3);a.connect(g);g.connect(radio.ins.pad);a.start(t);a.stop(t+d+.35)}};
-// zərb alətləri: qaval/dəf (dum, tek, zınqırov), nağara, müasir baraban
-const hit=(k,t,v)=>{if(v<=0)return;const B=radio.bus;
-  if(k=='dum'||k=='ndum'||k=='kick'){const a=ac.createOscillator(),g=ac.createGain(),[f0,f1,d]=k=='dum'?[170,82,.32]:k=='ndum'?[120,58,.45]:[150,44,.38];a.frequency.setValueAtTime(f0,t);a.frequency.exponentialRampToValueAtTime(f1,t+.1);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);a.connect(g);g.connect(B);a.start(t);a.stop(t+d+.02);if(k=='kick')return}
-  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=audio.nb;
-  const [ft,fq,q,d,vv]={dum:['lowpass',500,.7,.08,.5],ndum:['lowpass',380,.7,.12,.6],tek:['bandpass',2300,1.4,.07,1],ntek:['bandpass',1300,2,.06,1],zil:['highpass',6500,.7,.2,.5],snare:['bandpass',1900,.8,.17,1],clap:['bandpass',1400,1.2,.13,1],hat:['highpass',8000,.7,.045,1],ohat:['highpass',7000,.7,.22,1],ride:['highpass',5200,.7,.3,.6],brush:['bandpass',3800,.6,.14,1]}[k];
-  f.type=ft;f.frequency.value=fq;f.Q.value=q;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*vv,t+(k=='brush'?.03:.002));if(k=='clap')for(const o of[.012,.024])g.gain.setValueAtTime(v,t+o);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(B);s.start(t,Math.random()*.8);s.stop(t+d+.03);
-  if(k=='tek'||k=='ntek'){const a=ac.createOscillator(),g2=ac.createGain();a.frequency.value=k=='tek'?620:360;g2.gain.setValueAtTime(v*.35,t);g2.gain.exponentialRampToValueAtTime(.001,t+.04);a.connect(g2);g2.connect(B);a.start(t);a.stop(t+.06)}};
-const radioInit=()=>{radio.g=ac.createGain();const hs=ac.createBiquadFilter();hs.type='highshelf';hs.frequency.value=7000;hs.gain.value=-4;radio.g.connect(hs);hs.connect(audio.comp);
-  const bus=radio.bus=ac.createGain();bus.gain.value=.9;bus.connect(radio.g);const cv=ac.createConvolver(),sr=ac.sampleRate,L=sr*2.3|0,ir=ac.createBuffer(2,L,sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3.2)}cv.buffer=ir;const wet=radio.wet=ac.createGain();wet.gain.value=.25;bus.connect(cv);cv.connect(wet);wet.connect(radio.g);
-  const ch=(k,fs)=>{let n=null,first=null;for(const [ty,fq,q,gn] of fs){const f=ac.createBiquadFilter();f.type=ty;f.frequency.value=fq;f.Q.value=q;if(gn!=null)f.gain.value=gn;if(n)n.connect(f);else first=f;n=f}n.connect(bus);radio.ins[k]=first};radio.ins={};
-  ch('tar',[['highpass',140,.7],['peaking',380,1.2,4],['peaking',3200,1.5,3]]);ch('pno',[['lowpass',4200,.5],['peaking',250,1,2]]);ch('bas',[['lowpass',900,.7]]);
-  ch('kam',[['highpass',260,.7],['peaking',1050,1.3,6],['peaking',2700,1.8,4],['lowpass',4200,.7]]);ch('bal',[['highpass',220,.7],['lowpass',1900,.8],['peaking',800,1.5,4]]);ch('pad',[['lowpass',1100,.6]])};
-// sadə toxum əsaslı təsadüf: hər mahnı hər dəfə eyni səslənir
-const rr=()=>{radio.sd=(radio.sd*16807)%2147483647;return radio.sd/2147483647};
-const rp=a=>a[rr()*a.length|0];
-const R68=[[3,1,2],[2,1,1,2],[1,1,1,3],[2,2,2],[1,1,2,2],[3,2,1],[1,2,1,2]],R44=[[2,2,4],[3,3,2],[1,1,2,2,2],[2,1,1,4],[4,2,2],[1,1,1,1,4],[3,1,2,2],[2,2,2,2]];
-// iki xanalıq musiqi cümləsi: addım-addım hərəkət, sonda hədəf pərdəyə enir/qalxır
-const phrase=(S,a,z,lo,hi)=>{const R=S.U==6?R68:R44,ns=[];let s=0;for(let b=0;b<2;b++){let r=rp(R);if(b==1)while(r[r.length-1]<2)r=rp(R);for(const l of r){ns.push({s,l});s+=l}}
-  let p=a;ns.forEach((n,i)=>{const left=ns.length-1-i;if(left==0)p=z;else if(i>0){let st=rp([-1,-1,1,1,1,-2,2,0,3,-1]);if(Math.abs(z-p)>left*1.5)st=Math.sign(z-p)*(1+(rr()<.4));p=clamp(p+st,lo,hi)}n.d=p;n.o=n.l>=2&&rr()<.4;n.r=i>0&&i<ns.length-1&&rr()<.08});return ns};
-const vary=(ph,z)=>{const v=ph.map(n=>({...n}));const L=v.length;v[L-1].d=z;if(L>2)v[L-2].d=z+(rr()<.5?1:2);return v};
-const radioSong=()=>{const st=RADIO[radio.i];if(!st.bpm)return;const si=radio.song%st.songs.length,sp=st.sp[si];radio.sd=1+((radio.i*7919+si*104729)%2147483000);for(let i=0;i<4;i++)rr();
-  const S=st.S={...sp,sc:MOD[sp.m],U:sp.met=='68'?6:8,u:60/sp.t};S.bl=S.U*S.u;
-  const A=phrase(S,2,4,-1,7),A2=vary(A,0),B=phrase(S,5,4,2,9),B2=phrase(S,4,0,-1,6);S.riff=phrase(S,0,0,-2,4).slice(0,S.U==6?3:4);
-  S.prog=rp(sp.m=='cahargah'||sp.m=='humayun'?[[0,1,0,6],[0,1,6,0],[0,3,1,0]]:sp.m=='rast'?[[0,3,4,0],[0,5,3,4],[0,3,0,4]]:[[0,6,5,6],[0,5,6,0],[0,3,6,4],[0,6,3,4]]);
-  const th=lead=>[[A,lead],[A2,lead],[B,lead],[B2,lead]].flatMap(([p,l])=>[{s:'th',p,h:0,l},{s:'th',p,h:1,l}]);const sec=(s,n)=>[...Array(n)].map((_,i)=>({s,i,n}));
-  const L1=st.sty=='mug'?(rr()<.5?'kam':'tar'):st.sty=='etno'?rp(['kam','bal','kam']):'pno',L2=st.sty=='mug'?(L1=='kam'?'tar':'kam'):st.sty=='etno'?'tar':(rr()<.4?'kam':'pno');
-  S.plan=[...sec('in',st.sty=='etno'?4:2),...th(L1),...th(L2),...sec('solo',4),...th(L1),...sec('out',2)];if(S.bl<1.5)S.plan.splice(S.plan.length-2,0,...th(L2));S.lp=null;radio.bar=0;radio.len=S.plan.length};
-const rBar=(st,t,b)=>{const S=st.S,P=S.plan[b],u=S.u,U=S.U,R0=S.r,sc=S.sc,deg=i=>R0+sc[((i%7)+7)%7]+12*Math.floor(i/7),sw=st.sty=='caz',ut=k=>sw?(Math.floor(k/2)*2+(k%2?1.34:0))*u:k*u,ch=S.prog[b%S.prog.length];
-  if(radio.wet)radio.wet.gain.setTargetAtTime(st.wet||.25,t,.5);
-  const melody=(ns,h,ins,oct,v)=>{for(const n of ns){if(n.s<h*U||n.s>=(h+1)*U||n.r)continue;const tt=t+ut(n.s-h*U),dd=n.l*u,m=deg(n.d)+oct;
-    if(ins=='tar'){if(n.o)pluck('tar',deg(n.d+1)+oct,tt-.05,v*.6,.06);if(n.l>=3)trem(m,tt,dd,v);else pluck('tar',m,tt,v)}
-    else if(ins=='pno'){if(n.o){pluck('pno',deg(n.d+1)+oct,tt-.06,v*.5,.07);pluck('pno',deg(n.d-1)+oct,tt-.03,v*.5,.05)}pluck('pno',m,tt,v)}
-    else{if(n.o&&ins=='kam'){bow(ins,deg(n.d+1)+oct,tt,Math.min(.09,dd*.3),v*.9,S.lp);bow(ins,m,tt+.07,dd-.07,v,deg(n.d+1)+oct)}else bow(ins,m,tt,dd*.97,v,S.lp)}S.lp=m}};
-  const impro=(n,lo,hi,end)=>{let p=S.ip??4;for(let i=0;i<n;i++){p=clamp(p+rp([-1,-1,1,1,-2,2,0]),lo,hi);if(end&&i>=n-3)p=Math.max(0,p-1);const k=i*U/n,m=deg(p)+12,v=.5+(i%(U/2)==0?.2:0);if(i==n-1&&end){trem(deg(0)+12,t+k*u,U/n*u*2,.6);break}if(rr()<.2&&U/n>=1)trem(m,t+ut(k),U/n*u,.5);else pluck(st.sty=='caz'?'pno':'tar',m,t+ut(k),v)}S.ip=p};
-  // ---- zərb ----
-  if(st.sty=='mug'){const pat=U==6?[['dum',0,.7],['tek',2,.45],['dum',3,.55],['tek',4,.4],['tek',5,.3]]:[['dum',0,.7],['tek',2,.4],['tek',3,.25],['dum',4,.55],['tek',6,.45],['tek',7,.25]];
-    if(P.s!='in'&&!(P.s=='out'&&P.i==1)){for(const [k,i,v] of pat)hit(k,t+i*u,v*(rr()<.1?.6:1));if(b%2==1)hit('zil',t+(U-1)*u,.25);if(P.s=='solo'&&rr()<.5)hit('tek',t+(U-.5)*u,.25)}if(P.s=='out'&&P.i==1){hit('dum',t,.8);hit('zil',t,.4)}}
-  else if(st.sty=='etno'){const drums=P.s=='th'||P.s=='solo'||(P.s=='in'&&P.i>=2);if(drums){if(U==8){for(const i of[0,3,4])hit('kick',t+i*u,i==3?.5:.8);for(const i of[2,6])hit('clap',t+i*u,.32);for(let i=0;i<8;i++)hit(i%2?'hat':'hat',t+i*u,i%2?.12:.2);if(b%4==3)hit('ohat',t+7*u,.15);hit('tek',t+5*u,.25)}
-      else{hit('kick',t,.85);hit('kick',t+3*u,.6);hit('clap',t+3*u,.3);for(let i=0;i<6;i++)hit('hat',t+i*u,i%3?.11:.2);hit('ntek',t+2*u,.3);hit('ntek',t+5*u,.3);if(b%2)hit('ndum',t+4*u,.35)}}
-    if(P.s=='out'&&P.i==1)hit('kick',t,.8)}
-  else{if(P.s!='in'||P.i==1){for(const i of[0,2,3,4,6,7])hit('ride',t+ut(i),i%2?.12:.2);for(let i=0;i<4;i++)hit('brush',t+i*2*u,.12);if(b%2)hit('hat',t+2*u,.08),hit('hat',t+6*u,.08)}}
-  // ---- harmoniya / bas ----
-  const root=deg(ch)-12;
-  if(st.sty=='mug'){if(P.s!='th'||P.l!='tar'){pluck('tar',R0,t,.45);pluck('tar',R0+7,t+(U==6?3:4)*u,.3)}else{pluck('tar',R0-12+12,t,.25)}if(P.s=='in'||P.s=='out')bow('kam',P.s=='out'?R0+12:R0+7,t,S.bl*.98,.12,null)}
-  else if(st.sty=='etno'){pad([deg(ch),deg(ch+2),deg(ch+4)],t,S.bl,.018);if(P.s!='out'||P.i==0){const bp=U==8?[0,3,6]:[0,3];for(const i of bp)pluck('bas',root+(i==6?12:0),t+i*u,.75,u*(i==0?2.5:1.5))}
-    if(P.s=='th'||P.s=='in'&&P.i>=1){const rf=S.riff;rf.forEach((n,i)=>pluck('tar',deg(ch+n.d)+12,t+i*u*(U==8?2:2),.32))}}
-  else{const nr=deg(S.prog[(b+1)%S.prog.length])-12;let bn=root;for(let i=0;i<4;i++){pluck('bas',bn,t+i*2*u,.8,u*1.8);bn=i==2?nr+(rr()<.5?1:-1):deg(ch+([2,4,1][i]||0))-12}
-    const vc=[ch,ch+2,ch+4,ch+6].map(d=>deg(d));for(const k of rr()<.5?[3]:[0,5])for(const m of vc)pluck('pno',m,t+ut(k),.16,u*1.2)}
-  // ---- melodiya ----
-  if(P.s=='th'){const ins=P.l,oct=ins=='tar'||ins=='pno'?12:12;melody(P.p,P.h,ins,oct,ins=='kam'?.16:ins=='bal'?.13:ins=='tar'?.7:.55);
-    if(st.sty=='mug'&&P.l=='kam'&&rr()<.5)pluck('tar',deg(P.p[P.p.length-1].d)+12,t+(U-1)*u,.35)}
-  else if(P.s=='solo')impro(U==6?6:8,2,10,P.i==P.n-1);
-  else if(P.s=='in'&&st.sty=='mug'){const n=U;for(let i=0;i<n;i++){const d=(P.i==0?8:4)-i*(P.i==0?.5:.5)|0;const tt=t+(i+rr()*.3)*u;if(P.i==1&&i==n-1)trem(deg(0)+12,tt,u*1.5,.6);else pluck('tar',deg(Math.max(0,d))+12,tt,.55)}}
-  else if(P.s=='in'&&st.sty=='caz'&&P.i==0){for(let i=0;i<6;i++)pluck('pno',deg(9-i)+12,t+i*u*.66,.4)}
-  else if(P.s=='out'){if(P.i==0){if(st.sty=='mug')trem(deg(0)+12,t,S.bl*.9,.6);else if(st.sty=='etno')bow('kam',deg(0)+12,t,S.bl*1.8,.15,S.lp);else{for(const d of[0,2,4,6,8])pluck('pno',deg(d)+12,t+d*.06,.35)}}}};
+const radio={i:0,song:0,g:null};
+const radioInit=()=>{radio.g=ac.createGain();radio.g.gain.value=0;radio.g.connect(audio.comp)};
+// stansiya mahnıları: bir Audio elementi, mahnı bitəndə növbəti başlayır, DJ girişin üstündən danışır
+const trk={el:null,src:null,st:-1,
+  load(st,off){if(!this.el){this.el=new Audio();this.el.preload='auto';this.el.onended=()=>this.next()}if(!this.src&&ac&&radio.g){this.src=ac.createMediaElementSource(this.el);this.src.connect(radio.g)}
+    const t=st.tr[radio.song%st.tr.length];this.st=radio.i;this.el.src=t[0];if(off){const e=this.el,f=()=>{e.removeEventListener('loadedmetadata',f);if(isFinite(e.duration))e.currentTime=e.duration*off};e.addEventListener('loadedmetadata',f)}this.el.play().catch(()=>{});if(state=='play')say('📻 '+st.n,'«'+t[1]+'», '+t[2],2.6)},
+  next(){const st=RADIO[radio.i];if(!st.tr||this.st!=radio.i)return;const pv0=st.songs[radio.song%st.songs.length];radio.song++;this.load(st,0);if(state=='play')djSong(st,pv0,st.songs[radio.song%st.songs.length])},
+  stop(){if(this.el)this.el.pause();this.st=-1}};
 const radioSet=i=>{if(!ac)audio();if(!ac)return;if(!radio.g)radioInit();
-  radio.i=(i+RADIO.length)%RADIO.length;cfg.radio=radio.i;save();dj.stop();if(RADIO[radio.i].own){if(!own.list.length){say('📻 Mənim musiqim','Mahnı fayllarını seç (mp3, m4a...)',3);own.pick()}else own.play();noise(.06,.18,3000);return}own.stop();radio.song=Math.random()*4|0;radioSong();radio.nx=ac.currentTime+.15;const st=RADIO[radio.i];dj.stop();if(st.songs)djStation(st);else say('📻 '+st.n,'',2.2);noise(.06,.18,3000)};
-const radioTick=()=>{if(!ac||!radio.g)return;const st=RADIO[radio.i],on=state=='play'&&cfg.snd&&(st.bpm||st.own)&&mode!='yaris';if(st.own){if(own.el){if(on&&own.el.paused&&own.list.length&&!own.el.ended)own.el.play().catch(()=>{});else if(!on&&!own.el.paused)own.el.pause()}}dj.tick(1/60,on&&!st.own);radio.g.gain.setTargetAtTime(on?.55*(cfg.vR??80)/100*(dj.on?.28:1):0,ac.currentTime,dj.on?.25:.4);if(!on||st.own){radio.nx=ac.currentTime+.1;return}
-  while(radio.nx<ac.currentTime+.35){const t0=Math.max(radio.nx,ac.currentTime+.02);rBar(st,t0,radio.bar);radio.nx=t0+st.S.bl;if(++radio.bar>=radio.len){const pv0=st.songs[radio.song%st.songs.length];radio.song++;radioSong();radio.nx+=1.2;if(state=='play')djSong(st,pv0,st.songs[radio.song%st.songs.length])}}};
+  radio.i=(i+RADIO.length)%RADIO.length;cfg.radio=radio.i;save();dj.stop();trk.stop();if(RADIO[radio.i].own){if(!own.list.length){say('📻 Mənim musiqim','Mahnı fayllarını seç (mp3, m4a...)',3);own.pick()}else own.play();noise(.06,.18,3000);return}own.stop();const st=RADIO[radio.i];
+  if(st.tr){radio.song=Math.random()*st.tr.length|0;trk.load(st,Math.random()*.5);djStation(st)}else say('📻 '+st.n,'',2.2);noise(.06,.18,3000)};
+const radioTick=()=>{if(!ac||!radio.g)return;const st=RADIO[radio.i],on=state=='play'&&cfg.snd&&(st.tr||st.own)&&mode!='yaris'&&!foot;if(st.own){if(own.el){if(on&&own.el.paused&&own.list.length&&!own.el.ended)own.el.play().catch(()=>{});else if(!on&&!own.el.paused)own.el.pause()}}
+  else if(st.tr&&trk.el&&trk.st==radio.i){if(on&&trk.el.paused&&!trk.el.ended)trk.el.play().catch(()=>{});else if(!on&&!trk.el.paused)trk.el.pause()}
+  dj.tick(1/60,on&&!st.own);radio.g.gain.setTargetAtTime(on?.7*(cfg.vR??80)/100*(dj.on?.3:1):0,ac.currentTime,dj.on?.25:.4)};
 // DJ və yol xəbərləri: brauzerin danışıq səsi (az-AZ, yoxdursa tr-TR), mətn həmişə ekranda (#dj)
 const azN=n=>{n=Math.round(n);if(n==0)return'sıfır';const B=['','bir','iki','üç','dörd','beş','altı','yeddi','səkkiz','doqquz'],O=['','on','iyirmi','otuz','qırx','əlli','altmış','yetmiş','səksən','doxsan'],w=[];
   if(n>=1000){const k=n/1000|0;w.push(k>1?azN(k)+' min':'min');n%=1000}if(n>=100){const y=n/100|0;w.push(y>1?B[y]+' yüz':'yüz');n%=100}if(n>=10){w.push(O[n/10|0]);n%=10}if(n)w.push(B[n]);return w.join(' ')};
@@ -1383,9 +1312,9 @@ const djChat=(st)=>{const h=djHour(),p=djPart(h),o=[],v=pl?hyp(pl.vx,pl.vz):0,np
   if(np&&Math.random()<.5)o.push(pk(['Bu dəqiqə '+np.name+' tərəfdən də bizi dinləyirlər, salam olsun!',np.name+' yaxınlığındakı dinləyicilərə xüsusi salam.']));
   if(v>33)o.push('Bir az yavaş, dostum! Bakı yolları qaçmır.');else if(pl&&mode=='gez'&&pl.fuel<.2)o.push('Yanacaq azalıbsa, ən yaxın YDM-ə baş çəkin, xəritədə göstərilir.');else if(pv&&pv.dmg>45)o.push('Maşınınız bir az əzilibsə, mavi lövhəli servis məntəqələri sizi gözləyir.');
   if(Math.random()<.35)o.push(pk(st.jk||['Xəzri əsəndə bizi dinləyin, külək də ritmə uyğun əsir.','Bu gün Bakıda neft qoxusu yox, musiqi qoxusu var.','Taksi sürücülərinə xüsusi salam, badımcanlar irəli!']));return o};
-const djStation=st=>{if(!st||!st.bpm)return;dj.stop();dj.n=0;const s=st.songs[radio.song%st.songs.length];dj.add(st,[pk(['Siz '+st.n+' dinləyirsiniz, mən '+st.dj+'.','Salam! Efirdə '+st.n+', mən '+st.dj+'.',st.n+'. '+st.tg])+' İndi isə «'+s+'».'])};
+const djStation=st=>{if(!st||!st.tr)return;dj.stop();dj.n=0;const s=st.songs[radio.song%st.songs.length];dj.add(st,[pk(['Siz '+st.n+' dinləyirsiniz, mən '+st.dj+'.','Salam! Efirdə '+st.n+', mən '+st.dj+'.',st.n+'. '+st.tg])+' İndi efirdə «'+s+'» səslənir.'])};
 const djNews=st=>{dj.add(st,[pk(['Yol xəbərləri. Saat '+djHM()+'.','İndi isə yollarda vəziyyət.']),...djJam(),...djEvents(),pk(['Yollarınız açıq olsun!','Təhlükəsiz sürün, biz musiqiyə qayıdırıq.'])]);dj.nw=0};
-const djSong=(st,prev,nxt)=>{if(!st.bpm)return;dj.n++;dj.nw++;if(dj.nw>=3){djNews(st);dj.add(st,['«'+nxt+'».']);return}if(Math.random()<.35)return;const o=[pk(['Bu «'+prev+'» idi.','«'+prev+'» səsləndi.','Gözəl idi, deyilmi? «'+prev+'».'])];if(Math.random()<.6)o.push(...djChat(st).slice(0,2));o.push(pk(['İndi isə «'+nxt+'».','Növbəti mahnı: «'+nxt+'».','Davam edirik, «'+nxt+'».']));dj.add(st,o)};
+const djSong=(st,prev,nxt)=>{if(!st.tr)return;dj.n++;dj.nw++;if(dj.nw>=3){djNews(st);dj.add(st,['«'+nxt+'».']);return}if(Math.random()<.35)return;const o=[pk(['Bu «'+prev+'» idi.','«'+prev+'» səsləndi.','Gözəl idi, deyilmi? «'+prev+'».'])];if(Math.random()<.6)o.push(...djChat(st).slice(0,2));o.push(pk(['İndi isə «'+nxt+'».','Növbəti mahnı: «'+nxt+'».','Davam edirik, «'+nxt+'».']));dj.add(st,o)};
 
 /* ---------- REJİMLƏR ---------- */
 let job=null,money=0,trips=0,lapT=0,lapBest=0,laps=0,count=0,raceS=0,msgT=0,wrong=0;

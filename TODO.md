@@ -13,5 +13,5 @@ Planned features for Bakı sürücüsü, done in parts.
 | 7 | New places: metro entrances, Bulvar walk, Bakı Ağ Şəhər | todo |
 | 8 | Save game: money, cars, discovered places, position | todo |
 | 9 | Phone tilt steering (gyroscope): pause menu → "Sükan: telefonu əy" | done |
-| 10 | Radio: new songs, Azerbaijani DJ talk and traffic news | done (round 31) |
+| 10 | Radio: new songs, Azerbaijani DJ talk and traffic news | done (round 31; real CC BY songs since 2026-12-20) |
 | 11 | Real Baku buildings from OpenStreetMap (ODbL): real footprints and heights instead of generated blocks | part 1 done (city circuit area); next: whole city, then Absheron |
