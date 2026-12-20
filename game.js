@@ -1269,7 +1269,7 @@ const trk={el:null,src:null,st:-1,
 const radioSet=i=>{if(!ac)audio();if(!ac)return;if(!radio.g)radioInit();
   radio.i=(i+RADIO.length)%RADIO.length;cfg.radio=radio.i;save();dj.stop();trk.stop();if(RADIO[radio.i].own){if(!own.list.length){say('📻 Mənim musiqim','Mahnı fayllarını seç (mp3, m4a...)',3);own.pick()}else own.play();noise(.06,.18,3000);return}own.stop();const st=RADIO[radio.i];
   if(st.tr){radio.song=Math.random()*st.tr.length|0;trk.load(st,Math.random()*.5);djStation(st)}else say('📻 '+st.n,'',2.2);noise(.06,.18,3000)};
-const radioTick=()=>{if(!ac||!radio.g)return;const st=RADIO[radio.i],on=state=='play'&&cfg.snd&&(st.tr||st.own)&&mode!='yaris';if(st.own){if(own.el){if(on&&own.el.paused&&own.list.length&&!own.el.ended)own.el.play().catch(()=>{});else if(!on&&!own.el.paused)own.el.pause()}}
+const radioTick=()=>{if(!ac||!radio.g)return;const st=RADIO[radio.i],on=state=='play'&&cfg.snd&&(st.tr||st.own)&&mode!='yaris'&&!foot;if(st.own){if(own.el){if(on&&own.el.paused&&own.list.length&&!own.el.ended)own.el.play().catch(()=>{});else if(!on&&!own.el.paused)own.el.pause()}}
   else if(st.tr&&trk.el&&trk.st==radio.i){if(on&&trk.el.paused&&!trk.el.ended)trk.el.play().catch(()=>{});else if(!on&&!trk.el.paused)trk.el.pause()}
   dj.tick(1/60,on&&!st.own);radio.g.gain.setTargetAtTime(on?.7*(cfg.vR??80)/100*(dj.on?.3:1):0,ac.currentTime,dj.on?.25:.4)};
 // DJ və yol xəbərləri: brauzerin danışıq səsi (az-AZ, yoxdursa tr-TR), mətn həmişə ekranda (#dj)
