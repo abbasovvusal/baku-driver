@@ -53,6 +53,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div class="pick" id="diffSel" role="group" aria-label="Çətinlik" hidden></div>
   <div id="stats"></div>
   <div id="cols" role="group" aria-label="Rəng"></div>
+  <button id="cBuy" hidden></button>
   <button class="go" id="go" disabled>Şəhər qurulur…</button>
   <details style="margin-top:8px;font-size:11px;opacity:.75;line-height:1.35"><summary>Müəlliflər və lisenziyalar</summary>Bina konturları (şəhər halqası ərazisi): © OpenStreetMap contributors və Microsoft Building Footprints, Overture Maps Foundation vasitəsilə, ODbL 1.0 (opendatacommons.org/licenses/odbl). Hündürlüklərin çoxu təxminidir. 3D maşın modelləri: OpenX Assets, Dogan Ulus (2025), MPL-2.0 və CC BY 4.0. İlkin modellər: razor24, mk2design, Ajay Gawde, Mehdi Lagzouli, myedsu, Lexyc16 (Sketchfab, CC BY 4.0). Dəyişikliklər: loqolar, nömrələr və salon silinib, poliqonlar azaldılıb, materiallar yenidən qurulub. Markalarla əlaqə yoxdur. Lisenziyalar: creativecommons.org/licenses/by/4.0, mozilla.org/MPL/2.0. İnsan modelləri: Kayquer (CC0). Taksi və digər köhnə modellər: Mint (CC0). Avtobus modeli: Microsoft Remix 3D (CC0), Ethereal Engine Open Asset Kit vasitəsilə; uzadılıb, yaşıl variant və şüşələr yenidən rənglənib.</details>
 </section>
@@ -102,7 +103,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div id="street">Neftçilər prospekti</div>
   <div id="goal"></div>
   <canvas id="mini" width="256" height="256" role="button" aria-label="Xəritəni aç"></canvas>
-  <div id="tools"><button id="bPause">Fasilə</button><button id="bCam">Kamera</button><button id="bReset">Yola qayıt</button><button id="bRadio">Radio</button><button id="bFoot" hidden>Düş (F)</button><button id="bBack">Arxa (X)</button></div>
+  <div id="tools"><button id="bPause">Fasilə</button><button id="bCam">Kamera</button><button id="bReset">Yola qayıt</button><button id="bRadio">Radio</button><button id="bFoot" hidden>Düş (F)</button><button id="bJob" hidden>İşlər (J)</button><button id="bBack">Arxa (X)</button></div>
   <div id="msg" role="status"></div><div id="lights" hidden></div><div id="tower" hidden></div>
   <div id="clock" hidden></div><div id="fps" hidden></div>
   <div id="stars" hidden></div>
@@ -131,6 +132,8 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 @media (max-height:480px) and (orientation:landscape){#tower{top:calc(146px + var(--st));font-size:14px}#tower div{padding:2px 8px}}.rot #tower{top:calc(146px + var(--st));font-size:14px}.rot #tower div{padding:2px 8px}
 </style>
 <div id="mapv" hidden><canvas id="big"></canvas><header><p id="mapTip"></p><button id="mapYdm" hidden>⛽ Ən yaxın YDM</button><button id="mapSrv" hidden>🔧 Servis</button><button id="mapX">Bağla</button></header></div>
+<section class="sheet" id="jobs" hidden><h2>İşlər</h2><p id="jCash"></p><div class="pick" id="jobSel" role="group" aria-label="İş"></div><button id="jStop" hidden>İşi dayandır</button><button class="go" id="jBack">Bağla</button></section>
+<style>#cBuy{background:var(--deep);font-weight:700;min-height:44px}#cBuy:disabled{opacity:.8;background:#3ccf6e33}#jobSel{grid-template-columns:repeat(2,minmax(0,1fr))}#jStop{background:#7a1620;font-weight:700;min-height:44px}#jCash{font-weight:700}</style>
 <section class="sheet" id="pause" hidden><h2>Fasilə</h2>
   <div class="pick" id="times" role="group" aria-label="Günün vaxtı"></div>
   <div class="pick" id="wxSel" role="group" aria-label="Hava"></div>
