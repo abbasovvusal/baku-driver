@@ -1731,18 +1731,27 @@ zone('padL',[['tl','bL'],['tr','bR']]);zone('padR',[['tg','gas'],['tb','brk'],['
 {const s=$('steer'),mv=e=>{const r=s.getBoundingClientRect(),W2=ROT?r.height:r.width,m=W2/2-38,x=clamp(ROT?e.clientY-r.top-W2/2:e.clientX-r.left-W2/2,-m,m),a=x/m;$('knob').style.transform=`translateX(${x}px)`;inp.ax=Math.abs(a)<.05?0:Math.sign(a)*Math.abs(a)**1.3};let id=null;
  s.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{s.setPointerCapture(id)}catch(_){}mv(e)});s.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});for(const t of['pointerup','pointercancel','lostpointercapture'])s.addEventListener(t,e=>{if(e.pointerId===id||id===null){id=null;inp.ax=0;$('knob').style.transform=''}})}
 /* telefonu əyərək idarə: telefon sükan kimi çevrilir (deviceorientation → ekran müstəvisində "yuxarı" vektoru) */
-const TILT={ok:0,raw:0,c:0,a:0,lis:0};
+const TILT={ok:0,raw:0,c:0,a:0,lis:0,to:0};
 const tiltAng=()=>ROT?90:(screen.orientation&&typeof screen.orientation.angle=='number'?screen.orientation.angle:(+window.orientation||0));
-const tiltEv=e=>{if(e.beta==null||e.gamma==null)return;TILT.ok=1;const D=Math.PI/180,b=e.beta*D,g=e.gamma*D,ux=-Math.sin(g)*Math.cos(b),uy=Math.sin(b),A=tiltAng()*D,sx=ux*Math.cos(A)-uy*Math.sin(A),sy=ux*Math.sin(A)+uy*Math.cos(A);
+/* "yuxarı" vektoru (cihaz koordinatlarında) → ekran müstəvisində sükan bucağı */
+const tiltUp=(ux,uy)=>{TILT.ok=1;const D=Math.PI/180,A=tiltAng()*D,sx=ux*Math.cos(A)-uy*Math.sin(A),sy=ux*Math.sin(A)+uy*Math.cos(A);
  if(Math.hypot(sx,sy)<.2)return;TILT.raw=-Math.atan2(sx,sy);let d=TILT.raw-TILT.c;d=Math.atan2(Math.sin(d),Math.cos(d))/D;const full=cfg.tiltS||24,dz=2,m=Math.max(Math.abs(d)-dz,0)/(full-dz),a=Math.sign(d)*Math.min(m,1)**1.15;
  TILT.a+=(a-TILT.a)*.4;if(!cfg.tilt)return;const v=Math.abs(TILT.a)<.02?0:TILT.a;if(state=='play')inp.ax=v;const el=$('tilt');if(el&&el.offsetWidth)$('tiltD').style.transform=`translateX(${v*(el.offsetWidth/2-24)}px)`};
-const tiltLis=()=>{if(!TILT.lis){TILT.lis=1;addEventListener('deviceorientation',tiltEv)}};
-const tiltPerm=async()=>{const DO=window.DeviceOrientationEvent;if(!DO)return false;let r='granted';try{if(typeof DO.requestPermission=='function')r=await DO.requestPermission()}catch(_){r='err'}if(r=='denied')return false;tiltLis();return true};
+/* 1) giroskop (deviceorientation) */
+const tiltEv=e=>{if(e.beta==null||e.gamma==null)return;TILT.to=performance.now();const D=Math.PI/180,b=e.beta*D,g=e.gamma*D;tiltUp(-Math.sin(g)*Math.cos(b),Math.sin(b))};
+/* 2) giroskop yoxdursa: akselerometr (devicemotion, cazibə qüvvəsi) */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const tiltMo=e=>{if(performance.now()-TILT.to<600)return;const g=e.accelerationIncludingGravity;if(!g||g.x==null||g.y==null)return;const k=IOS?-1:1,n=Math.hypot(g.x,g.y,g.z||0);if(n<3)return;tiltUp(k*g.x/n,k*g.y/n)};
+const tiltLis=()=>{if(!TILT.lis){TILT.lis=1;addEventListener('deviceorientation',tiltEv);addEventListener('devicemotion',tiltMo)}};
+const tiltPerm=async()=>{if(!window.DeviceOrientationEvent&&!window.DeviceMotionEvent)return false;let r='granted';for(const E of[window.DeviceOrientationEvent,window.DeviceMotionEvent])try{if(typeof E?.requestPermission=='function'){const q=await E.requestPermission();if(q=='granted')r='granted';else if(r!='granted'||q=='denied')r=q}}catch(_){}if(r=='denied')return false;tiltLis();return true};
+/* Claude daxilində (iframe) brauzer sensorları bağlaya bilər */
+const tiltBlocked=()=>{try{const P=document.permissionsPolicy||document.featurePolicy;if(P&&P.allowsFeature&&!P.allowsFeature('accelerometer')&&!P.allowsFeature('gyroscope'))return true}catch(_){}return false};
+const tiltFail=()=>{cfg.tilt=0;save();picks();const fr=window.top!==window;say('📱 Sensor tapılmadı',fr||tiltBlocked()?'Bu səhifədə brauzer sensoru bağlayır. Oyunu birbaşa abbasovvusal.github.io/baku-driver saytında aç':'Bu cihazda əymə ilə idarə işləmir, sükan paneli qaytarıldı',fr?6:3)};
 const tiltCal=()=>{TILT.c=TILT.raw;TILT.a=0;inp.ax=0};
-const tiltSet=async on=>{if(!on){cfg.tilt=0;inp.ax=0;save();picks();return}const ok=await tiltPerm();if(!ok){cfg.tilt=0;save();picks();say('📱 Əymə ilə idarə alınmadı','Hərəkət sensoruna icazə verilmədi',2.6);return}
+const tiltSet=async on=>{if(!on){cfg.tilt=0;inp.ax=0;save();picks();return}if(tiltBlocked()){tiltFail();return}const ok=await tiltPerm();if(!ok){cfg.tilt=0;save();picks();say('📱 Əymə ilə idarə alınmadı','Hərəkət sensoruna icazə verilmədi',2.6);return}
  cfg.tilt=1;cfg.btn=0;save();picks();say('📱 Telefonu sükan kimi çevir','Düz tutanda maşın düz gedir. Başqa vəziyyəti düz saymaq üçün "Mərkəz" zolağına toxun',3.2);
- setTimeout(()=>{if(cfg.tilt&&!TILT.ok){cfg.tilt=0;save();picks();say('📱 Sensor tapılmadı','Bu cihazda əymə ilə idarə işləmir, sükan paneli qaytarıldı',2.8)}},1800)};
-if(cfg.tilt){if(typeof window.DeviceOrientationEvent?.requestPermission=='function'){const f=()=>{tiltPerm().then(ok=>{if(ok){removeEventListener('touchend',f,true);removeEventListener('click',f,true)}})};addEventListener('touchend',f,true);addEventListener('click',f,true)}else tiltLis();const chk=()=>{removeEventListener('click',chk,true);setTimeout(()=>{if(cfg.tilt&&!TILT.ok){cfg.tilt=0;save();picks();say('📱 Sensor tapılmadı','Əymə ilə idarə işləmir, sükan paneli qaytarıldı',2.8)}},2500)};addEventListener('click',chk,true)}
+ setTimeout(()=>{if(cfg.tilt&&!TILT.ok)tiltFail()},3000)};
+if(cfg.tilt){if(IOS){const f=()=>{tiltPerm().then(ok=>{if(ok){removeEventListener('touchend',f,true);removeEventListener('click',f,true)}})};addEventListener('touchend',f,true);addEventListener('click',f,true)}else tiltLis();const chk=()=>{removeEventListener('click',chk,true);setTimeout(()=>{if(cfg.tilt&&!TILT.ok)tiltFail()},3000)};addEventListener('click',chk,true)}
 if(window.__tl)Object.assign(window.__tl,{TILT,tiltAng,get inp(){return inp},tiltSet});{const t=$('tilt');t.addEventListener('pointerdown',e=>{e.preventDefault();tiltCal();say('📱 Mərkəz yeniləndi','',1.2)})}
 const clear=()=>{$('knob').style.transform='';for(const k in inp)inp[k]=0;for(const p of PADS)p.clr()};addEventListener('blur',clear);document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();if(state=='play')pause();ac?.suspend()}else ac?.resume()});
 const touchOn=()=>{if(!document.body.classList.contains('touch')){document.body.classList.add('touch');setTimeout(()=>size(),0)}};if(matchMedia('(pointer:coarse)').matches)touchOn();addEventListener('pointerdown',e=>{if(e.pointerType=='touch')touchOn()});
