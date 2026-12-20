@@ -90,9 +90,18 @@ Radio songs are real recordings released under Creative Commons Attribution lice
 | Xəzər FM | music/deserve-to-be-loved.mp3 | Deserve to be Loved | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
 | Xəzər FM | music/daybreak.mp3 | Daybreak | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
 | Xəzər FM | music/from-here.mp3 | From Here | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
+| Bakı FM | music/defiance.mp3 | Defiance | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
+| Bakı FM | music/king-of-the-desert.mp3 | King of the Desert | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
+| Bakı FM | music/clowns.mp3 | Clowns | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
+| Bakı FM | music/find-you.mp3 | Find You | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
+| Bakı FM | music/deeper.mp3 | Deeper | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
+| Xəzər FM | music/faith.mp3 | Faith | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
+| Xəzər FM | music/leaving-millie.mp3 | Leaving Millie (live piano) | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
+| Xəzər FM | music/destiny.mp3 | Destiny | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
+| Xəzər FM | music/a-memory-away.mp3 | A Memory Away | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
+| Xəzər FM | music/lost-islands.mp3 | Lost Islands | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
 
 License texts: CC BY 4.0 in `LICENSES/CC-BY-4.0.txt`; CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
 
 Radio DJ talk and traffic news are text written for this game, read aloud by the player's own browser/phone speech voice (Web Speech API), if one is available.
 
-The "Mənim musiqim" station only plays files the player picks from their own device; they are not uploaded or stored.
