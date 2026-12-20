@@ -19,7 +19,7 @@ mn1:[.505,.92],zab:[.487,.94],blx:[.466,.917],kur:[.535,.915],pir:[.562,.882],bi
 hl1:[.452,.995],zh1:[.42,1.015],md1:[.483,1.105],sq0:[.48,.755],sq1:[.46,.768],nv1:[.47,.828],
 tb1:[.395,.815],bb1:[.3905,.879],sv:[.3905,.8505],yy1:[.374,.799],mt1:[.403,.7935],tbz:[.397,.858],hae:[.395,.8712],hcf:[.39608,.8685],zbm:[.4065,.824]};
 const ROADS=[
-["Neftçilər prospekti",28,["bayil",[.346,.8362],"b2",[.3555,.8337],[.3595,.8337],"q51"]],
+["Neftçilər prospekti",28,["bayil",[.346,.8362],"b2",[.3555,.8337],[.3595,.8337],"q48"]],
 // (mərkəzdə real küçələrlə əvəz olundu) ['Puşkin küçəsi',18,['t1',[.37365,.85512
 // (mərkəzdə real küçələrlə əvəz olundu) ['Üzeyir Hacıbəyli küçəsi',18,['t2','azs
 // (mərkəzdə real küçələrlə əvəz olundu) ['Xaqani küçəsi',18,['azs',[.37502,.8497
@@ -29,20 +29,20 @@ const ROADS=[
 // (mərkəzdə real küçələrlə əvəz olundu) ['İstiqlaliyyət küçəsi',16,['t11',[.3690
 // (mərkəzdə real küçələrlə əvəz olundu) ['Niyazi küçəsi',14,['ni',[.36296,.83348
 // (mərkəzdə real küçələrlə əvəz olundu) ['Azərbaycan prospekti',16,['t11',[.3725
-["Nobel prospekti",26,["q59","nob1","nob2","ag1","nob3",[.388,.912],"bae"]],
+["Nobel prospekti",26,["q53","nob1","nob2","ag1","nob3",[.388,.912],"bae"]],
 ["Azadlıq prospekti",24,["q13","may","aza",[.392,.8432],"gen0",[.404,.8412],"zb2",[.418,.8418],"azm"]],
 ["Füzuli küçəsi",20,["may","q34"]],
-["Rəşid Behbudov küçəsi",18,["q114","aza"]],
-["Parlament prospekti",20,["q315",[.3578,.8285],[.359,.8235],[.365,.817],"elm"]],
+["Rəşid Behbudov küçəsi",18,["q98","aza"]],
+["Parlament prospekti",20,["q289",[.3578,.8285],[.359,.8235],[.365,.817],"elm"]],
 ['Hüseyn Cavid prospekti',22,['elm',[.38,.8095],'ins']],
-["Nəriman Nərimanov prospekti",20,["q156",[.375,.822],"elm"]],
-["Tbilisi prospekti",24,["q251",[.386,.824],"tb1","yan"]],
+["Nəriman Nərimanov prospekti",20,["q132",[.375,.822],"elm"]],
+["Tbilisi prospekti",24,["q225",[.386,.824],"tb1","yan"]],
 ['İnşaatçılar prospekti',22,['ins','yan']],
 ['Moskva prospekti',24,['yan',[.411,.805],'avt']],
 ['Ziya Bünyadov prospekti',26,['yan','zbm','zb2','ata',[.4135,.876],'zb3','kor']],
 ['Fətəli xan Xoyski prospekti',20,['gen0','gnc','nar','hal3']],
 ['Atatürk prospekti',20,['gnc',[.405,.8535],'ata']],
-["Yusif Səfərov küçəsi",22,["q227",[.3815,.861],"xet"]],
+["Yusif Səfərov küçəsi",22,["q202",[.3815,.861],"xet"]],
 ['Heydər Əliyev prospekti',30,['xet','hae','hal3',[.411,.899],'kor',[.428,.928],'son']],
 ['Xətai prospekti',20,['nob1',[.3832,.8725],'xet']],
 ['Babək prospekti',24,['xet','bb1','ag2',[.395,.9],'bae']],
@@ -63,7 +63,7 @@ const ROADS=[
 ['Ağa Nemətulla küçəsi',20,['nob2',[.384,.881],'bb1',[.397,.883],'hal3']],
 ['Yeni Yasamal yolu',18,['elm',[.369,.806],'yy1',[.381,.797],[.387,.798],'ins']],
 ['Təbriz küçəsi',18,['sv','tbz',[.4015,.8625],'nar']],
-["Həsən bəy Zərdabi prospekti",20,["q251",[.386,.834],[.393,.838],"gen0"]],
+["Həsən bəy Zərdabi prospekti",20,["q225",[.386,.834],[.393,.838],"gen0"]],
 ['Zabrat – Maştağa yolu',18,['zab',[.486,.952],[.494,.96],'mst'],1],
 ['Sabunçu – Zabrat yolu',18,['zab',[.47,.938],[.452,.94],'son'],1],
 ['Zabrat – Kürdəxanı yolu',16,['zab',[.505,.94],[.52,.935],'kur'],1],
@@ -304,14 +304,14 @@ const BUS=r=>!r.ru&&r.w>=22,MM=r=>!r.ru&&r.w>=20,mm=new FL;
 /* kəsişmələr: yollar kəsişmə qutusunun kənarında kəsilir, qutu xətsiz asfaltla doldurulur (zolaq xətləri kəsişmədən keçmir) */
 const JX=k=>deg[k]>2&&!RBN.has(k)&&!nodeE[k].some(([e])=>roads[e.road].ring);
 const eDir=(e,d)=>{const P_=e.pts,a=d>0?P_[0]:P_.at(-1),b=d>0?P_[Math.min(3,P_.length-1)]:P_[Math.max(0,P_.length-4)],l=hyp(b.x-a.x,b.z-a.z)||1;return[(b.x-a.x)/l,(b.z-a.z)/l]};
-const jTrim=(k,fx,fz)=>{let m=0;for(const [e,d] of nodeE[k]){const [gx,gz]=eDir(e,d);if(Math.abs(fx*gz-fz*gx)>.42)m=Math.max(m,e.half)}return m?m+1.6:2.5};
-const JT={},JP={},JPH=new Map,inJ=(x,z)=>{const l=JPH.get(Math.floor(x/60)*4096+Math.floor(z/60));if(l)for(const C of l){let c=false;for(let i=0,j=C.length-1;i<C.length;j=i++){const a=C[i],b=C[j];if((a[1]>z)!=(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}if(c)return true}return false};for(const k in deg)if(JX(k))JT[k]=nodeE[k].map(([e,d])=>{const [fx,fz]=eDir(e,d);return{e,d,fx,fz,t:Math.min(jTrim(k,fx,fz),e.len*.45)}});
+const jTrim=(k,fx,fz,h0)=>{let m=2.5;for(const [e,d] of nodeE[k]){const [gx,gz]=eDir(e,d),sn=Math.abs(fx*gz-fz*gx),dt=fx*gx+fz*gz;if(dt>.999)continue;/* kəsişən yol: onun yarı eni / sin; iti bucaqla ayrılan yol: iki yarı enin cəmi / sin */const t=sn>.42?e.half/Math.max(sn,.8)+1.6:dt>0?Math.min(h0+e.half+3,(h0+e.half)/Math.max(sn,.3)):e.half+1.6;m=Math.max(m,t)}return m};
+const JT={},JP={},JPH=new Map,inJ=(x,z)=>{const l=JPH.get(Math.floor(x/60)*4096+Math.floor(z/60));if(l)for(const C of l){let c=false;for(let i=0,j=C.length-1;i<C.length;j=i++){const a=C[i],b=C[j];if((a[1]>z)!=(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}if(c)return true}return false};for(const k in deg)if(JX(k))JT[k]=nodeE[k].map(([e,d])=>{const [fx,fz]=eDir(e,d);return{e,d,fx,fz,t:Math.min(jTrim(k,fx,fz,e.half),e.len*.45)}});
 const subPts=(P_,s0,s1)=>{const out=[];let c=0;for(let i=0;i<P_.length;i++){if(i){const a=P_[i-1],b=P_[i],l=hyp(b.x-a.x,b.z-a.z),c1=c+l;if(c<s0&&c1>s0){const t=(s0-c)/l;out.push({x:lerp(a.x,b.x,t),z:lerp(a.z,b.z,t)})}if(c1>s0&&c1<s1)out.push(b);if(c<s1&&c1>=s1){const t=(s1-c)/l;out.push({x:lerp(a.x,b.x,t),z:lerp(a.z,b.z,t)})}c=c1}else if(s0<=0)out.push(P_[0])}return out};
 for(const r of roads){sw.strip(r.pts,-r.w/2-5,r.w/2+5);const key=r.w+(r.ru?'r':r.ring?'o':BUS(r)?'b':'');
   const cut=[[0,null],...r.nk.filter(q=>q[0]>0&&q[0]<r.pts.length-1),[r.pts.length-1,null]];if(r.nk.length&&r.nk[0][0]==0)cut[0]=r.nk[0];if(r.nk.length&&r.nk.at(-1)[0]==r.pts.length-1)cut[cut.length-1]=r.nk.at(-1);
   for(let i=1;i<cut.length;i++){const [ia,ka]=cut[i-1],[ib,kb]=cut[i],P_=r.pts.slice(ia,ib+1);if(P_.length<2)continue;let L_=0;for(let j=1;j<P_.length;j++)L_+=hyp(P_[j].x-P_[j-1].x,P_[j].z-P_[j-1].z);
     const tf=(k,first)=>{if(!k||!JT[k])return 0;const a=first?P_[0]:P_.at(-1),b=first?P_[Math.min(3,P_.length-1)]:P_[Math.max(0,P_.length-4)],l=hyp(b.x-a.x,b.z-a.z)||1,fx=(b.x-a.x)/l,fz=(b.z-a.z)/l;let best=null,bd=-2;for(const q of JT[k]){const dd=q.fx*fx+q.fz*fz;if(dd>bd){bd=dd;best=q}}return best?best.t:0};
-    const s0=tf(ka,1),s1=L_-tf(kb,0);if(s1-s0<.5)continue;const Q=s0>0||s1<L_?subPts(P_,s0,s1):P_;if(Q.length<2)continue;
+    const s0=tf(ka,1),s1=L_-tf(kb,0);/* iki kəsişmə arası çox qısadırsa: xətsiz asfaltla birləşdir */if(s1-s0<12&&(JT[ka]||JT[kb])){jn.strip(P_,-r.w/2,r.w/2,1);continue}const Q=s0>0||s1<L_?subPts(P_,s0,s1):P_;if(Q.length<2)continue;
     (rg[key]=rg[key]||new FL).strip(Q,-r.w/2,r.w/2,12);if(MM(r)){mm.strip(Q,r.w/2+.4,r.w/2+1.9,6);mm.strip(Q,-r.w/2-1.9,-r.w/2-.4,6)}}}
 for(const k in deg){const p=P(...N[k]),w=RBN.has(k)?.1:Math.max(...nodeE[k].map(e=>e[0].half));sw.disc(p.x,p.z,w+5);
   if(!JT[k]){jn.disc(p.x,p.z,w+.6);if(deg[k]>2)for(const [e,d] of nodeE[k]){if(roads[e.road].ring)continue;const o=along(e,d>0?w+5:e.len-w-5,{}),rx=-o.fz,rz=o.fx;for(let q=-e.half+1.5;q<e.half-1;q+=2){const f=(a,b)=>[o.x+rx*a+o.fx*b,o.z+rz*a+o.fz*b];cw.tri(f(q,-2),f(q+1,-2),f(q+1,2));cw.tri(f(q,-2),f(q+1,2),f(q,2))}}continue}
@@ -471,7 +471,7 @@ const TLG=new G,TLA=[],tlKey=new Map;edges.forEach((e,i)=>e.id=i);
 for(const k in deg){if(deg[k]<3||RBN.has(k))continue;const ap=nodeE[k];if(ap.some(([e])=>roads[e.road].ru))continue;if(ap.filter(([e])=>e.half>=7).length<2)continue;const w=Math.max(...ap.map(a=>a[0].half)),off=Math.random()*26;let a0=null;
   for(const [e,sg] of ap){const d=-sg,short=e.len<2*(w+12),sd=short?Math.min(w+8,e.len*.45):w+8,se=e.b==k&&d>0?e.len-sd:sd;const o=along(e,se,{}),gx=o.fx*d,gz=o.fz*d,ang=Math.atan2(gx,gz);if(a0===null)a0=ang;const grp=Math.abs(Math.cos(ang-a0))>.7?0:1;
     /* hər yanaşma işıqforla idarə olunur, dirək qoyula bilməsə belə */const t0={x:o.x,z:o.z,h:0,grp,off,k,ls:-1,i:-1};tlKey.set(e.id+'|'+d,{t:t0,rem:sd-1});
-    const x=o.x-gz*(e.half+1.6),z=o.z+gx*(e.half+1.6),h=Math.atan2(-gx,-gz),nn=near(x,z,1);if(short||nn&&nn.e<.6||trackD(x,z)<1)continue;const b=LB(x,z,h,TLG);b(0,0,0,.16,4.4,.16,0x2a2c30);b(0,3.0,-.02,.36,1.05,.28,0x16181b);b(0,3.0,.13,.42,1.12,.03,0x0d0e10);b(0,0,0,.4,.2,.4,0x3a3d42);
+    const x=o.x-gz*(e.half+1.6),z=o.z+gx*(e.half+1.6),h=Math.atan2(-gx,-gz),nn=near(x,z,1);if(short||nn&&nn.e<.6||inJ(x,z)||trackD(x,z)<1)continue;const b=LB(x,z,h,TLG);b(0,0,0,.16,4.4,.16,0x2a2c30);b(0,3.0,-.02,.36,1.05,.28,0x16181b);b(0,3.0,.13,.42,1.12,.03,0x0d0e10);b(0,0,0,.4,.2,.4,0x3a3d42);
     cCir(x,z,.2);const t={x,z,h,grp,off,k,ls:-1,i:TLA.length};TLA.push(t);tlKey.set(e.id+'|'+d,{t,rem:w+7})}}
 // nəzarət kameraları: avtobus zolaqlı yolların ayrıclarında
 const CAMS=[];for(const k in deg){if(deg[k]<3||RBN.has(k))continue;for(const [e,sg] of nodeE[k]){const r=roads[e.road];if(!BUS(r)||e.len<120)continue;const d=-sg,se=e.b==k&&d>0?e.len-30:30,o=along(e,se,{}),gx=o.fx*d,gz=o.fz*d,x=o.x-gz*(e.half+2.6),z=o.z+gx*(e.half+2.6);const nn=near(x,z,1);if(nn&&nn.e<.6||trackD(x,z)<2)continue;
@@ -484,10 +484,10 @@ if(location.hash=='#test')window.__tl={get JP(){return JP},set BKF(v){BKF=v},get
 // piyada körpüləri (geniş prospektlər) və yeraltı keçidlər
 let nOv=0,nUn=0;
 for(const r of roads){if(r.ru)continue;roadAt(r,0,{});for(let s=420;s<r.len-300;s+=r.w>=24?1300:1100){const q=roadAt(r,s,{});if(nearNode(q.x,q.z,90)||trackD(q.x,q.z)<r.w/2+16||menuClear(q.x,q.z)||PLACES.some(p=>hyp(p.x-q.x,p.z-q.z)<70))continue;
-  if(r.w>=24){const span=r.w+7,h=Math.atan2(-q.fz,q.fx),b=LB(q.x,q.z,h);b(0,5.6,0,2.6,.45,span,0x9aa0a6);b(0,7.3,0,3.0,.16,span+7,0x2b6cb0);for(const sx of[-1.3,1.3]){b(sx,6.05,0,.05,1.1,span,0x9fc3d4);b(sx,6.05,0,.1,.1,span,0xdfe3e8,{})}
+  if(r.w>=24){const span=r.w+7,h=Math.atan2(-q.fz,q.fx);if([-1,1].some(sz=>{const tz=sz*(span/2+1.4),x=q.x+tz*Math.sin(h),z=q.z+tz*Math.cos(h),nn=near(x,z,1);return nn&&nn.e<2.2||inJ(x,z)}))continue;const b=LB(q.x,q.z,h);b(0,5.6,0,2.6,.45,span,0x9aa0a6);b(0,7.3,0,3.0,.16,span+7,0x2b6cb0);for(const sx of[-1.3,1.3]){b(sx,6.05,0,.05,1.1,span,0x9fc3d4);b(sx,6.05,0,.1,.1,span,0xdfe3e8,{})}
     for(const sz of[-1,1]){const tz=sz*(span/2+1.4);b(0,0,tz,3.2,7.3,3.2,0xdfe3e8);b(0,.4,tz+sz*1.61,2.4,6,.04,0x7fa9bd);b(1.61,.4,tz,.04,6,2.4,0x7fa9bd);b(-1.61,.4,tz,.04,6,2.4,0x7fa9bd);const c=Math.cos(h),sn=Math.sin(h);cBox(q.x+tz*sn,q.z+tz*c,3.3,3.3,h);RS(q.x+tz*sn,q.z+tz*c,4,4,h,4)}
     for(let i=-2;i<=2;i++)b(0,5.3,i*span/5,.9,.3,.9,0x7a7f86);b(0,0,0,.7,5.6,.7,0xb9bec4);cCir(q.x,q.z,.5);nOv++}
-  else if(r.w>=18){for(const sd of[-1,1]){const off=r.w/2+3.9,x=q.x-q.fz*sd*off,z=q.z+q.fx*sd*off,h=Math.atan2(q.fx,q.fz),b=LB(x,z,h);for(const sx of[-1.15,1.15])b(sx,0,0,.25,1.05,5,0xcfc6b4);b(0,0,-2.45,2.55,1.05,.25,0xcfc6b4);b(0,.01,.25,2.05,.03,4.5,0x141618);for(let i=0;i<6;i++)b(0,.02,-1.6+i*.75,2.0,.02,.08,0x3a3d42);
+  else if(r.w>=18){for(const sd of[-1,1]){const off=r.w/2+3.9,x=q.x-q.fz*sd*off,z=q.z+q.fx*sd*off,h=Math.atan2(q.fx,q.fz),nn=near(x,z,1);if(nn&&nn.e<2.5||inJ(x,z))continue;const b=LB(x,z,h);for(const sx of[-1.15,1.15])b(sx,0,0,.25,1.05,5,0xcfc6b4);b(0,0,-2.45,2.55,1.05,.25,0xcfc6b4);b(0,.01,.25,2.05,.03,4.5,0x141618);for(let i=0;i<6;i++)b(0,.02,-1.6+i*.75,2.0,.02,.08,0x3a3d42);
       for(const sx of[-1.3,1.3])for(const sz of[-2.5,2.5])b(sx,0,sz,.1,2.4,.1,0x5d6168);b(0,2.4,0,2.9,.1,5.4,0x6f8da0);b(1.55,0,2.9,.1,2.7,.1,0x2b2b2b);b(1.55,2.3,2.9,.62,.62,.06,0x1565c0);b(1.55,2.35,2.94,.3,.42,.02,0xf4f4f4);
       cBox(x,z,2.8,5.4,h);RS(x,z,3,6,h,3.5)}nUn++}}}
 // ---- Yol kənarı obyektləri (Bakı küçələri) ----
