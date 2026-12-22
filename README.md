@@ -24,6 +24,7 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 | `moto/` | 12 motosikl və sürücü (vinish.dev, CC BY 4.0) |
 | `trafik/` | Trafikdəki yük maşınları və yüngül motosikllər (vinish.dev, CC BY 4.0) |
 | `people/` | piyadalar (CC0) |
+| `trees/`, `trees.js` | ağaclar, kollar və ot (Poly Haven, CC0) |
 
 ## Müəlliflər və lisenziyalar
 
