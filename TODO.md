@@ -11,9 +11,45 @@ Planned features for Bakı sürücüsü, done in parts.
 | 5 | Weather: rain (wet, slippery asphalt), xəzri wind with dust, fog; pause menu "Hava" (auto or fixed). Wipers not done | done |
 | 6 | Rush hours: more traffic morning and evening, empty roads at night | done |
 | 7 | New places: metro entrances, Bulvar walk, Bakı Ağ Şəhər | done: 25 metro entrances (approximate positions), Bulvar pier, boat and walkers, Ağ Şəhər boulevard with park |
-| 8 | Save game: money, cars, discovered places, position | todo |
+| 8 | Save game: money, cars and discovered places are kept already; only the last position is not | on hold (see 23 below) |
 | 9 | Phone tilt steering (gyroscope): pause menu → "Sükan: telefonu əy" | done |
 | 10 | Radio: new songs, Azerbaijani DJ talk and traffic news | done (round 31; real CC BY songs since 2026-12-20) |
 | 11 | Real Baku buildings from OpenStreetMap (ODbL): real footprints and heights instead of generated blocks | part 1 done (city circuit area); next: whole city, then Absheron |
 | 12 | Motorcycles: 12 models in the garage (Maşınlar / Motosikllər tabs), leaning, falling after a hard crash, rider view, career prices | done |
 | 13 | Inside view for every car (camera button): cabin, live gauges, navigation screen, steering wheel with the driver's two hands turning with it; also taxi, police, buses and F1 | done |
+| 14 | Real Boulevard, metro pyramids and city landmarks (Heydər Əliyev Center, Flame Towers, stadiums, airport and others) as detailed models | done |
+| 15 | Realistic pedestrians, bridges and underpasses, calmer street and police lights | done |
+
+# Todo list 2 (proposed 2026-12-22, order not approved yet)
+
+Size: S = small, M = medium, L = large.
+
+| # | Item | Size |
+|---|------|------|
+| | **Fixes** | |
+| 1 | Phone screen: the clock covers the pause button in landscape; tidy the top buttons | S |
+| 2 | Phone speed: measure FPS after the 2026-12-22 changes, then optimise; load models in stages (12.5 MB on start) | M |
+| 3 | Street race: check the possible freeze; clean the 46 small junction overlaps left in the centre | M |
+| 4 | Scooter riders still use the old simple figures; replace with the realistic people | S |
+| | **Looks** | |
+| 5 | Realistic trees and greenery | M |
+| 6 | Compare landmarks, Boulevard and metro pyramids with real photos and correct them (needs photos) | M |
+| 7 | Inside view: working mirrors, wipers, rain drops on the glass | M |
+| 8 | Traffic variety: motorcycles, trucks, ambulances | M |
+| 9 | Flyovers at the Koroğlu and Xətai roundabouts | M |
+| 10 | New Year and Novruz decorations by calendar date | S |
+| | **New gameplay** | |
+| 11 | Career 2: levels, daily tasks, new jobs (tow truck, intercity passengers), prize money for street races | L |
+| 12 | Garage upgrades: engine, brakes, tyres, tank (performance only, car looks stay) | M |
+| 13 | Traffic rules: fines for red lights and speed cameras; switch in the pause menu | M |
+| 14 | Achievements, and rewards for discovering all 88 places | S |
+| 15 | Driving school: parking, cones, exam | M |
+| 16 | City circuit: qualifying, pit stop and tyres, ghost of the best lap | L |
+| 17 | Photo mode and replay of the last seconds | M |
+| 18 | Metro ride between stations as fast travel | M |
+| 19 | Gamepad support on the computer | S |
+| 20 | Driving with friends online (needs a server; feasibility study first) | L |
+| | **Carried over, waiting** | |
+| 21 | Real map: whole Baku, then Absheron (starts when Vusal says) | L |
+| 22 | Tilt steering: test in Chrome on a phone (does not work inside the Claude app) | S |
+| 23 | Remember the last position | S |
