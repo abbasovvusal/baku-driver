@@ -3,7 +3,7 @@
 Bakı və Abşeron yollarında brauzerdə oynanan 3D maşın oyunu. Kompüterdə və telefonda (landşaft) işləyir.
 
 **Rejimlər:** taksi, Bakı Şəhər Halqası yarışı (F1), sərbəst sürüş (gəzinti).  
-**İdarə:** oxlar və ya WASD, Boşluq əl əyləci, H siqnal, F maşından və ya motosikldən düş/min, R radio, C kamera, M xəritə, Q/E/X yanlara və arxaya baxmaq, T yola qayıt. Telefonda ekrandakı düymələr.
+**İdarə:** oxlar və ya WASD, Boşluq əl əyləci, H siqnal, F maşından və ya motosikldən düş/min, R radio, C kamera, M xəritə, Q/E/X yanlara və arxaya baxmaq, siçanı (telefonda barmağı) ekranda sürüşdürmək sağa-sola və yuxarı-aşağı baxmaq, T yola qayıt. Telefonda ekrandakı düymələr.
 
 ## Oynamaq
 
