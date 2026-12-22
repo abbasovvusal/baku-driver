@@ -100,13 +100,13 @@ const pyramid=(name,x,z,h,f,W,H)=>{const o=hero(x,z,1100),c=Math.cos(h),s=Math.s
   for(const q of[-1,1])for(const r of[-1,1]){bx(st,R*.42*r,Y,R*.5*q,.5,.42,1.7,0x6b4a35)}
   for(const q of[-1,1])bx(li,-R*.1,Y+H*.36,q*R*.28,R*.7,.08,.16,0xfff3d6);beam(fe,w(-R*.6,Y+H*.37,0),w(R*.6,Y+H*.37,0),.1,0xaab3b8);
   /* yazı və "M" dirəyi */
-  {const p=w(md+.35+(ln+1.3)/2+.03,Y+dh+.62,0),ry=h+f*Math.PI/2;bx(fe,md+.1+ln/2+.4,Y+dh+.24,0,.16,.86,dw*2+.7,0x1d4f86);sign(o,name.toLocaleUpperCase('az'),p[0]+c*f*.12,Y+dh+.67,p[2]-s*f*.12,ry,dw*2+.4,.72,'#ffffff','#1d4f86')}
+  {const p=w(md+.35+(ln+1.3)/2+.03,Y+dh+.62,0),ry=h+f*Math.PI/2;bx(st,md+.1+ln/2+.4,Y+dh+.24,0,.16,.86,dw*2+.7,K.mtr.BG);K.mtr.sign(name,p[0]+c*f*.12,Y+dh+.67,p[2]-s*f*.12,ry,dw*2+.5,.7)}
   {const p=w(R+2.2,0,R+.6);fe.cyl(p[0],0,p[2],.13,5.2,0x59636a,{n:10,r2:.09});st.cyl(p[0],0,p[2],.5,.3,0x9d978d,{n:12});for(const a of[0,Math.PI]){const q=o.mesh(new T.PlaneGeometry(1.9,1.9),mSignM);q.position.set(p[0]+Math.sin(h+a)*.05,5.9,p[2]+Math.cos(h+a)*.05);q.rotation.y=h+a}cCir(p[0],p[2],.3)}
   for(const q of[-1,1]){const p=w(R+1.1,0,q*(dw+1.5));st.cyl(p[0],0,p[2],.75,.75,0xb9b2a5,{n:14,r2:.9});st.blob(p[0],1.25,p[2],.75,0x4c7a3a,1,.9,.2)}
   lampP.push(...w(0,Y+H*.45,0));lampH.push(h);lampP.push(...w(R+1.5,Y+dh,0));lampH.push(h+f*Math.PI/2);
   cBox(x,z,W+1,W+1,h);RS(x,z,W+6,W+6,h,W*.8);o.end()};
 for(const p of PLACES)if(p.pyr&&!p.nomt){const c=Math.cos(p.mh),s=Math.sin(p.mh),f=(p.mrx*c-p.mrz*s)>0?-1:1;pyramid(p.name.replace(' metrosu',''),p.x,p.z,p.mh,f,p.pyr[0],p.pyr[1]);
-  /* Koroğlu və Avtovağzal: ikinci piramida. Əvvəl yolun o biri tərəfi, yer yoxdursa eyni tərəfdə yol boyu */
+  /* Avtovağzal: ikinci piramida. Əvvəl yolun o biri tərəfi, yer yoxdursa eyni tərəfdə yol boyu */
   if(p.pyr[2]){const W=p.pyr[0],n=near(p.x,p.z,3),fx=s,fz=c,name=p.name.replace(' metrosu','');
     const ok=(x,z)=>{const q=near(x,z,2);return q&&q.e>W*.72+3.4&&onLand(x,z)&&!inJ(x,z)&&free2(x,z,W*.7)&&!hitCol(x,z,W*.72)&&RBS.every(r=>hyp(r.x-x,r.z-z)>r.R+W)};
     const L=n?[[2*n.x-p.x,2*n.z-p.z,-f]]:[];for(let d=22;d<=70;d+=4)for(const g of[1,-1]){L.push([p.x+fx*d*g,p.z+fz*d*g,f]);if(n)L.push([2*n.x-p.x+fx*d*g,2*n.z-p.z+fz*d*g,-f])}
