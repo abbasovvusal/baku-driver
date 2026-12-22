@@ -72,6 +72,8 @@ Changes: polygon count reduced; textures baked to vertex colours; materials regr
 Source: **Microsoft Rocketbox Avatar Library**, https://github.com/microsoft/Microsoft-Rocketbox  
 License: **MIT**, Copyright (c) 2020 Microsoft (`people/LICENSE.txt`)
 
+The driver's arms and hands in the inside view (`cockpit/arms.json`, `cockpit/arms.webp`) are cut from the same library (Male_Adult_07, MIT). The cabins, dashboards and steering wheels are original geometry built in `cockpit.js`; roof and pillars reuse the car models credited above.
+
 Avatars used (`people/r0` to `people/r15`, in this order): Male_Adult_07, Female_Adult_05, Male_Adult_02, Female_Adult_07, Male_Adult_08, Female_Adult_08, Male_Adult_03, Female_Adult_14, Male_Adult_13, Female_Adult_15, Male_Adult_20, Business_Female_03, Business_Male_06, Female_Adult_11, Male_Adult_14, Female_Adult_06.
 
 Animations used: `m_walk_neutral`, `f_walk_neutral`, `m_run_neutral`, `f_run_neutral`, `m_idle_breathe_01`, `f_idle_breathe_01`.
