@@ -35,7 +35,7 @@ Size: S = small, M = medium, L = large.
 | 5 | Realistic trees and greenery | M |
 | 6 | Compare landmarks, Boulevard and metro pyramids with real photos and correct them (needs photos) | M |
 | 7 | Inside view: working mirrors, wipers, rain drops on the glass | M |
-| 8 | Traffic variety: motorcycles, trucks, ambulances | M |
+| 8 | Traffic variety: motorcycles, trucks, ambulances | done |
 | 9 | Flyovers at the Koroğlu and Xətai roundabouts | M |
 | 10 | New Year and Novruz decorations by calendar date (pause menu "Bəzək") | done |
 | | **New gameplay** | |

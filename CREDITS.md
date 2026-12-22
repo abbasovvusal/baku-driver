@@ -64,6 +64,7 @@ Changes: lengthened to 12 m, height adjusted, green variant (electric bus) recol
 
 - "Motorcycles" by vinish.dev (https://vinish.dev/free-3d-models/motorcycles/), CC BY 4.0: Street, Sport, Cafe Racer, Cruiser, Chopper, Touring, Adventure, Enduro, Scooter, Moped, Vintage and Police Motorcycle.
 - "Casual Man" by vinish.dev (https://vinish.dev/free-3d-models/people/), CC BY 4.0: used as the rider.
+- "Construction" by vinish.dev (https://vinish.dev/free-3d-models/construction/), CC BY 4.0: Tipper Dump Truck and Concrete Mixer Truck, used for the trucks in traffic (`trafik/yuk.json`). Changes: fewer polygons, recoloured, shorter chute; the box and tarpaulin bodies on the same chassis were made for this game. `trafik/moto.json` holds simplified versions of five of the motorcycles above.
 - License: **CC BY 4.0** (`LICENSES/CC-BY-4.0.txt`)
 
 Changes: polygon count reduced; textures baked to vertex colours; materials regrouped; main paint recolourable; police lettering replaced with "POLİS"; rider posed on each motorcycle, clothes recoloured, face replaced with a helmet made for this game; converted to the game's JSON format. The models are original designs without real makes or logos.
