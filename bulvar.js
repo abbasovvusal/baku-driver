@@ -331,7 +331,7 @@ for(const o of CK.values()){const g=o.g.geo();g.computeBoundingSphere();const m=
 
 /* ---------- hər kadr ---------- */
 let fr=0,clkM=-1;
-return{get wheelG(){return wheelG},heroes,
+return{get wheelG(){return wheelG},heroes,kit:{M,night,nightM,mkGlass,hero,beam,cen,scl,off,walls,cap,slab,solid,axis,sign,clear},
  update(dt,cam,hour,race,fogFar,touch){fr++;const t=time.value;
   if(fr%15==1){for(const h of heroes){const d=hyp(h.x-cam.x,h.z-cam.z)-(h.r||60),lim=Math.min(h.far*(touch?.6:1)*(race?1.42:1),fogFar+80),on=race?true:d<lim;for(const m of h.ms)m.visible=on}
     for(const m of night)m.emissiveIntensity=glow.value*(m.userData.k||1);mSignM.emissiveIntensity=.35+glow.value*.6;const mm=Math.floor(hour*60/5);if(mm!=clkM&&clkO.ms[0]?.visible){clkM=mm;clkDraw(hour)}}
