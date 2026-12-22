@@ -1,7 +1,7 @@
 /* Ağaclar və kollar. Modellər Poly Haven skanlarından (CC0) hazırlanıb: yaxında gövdə + yarpaq kartları (növ başına 1 çağırış),
    uzaqda bütün növlər üçün bir çağırışla çəkilən 4 baxışlı şəkil-lövhələr. K: game.js-dən köməkçilər. */
 window.AGAC=K=>{const {T,scene,sway,touch}=K,SP=['street','acacia','olive','pine','bush','palm'],C=40;
-const cells=new Map,all=[];let near_=null,far=null,ready=false,on=false,scl=null,last='',lt=-9;
+const cells=new Map,all=[];let near_=null,far=null,ready=false,on=false,scl=null,last='',lt=-9,back=false;
 /* e: put() ilə eyni düzülüş [x,y,z,dönmə,sx,sy,sz,rəng] + k (növ) */
 const add=(k,x,y,z,r,sx,sy,sz,col)=>{const e=[x,y,z,r,sx,sy,sz,col];e.k=SP.indexOf(k);e.tr=1;const c=Math.cos(r),s=Math.sin(r);e.f=[c*sx,s*sz,-s*sx,c*sz];e.c=col?[col.r,col.g,col.b]:[1,1,1];
   const h=Math.floor(x/C)*4096+Math.floor(z/C);let q=cells.get(h);if(!q)cells.set(h,q={x:(Math.floor(x/C)+.5)*C,z:(Math.floor(z/C)+.5)*C,l:[]});q.l.push(e);all.push(e);return e};
@@ -30,12 +30,12 @@ const fr=new T.Frustum,pm=new T.Matrix4,sph=new T.Sphere;
 /* hər bir neçə kadrda: kameranın qarşısındakı xanaları seç, yaxın/uzaq siyahıları doldur */
 const update=(cam,f,gfx,maxD)=>{if(!ready||f-lt<(touch?4:2)&&f>=lt)return;lt=f;const S=scl,sc=S?S.k:1,cx=S?S.x+(cam.position.x-S.x)/sc:cam.position.x,cz=S?S.z+(cam.position.z-S.z)/sc:cam.position.z,cy=cam.position.y/sc;
   cam.updateMatrixWorld();fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
-  const N1=(touch?gfx?55:42:gfx?110:75)/sc,F1=Math.min(maxD,touch?gfx?420:330:gfx?800:520)/sc,B1=(touch?90:150)/sc,R=Math.ceil(F1/C),ix=Math.floor(cx/C),iz=Math.floor(cz/C),{A,B,D}=far.userData;let nf=0;for(const m of near_)m.count=0;
+  const N1=(touch?gfx?55:42:gfx?110:75)/sc,F1=Math.min(maxD,touch?gfx?420:330:gfx?800:520)/sc,B1=(touch?90:150)/sc,R=Math.ceil(F1/C),ix=Math.floor(cx/C),iz=Math.floor(cz/C),{A,B,D}=far.userData,cw=cam.matrixWorld.elements,bl_=Math.hypot(cw[8],cw[10])||1,bx=cw[8]/bl_,bz=cw[10]/bl_;let nf=0;for(const m of near_)m.count=0;
   for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++){const q=cells.get((ix+i)*4096+iz+j);if(!q)continue;const dc=Math.hypot(q.x-cx,q.z-cz);if(dc>F1+30)continue;const nr=dc<30+28/sc;
-    sph.center.set(S?S.x+(q.x-S.x)*sc:q.x,5*sc,S?S.z+(q.z-S.z)*sc:q.z);sph.radius=48*sc;if(!nr&&!fr.intersectsSphere(sph))continue;
+    sph.center.set(S?S.x+(q.x-S.x)*sc:q.x,5*sc,S?S.z+(q.z-S.z)*sc:q.z);sph.radius=48*sc;const bh=!nr&&!fr.intersectsSphere(sph);/* güzgü üçün arxadakı ağaclar: yalnız uzaq lövhə kimi */if(bh&&!(back&&dc<(touch?130:190)&&(q.x-cx)*bx+(q.z-cz)*bz>dc*.7))continue;
     for(const e of q.l){if(e.off)continue;const dx=e[0]-cx,dz=e[2]-cz,d=Math.sqrt(dx*dx+dz*dz),bu=e.k==4;if(d>(bu?B1:F1))continue;const x=S?S.x+(e[0]-S.x)*sc:e[0],y=e[1]*sc,z=S?S.z+(e[2]-S.z)*sc:e[2],m=near_[e.k];
-      if(d+Math.max(0,cy-e[1]-14)<(bu?N1*.6:N1)&&m.count<m.cap){const n=m.count++,a=m.instanceMatrix.array,o=n*16,f=e.f;a[o]=f[0]*sc;a[o+1]=0;a[o+2]=f[2]*sc;a[o+3]=0;a[o+4]=0;a[o+5]=e[5]*sc;a[o+6]=0;a[o+7]=0;a[o+8]=f[1]*sc;a[o+9]=0;a[o+10]=f[3]*sc;a[o+11]=0;a[o+12]=x;a[o+13]=y;a[o+14]=z;a[o+15]=1;m.instanceColor.array.set(e.c,n*3)}
+      if(d+Math.max(0,cy-e[1]-14)<(bh?0:bu?N1*.6:N1)&&m.count<m.cap){const n=m.count++,a=m.instanceMatrix.array,o=n*16,f=e.f;a[o]=f[0]*sc;a[o+1]=0;a[o+2]=f[2]*sc;a[o+3]=0;a[o+4]=0;a[o+5]=e[5]*sc;a[o+6]=0;a[o+7]=0;a[o+8]=f[1]*sc;a[o+9]=0;a[o+10]=f[3]*sc;a[o+11]=0;a[o+12]=x;a[o+13]=y;a[o+14]=z;a[o+15]=1;m.instanceColor.array.set(e.c,n*3)}
       else if(nf<FN){const o=nf*4;A.array[o]=x;A.array[o+1]=y;A.array[o+2]=z;A.array[o+3]=e[4]*sc;B.array[o]=e[5]*sc;B.array[o+1]=e[3];B.array[o+2]=e.k;D.array.set(e.c,nf*3);nf++}}}
   for(const m of near_){m.visible=m.count>0;for(const a of[m.instanceMatrix,m.instanceColor]){a.updateRange.count=m.count*a.itemSize;a.needsUpdate=true}}
   far.visible=nf>0;far.geometry.instanceCount=nf;for(const a of[A,B,D]){a.updateRange.count=nf*a.itemSize;a.needsUpdate=true}};
-return{SP,add,all,cells,load:()=>load(0),update,parse,nearMat,build,set scale(v){scl=v;lt=-9},get near(){return near_},get far(){return far},get ready(){return ready}}};
+return{SP,add,all,cells,load:()=>load(0),update,parse,nearMat,build,set back(v){back=v},set scale(v){scl=v;lt=-9},get near(){return near_},get far(){return far},get ready(){return ready}}};

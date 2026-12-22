@@ -8,7 +8,7 @@ Planned features for Bakı sürücüsü, done in parts.
 | 2 | Street races point-to-point in the city against NPC rivals: menu mode "Küçə yarışı", 5 routes, 3 rivals | done |
 | 3 | Police wanted levels (1-5 stars): more violations bring more police cars and roadblocks | done (round 30) |
 | 4 | Car damage (dents, broken headlights, smoke, weaker engine) and repair at service stations | done (round 30) |
-| 5 | Weather: rain (wet, slippery asphalt), xəzri wind with dust, fog; pause menu "Hava" (auto or fixed). Wipers not done | done |
+| 5 | Weather: rain (wet, slippery asphalt), xəzri wind with dust, fog; pause menu "Hava" (auto or fixed). Wipers: see 7 below | done |
 | 6 | Rush hours: more traffic morning and evening, empty roads at night | done |
 | 7 | New places: metro entrances, Bulvar walk, Bakı Ağ Şəhər | done: 25 metro entrances (approximate positions), Bulvar pier, boat and walkers, Ağ Şəhər boulevard with park |
 | 8 | Save game: money, cars and discovered places are kept already; only the last position is not | on hold (see 23 below) |
@@ -34,7 +34,7 @@ Size: S = small, M = medium, L = large.
 | | **Looks** | |
 | 5 | Realistic trees and greenery | M |
 | 6 | Compare landmarks, Boulevard and metro pyramids with real photos and correct them (needs photos) | M |
-| 7 | Inside view: working mirrors, wipers, rain drops on the glass | M |
+| 7 | Inside view: working mirrors (interior and side), wipers, rain drops on the glass; pause menu "Güzgülər" switches mirrors off | done |
 | 8 | Traffic variety: motorcycles, trucks, ambulances | done |
 | 9 | Flyovers at the Koroğlu and Xətai roundabouts | M |
 | 10 | New Year and Novruz decorations by calendar date (pause menu "Bəzək") | done |
