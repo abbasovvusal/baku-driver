@@ -1756,7 +1756,7 @@ const colDel=o=>{for(const l of colH.values()){const i=l.indexOf(o);if(i>=0)l.sp
 const parkAdd=(car,x,z,h,hw,hl,k,st)=>{const o={x,z,hw,hd:hl,b:{x,z,h,hw,hl}};addCol(o);parked.push({car,gr:car.gr,x,z,h,hw,hl,k,st,o});while(parked.length>3){const q=parked.shift();scene.remove(q.gr);colDel(q.o)}};
 const parkDel=q=>{const i=parked.indexOf(q);if(i>=0)parked.splice(i,1);colDel(q.o)};
 const parkClear=()=>{for(const q of parked){if(q.gr!==pv?.gr)scene.remove(q.gr);colDel(q.o)}parked.length=0};
-const plFor=k=>{const c=SPEC[k]||SPEC.sedan;return{...c,max:c.max,acc:c.acc,brk:c.lat*1.25+8,x:0,z:0,h:0,vx:0,vz:0,vf:0,w:0,ti:0,bat:1,fuel:1,fc:c.fc||({kupe:1.3,suv:1.2,polis:1.05,jiquli:.9}[k]||1)}};
+const plFor=k=>{const c=SPEC[k]||SPEC.sedan;return{mt:0,off:1,fall:0,...c,max:c.max,acc:c.acc,brk:c.lat*1.25+8,x:0,z:0,h:0,vx:0,vz:0,vf:0,w:0,ti:0,bat:1,fuel:1,fc:c.fc||({kupe:1.3,suv:1.2,polis:1.05,jiquli:.9}[k]||1)}};
 const footBtn=()=>{const b=$('bFoot');if(!b)return;const d=$('hbr');if(d)d.textContent=foot?'Qaç':'Drift';b.hidden=!GZ();b.textContent=foot?'Min (F)':'Düş (F)'};
 const footToggle=()=>{if(state!='play'||!GZ())return;
   if(!foot){if(pl.fall>0)return;if(Math.abs(pl.vf)>3){say('Əvvəlcə dayan','Maşından düşmək üçün sürəti azalt',1.6);return}
@@ -1795,7 +1795,7 @@ const cl=new T.Vector3,cp=new T.Vector3,SHOW=P(.3634,.8377);let spin=.5,drag=0;
 const camera=dt=>{const W=VW(),H=VH();if(state=='menu'){if(!drag)spin+=dt*.16*(calm?0:1);const w=W>=760,ls=!w&&W>H,F=isF(),f=PL('flame'),base=Math.atan2(SHOW.x-f.x,SHOW.z-f.z),a=base+Math.sin(spin*.5)*.22,MB=pv.mt,d=(w?8.6:ls?8.2:13)*(MB?.52:1);pv.gr.rotation.y=base+spin;
     cam.position.set(SHOW.x+Math.sin(a)*d,MB?1.35:1.95,SHOW.z+Math.cos(a)*d);cam.lookAt(SHOW.x,MB?.72:w?1.25:1.3,SHOW.z);cam.fov=w?40:ls?40:46;const r=$('menu').getBoundingClientRect();if(w||ls)cam.setViewOffset(W,H,-r.right/2,0,W,H);else cam.setViewOffset(W,H,0,(H-r.top)/2,W,H);cam.updateProjectionMatrix();return}
   if(cam.view&&cam.view.enabled)cam.clearViewOffset();
-  const por=cam.aspect<1,F=isF(),BZ=isBus(curK||cfg.car)&&!foot&&camMode<2,MB=pl.mt&&!foot,D=foot?3.6*(por?1.2:1):([7.4,12.5,-.2][camMode]+(F?-.7:0)+(BZ?6.5:0)-(MB&&camMode<2?1.9:0))*(por?1.14:1),Hh=foot?2.1:([2.55,5.6,1.28][camMode]-(F&&camMode<2?.35:0)+(BZ?1.9:0)-(MB&&!camMode?.25:0))*(por&&!(MB&&camMode==2)?1.22:1),v=clamp(Math.abs(pl.vf)/80,0,1);let h=pl.h;const bh=Math.abs(pl.vf)>4?Math.atan2(pl.vx,pl.vz):h;if(camMode<2&&pl.vf>4)h+=clamp(angd(h,bh),-.6,.6)*.5;
+  const por=cam.aspect<1,F=isF(),BZ=isBus(curK||cfg.car)&&!foot&&camMode<2,MB=pv.mt&&!foot,D=foot?3.6*(por?1.2:1):([7.4,12.5,-.2][camMode]+(F?-.7:0)+(BZ?6.5:0)-(MB&&camMode<2?1.9:0))*(por?1.14:1),Hh=foot?2.1:([2.55,5.6,1.28][camMode]-(F&&camMode<2?.35:0)+(BZ?1.9:0)-(MB&&!camMode?.25:0))*(por&&!(MB&&camMode==2)?1.22:1),v=clamp(Math.abs(pl.vf)/80,0,1);let h=pl.h;const bh=Math.abs(pl.vf)>4?Math.atan2(pl.vx,pl.vz):h;if(camMode<2&&pl.vf>4)h+=clamp(angd(h,bh),-.6,.6)*.5;
   if(camInit)pl.ch=h;pl.ch+=angd(pl.ch,h)*(1-Math.exp(-(camMode==2?40:mode=='yaris'?9:7)*dt));
   {const kt=look.x||look.b?Math.PI*(look.y<0?-1:1):look.q&&look.e?Math.PI:look.q?Math.PI/2:look.e?-Math.PI/2:null;look.idle+=dt;if(look.drag){look.y=look.dy;look.k=0}else if(kt!==null){look.k=1;look.y+=angd(look.y,kt)*(1-Math.exp(-10*dt))}else if(look.k||look.idle>.4){look.y+=angd(look.y,0)*(1-Math.exp(-(look.k?14:6)*dt));if(Math.abs(look.y)<.01)look.k=0}if(Math.abs(look.y)<1e-3&&kt===null&&!look.drag)look.y=0}
   const s=Math.sin(pl.ch+look.y),c=Math.cos(pl.ch+look.y);
