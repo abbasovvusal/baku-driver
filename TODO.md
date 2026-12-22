@@ -27,8 +27,8 @@ Size: S = small, M = medium, L = large.
 | # | Item | Size |
 |---|------|------|
 | | **Fixes** | |
-| 1 | Phone screen: the clock covers the pause button in landscape; tidy the top buttons | S |
-| 2 | Phone speed: measure FPS after the 2026-12-22 changes, then optimise; load models in stages (12.5 MB on start) | M |
+| 1 | Phone screen: clock moved under the minimap, FPS and police stars below the buttons, nothing covers the top buttons | done |
+| 2 | Phone speed: about 3x fewer triangles and 40% fewer draw calls per frame; models load in stages (cars and people arrive in the background) | done, real phone FPS to be confirmed |
 | 3 | Street race: check the possible freeze; clean the 46 small junction overlaps left in the centre | M |
 | 4 | Scooter riders are the realistic people now, on a new e-scooter model (done 2026-12-22) | S |
 | | **Looks** | |
