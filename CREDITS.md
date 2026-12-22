@@ -60,7 +60,14 @@ Changes: lengthened to 12 m, height adjusted, green variant (electric bus) recol
 
 ## İnsanlar / People (`people/`)
 
-Low-poly rigged characters by **Kayquer**, License: **CC0 1.0**. Walk/run animations baked into vertex textures.
+Source: **Microsoft Rocketbox Avatar Library**, https://github.com/microsoft/Microsoft-Rocketbox  
+License: **MIT**, Copyright (c) 2020 Microsoft (`people/LICENSE.txt`)
+
+Avatars used (`people/r0` to `people/r15`, in this order): Male_Adult_07, Female_Adult_05, Male_Adult_02, Female_Adult_07, Male_Adult_08, Female_Adult_08, Male_Adult_03, Female_Adult_14, Male_Adult_13, Female_Adult_15, Male_Adult_20, Business_Female_03, Business_Male_06, Female_Adult_11, Male_Adult_14, Female_Adult_06.
+
+Animations used: `m_walk_neutral`, `f_walk_neutral`, `m_run_neutral`, `f_run_neutral`, `m_idle_breathe_01`, `f_idle_breathe_01`.
+
+Changes: polygon count reduced to two detail levels, teeth and eyelash geometry removed, textures merged into one atlas per person and downscaled, animations sampled to bone matrices, converted to a compact JSON/base64 binary format.
 
 ## 3D mühərrik / 3D engine
 
