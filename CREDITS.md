@@ -58,9 +58,15 @@ Changes: simplified, re-baked into the game's JSON format, paint masks added. `p
 
 ## Avtobuslar / Buses (`cars/bus*`)
 
-Source: **Microsoft Remix 3D** model "PublicBus", distributed in the Ethereal Engine Open Asset Kit (https://github.com/ir-engine/ir-engine-assets-basic, `assets/cars/PublicBus_converted.glb`; that kit lists the Remix 3D items as CC0).  
-License: **CC0 1.0**  
-Changes: lengthened to 12 m, height adjusted, green variant (electric bus) recoloured, window glass darkened.
+Source: **Mint — Free CC0 3D models**, https://mint.gg/free-3d-models/collection/buses  
+License: **CC0 1.0**
+
+| In game | Model |
+|---|---|
+| bus | City Transit Bus (https://mint.gg/free-3d-models/city-transit-bus) |
+| busE | Electric City Bus (https://mint.gg/free-3d-models/electric-city-bus) |
+
+Changes: body smoothed, simplified and lengthened to 11.1 m; attached wheels removed, wheel arches and spinning wheels made for this game; all textures (red LNG and green electric liveries, doors, windows, interior light, destination display) drawn for this game. No real operator or maker branding.
 
 ## Motosikllər və sürücü / Motorcycles and rider (`moto/`)
 
