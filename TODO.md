@@ -11,7 +11,7 @@ Planned features for Bakı sürücüsü, done in parts.
 | 5 | Weather: rain (wet, slippery asphalt), xəzri wind with dust, fog; pause menu "Hava" (auto or fixed). Wipers: see 7 below | done |
 | 6 | Rush hours: more traffic morning and evening, empty roads at night | done |
 | 7 | New places: metro entrances, Bulvar walk, Bakı Ağ Şəhər | done: 25 metro entrances (approximate positions), Bulvar pier, boat and walkers, Ağ Şəhər boulevard with park |
-| 8 | Save game: money, cars and discovered places are kept already; only the last position is not | on hold (see 23 below) |
+| 8 | Save game: money, cars, discovered places and the last position | done (position: see 23 below) |
 | 9 | Phone tilt steering (gyroscope): pause menu → "Sükan: telefonu əy" | done |
 | 10 | Radio: new songs, Azerbaijani DJ talk and traffic news | done (round 31; real CC BY songs since 2026-12-20) |
 | 11 | Real Baku buildings from OpenStreetMap (ODbL): real footprints and heights instead of generated blocks | part 1 done (city circuit area); next: whole city, then Absheron |
@@ -52,6 +52,6 @@ Size: S = small, M = medium, L = large.
 | | **Carried over, waiting** | |
 | 21 | Real map: whole Baku, then Absheron (starts when Vusal says) | L |
 | 22 | Tilt steering: test in Chrome on a phone (does not work inside the Claude app) | S |
-| 23 | Remember the last position | S |
+| 23 | Remember the last position (free drive and career): place, direction, car, fuel, damage, on foot; menu button "Davam et" | done |
 | | **Added by Vusal 2026-12-22** | |
 | 24 | Police: follow the road instead of hitting walls, crash like other cars, no stars when nobody saw it, calm traffic police at accidents, chase after leaving the scene by 100 m, new traffic police sedan | done |
