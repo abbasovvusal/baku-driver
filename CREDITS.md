@@ -6,6 +6,7 @@ This game uses third-party assets. Authors and licenses are listed below; full l
 
 ## Binalar / Buildings (`osm/center.json`)
 
+- Baku Boulevard (`osm/bulvar.js`): real coastline, lawns, piers, canals and landmark footprints, © OpenStreetMap contributors, distributed by the Overture Maps Foundation (release 2026-12-16.0, themes base and buildings), ODbL 1.0. The 3D models of the Boulevard landmarks, yachts, fountains and the glass metro pyramids (`bulvar.js`) are original work made for this game; no third-party model files are used.
 - Building footprints in the Baku City Circuit area: © OpenStreetMap contributors, and Microsoft Building Footprints, distributed by the Overture Maps Foundation (release 2026-12-16.0, theme buildings).
 - License: Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/ . `osm/center.json` is a derived database (simplified, reprojected footprints) and is offered under the same ODbL 1.0 license.
 - Floor counts come from the data where present; other heights are estimated by the game.
@@ -58,9 +59,24 @@ Source: **Microsoft Remix 3D** model "PublicBus", distributed in the Ethereal En
 License: **CC0 1.0**  
 Changes: lengthened to 12 m, height adjusted, green variant (electric bus) recoloured, window glass darkened.
 
+## Motosikllər və sürücü / Motorcycles and rider (`moto/`)
+
+- "Motorcycles" by vinish.dev (https://vinish.dev/free-3d-models/motorcycles/), CC BY 4.0: Street, Sport, Cafe Racer, Cruiser, Chopper, Touring, Adventure, Enduro, Scooter, Moped, Vintage and Police Motorcycle.
+- "Casual Man" by vinish.dev (https://vinish.dev/free-3d-models/people/), CC BY 4.0: used as the rider.
+- License: **CC BY 4.0** (`LICENSES/CC-BY-4.0.txt`)
+
+Changes: polygon count reduced; textures baked to vertex colours; materials regrouped; main paint recolourable; police lettering replaced with "POLİS"; rider posed on each motorcycle, clothes recoloured, face replaced with a helmet made for this game; converted to the game's JSON format. The models are original designs without real makes or logos.
+
 ## İnsanlar / People (`people/`)
 
-Low-poly rigged characters by **Kayquer**, License: **CC0 1.0**. Walk/run animations baked into vertex textures.
+Source: **Microsoft Rocketbox Avatar Library**, https://github.com/microsoft/Microsoft-Rocketbox  
+License: **MIT**, Copyright (c) 2020 Microsoft (`people/LICENSE.txt`)
+
+Avatars used (`people/r0` to `people/r15`, in this order): Male_Adult_07, Female_Adult_05, Male_Adult_02, Female_Adult_07, Male_Adult_08, Female_Adult_08, Male_Adult_03, Female_Adult_14, Male_Adult_13, Female_Adult_15, Male_Adult_20, Business_Female_03, Business_Male_06, Female_Adult_11, Male_Adult_14, Female_Adult_06.
+
+Animations used: `m_walk_neutral`, `f_walk_neutral`, `m_run_neutral`, `f_run_neutral`, `m_idle_breathe_01`, `f_idle_breathe_01`.
+
+Changes: polygon count reduced to two detail levels, teeth and eyelash geometry removed, textures merged into one atlas per person and downscaled, animations sampled to bone matrices, converted to a compact JSON/base64 binary format.
 
 ## 3D mühərrik / 3D engine
 
