@@ -124,3 +124,20 @@ License texts: CC BY 4.0 in `LICENSES/CC-BY-4.0.txt`; CC BY 3.0: https://creativ
 
 Radio DJ talk and traffic news are text written for this game, read aloud by the player's own browser/phone speech voice (Web Speech API), if one is available.
 
+## Trees, shrubs and grass (`trees/`, `trees.js`)
+
+Source: **Poly Haven**, https://polyhaven.com
+License: **CC0 1.0** (`LICENSES/CC0-1.0.txt`)
+
+| Used for | Poly Haven asset |
+| --- | --- |
+| street tree | https://polyhaven.com/a/tree_small_02 |
+| wide park tree | https://polyhaven.com/a/jacaranda_tree (bark: https://polyhaven.com/a/searsia_burchellii) |
+| olive | https://polyhaven.com/a/island_tree_01 |
+| pine | https://polyhaven.com/a/pine_sapling_medium |
+| shrubs, hedges | https://polyhaven.com/a/searsia_lucida |
+| palm bark | https://polyhaven.com/a/palm_bark |
+| grass ground | https://polyhaven.com/a/leafy_grass |
+
+The scans were cut down to leaf cards, simplified trunks and far billboards for phones, and recoloured. The palm's shape and fronds were made for this game.
+
