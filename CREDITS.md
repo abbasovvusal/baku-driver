@@ -142,3 +142,7 @@ License: **CC0 1.0** (`LICENSES/CC0-1.0.txt`)
 
 The scans were cut down to leaf cards, simplified trunks and far billboards for phones, and recoloured. The palm's shape and fronds were made for this game.
 
+
+## Roadside parking (Azparking)
+
+Bay layout, zone signs and `parked/` (light far copies of the car models) were made for this game. The far copies are derived from the car models listed above and keep their authors and licences. Tariffs and hours follow Cabinet of Ministers decision No. 213 of 25 June 2023; zone borders and occupancy are approximate.
