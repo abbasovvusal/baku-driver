@@ -161,6 +161,11 @@ const RBN=new Set(RBS.flatMap(r=>r.ent));
 const V=[],vk={},segs=[],edges=[],CELL=60,segH=new Map();
 const hkey=(x,z)=>Math.floor(x/CELL)*4096+Math.floor(z/CELL);
 const deg={};for(const r of ROADS)r[2].forEach((c,i,a)=>{if(typeof c=='string')deg[c]=(deg[c]||0)+(i>0)+(i<a.length-1)});
+/* yolun oxu iki düyün arasında enindən dar dönürsə (xəritədə qısa sınıqlar olur), kənar zolaqlar qatlanır: həmin yer dönmə radiusu yetərli olana qədər hamarlanır */
+const easeR=(P_,R0)=>{const rad=(L,i)=>{const a=L[i-1],b=L[i],c=L[i+1],d=(b.x-a.x)*(c.z-b.z)-(b.z-a.z)*(c.x-b.x),l1=hyp(b.x-a.x,b.z-a.z),l2=hyp(c.x-b.x,c.z-b.z),l3=hyp(c.x-a.x,c.z-a.z);return(b.x-a.x)*(c.x-b.x)+(b.z-a.z)*(c.z-b.z)<0?0:l1*l2*l3/(2*Math.abs(d)+1e-6)};
+  const bad=L=>{const o=[];for(let i=1;i<L.length-1;i++)if(rad(L,i)<R0)o.push(i);return o};if(P_.length<3||!bad(P_).length)return P_;
+  const even=(L,n)=>{const c=[0];for(let i=1;i<L.length;i++)c.push(c[i-1]+hyp(L[i].x-L[i-1].x,L[i].z-L[i-1].z));const T_=c.at(-1);n=n||Math.max(3,Math.ceil(T_/5));const o=[L[0]];for(let i=1,j=0;i<n;i++){const s=T_*i/n;while(c[j+1]<s)j++;const t=(s-c[j])/(c[j+1]-c[j]||1);o.push({x:lerp(L[j].x,L[j+1].x,t),z:lerp(L[j].z,L[j+1].z,t)})}o.push(L.at(-1));return o};
+  let Q=even(P_);for(let it=0;it<600;it++){const b=bad(Q);if(!b.length)break;const m=new Set;for(const i of b)for(let j=i-1;j<=i+1;j++)if(j>0&&j<Q.length-1)m.add(j);const N_=Q.map(p=>({x:p.x,z:p.z}));for(const i of m){N_[i].x=lerp(Q[i].x,(Q[i-1].x+Q[i+1].x)/2,.6);N_[i].z=lerp(Q[i].z,(Q[i-1].z+Q[i+1].z)/2,.6)}Q=N_;if(it%25==24)Q=even(Q,Q.length-1)}return Q};
 const roads=ROADS.map(([name,w,ctl,ru,ring],ri)=>{
   const cp=ctl.map(c=>typeof c=='string'?P(...N[c]):P(...c));
   const cur=new T.CatmullRomCurve3(cp.map(p=>new T.Vector3(p.x,0,p.z)),false,'centripetal');
@@ -172,9 +177,9 @@ const roads=ROADS.map(([name,w,ctl,ru,ring],ri)=>{
     prev=id;pts.push({x,z});if(k)nk.push([pts.length-1,k]);
     if(ed)ed.pts.push({x,z});
     if(k){if(ed){ed.b=k;edges.push(ed)}ed={road:ri,half:w/2,a:k,pts:[{x,z}]}}};
-  add(cp[0].x,cp[0].z,ctl[0]);
-  for(let i=0;i<n;i++){const L=hyp(cp[i+1].x-cp[i].x,cp[i+1].z-cp[i].z),m=Math.max(2,Math.ceil(L/8));
-    for(let j=1;j<=m;j++){const p=cur.getPoint((i+j/m)/n);add(p.x,p.z,j==m&&typeof ctl[i+1]=='string'?ctl[i+1]:null)}}
+  const raw=[];for(let i=0;i<n;i++){const L=hyp(cp[i+1].x-cp[i].x,cp[i+1].z-cp[i].z),m=Math.max(2,Math.ceil(L/8));
+    for(let j=1;j<=m;j++){const p=cur.getPoint((i+j/m)/n);raw.push({x:p.x,z:p.z,k:j==m&&typeof ctl[i+1]=='string'?ctl[i+1]:null})}}
+  add(cp[0].x,cp[0].z,ctl[0]);for(let i=0,L_=[{x:cp[0].x,z:cp[0].z}];i<raw.length;i++){L_.push(raw[i]);if(!raw[i].k&&i<raw.length-1)continue;const Q=ring?L_:easeR(L_,w/2+6);for(let j=1;j<Q.length;j++)add(Q[j].x,Q[j].z,j==Q.length-1?raw[i].k:null);L_=[raw[i]]}
   return{name,w,pts,nk,ru:!!ru,ring:!!ring}});
 segs.forEach((q,i)=>q.i=i);const nodeE={};
 for(const e of edges){e.cum=[0];for(let i=1;i<e.pts.length;i++)e.cum.push(e.cum[i-1]+hyp(e.pts[i].x-e.pts[i-1].x,e.pts[i].z-e.pts[i-1].z));e.len=e.cum.at(-1);
