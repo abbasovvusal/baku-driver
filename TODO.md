@@ -53,3 +53,5 @@ Size: S = small, M = medium, L = large.
 | 21 | Real map: whole Baku, then Absheron (starts when Vusal says) | L |
 | 22 | Tilt steering: test in Chrome on a phone (does not work inside the Claude app) | S |
 | 23 | Remember the last position | S |
+| | **Added by Vusal 2026-12-22** | |
+| 24 | Police: follow the road instead of hitting walls, crash like other cars, no stars when nobody saw it, calm traffic police at accidents, chase after leaving the scene by 100 m, new traffic police sedan | done |
