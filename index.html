@@ -31,8 +31,8 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 .pick [aria-pressed=true]{background:#fff;color:#2b1038}
 #garage,#drv{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;text-align:center;background:var(--deep);border-radius:12px}
 #garage b,#drv b{display:block;font-size:26px;font-weight:800;line-height:1.1}#drv b{font-size:22px}#garage span,#drv span{font-size:16px;line-height:1.15;display:block}
-#garage button,#drv button{font-size:40px;line-height:1;min-height:64px}#diffSel button{justify-content:center;align-items:center;min-height:44px}#lapsSel button{flex-direction:row;gap:6px;align-items:baseline;justify-content:center;min-height:44px}#lapsSel b{display:inline}
-#lapsSel{grid-template-columns:repeat(4,minmax(0,1fr))}
+#garage button,#drv button{font-size:40px;line-height:1;min-height:64px}#diffSel button,#vTab button{justify-content:center;align-items:center;min-height:44px}#lapsSel button{flex-direction:row;gap:6px;align-items:baseline;justify-content:center;min-height:44px}#lapsSel b{display:inline}
+#vTab{grid-template-columns:1fr 1fr}#lapsSel{grid-template-columns:repeat(4,minmax(0,1fr))}
 #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px}
 #stats i{display:block;height:7px;background:var(--deep);border-radius:4px;overflow:hidden}#stats u{display:block;height:100%;background:#fff}
 #cols{display:flex;gap:4px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}#cols::-webkit-scrollbar{display:none}#cols button{flex:0 0 40px;width:40px;height:40px;padding:0;display:grid;place-items:center}
@@ -46,6 +46,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <h1>Bakı sürücüsü</h1>
   <p id="blurb"></p>
   <div class="pick" id="modes" role="group" aria-label="Rejim"></div>
+  <div class="pick" id="vTab" role="group" aria-label="Nəqliyyat növü"><button data-v="c"><b>Maşınlar</b></button><button data-v="m"><b>Motosikllər</b></button></div>
   <div id="garage"><button id="cPrev" aria-label="Əvvəlki maşın">‹</button><div><b id="cName"></b><span id="cDesc"></span></div><button id="cNext" aria-label="Növbəti maşın">›</button></div>
   <div id="drv"><button id="dPrev" aria-label="Əvvəlki sürücü">‹</button><div><b id="dName"></b><span id="dDesc"></span></div><button id="dNext" aria-label="Növbəti sürücü">›</button></div>
   <div class="pick" id="lapsSel" role="group" aria-label="Dövrə sayı" hidden></div>
@@ -55,7 +56,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div id="cols" role="group" aria-label="Rəng"></div>
   <button id="cBuy" hidden></button>
   <button class="go" id="go" disabled>Şəhər qurulur…</button>
-  <details style="margin-top:8px;font-size:11px;opacity:.75;line-height:1.35"><summary>Müəlliflər və lisenziyalar</summary>Bina konturları (şəhər halqası ərazisi): © OpenStreetMap contributors və Microsoft Building Footprints, Overture Maps Foundation vasitəsilə, ODbL 1.0 (opendatacommons.org/licenses/odbl). Hündürlüklərin çoxu təxminidir. 3D maşın modelləri: OpenX Assets, Dogan Ulus (2025), MPL-2.0 və CC BY 4.0. İlkin modellər: razor24, mk2design, Ajay Gawde, Mehdi Lagzouli, myedsu, Lexyc16 (Sketchfab, CC BY 4.0). Dəyişikliklər: loqolar, nömrələr və salon silinib, poliqonlar azaldılıb, materiallar yenidən qurulub. Markalarla əlaqə yoxdur. Lisenziyalar: creativecommons.org/licenses/by/4.0, mozilla.org/MPL/2.0. İnsan modelləri: Kayquer (CC0). Taksi və digər köhnə modellər: Mint (CC0). Avtobus modeli: Microsoft Remix 3D (CC0), Ethereal Engine Open Asset Kit vasitəsilə; uzadılıb, yaşıl variant və şüşələr yenidən rənglənib.</details>
+  <details style="margin-top:8px;font-size:11px;opacity:.75;line-height:1.35"><summary>Müəlliflər və lisenziyalar</summary>Mərkəzin küçə şəbəkəsi, bina konturları, Bulvarın sahil xətti və parkı: © OpenStreetMap contributors və Microsoft Building Footprints, Overture Maps Foundation vasitəsilə, ODbL 1.0 (opendatacommons.org/licenses/odbl). Hündürlüklərin çoxu təxminidir. 3D maşın modelləri: OpenX Assets, Dogan Ulus (2025), MPL-2.0 və CC BY 4.0. İlkin modellər: razor24, mk2design, Ajay Gawde, Mehdi Lagzouli, myedsu, Lexyc16 (Sketchfab, CC BY 4.0). Dəyişikliklər: loqolar, nömrələr və salon silinib, poliqonlar azaldılıb, materiallar yenidən qurulub. Markalarla əlaqə yoxdur. Lisenziyalar: creativecommons.org/licenses/by/4.0, mozilla.org/MPL/2.0. Motosikllər və sürücü: "Motorcycles" və "Casual Man", vinish.dev (vinish.dev/free-3d-models), CC BY 4.0, trafikdəki yük maşınları da (Construction: Tipper Dump Truck, Concrete Mixer Truck); poliqonlar azaldılıb, rənglər və dəbilqə dəyişdirilib. İnsan modelləri və hərəkətləri: Microsoft Rocketbox Avatar Library, Copyright (c) 2020 Microsoft, MIT (people/LICENSE.txt); poliqonlar və teksturalar kiçildilib. Taksi və digər köhnə modellər: Mint (CC0). Avtobus modeli: Microsoft Remix 3D (CC0), Ethereal Engine Open Asset Kit vasitəsilə; uzadılıb, yaşıl variant və şüşələr yenidən rənglənib.</details>
 </section>
 
 <style>
@@ -79,6 +80,8 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 #touch{display:none}
 .touch #touch{display:block}.touch #keys{display:none}
 .touch #speed{right:auto;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sb));text-align:center;font-size:42px}
+#lim{position:absolute;right:calc(100% + 12px);top:0;width:max-content;font-size:22px;line-height:1;display:grid;justify-items:center;gap:4px}#lim b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:#111;border:5px solid #d8262b;font-weight:800;text-shadow:none}#lim i{font:700 14px/1 'Fira Sans Extra Condensed',sans-serif;height:14px;white-space:nowrap}#lim.over b{background:#ffd21f}.cmp #lim{font-size:17px;right:calc(100% + 8px)}.cmp #lim b{width:36px;height:36px;border-width:4px}.cmp #lim i{font-size:12px}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}#flash.on{animation:flsh .35s ease-out}@keyframes flsh{0%{opacity:.45}100%{opacity:0}}
 .touch #speed small{font-size:14px;line-height:1.1}
 .pad{position:absolute;display:flex;gap:10px;pointer-events:auto;touch-action:none;bottom:calc(58px + var(--sb));--k:1;padding:8px}
 .big .pad{--k:1.18}
@@ -109,7 +112,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div id="stars" hidden></div>
   <div id="dj" role="status" aria-live="polite"></div>
   <input type="file" id="ownFiles" accept="audio/*" multiple hidden>
-  <div id="speed"><span id="kmh">0</span><small>km/saat</small><div id="fuel" hidden><i></i></div><div id="dmgb" hidden title="Zədə"><i></i></div></div>
+  <div id="flash"></div><div id="speed"><div id="lim" hidden><b></b><i></i></div><span id="kmh">0</span><small>km/saat</small><div id="fuel" hidden><i></i></div><div id="dmgb" hidden title="Zədə"><i></i></div></div>
   <p id="keys">Oxlar və ya WASD sür, Boşluq əl əyləci, H siqnal, R radio, C kamera, M xəritə, T yola qayıt</p>
   <div id="touch"><div id="steer"><div id="knob"></div></div><div id="tilt"><div id="tiltD"></div><span>📱 Mərkəz</span></div><div class="pad" id="padL"><button class="ped" id="bL" tabindex="-1" aria-label="Sola"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></button><button class="ped" id="bR" tabindex="-1" aria-label="Sağa"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></button></div>
     <div class="pad" id="padH"><button class="ped" id="hrn" tabindex="-1">Siqnal</button></div>
@@ -134,11 +137,11 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 <div id="mapv" hidden><canvas id="big"></canvas><header><p id="mapTip"></p><button id="mapYdm" hidden>⛽ Ən yaxın YDM</button><button id="mapSrv" hidden>🔧 Servis</button><button id="mapX">Bağla</button></header></div>
 <section class="sheet" id="jobs" hidden><h2>İşlər</h2><p id="jCash"></p><div class="pick" id="jobSel" role="group" aria-label="İş"></div><button id="jStop" hidden>İşi dayandır</button><button class="go" id="jBack">Bağla</button></section>
 <style>#cBuy{background:var(--deep);font-weight:700;min-height:44px}#cBuy:disabled{opacity:.8;background:#3ccf6e33}#jobSel{grid-template-columns:repeat(2,minmax(0,1fr))}#jStop{background:#7a1620;font-weight:700;min-height:44px}#jCash{font-weight:700}</style>
-<section class="sheet" id="pause" hidden><h2>Fasilə</h2>
+<section class="sheet" id="pause" hidden><div class="pHd"><h2>Fasilə</h2><button id="pFoto">📷 Foto rejimi</button><button id="pRpl">⏪ Təkrar baxış</button></div>
   <div class="pick" id="times" role="group" aria-label="Günün vaxtı"></div>
   <div class="pick" id="wxSel" role="group" aria-label="Hava"></div>
   <div class="vol"><label><span>Ətraf səsi</span><input type="range" id="vS" min="0" max="100" step="5"><b id="vSn"></b></label><label><span>Radio</span><input type="range" id="vR" min="0" max="100" step="5"><b id="vRn"></b></label></div>
-  <div class="row"><button id="sSound"></button><button id="sGfx"></button><button id="sFps"></button><button id="sHelp"></button><button id="sPad"></button><button id="sBig"></button><button id="sLand"></button><button id="sDj"></button><button id="pAgain">Yenidən başla</button><button id="pMenu">Əsas menyu</button></div>
+  <div class="row"><button id="sSound"></button><button id="sGfx"></button><button id="sFps"></button><button id="sHelp"></button><button id="sPad"></button><button id="sBig"></button><button id="sLand"></button><button id="sDj"></button><button id="sByr"></button><button id="sCam"></button><button id="pAgain">Yenidən başla</button><button id="pMenu">Əsas menyu</button></div><div id="tiltHelp" hidden style="font:13px/1.35 system-ui,sans-serif;background:#2b1038;border-radius:12px;padding:10px 12px;display:grid;gap:8px"><span id="tiltHelpT"></span><button id="tiltOpen" hidden>📱 Brauzerdə aç</button><small id="tiltDbg" style="opacity:.6;font-size:10px;word-break:break-all"></small></div>
   <button class="go" id="pGo">Davam et</button></section>
 <section class="sheet" id="over" hidden><h2 id="oT"></h2><div id="score"></div><p id="oP"></p>
   <button class="go" id="oGo">Bir də sür</button><div class="row" style="grid-template-columns:1fr"><button id="oMenu">Əsas menyu</button></div></section>
@@ -161,14 +164,23 @@ html.rot body{position:fixed;left:0;top:0;width:var(--gw);height:var(--gh);trans
 .cmp .ped{font-size:14px!important}
 .cmp h1,.cmp h2{font-size:26px}.cmp .sheet{gap:6px}.cmp .sheet p{font-size:14px}.cmp .pick button{font-size:12px;padding:6px}.cmp .pick b{font-size:15px}
 .cmp #garage b{font-size:19px}.cmp #drv b{font-size:16px}.cmp #garage span,.cmp #drv span{font-size:12px}.cmp #garage button,.cmp #drv button{font-size:30px;min-height:44px}
-.cmp .go{font-size:19px;min-height:44px}.cmp #lapsSel button,.cmp #diffSel button{min-height:36px}.cmp #score{font-size:36px}.cmp #oP{font-size:14px}.cmp .row button{font-size:14px;min-height:40px}
+.cmp .go{font-size:19px;min-height:44px}.cmp #lapsSel button,.cmp #diffSel button,.cmp #vTab button{min-height:36px}.cmp #vTab button{min-height:30px;padding:3px}#cols{min-height:44px}.cmp #menu .go,.rot #menu .go{position:sticky;bottom:0;z-index:2}.cmp #score{font-size:36px}.cmp #oP{font-size:14px}.cmp .row button{font-size:14px;min-height:40px}
+
+/* telefon: saat xəritənin altında, FPS və polis ulduzları düymələrin altında; yuxarıdakı düymələrin üstünü heç nə örtmür */
+.cmp #clock{left:auto;transform:none;right:calc(12px + var(--sr));width:84px;text-align:center;top:calc(94px + var(--st));font-size:13px;padding:3px 0;border-radius:9px;background:#2b1038cc}
+.cmp #fps{left:auto;transform:none;right:calc(104px + var(--sr));top:calc(54px + var(--st))}
+.cmp #stars{left:auto;transform:none;right:calc(102px + var(--sr));top:calc(76px + var(--st));font-size:17px;letter-spacing:2px}
+.cmp #lights{top:calc(54px + var(--st))}.cmp #hud:has(#lights:not([hidden])) #msg{top:calc(92px + var(--st))}
+.cmp #tools{gap:6px}.cmp #tools button{white-space:nowrap}.cmp #street{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* fasilə menyusu: kiçik ekranda hamısı sığsın */
 .rot #pause,.cmp #pause{gap:5px;padding-top:6px;padding-bottom:6px;align-content:start}
+@media (max-height:480px){.cmp #pause{max-height:100%}}.rot #pause{max-height:100%}#pause .go{position:sticky;bottom:0;z-index:2}
 .rot #pause h2,.cmp #pause h2{font-size:20px;margin:0}
 .rot #pause #times,.cmp #pause #times{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .rot #pause #times button,.cmp #pause #times button{min-height:30px;padding:4px;font-size:11px;align-items:center;justify-content:center;text-align:center}
 .rot #pause #times button small,.cmp #pause #times button small{display:none}
+.rot #pause #wxSel,.cmp #pause #wxSel{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.rot #pause #wxSel button,.cmp #pause #wxSel button{min-height:30px;padding:4px;align-items:center;justify-content:center}.rot #pause #wxSel b,.cmp #pause #wxSel b{font-size:12px}.rot #pause #wxSel small,.cmp #pause #wxSel small,.rot #pause #wxSel span,.cmp #pause #wxSel span{display:none}
 .rot #pause .row,.cmp #pause .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .rot #pause .row button,.cmp #pause .row button{min-height:32px;font-size:12px;padding:3px 4px;line-height:1.1}
 .rot #pause #pMenu,.cmp #pause #pMenu{grid-column:auto}
@@ -177,5 +189,15 @@ html.rot body{position:fixed;left:0;top:0;width:var(--gw);height:var(--gh);trans
 .rot #pause .go,.cmp #pause .go{min-height:38px}
 </style>
 <script src="three.min.js"></script>
+<script src="osm/roads.js"></script>
+<script src="osm/bulvar.js"></script>
+<script src="osm/binalar.js"></script>
+<script src="bulvar.js"></script>
+<script src="binalar.js"></script>
+<script src="cockpit.js"></script>
+<script src="trees.js"></script>
+<script src="bayram.js"></script>
+<script src="parking.js"></script>
+<script src="foto.js"></script>
 <script src="game.js"></script>
 </body></html>

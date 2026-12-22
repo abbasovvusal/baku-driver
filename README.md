@@ -3,7 +3,7 @@
 Bakı və Abşeron yollarında brauzerdə oynanan 3D maşın oyunu. Kompüterdə və telefonda (landşaft) işləyir.
 
 **Rejimlər:** taksi, Bakı Şəhər Halqası yarışı (F1), sərbəst sürüş (gəzinti).  
-**İdarə:** oxlar və ya WASD, Boşluq əl əyləci, H siqnal, F maşından düş/min, R radio, C kamera, M xəritə, Q/E/X yanlara və arxaya baxmaq, T yola qayıt. Telefonda ekrandakı düymələr.
+**İdarə:** oxlar və ya WASD, Boşluq əl əyləci, H siqnal, F maşından və ya motosikldən düş/min, R radio, C kamera, M xəritə, Q/E/X yanlara və arxaya baxmaq, T yola qayıt. Telefonda ekrandakı düymələr.
 
 ## Oynamaq
 
@@ -21,7 +21,10 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 | `three.min.js` | three.js r147 (MIT) |
 | `cars2/` | real minik maşınları (OpenX Assets, MPL-2.0 və CC BY 4.0) |
 | `cars/` | taksi, köhnə maşınlar və avtobuslar (CC0) |
+| `moto/` | 12 motosikl və sürücü (vinish.dev, CC BY 4.0) |
+| `trafik/` | Trafikdəki yük maşınları və yüngül motosikllər (vinish.dev, CC BY 4.0) |
 | `people/` | piyadalar (CC0) |
+| `trees/`, `trees.js` | ağaclar, kollar və ot (Poly Haven, CC0) |
 
 ## Müəlliflər və lisenziyalar
 
