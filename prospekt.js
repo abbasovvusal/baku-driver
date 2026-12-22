@@ -19,12 +19,16 @@ for(let s=14;s<L-10;s+=31){roadAt(road,s,q);if(inJ(q.x,q.z)||inGS(q.x,q.z,3))con
 for(const sg of[-1,1])for(let s=8;s<L-6;s+=touch?9:6.5){roadAt(road,s,q);if(q.x>2660)break;const l=sg*(road.w/2+2.05),x=q.x-q.fz*l,z=q.z+q.fx*l,n=near(x,z,1);if(inJ(x,z)||n&&n.e<1.5||rn()<.1)continue;seatTree(x,z,rn()<.62?'pine':'bush',new T.Color(.42,.62,.56))}
 
 /* ---------- Keşlə: dəmir yolu prospektin üstündən ---------- */
-{const X=1141,Z=-982,fx=.52,fz=.8542,rx=-fz,rz=fx,at=(s,l=0)=>({x:X+fx*s+rx*l,z:Z+fz*s+rz*l}),S0=-292,S1=250,tr=[-7.5,-2.5,2.5,7.5];
+{const X=1141,Z=-982,fx=.52,fz=.8542,rx=-fz,rz=fx,at=(s,l=0)=>({x:X+fx*s+rx*l,z:Z+fz*s+rz*l}),S0=-180,S1=250,tr=[-7.5,-2.5,2.5,7.5],st0=[];
  const t=tex(cv(512,256,(g,w,h)=>{g.fillStyle='#8f887d';g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){g.fillStyle=['#a49c8f66','#6f695f66','#b8b0a266'][i%3];g.fillRect(rn()*w,rn()*h,3,3)}const px=u=>(u/22+.5)*w;for(const c of tr)for(let y=0;y<h;y+=32){g.fillStyle='#6b6257';g.fillRect(px(c-1.35),y+6,px(c+1.35)-px(c-1.35),12);g.fillStyle='#00000033';g.fillRect(px(c-1.35),y+18,px(c+1.35)-px(c-1.35),3)}for(const c of tr)for(const s of[-.76,.76]){g.fillStyle='#4a3a30';g.fillRect(px(c+s)-3,0,6,h);g.fillStyle='#d5d8da';g.fillRect(px(c+s)-1.2,0,2.4,h)}}));
- const f=new FL,pts=[];for(let s=S0;s<=S1;s+=10)pts.push(at(s));f.strip(pts,-11,11,5.2);const b=new FL;b.strip([at(-20),at(0),at(20)],-13.7,13.7,5);
+ const f=new FL,pts=[];for(let s=S0;s<=S1;s+=10)pts.push(at(s));f.strip(pts,-11,11,5.2);const b=new FL;b.strip([at(-20),at(0),at(20)],-14.2,28.2,5);
  flat(b.geo(),new T.MeshLambertMaterial({color:0xa59c8d,side:2}),-14.6);flat(f.geo(),new T.MeshStandardMaterial({map:t,side:2,roughness:.95,envMapIntensity:.2}),-14.5);
+ /* Xalıq Abbasov küçəsi də tunelin üstündən keçir: səki və asfalt örtüyün üstündə yenidən çəkilir */
+ {const e=K.edges.find(e=>e.a=='xab'&&e.b=='g379'||e.a=='g379'&&e.b=='xab');if(e){const c=e.pts.map((p,i)=>i).filter(i=>Math.abs((e.pts[i].x-X)*fx+(e.pts[i].z-Z)*fz)<21),P=e.pts.slice(Math.max(0,c[0]-1),c.at(-1)+2),sw=new FL,as=new FL;sw.strip(P,-e.half-2,e.half+2,5);as.strip(P,-e.half,e.half,12);flat(sw.geo(),K.wL(K.tPlaza,.2),-14.58);flat(as.geo(),K.rgM[e.half*2],-14.56);
+  /* yol ilə relslər arasında hasar tunelin üstündə də davam edir */for(const s of[-18,-6,6,18]){const p=at(s,11.4);st0.push([p,s])}}}
  const o=hero(X,Z,900),st=o.g('stone'),se=o.g('steel'),h=Math.atan2(fx,fz);
  /* relslər */for(const c of tr)for(const s of[-.76,.76]){const a=at(S0,c+s),e=at(S1,c+s);beam(se,[a.x,.1,a.z],[e.x,.1,e.z],.13,0x9a9ea3)}
+ for(const [p,s] of st0){st.box(p.x,0,p.z,.22,1.5,11.7,0xcfc6b4,{r:h});cBox(p.x,p.z,.6,12,h)}
  /* hasar: maşın yolun üstünə çıxmır */for(const sg of[-1,1])for(let s=S0;s<S1;s+=12){const p=at(s+6,sg*11.4);if(Math.abs(s+6)<24)continue;st.box(p.x,0,p.z,.22,1.5,11.7,0xcfc6b4,{r:h});for(const e of[-1,1]){const q2=at(s+6+e*5.9,sg*11.4);st.box(q2.x,0,q2.z,.4,1.9,.4,0xb9ae99,{r:h})}cBox(p.x,p.z,.6,12,h)}
  for(const s of[S0,S1]){const p=at(s);st.box(p.x,0,p.z,23,1.5,.4,0xcfc6b4,{r:h});cBox(p.x,p.z,23,1,h);for(const c of tr){const q2=at(s-Math.sign(s)*3,c);st.box(q2.x,0,q2.z,2.4,1.2,.7,0xb3262a,{r:h})}}
  /* kontakt şəbəkəsi */for(let s=S0+14;s<S1;s+=44){if(Math.abs(s)<16)continue;const a=at(s,-10.6),e=at(s,10.6);for(const p of[a,e])st.cyl(p.x,0,p.z,.22,8.4,0x8c939a,{n:6,r2:.14});beam(st,[a.x,8,a.z],[e.x,8,e.z],.2,0x8c939a)}

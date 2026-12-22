@@ -36,7 +36,7 @@ const layout=()=>{
     if(!ok){run=0;continue}
     const [x,z]=at(h+1.02,0),dis=run==0&&hs<.16,b={x,z,e:e.e,d:sd,s:sd>0?s-e.s0:e.e.len-(s-e.s0),h:Math.atan2(fx*sd,fz*sd),f:[fx*sd,fz*sd],r:[rx,rz],zn:zone(x,z),hs,hr:hash(ri*3.7,1.3),dis,id:bays.length,st:0,slot:null};bays.push(b);const c=key(x,z);if(!cell.has(c))cell.set(c,[]);cell.get(c).push(b);
     /* asfalt və ağ xətlər: yolun kənar xəttinin üstünü örtür, xaricində bordür */
-    const A=K.roadAt(r,s-BL/2,{}),B=K.roadAt(r,s+BL/2,{}),pt=(q,u)=>[q.x-q.fz*sd*u,q.z+q.fx*sd*u],u0=dis?.5:0,p0=pt(A,h-.34),p1=pt(A,h+OUT+.12),p2=pt(B,h+OUT+.12),p3=pt(B,h-.34);const pk=Math.floor(x/700)*4096+Math.floor(z/700);if(!pave.has(pk))pave.set(pk,new FL);const pv=pave.get(pk);const T3=(a,b,c,i,j,k)=>sd>0?pv.tri(a,b,c,i,j,k):pv.tri(a,c,b,i,k,j);T3(p0,p1,p2,[u0,0],[u0+.5,0],[u0+.5,1]);T3(p0,p2,p3,[u0,0],[u0+.5,1],[u0,1]);
+    const A=K.roadAt(r,s-BL/2,{}),B=K.roadAt(r,s+BL/2,{}),pt=(q,u)=>[q.x-q.fz*sd*u,q.z+q.fx*sd*u],u0=dis?.5:0,p0=pt(A,h-.34),p1=pt(A,h+OUT+.12),p2=pt(B,h+OUT+.12),p3=pt(B,h-.34);const pk=Math.floor(x/700)*4096+Math.floor(z/700);if(!pave.has(pk))pave.set(pk,new FL);const pv=pave.get(pk);b.pk=pk;b.pv=pv.p.length/3;const T3=(a,b,c,i,j,k)=>sd>0?pv.tri(a,b,c,i,j,k):pv.tri(a,c,b,i,k,j);T3(p0,p1,p2,[u0,0],[u0+.5,0],[u0+.5,1]);T3(p0,p2,p3,[u0,0],[u0+.5,1],[u0,1]);
     /* lövhə: hər cərgənin əvvəlində, uzun cərgədə ~80 m-dən bir, gələn sürücüyə baxır */
     if(run==0&&Math.abs(s-lastSign)>45||run&&Math.abs(s-lastSign)>80){const v=(j?BL/2+ISL/2:-BL/2-ISL/2)*1,[sx,sz]=at(h+1.75,v),n=K.near(sx,sz,1);if(n&&n.e>1.2&&!K.inJ(sx,sz)&&!K.hit(sx,sz,.25)){K.prop('azp'+b.zn,sx,sz,b.h+Math.PI,{r:.12,m:.12,brk:3.2,pole:1,kind:'metal'});lastSign=s}}
     run++}}});
@@ -45,8 +45,15 @@ const layout=()=>{
    if(q){g.fillStyle='#1f5fb4';g.fillRect(x+px(.55),b*.05,px(1.72),b*.9);g.strokeStyle=g.fillStyle='#f3f3ee';g.save();g.translate(x+px(1.4),b*.5);g.scale(1,b/256*256/BL/(256/(OUT+.46)));g.rotate(Math.PI/2);g.lineWidth=9;g.beginPath();g.arc(-6,-34,9,0,7);g.fill();g.beginPath();g.moveTo(-6,-22);g.lineTo(-4,8);g.lineTo(20,8);g.lineTo(30,34);g.stroke();g.beginPath();g.arc(-2,16,24,.5,3.9);g.stroke();g.restore()}
    g.fillStyle='#efece4';g.fillRect(x+px(.34),0,px(.13),b);const w=.12/BL*b/2;g.fillRect(x+px(.34),0,px(OUT-.1),w);g.fillRect(x+px(.34),b-w,px(OUT-.1),w);
    g.fillStyle='#a39a8b';g.fillRect(x+256-px(.2),0,px(.2),b);g.fillStyle='#00000040';g.fillRect(x+256-px(.24),0,px(.05),b)}}));t.wrapS=T.ClampToEdgeWrapping;
- if(pave.size){const m=new T.MeshStandardMaterial({map:t,side:2,roughness:.9,metalness:0,envMapIntensity:.22});K.ROADM.push(m);for(const f of pave.values())K.flat(f.geo(),m,-14.9)}
+ if(pave.size){const m=new T.MeshStandardMaterial({map:t,side:2,roughness:.9,metalness:0,envMapIntensity:.22});K.ROADM.push(m);for(const [k,f] of pave){PM.set(k,K.flat(f.geo(),m,-14.9))}}
  return bays.length};
+
+/* binanın real konturu (toqquşma qutusu konturdan kiçik ola bilir) yerə girirsə yer ləğv olunur: maşın dayanmır, nişanı da silinir */
+const PM=new Map,wall=(C,m=0)=>{let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const c of C){x0=Math.min(x0,c[0]);x1=Math.max(x1,c[0]);z0=Math.min(z0,c[1]);z1=Math.max(z1,c[1])}
+ for(let i=Math.floor((x0-4)/CS);i<=Math.floor((x1+4)/CS);i++)for(let j=Math.floor((z0-4)/CS);j<=Math.floor((z1+4)/CS);j++)for(const b of cell.get(i*4096+j)||[]){if(b.dead||b.x<x0-4||b.x>x1+4||b.z<z0-4||b.z>z1+4)continue;
+  /* yerin öz oxlarında: u yana, v boyuna; karniz üçün 0.35 m ehtiyat, tarixi binalarda sütunlara görə daha çox (m) */const U=1.45+m,V=BL/2+.1+m,L=C.map(c=>[(c[0]-b.x)*b.r[0]+(c[1]-b.z)*b.r[1],(c[0]-b.x)*b.f[0]+(c[1]-b.z)*b.f[1]]);let hit=false,inn=false;
+  for(let q=0,w=L.length-1;q<L.length&&!hit;w=q++){const A=L[w],B=L[q];if((A[1]>0)!=(B[1]>0)&&0<(B[0]-A[0])*-A[1]/(B[1]-A[1])+A[0])inn=!inn;let t0=0,t1=1;for(const [p,d,m] of[[A[0]+U,B[0]-A[0],U],[A[1]+V,B[1]-A[1],V]]){if(Math.abs(d)<1e-9){if(p<0||p>2*m)t1=-1}else{let a=-p/d,c=(2*m-p)/d;if(a>c)[a,c]=[c,a];t0=Math.max(t0,a);t1=Math.min(t1,c)}}if(t0<=t1)hit=true}
+  if(!hit&&!inn)continue;b.dead=1;if(b.slot)free(b.slot);if(b.st>0){b.st=0;act=act.filter(q=>q!==b)}q0=1;const g=PM.get(b.pk);if(g){const P_=g.geometry.attributes.position;for(let k=1;k<6;k++)P_.setXYZ(b.pv+k,P_.getX(b.pv),P_.getY(b.pv),P_.getZ(b.pv));P_.needsUpdate=true}}};
 
 /* ---- dayanmış maşınlar ---- */
 let D=null,sao=null,act=[],lx=1e9,lz=1e9,lh=0,lt=0,q0=0;const dm=new T.Object3D;
@@ -71,7 +78,7 @@ const cars=()=>D.tr.filter(c=>c.park);let slots=null;
 const free=c=>{if(c.bay){c.bay.slot=null;c.bay=null}c.on=false};
 const reset=()=>{for(const b of act)b.st=0;act=[];lx=1e9;if(slots)for(const c of slots)free(c);for(const k in LODS)K.instN(LODS[k].m,0);if(sao)K.instN(sao,0)};
 const bind=(c,b)=>{const S=D.SPEC[b.gk],T_=D.TT[b.t];c.bay=b;b.slot=c;Object.assign(c,{t:b.t,gk:b.gk,m:T_.m,hw:S?S.hw:T_.hw,hl:S?S.hl:T_.l/2,hw0:1,e:b.e,d:b.d,s:b.s,ln:0,off:b.e.half+1.02,co:b.e.half+1.02,nxt:null,tb:null,blk:0,bt:0,v:0,vm:0,h:b.ch,x:b.cx,z:b.cz,vx:0,vz:0,w:0,free:0,yl:0,on:true,wait:0,y:0,dk:0,gsl:0,haz:0,age:1});c.col.copy(b.col)};
-/* yer boş qalır? */const empty=(b,h)=>hash(b.id*.77,b.gen*1.9+3.1)>clamp(occ(b.zn,h)+(b.hr-.5)*.16,0,.98)*(b.dis?.35:1)||D.parked.some(q=>hyp(q.x-b.x,q.z-b.z)<5)||[-1.9,0,1.9].some(v=>K.hit(b.x+b.f[0]*v,b.z+b.f[1]*v,.75)),rest=b=>{b.cx=b.x+b.r[0]*b.dx+b.f[0]*b.dz;b.cz=b.z+b.r[1]*b.dx+b.f[1]*b.dz;b.ch=b.h+b.da};
+/* yer boş qalır? */const empty=(b,h)=>b.dead||hash(b.id*.77,b.gen*1.9+3.1)>clamp(occ(b.zn,h)+(b.hr-.5)*.16,0,.98)*(b.dis?.35:1)||D.parked.some(q=>hyp(q.x-b.x,q.z-b.z)<5)||[-1.9,0,1.9].some(v=>K.hit(b.x+b.f[0]*v,b.z+b.f[1]*v,.75)),rest=b=>{b.cx=b.x+b.r[0]*b.dx+b.f[0]*b.dz;b.cz=b.z+b.r[1]*b.dx+b.f[1]*b.dz;b.ch=b.h+b.da};
 /* çəkiliş; at/one yalnız təkrar baxışda verilir: maşının yazılmış yeri və yaxın maşının tam modeli */const draw=(cam,act,at,one)=>{const RR=Rg(),dt=Dt(),yaw=Math.atan2(cam.matrixWorld.elements[8],cam.matrixWorld.elements[10]),cp=cam.position,dx=-Math.sin(yaw),dz=-Math.cos(yaw);for(const k in LODS)LODS[k].n=0;let na=0;
  for(const b of act){if(b.st<1)continue;const w=at&&at(b),X=w?w.x:b.cx,Z=w?w.z:b.cz,H=w?w.h:b.ch,ex=X-cp.x,ez=Z-cp.z,r=hyp(ex,ez);const dt_=(r<dt||!lodOK)&&(D.XI[b.gk]||D.GIM[b.gk]);if(!at)b.det=b.slot&&(b.mv||dt_)?1:0;if(!at&&b.mv||r>RR+8||r>16&&ex*dx+ez*dz<r*.25)continue;
   dm.position.set(X,.04,Z);dm.rotation.set(0,H,0);const S=D.SPEC[b.gk]||{hw:.9,hl:2.3};if(na<420&&(at||!b.slot)){dm.scale.set(S.hw*2+.7,1,S.hl*2+1.1);dm.updateMatrix();sao.setMatrixAt(na++,dm.matrix)}
@@ -99,4 +106,4 @@ let rL=[],rx=1e9,rz=0;const show=(cam,pl,rp,one)=>{if(!D||lx>1e8)return;q0=1;if(
   for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)for(const b0 of cell.get((cx+i)*4096+cz+j)||[]){if(b0.st<0||hyp(b0.x-rx,b0.z-rz)>RR)continue;if(b0.st){rL.push(b0);continue}
    const b={...b0,slot:null,mv:0,gen,st:1};if(empty(b,h))continue;pick(b);rest(b);rL.push(b)}}
  draw(cam,rL,rp,one)};
-return{P,okRoad,layout,run,step,show,reset,bays,get act(){return act},LODS,occ,zone}};
+return{P,okRoad,layout,wall,run,step,show,reset,bays,get act(){return act},LODS,occ,zone}};
