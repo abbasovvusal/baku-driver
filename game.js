@@ -858,9 +858,10 @@ const DAYK=[[0,'gece'],[5,'gece'],[6.3,DAWN],[8.5,'gun'],[17,'gun'],[18.7,'axsam
 const tc1=new T.Color,tc2=new T.Color;let dayH=cfg.dayH??8,dayA=0,envB=-9,envGr=null;
 const dayAt=h=>{let i=1;while(DAYK[i][0]<h)i++;const [h0,a]=DAYK[i-1],[h1,b]=DAYK[i],f=(h-h0)/(h1-h0||1),o={};for(const k in b){if(k=='d'||k=='n')continue;const A=a[k],B=b[k];if(['top','mid','hor','sun','sc','hs','hg','sea','gr'].includes(k))o[k]=tc1.set(A).lerp(tc2.set(B),f).getHex();else o[k]=A+(B-A)*f}
   const sa=(h-6.2)/12.6*Math.PI,el=Math.sin(sa),nf=clamp((.12-el)/.2,0,1),day=[Math.cos(sa)*.9,Math.max(.06,el*.95),.45],nt=TOD.gece.d;o.d=day.map((v,i)=>v+(nt[i]-v)*nf);return o};
-const dayTick=(dt,force)=>{if(cfg.tod!='real')return;dayH=(dayH+dt*24/900)%24;dayA+=dt;if(!force&&dayA<.2)return;dayA=0;const t=dayAt(dayH);todApply(t);const hh=dayH|0,mm=(dayH%1*60)|0,ce=$('clock');if(ce){ce.hidden=false;ce.textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')}
+/* ekrandakı saat həmişə görünür; sabit vaxt seçiləndə həmin vaxtı göstərir */const clkSet=h=>{const c=$('clock');if(c){const t=String(h|0).padStart(2,'0')+':'+String(h%1*60|0).padStart(2,'0');c.hidden=false;if(c.textContent!==t)c.textContent=t}};
+const dayTick=(dt,force)=>{if(cfg.tod!='real')return;dayH=(dayH+dt*24/900)%24;dayA+=dt;if(!force&&dayA<.2)return;dayA=0;const t=dayAt(dayH);todApply(t);clkSet(dayH)
   if(force||Math.abs(dayH-envB)>3&&Math.abs(dayH+24-envB)>3){envB=dayH;bakeEnv(new T.Color(t.gr));cfg.dayH=dayH;save()}};
-const setTod=k=>{cfg.tod=k;const ce=$('clock');if(ce)ce.hidden=k!='real';if(k=='real'){dayTick(0,true);save();return}const t=TOD[k];todApply(t);bakeEnv(new T.Color(t.gr));save()};
+const setTod=k=>{cfg.tod=k;if(k!='real')clkSet({gun:13,axsam:19,gece:23.5}[k]??13);if(k=='real'){dayTick(0,true);save();return}const t=TOD[k];todApply(t);bakeEnv(new T.Color(t.gr));save()};
 /* HAVA: yağış (yaş, sürüşkən yol), xəzri (şimal küləyi, toz), duman. cfg.wx: auto | clear | rain | wind | fog */
 const WXK={auto:['Avto','özü dəyişir'],clear:['Açıq',''],rain:['Yağış',''],wind:['Xəzri',''],fog:['Duman','']};
 const WX={k:'clear',cur:'clear',a:0,t:90,wet:0,rn:0,wd:0,fg:0,gs:0,base:null};
