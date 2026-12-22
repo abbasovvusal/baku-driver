@@ -20,7 +20,7 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 | `game.js` | oyunun bütün məntiqi |
 | `three.min.js` | three.js r147 (MIT) |
 | `cars2/` | real minik maşınları (OpenX Assets, MPL-2.0 və CC BY 4.0) |
-| `cars/` | taksi, köhnə maşınlar və avtobuslar (CC0) |
+| `cars/` | taksi, köhnə maşınlar və avtobuslar (Mint, CC0) |
 | `moto/` | 12 motosikl və sürücü (vinish.dev, CC BY 4.0) |
 | `trafik/` | Trafikdəki yük maşınları və yüngül motosikllər (vinish.dev, CC BY 4.0) |
 | `people/` | piyadalar (CC0) |
