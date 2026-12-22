@@ -41,7 +41,7 @@ Size: S = small, M = medium, L = large.
 | | **New gameplay** | |
 | 11 | Career 2: levels, daily tasks, new jobs (tow truck, intercity passengers), prize money for street races | L |
 | 12 | Garage upgrades: engine, brakes, tyres, tank (performance only, car looks stay) | M |
-| 13 | Traffic rules: fines for red lights and speed cameras; switch in the pause menu | M |
+| 13 | Traffic rules: fines for red lights and speed cameras; switch in the pause menu ("Yol cərimələri") | done |
 | 14 | Achievements, and rewards for discovering all 88 places | S |
 | 15 | Driving school: parking, cones, exam | M |
 | 16 | City circuit: qualifying, pit stop and tyres, ghost of the best lap | L |
