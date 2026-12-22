@@ -8,6 +8,7 @@ This game uses third-party assets. Authors and licenses are listed below; full l
 
 - Baku Boulevard (`osm/bulvar.js`): real coastline, lawns, piers, canals and landmark footprints, © OpenStreetMap contributors, distributed by the Overture Maps Foundation (release 2026-12-16.0, themes base and buildings), ODbL 1.0. The 3D models of the Boulevard landmarks, yachts, fountains and the glass metro pyramids (`bulvar.js`) are original work made for this game; no third-party model files are used.
 - City landmarks (`osm/binalar.js`): real footprints of the Heydar Aliyev Center, Baku Congress Center, Flame Towers, SOCAR Tower, stadiums, railway station, Port Baku, Ganjlik Mall and the Academy of Sciences, © OpenStreetMap contributors, distributed by the Overture Maps Foundation (release 2026-12-16.0, theme buildings), ODbL 1.0. The 3D models (`binalar.js`) are original work made for this game; no third-party model files are used, and heights and facades are approximate.
+- Heydar Aliyev Avenue (`osm/avenue.json`, `osm/avenue.js`, avenue roads in `game.js`): real road line, service roads, railway and building footprints from Xətai to Koroğlu, © OpenStreetMap contributors and Microsoft Building Footprints, distributed by the Overture Maps Foundation (release 2026-12-16.0), ODbL 1.0. The bridge, towers and lamps in `prospekt.js` are built in this project's own code.
 - Building footprints in the Baku City Circuit area: © OpenStreetMap contributors, and Microsoft Building Footprints, distributed by the Overture Maps Foundation (release 2026-12-16.0, theme buildings).
 - License: Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/ . `osm/center.json` is a derived database (simplified, reprojected footprints) and is offered under the same ODbL 1.0 license.
 - Floor counts come from the data where present; other heights are estimated by the game.
@@ -51,8 +52,9 @@ License: **CC0 1.0** (`LICENSES/CC0-1.0.txt`)
 | suv | Brown SUV |
 | taksi | Black City Taxi (recoloured purple) |
 | mini | Green City Car |
+| polis | Silver Sedan Car (https://mint.gg/free-3d-models/silver-sedan-car) |
 
-Changes: simplified, re-baked into the game's JSON format, paint masks added.
+Changes: simplified, re-baked into the game's JSON format, paint masks added. `polis`: badge removed, wheels separated, headlight texture repaired, Baku traffic police style livery and roof light bar made for this game.
 
 ## Avtobuslar / Buses (`cars/bus*`)
 
