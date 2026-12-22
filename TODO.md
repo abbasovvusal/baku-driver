@@ -50,7 +50,7 @@ Size: S = small, M = medium, L = large.
 | 19 | Gamepad support on the computer | S |
 | 20 | Driving with friends online (needs a server; feasibility study first) | L |
 | | **Carried over, waiting** | |
-| 21 | Real map: whole Baku, then Absheron (starts when Vusal says) | L |
+| 21 | Real map: whole Baku, then Absheron (starts when Vusal says). Done: centre, H. Əliyev avenue, Gənclik–Nərimanov, Ağ Şəhər–Xətai | L |
 | 22 | Tilt steering: test in Chrome on a phone (does not work inside the Claude app) | S |
 | 23 | Remember the last position (free drive and career): place, direction, car, fuel, damage, on foot; menu button "Davam et" | done |
 | | **Added by Vusal 2026-12-22** | |

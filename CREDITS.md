@@ -9,6 +9,7 @@ This game uses third-party assets. Authors and licenses are listed below; full l
 - Baku Boulevard (`osm/bulvar.js`): real coastline, lawns, piers, canals and landmark footprints, © OpenStreetMap contributors, distributed by the Overture Maps Foundation (release 2026-12-16.0, themes base and buildings), ODbL 1.0. The 3D models of the Boulevard landmarks, yachts, fountains and the glass metro pyramids (`bulvar.js`) are original work made for this game; no third-party model files are used.
 - City landmarks (`osm/binalar.js`): real footprints of the Heydar Aliyev Center, Baku Congress Center, Flame Towers, SOCAR Tower, stadiums, railway station, Port Baku, Ganjlik Mall and the Academy of Sciences, © OpenStreetMap contributors, distributed by the Overture Maps Foundation (release 2026-12-16.0, theme buildings), ODbL 1.0. The 3D models (`binalar.js`) are original work made for this game; no third-party model files are used, and heights and facades are approximate.
 - Heydar Aliyev Avenue (`osm/avenue.json`, `osm/avenue.js`, avenue roads in `game.js`): real road line, service roads, railway and building footprints from Xətai to Koroğlu, © OpenStreetMap contributors and Microsoft Building Footprints, distributed by the Overture Maps Foundation (release 2026-12-16.0), ODbL 1.0. The bridge, towers and lamps in `prospekt.js` are built in this project's own code.
+- Ganjlik–Narimanov and White City–Khatai districts (`osm/roads2.js`, `osm/gnc-nar.json`, `osm/agseher-xetai.json`): real street network, parks and building footprints, © OpenStreetMap contributors and Microsoft Building Footprints, distributed by the Overture Maps Foundation (release 2026-12-16.0, themes transportation, base and buildings), ODbL 1.0.
 - Building footprints in the Baku City Circuit area: © OpenStreetMap contributors, and Microsoft Building Footprints, distributed by the Overture Maps Foundation (release 2026-12-16.0, theme buildings).
 - License: Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/ . `osm/center.json` is a derived database (simplified, reprojected footprints) and is offered under the same ODbL 1.0 license.
 - Floor counts come from the data where present; other heights are estimated by the game.
@@ -58,9 +59,15 @@ Changes: simplified, re-baked into the game's JSON format, paint masks added. `p
 
 ## Avtobuslar / Buses (`cars/bus*`)
 
-Source: **Microsoft Remix 3D** model "PublicBus", distributed in the Ethereal Engine Open Asset Kit (https://github.com/ir-engine/ir-engine-assets-basic, `assets/cars/PublicBus_converted.glb`; that kit lists the Remix 3D items as CC0).  
-License: **CC0 1.0**  
-Changes: lengthened to 12 m, height adjusted, green variant (electric bus) recoloured, window glass darkened.
+Source: **Mint — Free CC0 3D models**, https://mint.gg/free-3d-models/collection/buses  
+License: **CC0 1.0**
+
+| In game | Model |
+|---|---|
+| bus | City Transit Bus (https://mint.gg/free-3d-models/city-transit-bus) |
+| busE | Electric City Bus (https://mint.gg/free-3d-models/electric-city-bus) |
+
+Changes: body smoothed, simplified and lengthened to 11.1 m; attached wheels removed, wheel arches and spinning wheels made for this game; all textures (red LNG and green electric liveries, doors, windows, interior light, destination display) drawn for this game. No real operator or maker branding.
 
 ## Motosikllər və sürücü / Motorcycles and rider (`moto/`)
 
