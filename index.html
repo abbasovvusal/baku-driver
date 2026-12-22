@@ -20,6 +20,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .vol{display:flex;gap:16px;margin:0 0 4px}.vol label{flex:1 1 0;min-width:0;display:grid;grid-template-columns:1fr auto;align-items:center;font-weight:600;font-size:13px}.vol span{white-space:nowrap}.vol b{grid-row:1;grid-column:2}.vol input{grid-column:1/3;width:100%;accent-color:#ff6a2b;height:22px;margin:0}
 </style></head><body>
 <canvas id="gl" aria-label="Oyun səhnəsi"></canvas>
+<div id="glx" role="alert" hidden style="position:fixed;inset:0;z-index:99;display:grid;place-content:center;gap:14px;padding:24px;text-align:center;background:#1a0f24;color:#fff;font-size:18px"><p style="margin:0">Telefonun yaddaşı çatmadı və şəkil dayandı.<br>Yerin yadda saxlanılıb.</p><button class="go" onclick="location.reload()">Yenidən aç</button></div>
 
 <style>
 .sheet{position:fixed;background:#4a1f5ef5;padding:18px calc(18px + var(--sr)) calc(18px + var(--sb)) calc(18px + var(--sl));z-index:5;left:0;right:0;bottom:0;display:grid;gap:12px;max-height:100%;overflow:auto;touch-action:pan-y}

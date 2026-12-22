@@ -22,7 +22,7 @@ const COL=[0xff3b30,0xffc93c,0x35d06a,0x3aa0ff,0xff6ad5,0xffffff];
 let sites=[],cols=[],cur='';
 /* bir yer: s=bərk hissələr, b=lampalar, f=bayraqcıqlar, r=alov */
 const site=(x,z,far)=>{const o={x,z,far,ms:[],s:new G,b:new Bulbs,f:new G,r:new G,mesh(g,m){const q=new T.Mesh(g,m);scene.add(q);o.ms.push(q);return q},
-  end(){if(o.s.p.length){const q=o.mesh(o.s.geo(),solidM);q.castShadow=q.receiveShadow=true}if(o.b.p.length){o.mesh(o.b.geo(),bulbM);if(o.b.hp.length){const q=new T.Points(o.b.halo(),haloM);q.renderOrder=3;q.halo=1;scene.add(q);o.ms.push(q)}}if(o.f.p.length)o.mesh(o.f.geo(),flagM);if(o.r.p.length)o.mesh(o.r.geo(),fireM).renderOrder=3;sites.push(o)}};return o};
+  end(){if(o.s.p.length){const q=o.mesh(o.s.geo(),solidM);q.castShadow=q.receiveShadow=true}if(o.b.p.length){o.mesh(o.b.geo(),bulbM);if(o.b.hp.length){const q=new T.Points(o.b.halo(),haloM);q.renderOrder=3;q.halo=1;scene.add(q);o.ms.push(q)}}if(o.f.p.length)o.mesh(o.f.geo(),flagM);if(o.r.p.length)o.mesh(o.r.geo(),fireM).renderOrder=3;/* mənbə massivləri artıq lazım deyil */o.s=o.b=o.f=o.r=null;sites.push(o)}};return o};
 const col=(x,z,r)=>{const o={x,z,r};X.add(o);cols.push(o)};
 const gift=(o,x,z,s,c,rb,h)=>{o.s.box(x,.0,z,s,s*.8,s,c,{r:h});o.s.box(x,.01,z,s*1.02,s*.81,s*.2,rb,{r:h});o.s.box(x,.01,z,s*.2,s*.81,s*1.02,rb,{r:h});for(const k of[-1,1])o.s.box(x+Math.cos(h)*k*s*.17,s*.81,z-Math.sin(h)*k*s*.17,s*.3,s*.2,s*.14,rb,{r:h})};
 /* yolka: H hündürlük */
