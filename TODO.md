@@ -29,14 +29,14 @@ Size: S = small, M = medium, L = large.
 | | **Fixes** | |
 | 1 | Phone screen: clock moved under the minimap, FPS and police stars below the buttons, nothing covers the top buttons | done |
 | 2 | Phone speed: about 3x fewer triangles and 40% fewer draw calls per frame; models load in stages (cars and people arrive in the background) | done, real phone FPS to be confirmed |
-| 3 | Street race: check the possible freeze; clean the 46 small junction overlaps left in the centre | M |
+| 3 | Street race: first-frame freeze removed; junction overlaps in the centre down from 62 to 3 samples | done |
 | 4 | Scooter riders are the realistic people now, on a new e-scooter model (done 2026-12-22) | S |
 | | **Looks** | |
 | 5 | Realistic trees and greenery | M |
 | 6 | Compare landmarks, Boulevard and metro pyramids with real photos and correct them (needs photos) | M |
 | 7 | Inside view: working mirrors (interior and side), wipers, rain drops on the glass; pause menu "Güzgülər" switches mirrors off | done |
 | 8 | Traffic variety: motorcycles, trucks, ambulances | done |
-| 9 | Flyovers at the Koroğlu and Xətai roundabouts | M |
+| 9 | Flyovers at Koroğlu (cable-stayed) and Xətai, with the real line and look of Heydar Aliyev Avenue | done |
 | 10 | New Year and Novruz decorations by calendar date (pause menu "Bəzək") | done |
 | | **New gameplay** | |
 | 11 | Career 2: levels, daily tasks, new jobs (tow truck, intercity passengers), prize money for street races | L |
