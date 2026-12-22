@@ -1401,7 +1401,7 @@ const NP=56,NSC=10,pedM=PVAR.map(v=>{let g;if(v[4]==9){g=manG(...v.slice(0,4),1)
 
 /* real insanlar: Microsoft Rocketbox (MIT), 16 nəfər. Fayl: iki LOD-un skin məlumatı + hər kadrın sümük matrisləri.
    Yükləyəndə CPU-da kadrlara açılır (VAT); yaxındakılar HUM[k] ilə, uzaqdakılar hamısı bir draw call ilə (HF) çəkilir. */
-const HN=16,HNEAR=26,HUM=[],HUMI=NP+2,HFR=[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28];let humOK=false,HF=null;
+const HN=16,HNEAR=26,HUM=[],HUMI=NP+2,HFR=[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,36,38],HFI=14;let humOK=false,HF=null;
 const humMat=(vat,F,map,dep,far)=>{const m=dep?new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking}):new T.MeshLambertMaterial({map,alphaTest:.45});m.onBeforeCompile=s=>{s.uniforms.uVat={value:vat};s.vertexShader='uniform highp sampler2D uVat;\nattribute vec3 aAn;\nvec3 vatF(int r){return texelFetch(uVat,ivec2(gl_VertexID,r),0).xyz;}\n'+(far?'uniform highp sampler2D uFuv;\nattribute float aCh;\n':'')+s.vertexShader.replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(mix(vatF(int(aAn.x)+'+F+'),vatF(int(aAn.y)+'+F+'),aAn.z));').replace('#include <begin_vertex>','vec3 transformed=mix(vatF(int(aAn.x)),vatF(int(aAn.y)),aAn.z);');if(far){s.uniforms.uFuv={value:far};s.vertexShader=s.vertexShader.replace('#include <uv_vertex>','vUv=texelFetch(uFuv,ivec2(gl_VertexID,int(aCh)),0).xy;')}};m.customProgramCacheKey=()=>'hum2'+F+(dep?'d':'')+(far?'f':'');return m};
 const humInst=(H,cnt)=>{const g=new T.BufferGeometry;for(const k of['position','normal','uv'])g.setAttribute(k,H.geo.attributes[k]);g.setIndex(H.geo.index);g.boundingSphere=H.geo.boundingSphere;const an=new T.InstancedBufferAttribute(new Float32Array(cnt*3),3);an.setUsage(T.DynamicDrawUsage);g.setAttribute('aAn',an);
   const m=new T.InstancedMesh(g,H.mat,cnt);if(H.dm)m.customDepthMaterial=H.dm;m.frustumCulled=false;m.castShadow=!!H.dm;m.receiveShadow=true;m.count=0;m.visible=false;m.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(m);return{m,an}};
@@ -1426,17 +1426,31 @@ const humRow=([o,c],cy)=>o+Math.round((cy%1+1)%1*c)%c;
 const humIdle=s=>performance.now()/2730+s*.37;
 const humLoad=()=>{if(!ren.capabilities.isWebGL2){for(let k=0;k<HN;k++)ldStep();return}const TL=new T.TextureLoader(),tx=f=>new Promise(r=>TL.load('people/'+f+'.webp',t=>{t.flipY=false;t.encoding=T.sRGBEncoding;t.anisotropy=4;r(t)},undefined,()=>r(null))),far=tx('far');let n=0;
   for(let k=0;k<HN;k++)Promise.all([fetch('people/r'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const t=atob(j.b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer}),tx('r'+k)]).then(([b,map])=>{if(map)HUM[k]=humMk(b,map)}).catch(e=>console.warn('hum',k,e)).then(async()=>{if(++n==HN&&HUM.some(Boolean)){const m=await far;if(m)HF=humFar(m);humOK=true;humW=humInst(HUM.find(Boolean),1)}}).catch(e=>console.warn('hum',e)).finally(ldStep)};
-let humW=null;const humCnt=(H,n)=>{H.m.count=n;H.m.visible=n>0};const humZero=()=>{for(const H of HUM)if(H)humCnt(H,0);if(HF)humCnt(HF,0)};
+let humW=null;const humCnt=(H,n)=>{H.m.count=n;H.m.visible=n>0};const humZero=()=>{for(const H of HUM)if(H)humCnt(H,0);if(HF)humCnt(HF,0);humCnt(scoM,0)};
 /* piyadanı çək: yaxın/uzaq LOD, dayanma ilə yeriş arasında yumşaq keçid */
-const humCd=new T.Vector3;
+const humCd=new T.Vector3,scoC=new T.Color;
 const humDraw=(p,i0,dt)=>{const dx=p.x-cam.position.x,dz=p.z-cam.position.z;if(dx*humCd.x+dz*humCd.z<-3)return;
-  const k=HUM[p.hc]?p.hc:HUM.findIndex(Boolean),H=HUM[k],M=H.meta,z=.95+(i0*7%10)*.009,far=HF&&hyp(dx,dz)>HNEAR,O=far?HF:H,i=O.n++;p.wk=clamp((p.wk===undefined?1:p.wk)+(p.hit||p.wait>0?-3.5:3.5)*dt,0,1);
-  pdm.position.set(p.x,p.hit||p.run?p.y:0,p.z);pdm.rotation.set(p.rx,p.h,p.rz);pdm.scale.setScalar(z);pdm.updateMatrix();pdm.scale.setScalar(1);O.m.setMatrixAt(i,pdm.matrix);const A=O.an.array,cy=p.run?p.ph/13*6/(M.s_correr*z):p.ph/4.2/(M.s_andar*z);
+  const k=HUM[p.hc]?p.hc:HUM.findIndex(Boolean),H=HUM[k],M=H.meta,z=p.sc?1:.95+(i0*7%10)*.009,far=HF&&hyp(dx,dz)>HNEAR,O=far?HF:H,i=O.n++;p.wk=clamp((p.wk===undefined?1:p.wk)+(p.hit||p.wait>0?-3.5:3.5)*dt,0,1);
+  pdm.position.set(p.x,p.hit||p.run?p.y:0,p.z);pdm.rotation.set(p.rx,p.h,p.rz);pdm.scale.setScalar(z);pdm.updateMatrix();pdm.scale.setScalar(1);O.m.setMatrixAt(i,pdm.matrix);if(p.sc){const j=scoM.n++;scoM.m.setMatrixAt(j,pdm.matrix);scoM.m.setColorAt(j,scoC.setHex(SCC[p.hc%SCC.length]).convertSRGBToLinear())}const A=O.an.array,cy=p.run?p.ph/13*6/(M.s_correr*z):p.ph/4.2/(M.s_andar*z);
+  if(p.sc){/* sürüş pozası ↔ bir ayaq yerdə */const o=far?k*HFR.length+HFR.length-2:(M.skuter||M.parado)[0],e=o+(far?1:2),w=p.wk<1;A[i*3]=w?e:o;A[i*3+1]=w||far?o:o+1;A[i*3+2]=w?p.wk:far?0:.5+.5*Math.sin(performance.now()/900+i0*2);if(far)HF.ch.array[i]=k;return}
   if(p.run)humSet(H,A,i,1,cy);else if(p.wk<=0)humSet(H,A,i,2,humIdle(i0));else if(p.wk<1){A[i*3]=humRow(M.parado,humIdle(i0));A[i*3+1]=humRow(M.andar,cy);A[i*3+2]=p.wk}else humSet(H,A,i,0,cy);
   if(far){/* uzaq atlasda hər ikinci kadr var, dayanma üçün bir kadr */const NF=HFR.length,o=k*NF,a=A[i*3],b=A[i*3+1],t=A[i*3+2];
-    if(p.wk<=0&&!p.run){A[i*3]=A[i*3+1]=o+NF-1;A[i*3+2]=0}else if(p.wk<1&&!p.run){A[i*3]=o+NF-1;A[i*3+1]=o+(b>>1)}else{const [s,c]=p.run?M.correr:M.andar,x=(a-s+t)/2,q=Math.floor(x),h=c/2;A[i*3]=o+s/2+q%h;A[i*3+1]=o+s/2+(q+1)%h;A[i*3+2]=x-q}HF.ch.array[i]=k}};
+    if(p.wk<=0&&!p.run){A[i*3]=A[i*3+1]=o+HFI;A[i*3+2]=0}else if(p.wk<1&&!p.run){A[i*3]=o+HFI;A[i*3+1]=o+(b>>1)}else{const [s,c]=p.run?M.correr:M.andar,x=(a-s+t)/2,q=Math.floor(x),h=c/2;A[i*3]=o+s/2+q%h;A[i*3+1]=o+s/2+(q+1)%h;A[i*3+2]=x-q}HF.ch.array[i]=k}};
+/* elektrik skuter: bir InstancedMesh, ağ hissələr instanceColor ilə rənglənir */
+const SCH=[4,2,5,10,7,8,12,1,3,6],SCC=[0x18b26b,0xf2f2ee,0x2f7de0,0xf0b429,0x2b2e33],scoM=(()=>{const P=[],N=[],C=[],I=[],M4=new T.Matrix4,V=new T.Vector3,c=new T.Color,put=(g,col,x,y,z,rx=0,ry=0,rz=0)=>{M4.compose(V.set(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)),new T.Vector3(1,1,1));g.applyMatrix4(M4);const b=P.length/3;P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);c.setHex(col).convertSRGBToLinear();for(let i=0;i<g.attributes.position.count;i++)C.push(c.r,c.g,c.b);for(const i of g.index.array)I.push(b+i)};
+  const cy=(a,b,h,n=8)=>new T.CylinderGeometry(a,b,h,n),bx=(x,y,z)=>new T.BoxGeometry(x,y,z),K=0x26282c,GR=0x3a3d42,W=0xffffff,H=Math.PI/2;
+  /* boru: iki nöqtə arasında (x=0 müstəvisi) */const tube=(y0,z0,y1,z1,r,col,x=0,n=8)=>put(cy(r,r,Math.hypot(y1-y0,z1-z0),n),col,x,(y0+y1)/2,(z0+z1)/2,Math.atan2(z1-z0,y1-y0));
+  for(const z of[.5,-.43]){put(new T.TorusGeometry(.088,.024,6,18),K,0,.112,z,0,H);put(cy(.068,.068,.03,14),0x9a9da3,0,.112,z,0,0,H);put(cy(.03,.03,.07,8),GR,0,.112,z,0,0,H)}
+  put(bx(.17,.05,.56),W,0,.128,-.02);put(bx(.155,.012,.54),K,0,.159,-.02);put(cy(.085,.085,.05,12),W,0,.128,-.3);put(cy(.0775,.0775,.012,12),K,0,.159,-.3);put(bx(.1,.045,.1),GR,0,.13,-.37);
+  for(const x of[-.042,.042]){tube(.112,-.43,.13,-.34,.011,GR,x,6);tube(.112,.5,.245,.468,.012,GR,x,6)}
+  put(bx(.055,.012,.17),K,0,.226,-.45,-.28);put(bx(.05,.022,.012),0xff2a1e,0,.2,-.543);put(bx(.055,.012,.15),K,0,.236,.53,.25);
+  tube(.135,.24,.29,.43,.03,W);tube(.215,.475,1.16,.325,.024,W);tube(.2,.478,.32,.459,.034,GR);tube(1.08,.338,1.17,.324,.03,GR);
+  put(cy(.014,.014,.54,8),GR,0,1.165,.325,0,0,H);for(const x of[-.215,.215]){put(cy(.02,.02,.12,8),K,x,1.165,.325,0,0,H);put(bx(.1,.01,.014),0x8d9096,x*.94,1.15,.375)}
+  put(bx(.075,.03,.09),K,0,1.19,.33,-.4);put(cy(.028,.028,.03,10),0xfff2cf,0,1.05,.375,H);
+  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);
+  const m=new T.InstancedMesh(g,new T.MeshLambertMaterial({vertexColors:true}),NSC);for(let i=0;i<NSC;i++)m.setColorAt(i,c.setHex(SCC[i%SCC.length]).convertSRGBToLinear());m.frustumCulled=false;m.castShadow=true;m.receiveShadow=true;m.count=0;m.visible=false;m.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(m);return{m,n:0}})();
 const humFlush=H=>{humCnt(H,H.n);if(!H.n)return;H.m.instanceMatrix.needsUpdate=true;H.an.needsUpdate=true;if(H.ch)H.ch.needsUpdate=true};
-const peds=[];for(let i=0;i<NP;i++){const sc=i<NSC;peds.push({sc,vr:sc?6+(i&1):Math.random()*6|0,hc:(i-NSC+HN)%HN,on:false,x:0,z:0,h:0})}
+const peds=[];for(let i=0;i<NP;i++){const sc=i<NSC;peds.push({sc,vr:sc?6+(i&1):Math.random()*6|0,hc:sc?SCH[i%SCH.length]:(i-NSC+HN)%HN,on:false,x:0,z:0,h:0})}
 const pdm=new T.Object3D;pdm.rotation.order='YXZ';const pq={};
 /* qaçan sürücünün qarşısında bina, divar, dirək və ya maşın varmı */
 const runHit=(x,z,y)=>{const R=.45,bx=b=>{const dx=x-b.x,dz=z-b.z,f=Math.sin(b.h),g=Math.cos(b.h);return Math.abs(dx*g-dz*f)<b.hw+R&&Math.abs(dx*f+dz*g)<b.hl+R};if(!onLand(x,z)||Math.abs(surfY(x,z,y)-y)>.8)return true;
@@ -1451,19 +1465,19 @@ const pedSpawn=(p,min,max)=>{p.run=null;if(!p.sc&&BLV&&Math.random()<.45&&hyp(BL
 const pedReset=()=>{for(const p of peds)p.on=false;pedM.forEach(m=>m.count=0);humZero()};
 const pedHit=p=>{const sp=hyp(pl.vx,pl.vz);p.hit=1;p.t=8;p.vx=pl.vx*.85+MR(-1.5,1.5);p.vz=pl.vz*.85+MR(-1.5,1.5);p.vy=2.2+sp*.16;p.spin=MR(-7,7);p.tw=MR(-4,4);pl.vx*=.92;pl.vz*=.92;shake=Math.max(shake,.6);noise(.35,.25,900);ring(180,.25,.3);
   if(GZ())wanted();else if(mode=='taksi'){tgt-=15;say('Piyadanı vurdun!','Cərimə: 15 saniyə',2.2)}};
-const pedStep=dt=>{if(mode=='yaris'){pedM.forEach(m=>m.count=0);humZero();return}for(const H of HUM)if(H)H.n=0;if(HF)HF.n=0;cam.getWorldDirection(humCd);const cnt=PVAR.map(()=>0),f=Math.sin(pl.h),g=Math.cos(pl.h),sp=hyp(pl.vx,pl.vz);
+const pedStep=dt=>{if(mode=='yaris'){pedM.forEach(m=>m.count=0);humZero();return}for(const H of HUM)if(H)H.n=0;if(HF)HF.n=0;scoM.n=0;cam.getWorldDirection(humCd);const cnt=PVAR.map(()=>0),f=Math.sin(pl.h),g=Math.cos(pl.h),sp=hyp(pl.vx,pl.vz);
   const pN=Math.round(NP*clamp(.15+trDens()*.9,.25,1));let pi_=0;for(const p of peds){if(pi_++>=pN&&!p.hit&&!p.run){if(p.on){const dx=p.x-pl.x,dz=p.z-pl.z,dd=hyp(dx,dz);if(dd>120||dd>40&&dx*Math.sin(pl.h)+dz*Math.cos(pl.h)<0)p.on=false}p.age=1;if(!p.on)continue}if(!p.on||(!p.hit&&hyp(p.x-pl.x,p.z-pl.z)>240)){pedSpawn(p,p.age?150:15,p.age?220:200);p.age=1;if(!p.on)continue}
     if(p.run){const r=p.run;r.t-=dt;const v=6*Math.min(1,(7-r.t)*2+.3);let a=null;/* 1,3 m qabağı yoxla, yol bağlıdırsa ən az dönüşlə yan keç */for(const q of[0,.4,-.4,.8,-.8,1.2,-1.2,1.7,-1.7,2.3,-2.3,3.1]){const b=r.a+angd(r.a,r.a0)*(q?0:.08)+q,s_=Math.sin(b),c_=Math.cos(b);if(!runHit(p.x+s_*.5,p.z+c_*.5,r.y)&&!runHit(p.x+s_*1.3,p.z+c_*1.3,r.y)){a=b;break}}
       if(a!==null){r.a=a;p.x+=Math.sin(a)*v*dt;p.z+=Math.cos(a)*v*dt;r.y=surfY(p.x,p.z,r.y)}else if(r.t>1)r.t=1;p.h+=angd(p.h,r.a)*(1-Math.exp(-14*dt));p.ph+=dt*13;p.y=r.y+Math.abs(Math.cos(p.ph))*.09;p.rx=0;p.rz=0;if(r.t<0){p.run=null;p.on=false}}
     else if(p.hit){p.t-=dt;if(p.y>0||p.vy>0){p.vy-=9.8*dt;p.y=Math.max(0,p.y+p.vy*dt);p.rx+=p.spin*dt;p.rz+=p.tw*dt;if(p.y==0){p.vy=0;p.spin*=.3}}else{p.rx=lerp(p.rx,Math.PI/2*Math.sign(Math.cos(p.rx)||1),1-Math.exp(-6*dt));p.rz=lerp(p.rz,0,1-Math.exp(-6*dt))}
       const k=Math.exp(-(p.y>0?.3:4)*dt);p.vx*=k;p.vz*=k;p.x+=p.vx*dt;p.z+=p.vz*dt;if(p.t<0)p.on=false}
-    else{if(p.wait>0)p.wait-=dt;else if(!p.sc&&Math.random()<dt*.012)p.wait=MR(3,9);else{p.s+=p.d*p.v*dt;p.ph+=dt*p.v*(p.sc?1.2:4.2)}if(p.s<2||p.s>p.e.len-2){p.d=-p.d;p.s=clamp(p.s,2,p.e.len-2)}const o=along(p.e,p.s,pq);p.x=o.x-o.fz*p.side*p.off;p.z=o.z+o.fx*p.side*p.off;p.h=Math.atan2(o.fx*p.d,o.fz*p.d);p.y=p.sc||p.wait>0?0:Math.abs(Math.cos(p.ph))*.035;p.rz=p.sc?Math.sin(p.ph)*.05:0;p.rx=0;
+    else{if(p.wait>0)p.wait-=dt;else if(!p.sc&&Math.random()<dt*.012)p.wait=MR(3,9);else{p.s+=p.d*p.v*dt;p.ph+=dt*p.v*(p.sc?1.2:4.2)}if(p.s<2||p.s>p.e.len-2){p.d=-p.d;p.s=clamp(p.s,2,p.e.len-2)}const o=along(p.e,p.s,pq);p.x=o.x-o.fz*p.side*p.off;p.z=o.z+o.fx*p.side*p.off;p.h=Math.atan2(o.fx*p.d,o.fz*p.d);p.y=p.sc||p.wait>0?0:Math.abs(Math.cos(p.ph))*.035;p.rz=p.sc&&!(p.wait>0)?Math.sin(p.ph*.6)*.035:0;p.rx=0;
       const dx=p.x-pl.x,dz=p.z-pl.z;if(Math.abs(dx)<6&&Math.abs(dz)<6&&state=='play'&&Math.abs(pl.y||0)<2.4){const l=dx*f+dz*g,s=-dx*g+dz*f;if(Math.abs(l)<pl.hl+.35&&Math.abs(s)<pl.hw+.35){if(sp>3.2&&!foot)pedHit(p);else{p.wait=1.5;const q=Math.sign(s)||1,e=pl.hw+.36-Math.abs(s);p.off+=e*q*p.side*.5}}
         // maşın yaxınlaşanda dayanır
         else if(l>0&&l<pl.hl+7&&Math.abs(s)<pl.hw+1.2&&sp>2)p.wait=.6}}
-    if(humOK&&!p.sc){humDraw(p,pi_,dt);continue}
+    if(humOK){humDraw(p,pi_,dt);continue}
     const m=pedM[p.vr],i=cnt[p.vr]++;pdm.position.set(p.x,p.y,p.z);pdm.rotation.set(p.rx,p.h,p.rz);pdm.updateMatrix();m.setMatrixAt(i,pdm.matrix);m.geometry.attributes.aPh.array[i]=p.hit?1.1:p.wait>0||p.sc?0:p.ph}
-  pedM.forEach((m,i)=>{m.count=cnt[i];m.instanceMatrix.needsUpdate=true;m.geometry.attributes.aPh.needsUpdate=true});for(const H of HUM)if(H)humFlush(H);if(HF)humFlush(HF)};
+  pedM.forEach((m,i)=>{m.count=cnt[i];m.instanceMatrix.needsUpdate=true;m.geometry.attributes.aPh.needsUpdate=true});for(const H of HUM)if(H)humFlush(H);if(HF)humFlush(HF);humCnt(scoM,scoM.n);if(scoM.n){scoM.m.instanceMatrix.needsUpdate=true;scoM.m.instanceColor.needsUpdate=true}};
 
 const mkU=()=>({on:false,c:null,x:0,z:0,h:0,v:0,vx:0,vz:0,w:0,hl:2.47,hw:.95,m:1.8,t:0,far:0,cat:0,fld:null,ft:0,mt:0,mx:0,mz:0,fl:0,ff:0,cu:1,act:0,blk:0,lv:0,lt:0,ix:0});
 const cop=mkU(),CU=[cop,mkU(),mkU(),mkU(),mkU(),mkU()];CU.forEach((u,i)=>u.ix=i);let fines=0;
