@@ -165,7 +165,7 @@ const hSync=m=>{const{src,ix}=m.userData;if(m.userData.g===src.geometry)return;m
 const tv=new V3,dv=new V3,up=new V3;let ks=0,lx=0,lz=0;
 /* i: {pv,pl,look,dt,v,ks,gas,rpm,red,rf,gear,fuel,clk,bl,t,por,shake} */
 const step=(i,cam)=>{const pv=i.pv;if(!on||own!==pv){if(own&&own!==pv)own.gr.visible=own.body.visible=true;own=pv;on=true;setCar(pv);HG.visible=true}const c=cur;if(c.f1)pv.body.visible=false;else pv.gr.visible=false;for(const m of hm)hSync(m);
-  const k=c.f1?1:.5;for(const g of[G,HG]){g.position.copy(pv.gr.position);g.rotation.set(0,pv.gr.rotation.y,0)}
+  const k=c.f1?1:.5;for(const g of[G,HG]){g.position.copy(pv.gr.position);g.quaternion.copy(pv.gr.quaternion)/* yolun mailliyi də daxil */}
   /* gövdənin yırğalanması yarıbayarı: kamera salonla birgə tərpənir */q4.setFromEuler(new T.Euler(pv.pt*k,0,pv.rl*k));for(const g of[G,HG]){g.quaternion.multiply(q4);g.position.y+=pv.y*k;g.updateMatrixWorld(true)}
   /* sükan: yavaş sürətdə çox, sürətlidə az dönür */const mx=c.f1?lerp(1.3,.6,clamp(i.v/60,0,1)):lerp(1.6,.55,Math.pow(clamp(Math.abs(i.v)/42,0,1),.7));ks+=(i.ks*mx-ks)*(1-Math.exp(-14*i.dt));ang=c.bus?ks*1.1:ks;wG.rotation.set(c.tilt,0,0);c.w.grp.rotation.z=ang;wG.updateMatrixWorld(true);armPose(c,ang);
   const L=i.look,bk=sm(Math.abs(L),1.7,2.8);lx=lerp(lx,clamp(i.w*i.v*.0016,-.03,.03),1-Math.exp(-5*i.dt));lz=lerp(lz,clamp(-i.ac*.0016,-.022,.022),1-Math.exp(-5*i.dt));const sk=i.shake*.1,rr=()=>(Math.random()-.5)*sk;
