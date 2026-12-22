@@ -15,3 +15,4 @@ Planned features for Bakı sürücüsü, done in parts.
 | 9 | Phone tilt steering (gyroscope): pause menu → "Sükan: telefonu əy" | done |
 | 10 | Radio: new songs, Azerbaijani DJ talk and traffic news | done (round 31; real CC BY songs since 2026-12-20) |
 | 11 | Real Baku buildings from OpenStreetMap (ODbL): real footprints and heights instead of generated blocks | part 1 done (city circuit area); next: whole city, then Absheron |
+| 12 | Motorcycles: 12 models in the garage (Maşınlar / Motosikllər tabs), leaning, falling after a hard crash, rider view, career prices | done |

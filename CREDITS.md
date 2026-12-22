@@ -58,6 +58,14 @@ Source: **Microsoft Remix 3D** model "PublicBus", distributed in the Ethereal En
 License: **CC0 1.0**  
 Changes: lengthened to 12 m, height adjusted, green variant (electric bus) recoloured, window glass darkened.
 
+## Motosikllər və sürücü / Motorcycles and rider (`moto/`)
+
+- "Motorcycles" by vinish.dev (https://vinish.dev/free-3d-models/motorcycles/), CC BY 4.0: Street, Sport, Cafe Racer, Cruiser, Chopper, Touring, Adventure, Enduro, Scooter, Moped, Vintage and Police Motorcycle.
+- "Casual Man" by vinish.dev (https://vinish.dev/free-3d-models/people/), CC BY 4.0: used as the rider.
+- License: **CC BY 4.0** (`LICENSES/CC-BY-4.0.txt`)
+
+Changes: polygon count reduced; textures baked to vertex colours; materials regrouped; main paint recolourable; police lettering replaced with "POLİS"; rider posed on each motorcycle, clothes recoloured, face replaced with a helmet made for this game; converted to the game's JSON format. The models are original designs without real makes or logos.
+
 ## İnsanlar / People (`people/`)
 
 Low-poly rigged characters by **Kayquer**, License: **CC0 1.0**. Walk/run animations baked into vertex textures.
