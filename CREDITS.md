@@ -6,6 +6,7 @@ This game uses third-party assets. Authors and licenses are listed below; full l
 
 ## Binalar / Buildings (`osm/center.json`)
 
+- Baku Boulevard (`osm/bulvar.js`): real coastline, lawns, piers, canals and landmark footprints, © OpenStreetMap contributors, distributed by the Overture Maps Foundation (release 2026-12-16.0, themes base and buildings), ODbL 1.0. The 3D models of the Boulevard landmarks, yachts, fountains and the glass metro pyramids (`bulvar.js`) are original work made for this game; no third-party model files are used.
 - Building footprints in the Baku City Circuit area: © OpenStreetMap contributors, and Microsoft Building Footprints, distributed by the Overture Maps Foundation (release 2026-12-16.0, theme buildings).
 - License: Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/ . `osm/center.json` is a derived database (simplified, reprojected footprints) and is offered under the same ODbL 1.0 license.
 - Floor counts come from the data where present; other heights are estimated by the game.
