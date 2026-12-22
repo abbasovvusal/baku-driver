@@ -3,7 +3,7 @@
    Yerlər və konturlar: osm/bulvar.js (OpenStreetMap, Overture Maps, ODbL). Bütün 3D modellər bu fayldakı kodla qurulur, kənar model faylı yoxdur.
    game.js bu funksiyanı səhnə qurulanda çağırır; K = oyunun köməkçi funksiyaları. Qaytarılan update(dt) hər kadrda çağırılır. */
 window.BULVAR=K=>{
-const {T,G,scene,D,MAT,glow,time,near,coastD,onLand,inPoly,trackD,cBox,cCir,RS,reserved,free2,prop,put,TY,lampP,lampH,seatTree,menuClear,flat,wL,tGrass,tPlaza,FL,cv,tex,glowMat,facade,hyp,lerp,clamp,PL,PLACES,inJ,raceHide}=K;
+const {T,G,scene,D,MAT,glow,time,near,coastD,onLand,inPoly,trackD,cBox,cCir,RS,reserved,free2,prop,put,TY,lampP,lampH,seatTree,menuClear,flat,wL,tGrass,tPlaza,FL,cv,tex,glowMat,facade,hyp,lerp,clamp,PL,PLACES,inJ,raceHide,RBS,hitCol}=K;
 let sd=4242;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,rr=(a,b)=>a+rn()*(b-a);
 const TAU=Math.PI*2,V=(x,y,z)=>[x,y,z],b=D.b;
 
@@ -106,8 +106,11 @@ const pyramid=(name,x,z,h,f,W,H)=>{const o=hero(x,z,1100),c=Math.cos(h),s=Math.s
   lampP.push(...w(0,Y+H*.45,0));lampH.push(h);lampP.push(...w(R+1.5,Y+dh,0));lampH.push(h+f*Math.PI/2);
   cBox(x,z,W+1,W+1,h);RS(x,z,W+6,W+6,h,W*.8);o.end()};
 for(const p of PLACES)if(p.pyr&&!p.nomt){const c=Math.cos(p.mh),s=Math.sin(p.mh),f=(p.mrx*c-p.mrz*s)>0?-1:1;pyramid(p.name.replace(' metrosu',''),p.x,p.z,p.mh,f,p.pyr[0],p.pyr[1]);
-  /* Koroğlu və Avtovağzal: yolun o biri tərəfində ikinci piramida */
-  if(p.pyr[2]){const n=near(p.x,p.z,3);if(n){const x=2*n.x-p.x,z=2*n.z-p.z,q=near(x,z,2);if(q&&q.e>p.pyr[0]/2+1.5&&onLand(x,z)&&free2(x,z,p.pyr[0]*.7)&&!inJ(x,z))pyramid(p.name.replace(' metrosu',''),x,z,p.mh,-f,p.pyr[0],p.pyr[1])}}}
+  /* Koroğlu və Avtovağzal: ikinci piramida. Əvvəl yolun o biri tərəfi, yer yoxdursa eyni tərəfdə yol boyu */
+  if(p.pyr[2]){const W=p.pyr[0],n=near(p.x,p.z,3),fx=s,fz=c,name=p.name.replace(' metrosu','');
+    const ok=(x,z)=>{const q=near(x,z,2);return q&&q.e>W*.72+3.4&&onLand(x,z)&&!inJ(x,z)&&free2(x,z,W*.7)&&!hitCol(x,z,W*.72)&&RBS.every(r=>hyp(r.x-x,r.z-z)>r.R+W)};
+    const L=n?[[2*n.x-p.x,2*n.z-p.z,-f]]:[];for(let d=22;d<=70;d+=4)for(const g of[1,-1]){L.push([p.x+fx*d*g,p.z+fz*d*g,f]);if(n)L.push([2*n.x-p.x+fx*d*g,2*n.z-p.z+fz*d*g,-f])}
+    const e=L.find(q=>ok(q[0],q[1]));if(e)pyramid(name,e[0],e[1],p.mh,e[2],W,p.pyr[1]);p.pyr2=e||null}}
 
 /* ---------- BULVAR BİNALARI ---------- */
 /* oyunda yollar realdan enlidir: konturun yola düşən nöqtələri yolun kənarından 4.5 vahid içəri çəkilir */
@@ -245,7 +248,9 @@ const PR=D.prom.map(q=>({x:q[0],z:q[1]})),pr={pts:PR,cum:[0]};for(let i=1;i<PR.l
  const k=new FL;k.strip(smooth,-14.2,-11.6,6);const t2=tex(cv(64,256,(g,w,h)=>{g.fillStyle='#8f3f36';g.fillRect(0,0,w,h);for(let i=0;i<500;i++){g.fillStyle='#ffffff0e';g.fillRect(rn()*w,rn()*h,2,2)}g.fillStyle='#f1ece2';g.fillRect(2,0,4,h);g.fillRect(w-6,0,4,h);g.fillRect(w/2-2,0,4,h*.5)}));flat(k.geo(),new T.MeshLambertMaterial({map:t2,side:2}),-16.4)}
 /* xırda hissələr hissə-hissə (200 vahidlik kvadrat) birləşdirilir */
 const CK=new Map,ck=(x,z)=>{const k=Math.floor(x/220)+'|'+Math.floor(z/220);let g=CK.get(k);if(!g){g={g:new G,x:(Math.floor(x/220)+.5)*220,z:(Math.floor(z/220)+.5)*220};CK.set(k,g)}return g.g};
-const clearOf=(x,z,m)=>{const n=near(x,z,1);return(!n||n.e>m)&&trackD(x,z)>4&&!inJ(x,z)};
+const PIER=D.pier.map(p=>p.e.map(q=>({x:q[0],z:q[1]}))),pierAt=(x,z)=>PIER.some(P=>inPoly(P,x,z)),
+  pierGate=(x,z)=>{for(const r of[5,11])for(let i=0;i<10;i++){const a=i*TAU/10;if(pierAt(x+Math.cos(a)*r,z+Math.sin(a)*r))return true}return false};/* körpü ağzı: maşın keçsin deyə boş qalır */
+const clearOf=(x,z,m)=>{const n=near(x,z,1);return(!n||n.e>m)&&trackD(x,z)>4&&!inJ(x,z)&&!pierGate(x,z)};
 const heroP=Object.entries(b).filter(([k])=>k!='flagsq').map(([k,P])=>off(P,2).map(q=>({x:q[0],z:q[1]}))),inHero=(x,z)=>heroP.some(P=>inPoly(P,x,z));
 const lawns=D.grass.map(q=>({P:q.e.map(p=>({x:p[0],z:p[1]})),e:q.e,A:Math.abs(q.e.reduce((s,a,i)=>{const c=q.e[(i+1)%q.e.length];return s+a[0]*c[1]-c[0]*a[1]},0)/2)}));
 for(const l of lawns)for(let i=0;i<l.e.length;i++){const a=l.e[i],c=l.e[(i+1)%l.e.length],L=hyp(c[0]-a[0],c[1]-a[1]);if(L<.4)continue;const n=Math.ceil(L/12),h=-Math.atan2(c[1]-a[1],c[0]-a[0]);for(let k=0;k<n;k++){const x=lerp(a[0],c[0],(k+.5)/n),z=lerp(a[1],c[1],(k+.5)/n);if(!clearOf(x,z,5.3)||coastD(x,z)<1)continue;ck(x,z).box(x,0,z,L/n+.1,.16,.24,0xcfc7b6,{r:h});
@@ -258,9 +263,8 @@ for(const l of lawns){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const q of l.P){x0=M
 const lampB=(x,z,h)=>{if(inJ(x,z)||menuClear(x,z)||trackD(x,z)<3||inHero(x,z))return;const e=prop('bfener',x,z,h,{r:.2,m:.25,brk:6,pole:1,kind:'metal'});e.lamp=lampP.length/3;e.ly=4.6;lampP.push(x,4.6,z);lampH.push(h);if(trackD(x,z)<17)raceHide.push(e)};
 const CO=D.coast.map(q=>({x:q[0],z:q[1]})),co={pts:CO,cum:[0]};for(let i=1;i<CO.length;i++)co.cum.push(co.cum[i-1]+hyp(CO[i].x-CO[i-1].x,CO[i].z-CO[i-1].z));const coL=co.cum.at(-1);
 const q={},alongP=K.along;
-const pierAt=(x,z)=>D.pier.some(p=>inPoly(p.e.map(q=>({x:q[0],z:q[1]})),x,z));
 for(let i=1;i<CO.length;i++){const A=CO[i-1],B=CO[i],L=hyp(B.x-A.x,B.z-A.z);if(L<.6||A.z>2420)continue;const n=Math.max(1,Math.round(L/4.4)),h=-Math.atan2(B.z-A.z,B.x-A.x),fx=(B.x-A.x)/L,fz=(B.z-A.z)/L;for(let k=0;k<n;k++){const t=(k+.5)/n,x=lerp(A.x,B.x,t),z=lerp(A.z,B.z,t),g=ck(x,z),l=L/n;
-    g.box(x+fz*.1,-.9,z-fx*.1,l+.15,1.16,1.1,0xb7ad9a,{r:h,top:0xd2c9b7});const X=x+fz*.45,Z=z-fx*.45;if(pierAt(x-fz*2.5,z+fx*2.5)||pierAt(x-fz*.8,z+fx*.8))continue;
+    const gate=[.8,2.5,4.5,6.5].some(d=>pierAt(x-fz*d,z+fx*d));g.box(x+fz*.1,gate?-1.1:-.9,z-fx*.1,l+.15,1.16,1.1,0xb7ad9a,{r:h,top:0xd2c9b7});const X=x+fz*.45,Z=z-fx*.45;if(gate)continue;
     g.box(X-fx*l/2,.26,Z-fz*l/2,.42,.95,.42,0xd9d0be,{r:h});g.box(X-fx*l/2,1.21,Z-fz*l/2,.54,.12,.54,0xe6decd,{r:h});for(const y of[.5,.78,1.04])g.box(X,y,Z,l-.3,.05,.05,0x2c3438,{r:h})}}
 for(let s=10,i=0;s<coL;s+=13,i++){alongP(co,s,q);if(q.z>2420)continue;const x=q.x+q.fz*11,z=q.z-q.fx*11,h=Math.atan2(q.fx,q.fz);if(!onLand(x,z)||!clearOf(x,z,5.5))continue;if(i%2==0)lampB(x,z,h);else if(!menuClear(x,z)&&free2(x,z,1.2)&&!inHero(x,z))prop('bench',x,z,Math.atan2(q.fz,-q.fx)+Math.PI/2,{r:.6,m:.12,brk:2,kind:'soft'});
   if(i%4==1){const X=q.x+q.fz*16,Z=q.z-q.fx*16;if(!inHero(X,Z)&&clearOf(X,Z,6))seatTree(X,Z,'palm')}}
