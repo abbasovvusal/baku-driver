@@ -37,7 +37,7 @@ Size: S = small, M = medium, L = large.
 | 7 | Inside view: working mirrors, wipers, rain drops on the glass | M |
 | 8 | Traffic variety: motorcycles, trucks, ambulances | done |
 | 9 | Flyovers at the Koroğlu and Xətai roundabouts | M |
-| 10 | New Year and Novruz decorations by calendar date | S |
+| 10 | New Year and Novruz decorations by calendar date (pause menu "Bəzək") | done |
 | | **New gameplay** | |
 | 11 | Career 2: levels, daily tasks, new jobs (tow truck, intercity passengers), prize money for street races | L |
 | 12 | Garage upgrades: engine, brakes, tyres, tank (performance only, car looks stay) | M |
