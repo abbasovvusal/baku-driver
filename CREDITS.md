@@ -79,7 +79,7 @@ Avatars used (`people/r0` to `people/r15`, in this order): Male_Adult_07, Female
 
 Animations used: `m_walk_neutral`, `f_walk_neutral`, `m_run_neutral`, `f_run_neutral`, `m_idle_breathe_01`, `f_idle_breathe_01`.
 
-Changes: polygon count reduced to two detail levels, teeth and eyelash geometry removed, textures merged into one atlas per person and downscaled, animations sampled to bone matrices, converted to a compact JSON/base64 binary format.
+Changes: polygon count reduced to two detail levels, teeth and eyelash geometry removed, textures merged into one atlas per person and downscaled, animations sampled to bone matrices, scooter riding poses added, converted to a compact JSON/base64 binary format.
 
 ## 3D mühərrik / 3D engine
 

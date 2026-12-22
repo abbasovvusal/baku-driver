@@ -30,7 +30,7 @@ Size: S = small, M = medium, L = large.
 | 1 | Phone screen: the clock covers the pause button in landscape; tidy the top buttons | S |
 | 2 | Phone speed: measure FPS after the 2026-12-22 changes, then optimise; load models in stages (12.5 MB on start) | M |
 | 3 | Street race: check the possible freeze; clean the 46 small junction overlaps left in the centre | M |
-| 4 | Scooter riders still use the old simple figures; replace with the realistic people | S |
+| 4 | Scooter riders are the realistic people now, on a new e-scooter model (done 2026-12-22) | S |
 | | **Looks** | |
 | 5 | Realistic trees and greenery | M |
 | 6 | Compare landmarks, Boulevard and metro pyramids with real photos and correct them (needs photos) | M |
