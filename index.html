@@ -56,7 +56,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div id="cols" role="group" aria-label="Rəng"></div>
   <button id="cBuy" hidden></button>
   <button class="go" id="go" disabled>Şəhər qurulur…</button>
-  <details style="margin-top:8px;font-size:11px;opacity:.75;line-height:1.35"><summary>Müəlliflər və lisenziyalar</summary>Mərkəzin küçə şəbəkəsi, bina konturları, Bulvarın sahil xətti və parkı: © OpenStreetMap contributors və Microsoft Building Footprints, Overture Maps Foundation vasitəsilə, ODbL 1.0 (opendatacommons.org/licenses/odbl). Hündürlüklərin çoxu təxminidir. 3D maşın modelləri: OpenX Assets, Dogan Ulus (2025), MPL-2.0 və CC BY 4.0. İlkin modellər: razor24, mk2design, Ajay Gawde, Mehdi Lagzouli, myedsu, Lexyc16 (Sketchfab, CC BY 4.0). Dəyişikliklər: loqolar, nömrələr və salon silinib, poliqonlar azaldılıb, materiallar yenidən qurulub. Markalarla əlaqə yoxdur. Lisenziyalar: creativecommons.org/licenses/by/4.0, mozilla.org/MPL/2.0. Motosikllər və sürücü: "Motorcycles" və "Casual Man", vinish.dev (vinish.dev/free-3d-models), CC BY 4.0; poliqonlar azaldılıb, rənglər və dəbilqə dəyişdirilib. İnsan modelləri və hərəkətləri: Microsoft Rocketbox Avatar Library, Copyright (c) 2020 Microsoft, MIT (people/LICENSE.txt); poliqonlar və teksturalar kiçildilib. Taksi və digər köhnə modellər: Mint (CC0). Avtobus modeli: Microsoft Remix 3D (CC0), Ethereal Engine Open Asset Kit vasitəsilə; uzadılıb, yaşıl variant və şüşələr yenidən rənglənib.</details>
+  <details style="margin-top:8px;font-size:11px;opacity:.75;line-height:1.35"><summary>Müəlliflər və lisenziyalar</summary>Mərkəzin küçə şəbəkəsi, bina konturları, Bulvarın sahil xətti və parkı: © OpenStreetMap contributors və Microsoft Building Footprints, Overture Maps Foundation vasitəsilə, ODbL 1.0 (opendatacommons.org/licenses/odbl). Hündürlüklərin çoxu təxminidir. 3D maşın modelləri: OpenX Assets, Dogan Ulus (2025), MPL-2.0 və CC BY 4.0. İlkin modellər: razor24, mk2design, Ajay Gawde, Mehdi Lagzouli, myedsu, Lexyc16 (Sketchfab, CC BY 4.0). Dəyişikliklər: loqolar, nömrələr və salon silinib, poliqonlar azaldılıb, materiallar yenidən qurulub. Markalarla əlaqə yoxdur. Lisenziyalar: creativecommons.org/licenses/by/4.0, mozilla.org/MPL/2.0. Motosikllər və sürücü: "Motorcycles" və "Casual Man", vinish.dev (vinish.dev/free-3d-models), CC BY 4.0, trafikdəki yük maşınları da (Construction: Tipper Dump Truck, Concrete Mixer Truck); poliqonlar azaldılıb, rənglər və dəbilqə dəyişdirilib. İnsan modelləri və hərəkətləri: Microsoft Rocketbox Avatar Library, Copyright (c) 2020 Microsoft, MIT (people/LICENSE.txt); poliqonlar və teksturalar kiçildilib. Taksi və digər köhnə modellər: Mint (CC0). Avtobus modeli: Microsoft Remix 3D (CC0), Ethereal Engine Open Asset Kit vasitəsilə; uzadılıb, yaşıl variant və şüşələr yenidən rənglənib.</details>
 </section>
 
 <style>
@@ -80,6 +80,8 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 #touch{display:none}
 .touch #touch{display:block}.touch #keys{display:none}
 .touch #speed{right:auto;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sb));text-align:center;font-size:42px}
+#lim{position:absolute;right:calc(100% + 12px);top:0;width:max-content;font-size:22px;line-height:1;display:grid;justify-items:center;gap:4px}#lim b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:#111;border:5px solid #d8262b;font-weight:800;text-shadow:none}#lim i{font:700 14px/1 'Fira Sans Extra Condensed',sans-serif;height:14px;white-space:nowrap}#lim.over b{background:#ffd21f}.cmp #lim{font-size:17px;right:calc(100% + 8px)}.cmp #lim b{width:36px;height:36px;border-width:4px}.cmp #lim i{font-size:12px}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}#flash.on{animation:flsh .35s ease-out}@keyframes flsh{0%{opacity:.45}100%{opacity:0}}
 .touch #speed small{font-size:14px;line-height:1.1}
 .pad{position:absolute;display:flex;gap:10px;pointer-events:auto;touch-action:none;bottom:calc(58px + var(--sb));--k:1;padding:8px}
 .big .pad{--k:1.18}
@@ -110,7 +112,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div id="stars" hidden></div>
   <div id="dj" role="status" aria-live="polite"></div>
   <input type="file" id="ownFiles" accept="audio/*" multiple hidden>
-  <div id="speed"><span id="kmh">0</span><small>km/saat</small><div id="fuel" hidden><i></i></div><div id="dmgb" hidden title="Zədə"><i></i></div></div>
+  <div id="flash"></div><div id="speed"><div id="lim" hidden><b></b><i></i></div><span id="kmh">0</span><small>km/saat</small><div id="fuel" hidden><i></i></div><div id="dmgb" hidden title="Zədə"><i></i></div></div>
   <p id="keys">Oxlar və ya WASD sür, Boşluq əl əyləci, H siqnal, R radio, C kamera, M xəritə, T yola qayıt</p>
   <div id="touch"><div id="steer"><div id="knob"></div></div><div id="tilt"><div id="tiltD"></div><span>📱 Mərkəz</span></div><div class="pad" id="padL"><button class="ped" id="bL" tabindex="-1" aria-label="Sola"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></button><button class="ped" id="bR" tabindex="-1" aria-label="Sağa"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></button></div>
     <div class="pad" id="padH"><button class="ped" id="hrn" tabindex="-1">Siqnal</button></div>
@@ -139,7 +141,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div class="pick" id="times" role="group" aria-label="Günün vaxtı"></div>
   <div class="pick" id="wxSel" role="group" aria-label="Hava"></div>
   <div class="vol"><label><span>Ətraf səsi</span><input type="range" id="vS" min="0" max="100" step="5"><b id="vSn"></b></label><label><span>Radio</span><input type="range" id="vR" min="0" max="100" step="5"><b id="vRn"></b></label></div>
-  <div class="row"><button id="sSound"></button><button id="sGfx"></button><button id="sFps"></button><button id="sHelp"></button><button id="sPad"></button><button id="sBig"></button><button id="sLand"></button><button id="sDj"></button><button id="sByr"></button><button id="pAgain">Yenidən başla</button><button id="pMenu">Əsas menyu</button></div><div id="tiltHelp" hidden style="font:13px/1.35 system-ui,sans-serif;background:#2b1038;border-radius:12px;padding:10px 12px;display:grid;gap:8px"><span id="tiltHelpT"></span><button id="tiltOpen" hidden>📱 Brauzerdə aç</button><small id="tiltDbg" style="opacity:.6;font-size:10px;word-break:break-all"></small></div>
+  <div class="row"><button id="sSound"></button><button id="sGfx"></button><button id="sFps"></button><button id="sHelp"></button><button id="sPad"></button><button id="sBig"></button><button id="sLand"></button><button id="sDj"></button><button id="sByr"></button><button id="sCam"></button><button id="pAgain">Yenidən başla</button><button id="pMenu">Əsas menyu</button></div><div id="tiltHelp" hidden style="font:13px/1.35 system-ui,sans-serif;background:#2b1038;border-radius:12px;padding:10px 12px;display:grid;gap:8px"><span id="tiltHelpT"></span><button id="tiltOpen" hidden>📱 Brauzerdə aç</button><small id="tiltDbg" style="opacity:.6;font-size:10px;word-break:break-all"></small></div>
   <button class="go" id="pGo">Davam et</button></section>
 <section class="sheet" id="over" hidden><h2 id="oT"></h2><div id="score"></div><p id="oP"></p>
   <button class="go" id="oGo">Bir də sür</button><div class="row" style="grid-template-columns:1fr"><button id="oMenu">Əsas menyu</button></div></section>
@@ -173,7 +175,7 @@ html.rot body{position:fixed;left:0;top:0;width:var(--gw);height:var(--gh);trans
 
 /* fasilə menyusu: kiçik ekranda hamısı sığsın */
 .rot #pause,.cmp #pause{gap:5px;padding-top:6px;padding-bottom:6px;align-content:start}
-@media (max-height:480px){.cmp #pause{max-height:100%}}.rot #pause{max-height:100%}.rot #pause .go,.cmp #pause .go{position:sticky;bottom:0;z-index:2}
+@media (max-height:480px){.cmp #pause{max-height:100%}}.rot #pause{max-height:100%}#pause .go{position:sticky;bottom:0;z-index:2}
 .rot #pause h2,.cmp #pause h2{font-size:20px;margin:0}
 .rot #pause #times,.cmp #pause #times{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .rot #pause #times button,.cmp #pause #times button{min-height:30px;padding:4px;font-size:11px;align-items:center;justify-content:center;text-align:center}
@@ -195,6 +197,7 @@ html.rot body{position:fixed;left:0;top:0;width:var(--gw);height:var(--gh);trans
 <script src="cockpit.js"></script>
 <script src="trees.js"></script>
 <script src="bayram.js"></script>
+<script src="parking.js"></script>
 <script src="foto.js"></script>
 <script src="game.js"></script>
 </body></html>

@@ -35,17 +35,17 @@ Size: S = small, M = medium, L = large.
 | 5 | Realistic trees and greenery | M |
 | 6 | Compare landmarks, Boulevard and metro pyramids with real photos and correct them (needs photos) | M |
 | 7 | Inside view: working mirrors, wipers, rain drops on the glass | M |
-| 8 | Traffic variety: motorcycles, trucks, ambulances | M |
+| 8 | Traffic variety: motorcycles, trucks, ambulances | done |
 | 9 | Flyovers at the Koroğlu and Xətai roundabouts | M |
 | 10 | New Year and Novruz decorations by calendar date (pause menu "Bəzək") | done |
 | | **New gameplay** | |
 | 11 | Career 2: levels, daily tasks, new jobs (tow truck, intercity passengers), prize money for street races | L |
 | 12 | Garage upgrades: engine, brakes, tyres, tank (performance only, car looks stay) | M |
-| 13 | Traffic rules: fines for red lights and speed cameras; switch in the pause menu | M |
+| 13 | Traffic rules: fines for red lights and speed cameras; switch in the pause menu ("Yol cərimələri") | done |
 | 14 | Achievements, and rewards for discovering all 88 places | S |
 | 15 | Driving school: parking, cones, exam | M |
 | 16 | City circuit: qualifying, pit stop and tyres, ghost of the best lap | L |
-| 17 | Photo mode and replay of the last seconds | M |
+| 17 | Photo mode (free camera, zoom, tilt, 6 filters, save picture) and replay of the last 20 seconds (6 cameras, slow motion); both in the pause menu | done |
 | 18 | Metro ride between stations as fast travel | M |
 | 19 | Gamepad support on the computer | S |
 | 20 | Driving with friends online (needs a server; feasibility study first) | L |
