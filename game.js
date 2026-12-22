@@ -20,8 +20,8 @@ hl1:[.452,.995],zh1:[.42,1.015],md1:[.483,1.105],sq0:[.48,.755],sq1:[.46,.768],n
 tb1:[.395,.815],yy1:[.374,.799],mt1:[.403,.7935],hae:[.395,.8712],zbm:[.4065,.824]};
 /* Heydər Əliyev prospekti real xətti ilə (Overture/OSM, ODbL): düyünlər oyun koordinatı ilə verilir */
 const gP=(x,z)=>[.385-z/55475,.855+x/42390];
-Object.assign(N,{xet:gP(455,-195),hae:gP(668,-621),anm:gP(893,-799),qyb:gP(1297,-1108),qzb:gP(1062,-1628),mnr:gP(1815,-1505),mnx:gP(1935,-1350),fmq:gP(1996.2,-1590.0),knd:gP(2350,-1835),kzb:gP(2270,-2035),kor:gP(2698,-2052),son:gP(3770,-3049),hq1:gP(1345.7,-1146.4),hq2:gP(1758.7,-1470.6),hq3:gP(1871.1,-1539.7),hq4:gP(2298.8,-1803.8)});delete N.hal3;
-const AVW=30.4,AVN=new Set(['mqi','hae','anm','qyb','mnr','knd','kor','hq1','hq2','hq3','hq4']);/* prospekt işıqforsuzdur, orta zolaq bütövdür: trafik yalnız sağa dönür */
+Object.assign(N,{xet:gP(455,-195),hae:gP(668,-621),anm:gP(893,-799),qyb:gP(1297,-1108),mnr:gP(1815,-1505),mnx:gP(1935,-1350),fmq:gP(1996.2,-1590.0),knd:gP(2350,-1835),kor:gP(2698,-2052),son:gP(3770,-3049),hq1:gP(1345.7,-1146.4),hq2:gP(1758.7,-1470.6),hq3:gP(1871.1,-1539.7),hq4:gP(2298.8,-1803.8),arz:gP(1513.1,-1307.7),k4:gP(2198.8,-1769.2),k8:gP(2071.7,-1636.8),k9:gP(2273.3,-1761.3),fm2:gP(2094,-1458),kn2:gP(2600,-1986.5),stx:gP(3096,-2650),eay:gP(1054,-920),xav:gP(1150,-992)});delete N.hal3;
+const AVW=30.4,AVN=new Set(['mqi','hae','anm','qyb','mnr','knd','kor','hq1','hq2','hq3','hq4','kn2','stx','eay','xav']);/* prospekt işıqforsuzdur, orta zolaq bütövdür: trafik yalnız sağa dönür */
 const ROADS=[
 ["Neftçilər prospekti",28,["bayil",[.346,.8362],"b2",[.3555,.8337],[.3595,.8337],"q10"]],
 // (mərkəzdə real küçələrlə əvəz olundu) ['Puşkin küçəsi',18,['t1',[.37365,.85512
@@ -39,19 +39,19 @@ const ROADS=[
 ["Tbilisi prospekti",24,["q237",[.386,.824],"tb1","yan"]],
 ['İnşaatçılar prospekti',22,['ins','yan']],
 ['Moskva prospekti',24,['yan',[.411,.805],'avt']],
-['Ziya Bünyadov prospekti',26,['yan','zbm','zb2','chb','ata','krz',[.4135,.876],'qzb','zb3','kzb',gP(2420,-2130),gP(2520,-2185),gP(2600,-2165),gP(2655,-2110),'kor']],
-['Heydər Əliyev prospekti',AVW,['xet',gP(497,-243),gP(514,-310),gP(526,-390),'mqi',gP(546,-465),gP(570,-524),gP(612,-563),'hae','anm',gP(1004,-887),gP(1054,-920),gP(1150,-992),'qyb','hq1',gP(1748,-1464),'hq2','mnr','hq3',gP(2268,-1785),'hq4','knd',gP(2662,-2024),'kor',gP(2735,-2103),gP(3065,-2604),gP(3239,-2861),gP(3325,-2947),gP(3443,-3006),gP(3639,-3047),'son']],
+['Ziya Bünyadov prospekti',26,['yan','zbm',gP(-1000,-1381),'zb2',gP(-600,-1493),'ata','z1',gP(18,-1668),gP(100,-1694),'ahr',gP(200,-1746),'z2b','z3','z5',gP(760,-2083),'qzb',gP(1000,-2229),gP(1120,-2302),gP(1195,-2347),gP(1260,-2371),gP(1400,-2374),'zb3',gP(1660,-2384),gP(1755,-2403),gP(1800,-2406),'z7',gP(1900,-2366),gP(2080,-2272),gP(2140,-2250),gP(2200,-2252),'kzb',gP(2490,-2270),gP(2555,-2257),'z8',gP(2655,-2130),'kor']],
+['Heydər Əliyev prospekti',AVW,['xet',gP(497,-243),gP(514,-310),gP(526,-390),'mqi',gP(546,-465),gP(570,-524),gP(612,-563),'hae','anm',gP(1004,-887),'eay','xav','qyb','hq1',gP(1748,-1464),'hq2','mnr','hq3',gP(2268,-1785),'hq4','knd','kn2',gP(2662,-2024),'kor',gP(2735,-2103),gP(3065,-2604),'stx',gP(3239,-2861),gP(3325,-2947),gP(3443,-3006),gP(3639,-3047),'son']],
 /* köməkçi yollar: prospektə paralel */
 ['Heydər Əliyev pr. köməkçi yolu',7.2,['hq1',gP(1363.3,-1145.0),gP(1380.3,-1147.7),gP(1394.4,-1155.7),gP(1443.4,-1194.4),gP(1492.4,-1233.1),gP(1541.4,-1271.8),gP(1590.5,-1310.5),gP(1639.5,-1349.2),gP(1688.5,-1387.8),gP(1737.5,-1426.5),gP(1748.6,-1438.3),gP(1755.1,-1454.3),'hq2']],
-['Heydər Əliyev pr. köməkçi yolu',7.2,['hq1',gP(1348.4,-1163.9),gP(1354.9,-1179.9),gP(1366.0,-1191.7),gP(1415.0,-1230.3),gP(1464.0,-1269.0),gP(1513.1,-1307.7),gP(1562.1,-1346.4),gP(1611.1,-1385.1),gP(1660.1,-1423.8),gP(1709.1,-1462.5),gP(1723.2,-1470.5),gP(1740.2,-1473.1),'hq2']],
-['Heydər Əliyev pr. köməkçi yolu',7.2,['hq3',gP(1888.5,-1536.3),gP(1905.7,-1537.0),gP(1920.6,-1543.4),gP(1971.0,-1574.5),'fmq',gP(2021.4,-1605.6),gP(2071.7,-1636.8),gP(2122.1,-1667.9),gP(2172.5,-1699.1),gP(2222.9,-1730.2),gP(2273.3,-1761.3),gP(2285.5,-1771.7),gP(2293.9,-1786.8),'hq4']],
-['Heydər Əliyev pr. köməkçi yolu',7.2,['hq3',gP(1875.9,-1556.7),gP(1884.2,-1571.9),gP(1896.5,-1582.3),gP(1946.9,-1613.5),gP(1997.3,-1644.6),gP(2047.7,-1675.7),gP(2098.0,-1706.9),gP(2148.4,-1738.0),gP(2198.8,-1769.2),gP(2249.2,-1800.3),gP(2264.2,-1806.7),gP(2281.4,-1807.2),'hq4']],
-['Ələsgər Qayıbov küçəsi',16,['qyb',gP(1190,-1290),'gqy',gP(1080,-1450),'qzb']],
-['Müzəffər Nərimanov küçəsi',16,['zb3',gP(1772,-1760),gP(1751,-1690),gP(1760,-1635),gP(1780,-1580),'mnr',gP(1870,-1425),'mnx']],['Fəraməz Maqsudov küçəsi',10,['mnx',gP(1974,-1366),gP(2035,-1408),gP(2085,-1445),gP(2094,-1458),gP(2088,-1474),gP(2045,-1530),'fmq']],
-['Köndələn küçəsi',10,['knd',gP(2300,-1925),'kzb']],
+['Heydər Əliyev pr. köməkçi yolu',7.2,['hq1',gP(1348.4,-1163.9),gP(1354.9,-1179.9),gP(1366.0,-1191.7),gP(1415.0,-1230.3),gP(1464.0,-1269.0),'arz',gP(1562.1,-1346.4),gP(1611.1,-1385.1),gP(1660.1,-1423.8),gP(1709.1,-1462.5),gP(1723.2,-1470.5),gP(1740.2,-1473.1),'hq2']],
+['Heydər Əliyev pr. köməkçi yolu',7.2,['hq3',gP(1888.5,-1536.3),gP(1905.7,-1537.0),gP(1920.6,-1543.4),gP(1971.0,-1574.5),'fmq',gP(2021.4,-1605.6),'k8',gP(2122.1,-1667.9),gP(2172.5,-1699.1),gP(2222.9,-1730.2),'k9',gP(2285.5,-1771.7),gP(2293.9,-1786.8),'hq4']],
+['Heydər Əliyev pr. köməkçi yolu',7.2,['hq3',gP(1875.9,-1556.7),gP(1884.2,-1571.9),gP(1896.5,-1582.3),gP(1946.9,-1613.5),gP(1997.3,-1644.6),gP(2047.7,-1675.7),gP(2098.0,-1706.9),gP(2148.4,-1738.0),'k4',gP(2249.2,-1800.3),gP(2264.2,-1806.7),gP(2281.4,-1807.2),'hq4']],
+['Ələsgər Qayıbov küçəsi',16,['qyb','qb1',gP(1080,-1448),'qb2',gP(1012,-1700),gP(948,-1955),gP(906,-2110),'qzb']],
+['Müzəffər Nərimanov küçəsi',16,['zb3',gP(1612,-2325),gP(1640,-2205),gP(1690,-1990),gP(1740,-1762),'mn0',gP(1760,-1645),gP(1780,-1580),'mnr',gP(1870,-1425),'mnx']],['Fəraməz Maqsudov küçəsi',10,['mnx',gP(1974,-1366),gP(2035,-1408),gP(2085,-1445),'fm2',gP(2088,-1474),gP(2045,-1530),'fmq']],
+['9-cu Köndələn küçəsi',13.6,['knd','x9']],
 ['Qara Qarayev prospekti',26,['bae',gP(3010,-1450),gP(3035,-1740),gP(2955,-1880),gP(2850,-1935),gP(2762,-1975),'kor']],
 ['Nəsimi – Əcəmi yolu',20,['azm','nas',[.416,.815],'yan']],
-['Darnagül yolu',20,['azm',[.4265,.86],[.42,.876],'zb3']],
+['Darnagül yolu',20,['azm','at9','ahd',gP(212,-2335),gP(480,-2440),'bks']],
 ['Avtovağzal yolu',20,['avt',[.426,.808],'nas']],
 // yeni şəhər küçələri (təxmini)
 ['Mehdi Hüseyn küçəsi',16,['tb1',[.3995,.8215],'mh1','zbm']],
@@ -76,7 +76,7 @@ const ROADS=[
 ['Maştağa – Bilgəh yolu',20,['son',[.455,.95],[.478,.955],'mst',[.525,.968],[.548,.985],'blg'],1],
 ['Bilgəh – Mərdəkan yolu',18,['blg',[.552,1.05],[.535,1.08],[.515,1.105],[.502,1.125],'mrd'],1],
 ['Maştağa – Novxanı yolu',16,['mst','mn1',[.51,.87],[.518,.83],'nvx'],1],
-['Zabrat – Balaxanı yolu',18,['mn1','zab',[.478,.93],'blx',[.45,.915],gP(2400,-2700),'kzb'],1],
+['Zabrat – Balaxanı yolu',18,['mn1','zab',[.478,.93],'blx',gP(2350,-4060),gP(1985,-3760),gP(1905,-3590),gP(1830,-3190),'glk'],1],
 ['Kürdəxanı – Pirşağı yolu',16,['mn1',[.52,.915],'kur',[.55,.9],'pir'],1],
 ['Binə yolu',18,['hov',[.405,1.082],'bin',[.44,1.13],[.443,1.165],'qal'],1],
 ['Bakıxanov – Qaraçuxur yolu',18,['son',[.43,.955],'bkx',[.41,.975],'qrc',[.388,.97],'zs1'],1],
@@ -183,7 +183,7 @@ const BVP=[...BD.pave.map(q=>q.e),...Object.values(BD.b)].map(L=>L.map(q=>({x:q[
 {const L=BNA.acad,q=PL('acad');if(L){let x=0,z=0;for(const p of L){x+=p[0]/L.length;z+=p[1]/L.length}BNA.acad=L.map(p=>[p[0]-x+q.x,p[1]-z+q.z])}}/* real yeri təxmini yol ayrıcına düşür: lövhənin yerinə sürüşür */
 /* prospektin adlı qüllələri və Keşlədəki dəmir yolu zolağı: adi bina və ağac düşmür */{for(const k in window.AVB||{})BNA['av_'+k]=AVB[k];const f=[.52,.8542],c=(s,l)=>[1141+f[0]*s-f[1]*l,-982+f[1]*s+f[0]*l];for(let s=-292;s<250;s+=54)BNA['rail'+s]=[c(s,-12),c(s+54.5,-12),c(s+54.5,12),c(s,12)]}
 const BNB=Object.values(BNA).map(L=>{let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const q of L){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);z0=Math.min(z0,q[1]);z1=Math.max(z1,q[1])}return{x0,x1,z0,z1,P:L.map(q=>({x:q[0],z:q[1]}))}}),inBN=(x,z,m=0)=>BNB.some(b=>x>b.x0-m&&x<b.x1+m&&z>b.z0-m&&z<b.z1+m&&(inPoly(b.P,x,z)||m>0&&b.P.some((a,i)=>{const c=b.P[(i+1)%b.P.length],dx=c.x-a.x,dz=c.z-a.z,t=clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz||1),0,1);return hyp(a.x+dx*t-x,a.z+dz*t-z)<m})));
-const inPoly=(L,x,z)=>{let c=false;for(let i=0,j=L.length-1;i<L.length;j=i++){const a=L[i],b=L[j];if((a.z>z)!=(b.z>z)&&x<(b.x-a.x)*(z-a.z)/(b.z-a.z)+a.x)c=!c}return c},onLand=(x,z)=>inPoly(LAND,x,z)||inPoly(ISL,x,z);
+const inPoly=(L,x,z)=>{let c=false;for(let i=0,j=L.length-1;i<L.length;j=i++){const a=L[i],b=L[j];if((a.z>z)!=(b.z>z)&&x<(b.x-a.x)*(z-a.z)/(b.z-a.z)+a.x)c=!c}return c},/* Böyükşor gölü (osm/roads2.js, real kontur) */LAKE=(window.OSMR2&&OSMR2.lake||[]).map(l=>{const P=l.map(q=>({x:q[0],z:q[1]})),X=l.map(q=>q[0]),Z=l.map(q=>q[1]);return{P,x0:Math.min(...X),x1:Math.max(...X),z0:Math.min(...Z),z1:Math.max(...Z)}}),inLake=(x,z)=>LAKE.some(l=>x>l.x0&&x<l.x1&&z>l.z0&&z<l.z1&&inPoly(l.P,x,z)),onLand=(x,z)=>(inPoly(LAND,x,z)||inPoly(ISL,x,z))&&!inLake(x,z);
 // görməli yerlər yolun üstünə düşməsin: lazım olsa yoldan kənara itələ
 {const FR={acad:32,shx:20,stad1:48,stad2:78,hac:62,station:26,bus:26,gmall:30,portb:30,tv:14,fount:14,flame:40,zab:55,socar:22,maiden:11};
  for(const p of PLACES){const r=FR[p.k];if(!r||p.fix)continue;for(let it=0;it<40;it++){const n=near(p.x,p.z,4);if(!n||n.e>=r+6)break;let dx=p.x-n.x,dz=p.z-n.z;const l=hyp(dx,dz)||1;p.x+=dx/l*(r+7-n.e);p.z+=dz/l*(r+7-n.e)}}}
@@ -320,7 +320,7 @@ const spk=(g,n,k,cs)=>{for(let i=0;i<k;i++){g.fillStyle=cs[Math.random()*cs.leng
 const tGrass=wTex(256,(g,n)=>{g.fillStyle='#6f8440';g.fillRect(0,0,n,n);for(let i=0;i<5200;i++){g.strokeStyle=['#5b7233','#86994e','#677c3a','#9aa85c'][i&3];const x=Math.random()*n,y=Math.random()*n;g.beginPath();g.moveTo(x,y);g.lineTo(x+MR(-2,2),y-MR(2,6));g.stroke()}}),tSoil=wTex(256,(g,n)=>{g.fillStyle='#b5a184';g.fillRect(0,0,n,n);spk(g,n,3800,['#a8936f55','#c9b79955','#8f7d6044','#d8c9ad44'])}),
  tPave=wTex(256,(g,n)=>{g.fillStyle='#c3b69f';g.fillRect(0,0,n,n);for(let y=0;y<8;y++)for(let x=-1;x<4;x++){g.fillStyle=`rgba(${Math.random()<.5?'255,255,255':'70,50,30'},${Math.random()*.13})`;g.fillRect(x*64+(y%2)*32+1,y*32+1,62,30)}g.strokeStyle='#8d806b';g.lineWidth=1.5;for(let y=0;y<8;y++){g.beginPath();g.moveTo(0,y*32);g.lineTo(n,y*32);g.stroke();for(let x=0;x<5;x++){g.beginPath();g.moveTo(x*64+(y%2)*32,y*32);g.lineTo(x*64+(y%2)*32,y*32+32);g.stroke()}}spk(g,n,900,['#00000012','#ffffff18'])}),
  tPlaza=wTex(256,(g,n)=>{for(let y=0;y<4;y++)for(let x=0;x<4;x++){g.fillStyle=(x+y)%2?'#d9cbb0':'#c8b797';g.fillRect(x*64,y*64,64,64)}g.strokeStyle='#a39476';for(let i=0;i<4;i++){g.strokeRect(i*64,0,64,n);g.strokeRect(0,i*64,n,64)}spk(g,n,1200,['#00000010','#ffffff18'])});
-const shape=new T.Shape(LAND.map(p=>new T.Vector2(p.x,-p.z)));
+const shape=new T.Shape(LAND.map(p=>new T.Vector2(p.x,-p.z)));for(const l of LAKE)shape.holes.push(new T.Path(l.P.map(p=>new T.Vector2(p.x,-p.z))));
 flat(new T.ShapeGeometry([shape,new T.Shape(ISL.map(p=>new T.Vector2(p.x,-p.z)))]).rotateX(-Math.PI/2),wL(tSoil,.09),-19);
 const tg=new Map(),FL=class{constructor(){this.p=[];this.u=[]}
   tri(a,b,c,ua,ub,uc){if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])>0){/* üzü həmişə yuxarı, yoxsa tünd görünür */[b,c]=[c,b];[ub,uc]=[uc,ub]}this.p.push(a[0],0,a[1],b[0],0,b[1],c[0],0,c[1]);this.u.push(...(ua||[0,0]),...(ub||[0,0]),...(uc||[0,0]))}
@@ -333,13 +333,13 @@ const PARKS=[[PL('flame').x-10,PL('flame').z+62,42],[515,-642,125],[X(.8225),Z(.
 /* real parklar (OSM konturu): çəmən, ortadan keçən xiyaban, ağaclar */
 const PPK=[...(window.OSMR&&OSMR.parks||[]),...(window.OSMR2&&OSMR2.parks||[]).map(o=>({...o,z2:1}))].map(o=>{const C=o.p.map(q=>({x:q[0],z:q[1]}));let A=C[0],B=C[1],bd=0;for(const a of C)for(const b of C){const d=hyp(a.x-b.x,a.z-b.z);if(d>bd){bd=d;A=a;B=b}}const ux=(B.x-A.x)/bd,uz=(B.z-A.z)/bd;
   /* xiyaban: uzun ox boyunca, poliqonun orta xətti */const path=[];for(let i=1;i<12;i++){const t=i/12,x=lerp(A.x,B.x,t),z=lerp(A.z,B.z,t);let lo=1e9,hi=-1e9;for(let k=0;k<C.length;k++){const a=C[k],b=C[(k+1)%C.length];const da=(a.x-x)*ux+(a.z-z)*uz,db=(b.x-x)*ux+(b.z-z)*uz;if(da*db<=0&&da!==db){const f=da/(da-db),px=lerp(a.x,b.x,f),pz=lerp(a.z,b.z,f),o=-(px-x)*uz+(pz-z)*ux;lo=Math.min(lo,o);hi=Math.max(hi,o)}}if(lo<hi){const m=(lo+hi)/2;path.push({x:x-uz*m,z:z+ux*m})}}
-  if(o.z2){if(bd<48)path.length=0;for(let k=0;k<8;k++)for(let i=1;i<path.length-1;i++)path[i]={x:(path[i-1].x+path[i+1].x+2*path[i].x)/4,z:(path[i-1].z+path[i+1].z+2*path[i].z)/4}}
+  if(o.z2){if(bd<48||o.k=='ç')path.length=0;for(let k=0;k<8;k++)for(let i=1;i<path.length-1;i++)path[i]={x:(path[i-1].x+path[i+1].x+2*path[i].x)/4,z:(path[i-1].z+path[i+1].z+2*path[i].z)/4}}
   return{C,path,k:o.k,z2:o.z2}});
 const inPK=(x,z)=>PPK.some(p=>inPoly(p.C,x,z));
 {const g=new FL;for(const p of PARKS)g.disc(p.x,p.z,p.r);{/* park çəməni səkinin üstündə (yola qədər) */const g2=new FL;for(const pk of PPK){const tr=T.ShapeUtils.triangulateShape(pk.C.map(q=>new T.Vector2(q.x,q.z)),[]);for(const t of tr){const v=t.map(i=>[pk.C[i].x,pk.C[i].z]);if((v[1][0]-v[0][0])*(v[2][1]-v[0][1])-(v[1][1]-v[0][1])*(v[2][0]-v[0][0])>0)v.reverse();g2.tri(...v)}}if(g2.p.length)flat(g2.geo(),wL(tGrass,.11),-15.9)}g.strip(COE,-64,-13,1);flat(g.geo(),wL(tGrass,.11),-18);
  const q=new FL;q.strip(COE,-13,0,1);q.disc(PL('flag').x,PL('flag').z,60);q.disc(PL('crystal').x,PL('crystal').z,62);q.disc(PL('fount').x,PL('fount').z,34);q.disc(PL('old').x,PL('old').z,100);q.disc(P(.3634,.83737).x,P(.3634,.83737).z,13);q.disc(PL('hac').x+16,PL('hac').z+18,52);flat(q.geo(),wL(tPlaza,.12),-17)}
 {const q2=new FL;for(const pk of PPK)if(pk.path.length>1)q2.strip(pk.path,-2.2,2.2,1);if(q2.p.length)flat(q2.geo(),wL(tPlaza,.12),-15.85)}
-const OZ={x0:-1230,x1:560,z0:325,z1:1395},OZ2=(window.OSMR2?OSMR2.zone:[]).map(q=>({x:q[0],z:q[1]})),/* real küçə və binalar olan ərazi: mərkəz və ona qoşulan rayonlar */inOZ=(x,z)=>x>OZ.x0&&x<OZ.x1&&z>OZ.z0&&z<OZ.z1||x>-832&&x<2545&&z>-1084&&z<640&&inPoly(OZ2,x,z);
+const OZ={x0:-1230,x1:560,z0:325,z1:1395},OZ2=(window.OSMR2?OSMR2.zone:[]).map(q=>({x:q[0],z:q[1]})),OZ3=(window.OSMR2?OSMR2.zone2:[]).map(q=>({x:q[0],z:q[1]})),/* real küçə və binalar olan ərazi: mərkəz və ona qoşulan rayonlar */inOZ=(x,z)=>x>OZ.x0&&x<OZ.x1&&z>OZ.z0&&z<OZ.z1||x>-832&&x<2545&&z>-1084&&z<640&&inPoly(OZ2,x,z)||x>-442&&x<3342&&z>-2802&&z<-798&&inPoly(OZ3,x,z);
 /* prospektin iki tərəfi: burada da real bina konturları (osm/avenue.json) */const AVR=roads.find(r=>r.w==AVW),avD=(x,z)=>{let b=1e9;for(let i=4;i<AVR.pts.length;i+=3){const p=AVR.pts[i],d=(p.x-x)**2+(p.z-z)**2;if(d<b)b=d}return Math.sqrt(b)},inAV=(x,z)=>x>400&&x<2715&&z<-300&&z>-2170&&avD(x,z)<128;
 const sw=new FL,jn=new FL,cw=new FL,rg={},gsS=new FL;
 /* zolaqlar: hər zolaq ~3.4 m; geniş yollarda ortada yaşıl ayırıcı */const LS=W=>{if(W==AVW)return{n:4,med:3,l:3.425};const n=W>=18?3:W>=12?2:1,med=W>=19?clamp(W-20.4,1.2,4):0;return{n,med,l:(W/2-med/2)/n}};
@@ -401,7 +401,7 @@ edges.forEach((e,i)=>e.id=i);const GS=[],GSI=new Map,GSO=new Map;/* GSI: kəsiş
  const node=(k,nm,kind,H,D,nm2)=>{const L=(nodeE[k]||[]).filter(q=>roads[q[0].road].name==nm||roads[q[0].road].name==nm2);if(L.length!=2||!JT[k])return;const [A,B]=L,at=([e,d],s)=>along(e,d>0?Math.min(s,e.len):Math.max(0,e.len-s),{}),W=2*Math.min(A[0].half,B[0].half),q=LS(W);if(q.n<2||Math.min(A[0].len,B[0].len)<D+70)return;
   const T0=Math.max(...JT[k].filter(j=>j.e===A[0]||j.e===B[0]).map(j=>j.t))+(kind=='up'?7:4.6),g=add(k,kind,H,D,s=>s<0?at(A,-s):at(B,s),q.med/2+q.l*(q.n-1),T0,W,nm);g.n=q.n;
   for(const [a,b] of[[A,B],[B,A]]){GSI.set(a[0].id+'|'+-a[1],{g,in:1,to:b});GSO.set(a[0].id+'|'+a[1],{g,in:0})}};
- node('xet','Yusif Səfərov küçəsi','up',6.2,118,'Heydər Əliyev prospekti');node('kor','Ziya Bünyadov prospekti','up',6.2,125,'Qara Qarayev prospekti');node('anm','Ağa Nemətulla küçəsi','dn',-5.4,103);node('mnr','Müzəffər Nərimanov küçəsi','dn',-5.4,105);node('zb2','Ziya Bünyadov prospekti','up',6.2,118);node('ata','Ziya Bünyadov prospekti','up',6.2,118);node('bb1','Babək prospekti','up',6.2,112);node('aha','Akademik Həsən Əliyev küçəsi','dn',-5.4,112);node('xkr','Fətəli Xan Xoyski prospekti','dn',-5.4,112);
+ node('xet','Yusif Səfərov küçəsi','up',6.2,118,'Heydər Əliyev prospekti');node('kor','Ziya Bünyadov prospekti','up',6.2,125,'Qara Qarayev prospekti');node('anm','Ağa Nemətulla küçəsi','dn',-5.4,103);node('mnr','Müzəffər Nərimanov küçəsi','dn',-5.4,105);node('zb2','Ziya Bünyadov prospekti','up',6.2,118);node('ata','Ziya Bünyadov prospekti','up',6.2,118);node('ahr','Ziya Bünyadov prospekti','up',6.2,118);node('zb3','Ziya Bünyadov prospekti','dn',-5.4,112);node('kzb','Olimpiya stadionu yolu','dn',-5.4,103);node('bb1','Babək prospekti','up',6.2,112);node('aha','Akademik Həsən Əliyev küçəsi','dn',-5.4,112);node('xkr','Fətəli Xan Xoyski prospekti','dn',-5.4,112);
  /* Mərkəzi Parkın altındakı tunellər: yol üzrə (x,z) nöqtəsinə ən yaxın yer mərkəzdir */
  const tun=(nm,x,z,D,T0)=>{let be=null,bs=0,bd=40;for(const e of edges){if(roads[e.road].name!=nm)continue;for(let s=0;s<e.len;s+=2){const o=along(e,s,{}),d=hyp(o.x-x,o.z-z);if(d<bd){bd=d;be=e;bs=s}}}if(!be||be.len<2*D+16)return;bs=clamp(bs,D+8,be.len-D-8);const g=add(null,'tun',-4.9,D,s=>bs+s<0||bs+s>be.len?null:along(be,bs+s,{}),be.half+.3,T0,be.half*2,nm);g.e=be;g.n=99;for(const d of[1,-1])GSI.set(be.id+'|'+d,{g,tun:1,s0:d>0?bs:be.len-bs})};
  /* Keşlə: prospekt dəmir yolunun altından keçir */tun('Heydər Əliyev prospekti',1141,-985,86,14);
@@ -704,7 +704,7 @@ const osmBuild=function*(J){const D={},col=new T.Color,roof=new T.Color,cor=new 
   return kept};
 /* rayon faylları: onda bir vahid, nöqtələr əvvəlkindən fərqlə */const osmDec=J=>{for(const b of J){let x=b[2],z=b[3];for(let i=2;i<6;i++)b[i]/=10;b[6]/=1000;for(let i=7;i<b.length;i+=2){x+=b[i];z+=b[i+1];b[i]=x/10;b[i+1]=z/10}if(inAV(b[2],b[3]))b.av=1}return J};
 let osmN=0;fetch('osm/center.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{for(const h of OSMR.hist||[]){const p=h.p;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const q of p){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);z0=Math.min(z0,q[1]);z1=Math.max(z1,q[1])}/* toqquşma üçün künc-künc deyil, ən uzun tərəf üzrə qutu */let L=0,r=0;for(let i=0;i<p.length;i++){const a=p[i],c=p[(i+1)%p.length],l=hyp(c[0]-a[0],c[1]-a[1]);if(l>L){L=l;r=Math.atan2(-(c[1]-a[1]),c[0]-a[0])}}let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;const co=Math.cos(r),si=Math.sin(r);for(const q of p){const u=q[0]*co-q[1]*si,v=q[0]*si+q[1]*co;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}const um=(u0+u1)/2,vm=(v0+v1)/2;j.push(Object.assign([h.f,400,um*co+vm*si,-um*si+vm*co,u1-u0,v1-v0,r,...p.flat()],{hs:1}))}return jobG(osmBuild(j.filter(b=>b.hs||!inPoly(OZ2,b[2],b[3]))))}).then(n=>{osmN=n;return fetch('osm/avenue.json')}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{for(const b of j)b.av=1;return jobG(osmBuild(j))}).then(n=>{osmN+=n}).catch(e=>console.warn('osm',e)).finally(()=>ldStep());
-/* qoşulan rayonların binaları: oyunçuya yaxın olan əvvəl yüklənir, oyunu gözlətmir */const osmZ=async()=>{const L=[['gnc-nar',-100,-400],['agseher-xetai',1300,0]].sort((a,b)=>hyp(a[1]-pl.x,a[2]-pl.z)-hyp(b[1]-pl.x,b[2]-pl.z));for(const [f] of L)try{const r=await fetch('osm/'+f+'.json');if(!r.ok)throw 0;const C=new Map;for(const b of osmDec(await r.json())){const k=Math.floor(b[2]/450)+'|'+Math.floor(b[3]/450);if(!C.has(k))C.set(k,[]);C.get(k).push(b)}/* xana-xana, yaxından uzağa */while(C.size){let bk,bd=1e9;for(const k of C.keys()){const [i,j]=k.split('|'),d=hyp(i*450+225-pl.x,j*450+225-pl.z);if(d<bd){bd=d;bk=k}}const l=C.get(bk);C.delete(bk);osmN+=await jobG(osmBuild(l))}}catch(e){console.warn('osm',f,e)}osmZd=true};let osmZd=false;
+/* qoşulan rayonların binaları: oyunçuya yaxın olan əvvəl yüklənir, oyunu gözlətmir */const osmZ=async()=>{const L=[['gnc-nar',-100,-400],['agseher-xetai',1300,0],['koroglu',1300,-1700]].sort((a,b)=>hyp(a[1]-pl.x,a[2]-pl.z)-hyp(b[1]-pl.x,b[2]-pl.z));for(const [f] of L)try{const r=await fetch('osm/'+f+'.json');if(!r.ok)throw 0;const C=new Map;for(const b of osmDec(await r.json())){const k=Math.floor(b[2]/450)+'|'+Math.floor(b[3]/450);if(!C.has(k))C.set(k,[]);C.get(k).push(b)}/* xana-xana, yaxından uzağa */while(C.size){let bk,bd=1e9;for(const k of C.keys()){const [i,j]=k.split('|'),d=hyp(i*450+225-pl.x,j*450+225-pl.z);if(d<bd){bd=d;bk=k}}const l=C.get(bk);C.delete(bk);osmN+=await jobG(osmBuild(l))}}catch(e){console.warn('osm',f,e)}osmZd=true};let osmZd=false;
 
 /* ---------- MƏKANLAR ---------- */
 const LM=new G,GL2=new G,M=(k,f)=>{const p=PL(k);f(p.x,p.z)};
@@ -2191,7 +2191,8 @@ const camera=dt=>{const W=VW(),H=VH();if(state=='menu'){if(CKP)CKP.leave();if(!d
 const MX0=X(.6),MX1=X(1.38),MZ0=Z(.65),MZ1=Z(.29),CX0=X(.782),CX1=X(.958),CZ0=Z(.4445),CZ1=Z(.333),MS=Math.min(.34,3600/(MX1-MX0));
 const landPath=(g,f)=>{g.beginPath();for(const L of[LAND,ISL]){L.forEach((p,i)=>g[i?'lineTo':'moveTo'](...f(p)));g.closePath()}};
 const roadsPath=(g,f,k)=>{for(const [c,e] of[['#2b1038',5],['#fff',0]]){g.strokeStyle=c;g.lineCap=g.lineJoin='round';for(const r of roads){g.lineWidth=Math.max(1.6,(r.w+e)*k);g.beginPath();r.pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](...f(p)));g.stroke()}}};
-const mBase=cv(Math.ceil((MX1-MX0)*MS),Math.ceil((MZ1-MZ0)*MS),(g,w,h)=>{const f=p=>[(p.x-MX0)*MS,(p.z-MZ0)*MS];g.fillStyle='#3d8ea6';g.fillRect(0,0,w,h);landPath(g,f);g.fillStyle='#7d5a8c';g.fill();roadsPath(g,f,MS)});
+const lakeFill=(g,f)=>{g.fillStyle='#3d8ea6';for(const l of LAKE){g.beginPath();l.P.forEach((p,i)=>g[i?'lineTo':'moveTo'](...f(p)));g.fill()}};
+const mBase=cv(Math.ceil((MX1-MX0)*MS),Math.ceil((MZ1-MZ0)*MS),(g,w,h)=>{const f=p=>[(p.x-MX0)*MS,(p.z-MZ0)*MS];g.fillStyle='#3d8ea6';g.fillRect(0,0,w,h);landPath(g,f);g.fillStyle='#7d5a8c';g.fill();lakeFill(g,f);roadsPath(g,f,MS)});
 const trLine=(g,f,w)=>{g.lineJoin='round';for(const [c,k] of[['#2b1038',w+4],['#ffd24a',w]]){g.strokeStyle=c;g.lineWidth=k;g.beginPath();TR.p.forEach((p,i)=>g[i?'lineTo':'moveTo'](...f(p)));g.closePath();g.stroke()}};
 const mg=$('mini').getContext('2d');
 const miniSeg=new Set;
@@ -2211,7 +2212,7 @@ let mzK=1;const mini=()=>{const g=mg,w=256;if(mode=='mek'&&MKT.mini(g))return;mz
   g.translate(w/2,w/2);g.rotate(Math.PI-pl.h);g.fillStyle='#2b1038';g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.moveTo(0,-17);g.lineTo(12,13);g.lineTo(0,7);g.lineTo(-12,13);g.closePath();g.stroke();g.fill()};
 let mv=null,ms={z:1,x:0,y:0};
 const bigMap=()=>{const c=$('big'),d=Math.min(devicePixelRatio||1,2),w=VW(),h=VH();c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);const b=Math.max(Math.min(w/(CX1-CX0),h/(CZ1-CZ0)),Math.min(h/(CZ1-CZ0),w/(CX1-CX0)*2)),k=b*ms.z;mv={k,ox:w/2-ms.x*k,oy:h/2-ms.y*k};const f=p=>[p.x*k+mv.ox,p.z*k+mv.oy];
-  g.fillStyle='#3d8ea6';g.fillRect(0,0,w,h);landPath(g,f);g.fillStyle='#7d5a8c';g.fill();roadsPath(g,f,k*.9);
+  g.fillStyle='#3d8ea6';g.fillRect(0,0,w,h);landPath(g,f);g.fillStyle='#7d5a8c';g.fill();lakeFill(g,f);roadsPath(g,f,k*.9);
   if(mode=='yaris')trLine(g,f,5);if(mode!='yaris'&&route.length>1){g.strokeStyle='#ff6b2c';g.lineWidth=5;g.lineJoin='round';g.beginPath();route.forEach((p,i)=>g[i?'lineTo':'moveTo'](...f(p)));g.stroke()}
   const boxes=[],fits=(x,y,a,b)=>{if(boxes.some(q=>Math.abs(q[0]-x)<(q[2]+a)/2&&Math.abs(q[1]-y)<(q[3]+b)/2))return false;boxes.push([x,y,a,b]);return true};
   g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
@@ -2234,7 +2235,7 @@ const goYdm=()=>{if(!GZ()||!YDM.length)return;const q=[...YDM].sort((a,b)=>hyp(a
 
 /* ---------- DÜYMƏLƏR ---------- */
 /* KÜÇƏ YARIŞI: şəhər yollarında nöqtədən nöqtəyə, 3 rəqib (rivals massivi, mode=='kuce') */
-const SR=[['Bulvar → Zabrat','rbn','zab_0'],['Bayıl → Port Baku','bayil','port'],['Heydər Əliyev Mərkəzi → Tbilisi pr.','hae','tb1'],['Gənclik → Koroğlu','gnc','zb3'],['Hava limanı → Mərdəkan','apt','mrd']];
+const SR=[['Bulvar → Zabrat','rbn','zab_0'],['Bayıl → Port Baku','bayil','port'],['Heydər Əliyev Mərkəzi → Tbilisi pr.','hae','tb1'],['Gənclik → Koroğlu','gnc','z8'],['Hava limanı → Mərdəkan','apt','mrd']];
 let SRP=null,srT=0,srFin=[];const ORD=['1-ci','2-ci','3-cü','4-cü'];
 const srPath=(a,b)=>{const A=vk[a],B=vk[b];if(A==null||B==null)return null;const F=makeField(B,1);if(!(F.d[A]<1e9))return null;const raw=[];let v=A,g=0;while(v>=0&&g++<30000){raw.push(V[v]);if(v===B)break;v=F.nx[v]}
   const ds=3,p=[{x:raw[0].x,z:raw[0].z}];let need=ds;for(let i=1;i<raw.length;i++){const a0=raw[i-1],b0=raw[i],L=hyp(b0.x-a0.x,b0.z-a0.z);let pos=0;while(L-pos>=need){pos+=need;p.push({x:lerp(a0.x,b0.x,pos/L),z:lerp(a0.z,b0.z,pos/L)});need=ds}need-=L-pos}
