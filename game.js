@@ -401,6 +401,9 @@ const gsSm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},camGS=(cp,y0)=>{if(mode=='yari
     if(h>=GSU){if(al<.8||Math.abs(lp)<g.dw){roof=h-1.6;w=gsSm((g.dw+9-Math.abs(lc))/7)*gsSm((h-GSU)*1.5)}}else if(Math.abs(lp)>g.dw&&h>cp.y-1.2)m=lp>0?[g.dw+.8,1e9]:[-1e9,-g.dw-.8]}
   if(cp.y>roof&&w)cp.y=lerp(cp.y,roof,w);
   if(m){const k=g.kind=='up'?1:gsSm(1.4-cp.y),e=clamp(lc,m[0],m[1])-lc;cp.x+=rx*e*k;cp.z+=rz*e*k}}};
+/* üstü örtülü yerlər (tunel, altkeçid, körpünün altı): yağış ora düşmür */
+for(const g of GS){const at=s=>g.p.reduce((a,b)=>Math.abs(b.s-s)<Math.abs(a.s-s)?b:a);let L=g.T;if(g.kind=='up')while(L<g.D&&gsHs(g,L)>GSU)L++;const box=l=>{const a=at(-l),b=at(l),d=hyp(b.x-a.x,b.z-a.z)||1;return[(a.x+b.x)/2,(a.z+b.z)/2,(b.x-a.x)/d,(b.z-a.z)/d]};g.cv={L,a:box(L),b:box(g.D)}}
+const covAt=(x,z,y=0)=>{if(mode=='yaris')return false;for(const g of GS){const r=gsProj(g,x,z);if(r&&Math.abs(r.s)<g.cv.L&&Math.abs(r.l)<g.dw+.6&&(g.kind=='up'?y<gsHs(g,r.s)-2:y<-1.5))return true}return false};
 const inGS=(x,z,m=0)=>GS.some(g=>{const r=gsProj(g,x,z);return r&&Math.abs(r.s)<g.D+m&&Math.abs(r.l)<g.W/2+m}),gsLen=(x,z)=>GS.some(g=>{const r=gsProj(g,x,z);return r&&Math.abs(r.s)<g.D+12&&Math.abs(r.l)<g.W/2+10}),gsTun=(x,z)=>GS.some(g=>{if(g.kind!='tun')return false;const r=gsProj(g,x,z);return r&&Math.abs(r.s)<g.D+4&&Math.abs(r.l)<g.W/2+8});
 /* yan divarlar və məhəccərlər: maşını zolağın içində (və ya çölündə) saxlayır */
 const gsWalls=(b,hit)=>{for(const g of GS){const r=gsProj(g,b.x,b.z);if(!r||Math.abs(r.s)>g.D||Math.abs(r.l)>g.dw+8)continue;const q=r.q,s0=r.s,l0=r.l,y=b.y||0,h=gsHs(g,s0),up=g.kind=='up',ah=Math.abs(h),on=Math.abs(l0)<=g.dw&&Math.abs(y-h)<1.6,C=corners(b);
@@ -825,17 +828,25 @@ const wxMesh=(g,m,o)=>{const q=new T.Mesh(g,m);q.frustumCulled=false;q.renderOrd
 const wxMat=(u,vs,fs,add)=>new T.ShaderMaterial({uniforms:u,vertexShader:vs,fragmentShader:fs+wxOut+'}',transparent:true,depthWrite:false,blending:add?T.AdditiveBlending:T.NormalBlending});
 /* yağış: dünyaya bağlı damcılar kameranın ətrafında 40x24x40 qutuda; zolaq kameraya nisbi sürət boyunca uzanır (maşın sürətlənəndə yağış üzə doğru əyilir) */
 const RNN=Math.round(9000*WXQ),rainU={uO:{value:new T.Vector3},uC:{value:new T.Vector3},uD:{value:new T.Vector3(0,-.6,0)},uB:{value:40},uH:{value:26},uW:{value:.011},uA:{value:0},uCol:{value:new T.Color(.62,.68,.76)}};
-const rainM=wxMesh(wxIG(RNN,[-1,0,0,1,0,0,1,1,0,-1,1,0],[0,1,2,0,2,3]),wxMat(rainU,`uniform vec3 uO,uC,uD;uniform float uB,uH,uW;attribute vec4 aR;varying vec2 vQ;varying float vF;
+/* ən yaxın iki örtülü yer: A=(mərkəz x,z, ox x,z), B=(yarım uzunluq, yarım en, tavan ortada, tavan kənarda). R: damın altı, T: açıq çuxur daxil bütün altkeçid */
+const cvU={uRA:{value:[0,1].map(()=>new T.Vector4)},uRB:{value:[0,1].map(()=>new T.Vector4)},uTA:{value:[0,1].map(()=>new T.Vector4)},uTB:{value:[0,1].map(()=>new T.Vector4)}};let cvK=0;
+const cvG=`uniform vec4 uRA[2],uRB[2],uTA[2],uTB[2];
+bool cvIn(vec3 p,vec4 a,vec4 b){vec2 r=p.xz-a.xy;float s=abs(dot(r,a.zw)),l=abs(dot(r,vec2(-a.w,a.z)));return s<b.x&&l<b.y&&p.y<mix(b.z,b.w,s*s/max(b.x*b.x,1.));}
+bool cvR(vec3 p){return cvIn(p,uRA[0],uRB[0])||cvIn(p,uRA[1],uRB[1]);}
+bool cvT(vec3 p){return cvR(p)||cvIn(p,uTA[0],uTB[0])||cvIn(p,uTA[1],uTB[1]);}
+`;
+const cvUpd=(x,z)=>{const L=mode=='yaris'?[]:GS.map(g=>[hyp(g.cv.a[0]-x,g.cv.a[1]-z),g]).filter(q=>q[0]<260).sort((a,b)=>a[0]-b[0]);for(let i=0;i<2;i++){const g=L[i]&&L[i][1],up=g&&g.kind=='up';if(!g){cvU.uRB.value[i].set(0,0,0,0);cvU.uTB.value[i].set(0,0,0,0);continue}cvU.uRA.value[i].set(...g.cv.a);cvU.uRB.value[i].set(g.cv.L,g.dw+.4,up?g.H:.02,up?GSU:.02);cvU.uTA.value[i].set(...g.cv.b);cvU.uTB.value[i].set(up?0:g.D,g.dw+.4,1,1)}};
+const rainM=wxMesh(wxIG(RNN,[-1,0,0,1,0,0,1,1,0,-1,1,0],[0,1,2,0,2,3]),wxMat(Object.assign(rainU,cvU),cvG+`uniform vec3 uO,uC,uD;uniform float uB,uH,uW;attribute vec4 aR;varying vec2 vQ;varying float vF;
 void main(){float s=.8+.4*aR.w;vec3 B=vec3(uB,uH,uB),h=B*.5;vec3 p=aR.xyz*B+uO*vec3(1.,s,1.);p=mod(p-uC+h,B)-h+uC;
 vec3 d=uD*vec3(1.,s,1.);vec3 tc=cameraPosition-p;float dist=length(tc);float k=max(1.,dist/5.);vec3 sd=normalize(cross(d,tc/dist))*uW*k;
 vF=smoothstep(.4,2.,dist)*(1.-smoothstep(uB*.3,uB*.5,dist))/k*(.6+.8*aR.w);vQ=position.xy;
-gl_Position=projectionMatrix*viewMatrix*vec4(p+d*position.y+sd*position.x,1.);}`,`uniform vec3 uCol;uniform float uA;varying vec2 vQ;varying float vF;
+gl_Position=projectionMatrix*viewMatrix*vec4(p+d*position.y+sd*position.x,1.);if(cvR(p)||cvR(p+d))gl_Position=vec4(2.,2.,2.,1.);}`,`uniform vec3 uCol;uniform float uA;varying vec2 vQ;varying float vF;
 void main(){float a=uA*vF*(1.-abs(vQ.x))*smoothstep(0.,.3,vQ.y)*(1.-smoothstep(.7,1.,vQ.y));gl_FragColor=vec4(uCol,min(a,.9));`),6);
 /* yerdə damcı çevrələri */
 const SPN=Math.round(1400*WXQ),splU={uC:{value:new T.Vector3},uT:{value:0},uR:{value:24},uA:{value:0},uCol:{value:new T.Color(.7,.75,.8)}};
-const splM=wxMesh(wxIG(SPN,[-1,0,-1,1,0,-1,1,0,1,-1,0,1],[0,2,1,0,3,2]),wxMat(splU,wxHash+`uniform vec3 uC;uniform float uT,uR;attribute vec4 aR;varying vec2 vQ;varying float vP;
+const splM=wxMesh(wxIG(SPN,[-1,0,-1,1,0,-1,1,0,1,-1,0,1],[0,2,1,0,3,2]),wxMat(Object.assign(splU,cvU),wxHash+cvG+`uniform vec3 uC;uniform float uT,uR;attribute vec4 aR;varying vec2 vQ;varying float vP;
 void main(){float per=.38+.3*aR.w,t=uT/per+aR.z,c=floor(t);vP=fract(t);vec2 r=vec2(hs(aR.xy+c),hs(aR.yx+c*1.37))*2.-1.;r*=sqrt(dot(r,r))*.7+.3;vec2 xz=uC.xz+r*uR;
-float sz=.04+(.11+.1*aR.x)*sqrt(vP);vQ=position.xz;gl_Position=projectionMatrix*viewMatrix*vec4(xz.x+position.x*sz,.05,xz.y+position.z*sz,1.);}`,`uniform vec3 uCol;uniform float uA;varying vec2 vQ;varying float vP;
+float sz=.04+(.11+.1*aR.x)*sqrt(vP);vQ=position.xz;gl_Position=projectionMatrix*viewMatrix*vec4(xz.x+position.x*sz,.05,xz.y+position.z*sz,1.);if(cvT(vec3(xz.x,.05,xz.y)))gl_Position=vec4(2.,2.,2.,1.);}`,`uniform vec3 uCol;uniform float uA;varying vec2 vQ;varying float vP;
 void main(){float r=length(vQ);float a=smoothstep(.55,.8,r)*(1.-smoothstep(.85,1.,r))*(1.-vP)+(1.-smoothstep(0.,.35,r))*(1.-smoothstep(0.,.22,vP))*.8;gl_FragColor=vec4(uCol,a*uA);`),4);
 /* yumşaq toz/duman/su buludları: ümumi billboard şeyderi */
 const pufVS=`uniform vec3 uO,uC;uniform float uB,uH,uY,uT,uS0,uS1,uSw,uN,uRo,uCy,uAs;attribute vec4 aR;varying vec2 vQ;varying float vA,vY;varying vec4 vR;
@@ -877,7 +888,7 @@ let wxN=null;const wxSnd=(rn,wd)=>{if(!ac||!audio.nb||!cfg.snd){if(wxN)for(const
   wxN.a.g.gain.setTargetAtTime(on*(rn*.11*WX.ri+wd*.025),t,.3);wxN.a.f.frequency.setTargetAtTime(rn>wd?3400:800,t,.3);
   wxN.b.g.gain.setTargetAtTime(on*wd*(.015+.07*gs*gs),t,.25);wxN.b.f.frequency.setTargetAtTime(380+950*gs,t,.5);
   wxN.c.g.gain.setTargetAtTime(on*(wd*(.05+.09*gs)+rn*.05*WX.ri),t,.4)};
-const on0=()=>state=='play'||state=='pause'||state=='menu',WXD=new T.Vector3(.25,0,1).normalize(),rainV=new T.Vector3,tc3=new T.Color;let lnS=-9,lnN=0;
+const on0=()=>state=='play'||state=='pause'||state=='menu',WXD=new T.Vector3(.25,0,1).normalize(),rainV=new T.Vector3,tc3=new T.Color;let lnS=-9,lnN=0;WX.cv=0;
 const wxStep=dt=>{const au=(cfg.wx||'auto')=='auto',want=au?WX.k:cfg.wx;
   if(au&&state=='play'){WX.t-=dt;if(WX.t<=0){WX.t=MR(150,300);WX.k=wxPick()}}
   if(WX.cur!==want){WX.a=Math.max(0,WX.a-dt/5);if(WX.a<=0){WX.cur=want;WX.storm=Math.random()<.55;if(state=='play'&&want!='clear')say({rain:WX.storm?'⛈ Tufan başlayır':'🌧 Yağış başlayır',wind:'🌬 Xəzri əsir',fog:'🌫 Duman çökür'}[want],{rain:'Yol yaş və sürüşkəndir, əyləc yolu uzanır',wind:'Güclü külək maşını yana itələyir',fog:'Görmə məsafəsi azdır, ehtiyatlı sür'}[want],2.6)}}else WX.a=Math.min(1,WX.a+dt/8);
@@ -900,15 +911,15 @@ const wxStep=dt=>{const au=(cfg.wx||'auto')=='auto',want=au?WX.k:cfg.wx;
   /* kamera sürəti: yağış zolaqları ona nisbətən uzanır */
   if(dt>0){wxV.subVectors(cam.position,cLast).divideScalar(dt);if(wxV.lengthSq()>1.4e4)wxV.set(0,0,0);cVel.lerp(wxV,1-Math.exp(-8*dt));cLast.copy(cam.position)}
   const on=state=='play'||state=='pause',run=state=='play'||!!FT&&FT.run,cp=cam.position,fc=scene.fog.color,lum=(fc.r+fc.g+fc.b)/3;
-  const rr=on?rn*WX.ri:0;rainM.visible=rr>.01;if(rainM.visible){rainV.set(1.2+wd*6,-9.5,2.2+wd*12);if(run)rainU.uO.value.addScaledVector(rainV,dt);rainU.uC.value.copy(cp);const d=rainU.uD.value.copy(rainV).sub(cVel).multiplyScalar(.038),L=d.length();if(L>3.4)d.multiplyScalar(3.4/L);
+  const rr=on?rn*WX.ri:0;rainM.visible=rr>.01;if(rainM.visible){if(cvK--<=0){cvK=20;cvUpd(cp.x,cp.z)}rainV.set(1.2+wd*6,-9.5,2.2+wd*12);if(run)rainU.uO.value.addScaledVector(rainV,dt);rainU.uC.value.copy(cp);const d=rainU.uD.value.copy(rainV).sub(cVel).multiplyScalar(.038),L=d.length();if(L>3.4)d.multiplyScalar(3.4/L);
     rainU.uA.value=.5*Math.min(1,rr*1.2);rainU.uCol.value.copy(fc).multiplyScalar(1.5).addScalar(.07+lf*.6);rainM.geometry.instanceCount=Math.round(RNN*clamp(rr,0,1))}
   splM.visible=rr>.05&&WX.wet>.25;if(splM.visible){const fx=-cam.matrixWorld.elements[8],fz=-cam.matrixWorld.elements[10],l=hyp(fx,fz)||1;splU.uC.value.set(cp.x+fx/l*12,0,cp.z+fz/l*12);splU.uT.value=clock;splU.uA.value=.55*Math.min(1,rr)*Math.min(1,WX.wet*1.5);splU.uCol.value.copy(fc).multiplyScalar(1.6).addScalar(.08+lf*.5);splM.geometry.instanceCount=Math.round(SPN*clamp(rr,0,1))}
-  if(run&&WX.wet>.12){const K=mode=='yaris'?1.35:1;if(!foot&&pl)sprEmit(pl.x,pl.z,pl.h,Math.abs(pl.vf||0),K,dt);for(const r of rivals)if(r.c.gr.visible&&hyp(r.x-cp.x,r.z-cp.z)<130)sprEmit(r.x,r.z,r.hs??r.h,r.v,K,dt);if(mode!='yaris')for(const c of tr)if(c.on&&c.v>8&&Math.abs(c.x-cp.x)<70&&Math.abs(c.z-cp.z)<70)sprEmit(c.x,c.z,c.h,c.v,.8,dt)}
+  if(run&&WX.wet>.12){const K=mode=='yaris'?1.35:1;if(!foot&&pl&&WX.cv<.5)sprEmit(pl.x,pl.z,pl.h,Math.abs(pl.vf||0),K,dt);for(const r of rivals)if(r.c.gr.visible&&hyp(r.x-cp.x,r.z-cp.z)<130)sprEmit(r.x,r.z,r.hs??r.h,r.v,K,dt);if(mode!='yaris')for(const c of tr)if(c.on&&c.v>8&&Math.abs(c.x-cp.x)<70&&Math.abs(c.z-cp.z)<70&&!((c.y||0)<-1.5&&covAt(c.x,c.z,c.y)))sprEmit(c.x,c.z,c.h,c.v,.8,dt)}
   if(run||sprM.visible){sprU.uCol.value.copy(fc).multiplyScalar(1.45).addScalar(.06);sprStep(run?dt:0)}
   const dw=on?wd:0;dustM.visible=debM.visible=gdM.visible=dw>.01;if(dustM.visible){const ws=6+15*WX.gs;tc3.setRGB(lum*1.45,lum*1.16,lum*.78);for(const [u,s,A] of [[dustU,1,.42],[debU,1.15,.9],[gdU,1.5,.5]]){if(run)u.uO.value.addScaledVector(WXD,ws*s*dt);u.uC.value.copy(cp);u.uT.value=clock;u.uCol.value.copy(tc3);u.uA.value=A*dw*(.45+.55*Math.min(1,WX.gs))}dustM.geometry.instanceCount=dustM.geometry.attributes.aR.count;gdM.geometry.instanceCount=gdM.geometry.attributes.aR.count;debM.geometry.instanceCount=Math.round(debM.geometry.attributes.aR.count*clamp(WX.gs,.3,1))}
   const bk=on?Math.max(fg*.6,rn*.22,dw*.36):0;bankM.visible=bk>.01;if(bankM.visible){if(run)bankU.uO.value.addScaledVector(WXD,(fg>wd?1.1:3+8*WX.gs)*dt);bankU.uC.value.copy(cp);bankU.uT.value=clock;bankU.uA.value=bk;if(dw>fg&&dw>rn)bankU.uCol.value.copy(tc3);else bankU.uCol.value.copy(fc).multiplyScalar(1.1);bankM.geometry.instanceCount=bankM.geometry.attributes.aR.count}
   if(run&&!foot&&pl&&wd&&mode!='yaris'){const f=wd*WX.gs*1.5*clamp(Math.abs(pl.vf)/12,.25,1)*dt;pl.vz+=f}
-  wxSnd(rn,wd)};
+  WX.cv+=((!foot&&pl&&run&&(rn||WX.cv>.01)&&covAt(pl.x,pl.z,pl.y||0)?1:0)-WX.cv)*Math.min(1,dt*4);wxSnd(rn*(1-.8*WX.cv),wd*(1-.6*WX.cv))};
 const wxG=()=>1-.33*WX.wet,wxB=()=>1-.28*WX.wet;
 
 /* ---------- MAŞINLAR ---------- */
@@ -2009,7 +2020,7 @@ const camera=dt=>{const W=VW(),H=VH();if(state=='menu'){if(CKP)CKP.leave();if(!d
     cam.position.set(SHOW.x+Math.sin(a)*d,MB?1.35:1.95,SHOW.z+Math.cos(a)*d);cam.lookAt(SHOW.x,MB?.72:w?1.25:1.3,SHOW.z);cam.fov=w?40:ls?40:46;const r=$('menu').getBoundingClientRect();if(w||ls)cam.setViewOffset(W,H,-r.right/2,0,W,H);else cam.setViewOffset(W,H,0,(H-r.top)/2,W,H);cam.updateProjectionMatrix();return}
   if(cam.view&&cam.view.enabled)cam.clearViewOffset();
   /* içəridən sürüş (bütün maşınlar): salon, sükan və əllər cockpit.js-dədir */
-  if(CKP&&camMode==2&&!foot&&!pv.mt){lookStep(dt);const ep=EP[isF()?'f1':curK||cfg.car]||EP.sedan,rd=ep[0]?ep[2]:0,rp=pl.rpm||ep[1];pl.ch=pl.h;camInit=false;CKP.step({pv,look:look.y,dt,v:pl.vf||0,w:pl.w||0,ac:pl.ac||0,ks:pl.ks||0,gas:inp.gas||0,rpm:rp,red:rd,rf:rd?clamp(rp/rd,0,1):clamp(Math.abs(pl.vf||0)/pl.max*.7+(inp.gas||0)*.3,0,1),gear:pl.gear||1,fuel:GZ()?pl.fuel:1,bat:pl.bat,h:pl.h,clk:$('clock')&&!$('clock').hidden?$('clock').textContent:'',bl:Math.abs(pl.ks||0)>.35&&Math.abs(pl.vf||0)<9&&Math.abs(pl.vf||0)>.5?-Math.sign(pl.ks):0,t:clock,por:cam.aspect<1,shake,rain:WX.rn*(WX.ri||0),lf:WX.lf||0,mir:cfg.mir??1},cam);shake=shake>.01?shake*Math.exp(-7*dt):0;return}
+  if(CKP&&camMode==2&&!foot&&!pv.mt){lookStep(dt);const ep=EP[isF()?'f1':curK||cfg.car]||EP.sedan,rd=ep[0]?ep[2]:0,rp=pl.rpm||ep[1];pl.ch=pl.h;camInit=false;CKP.step({pv,look:look.y,dt,v:pl.vf||0,w:pl.w||0,ac:pl.ac||0,ks:pl.ks||0,gas:inp.gas||0,rpm:rp,red:rd,rf:rd?clamp(rp/rd,0,1):clamp(Math.abs(pl.vf||0)/pl.max*.7+(inp.gas||0)*.3,0,1),gear:pl.gear||1,fuel:GZ()?pl.fuel:1,bat:pl.bat,h:pl.h,clk:$('clock')&&!$('clock').hidden?$('clock').textContent:'',bl:Math.abs(pl.ks||0)>.35&&Math.abs(pl.vf||0)<9&&Math.abs(pl.vf||0)>.5?-Math.sign(pl.ks):0,t:clock,por:cam.aspect<1,shake,rain:WX.rn*(WX.ri||0)*(WX.cv>.03?1-WX.cv:1),lf:WX.lf||0,mir:cfg.mir??1},cam);shake=shake>.01?shake*Math.exp(-7*dt):0;return}
   if(CKP)CKP.leave();
   const por=cam.aspect<1,F=isF(),TZ=isTk(curK||cfg.car)&&!foot&&camMode<2,BZ=(isBus(curK||cfg.car)||TZ)&&!foot&&camMode<2,MB=pv.mt&&!foot,D=foot?3.6*(por?1.2:1):([7.4,12.5,-.2][camMode]+(F?-.7:0)+(TZ?4.6:BZ?6.5:0)-(MB&&camMode<2?1.9:0))*(por?1.14:1),Hh=foot?2.1:([2.55,5.6,1.28][camMode]-(F&&camMode<2?.35:0)+(BZ?1.9:0)-(MB&&!camMode?.25:0))*(por&&!(MB&&camMode==2)?1.22:1),v=clamp(Math.abs(pl.vf)/80,0,1);let h=pl.h;const bh=Math.abs(pl.vf)>4?Math.atan2(pl.vx,pl.vz):h;if(camMode<2&&pl.vf>4&&!MB)h+=clamp(angd(h,bh),-.6,.6)*.5;
   if(camInit||!MB){if(camInit)pl.ch=h;pl.cw=0}
@@ -2228,7 +2239,7 @@ const loop=t=>{requestAnimationFrame(loop);const raw=(t-last)/1000;last=t;if(sta
   /* keyfiyyət avtomatik dəyişmir: seçilən səviyyə qalır (dəyişmə şeyderləri yenidən qurur və donma yaradır) */};
 pl={...SPEC.sedan,vf:0,h:0,x:SHOW.x,z:SHOW.z,ti:0};
 picks();setTod(cfg.tod);showCar();
-window.__baki={get ft(){return FT},azp:AZP,RAD,REDL,camRules,MDL,mWait,scene,jobQ,HUM,XI,GIM,get humOK(){return humOK},ag:AG,byr:BYR,get gp(){return gsM.pool},gsM,gsVis,GS,surfY,gsProj,gsHs,kar:()=>({kj:()=>kj,kStart,kEnd,kOpen,kClose,STOPS,HOSP,owns,price,kBuy,kRel}),get pv(){return pv},ckp:CKP,cm:n=>{camMode=n;camInit=true},get foot(){return foot},parked,footToggle,start,tick,render:()=>draw(),get s(){return{segs,V,setTarget,reroute,state,mode,pl,job,money,laps,rivals,tr,route,TR,inp,target,ren,V,edges,PLACES,near,cfg,placed,tgt,onLand,colH,fly,cones,lapBest,peds,cop,roads,P,fines,YDM,trams,TLA,nOv,nUn,clock,RBS,nodeE,nBr,MSIGN,roadAt}},set:setTod,day:h=>{dayH=h;dayTick(0,true)},place,cam,openMap,turnCar,trackD,SHOW,rot:()=>pv.gr.rotation.y};
+window.__baki={covAt,cvU,get ft(){return FT},azp:AZP,RAD,REDL,camRules,MDL,mWait,scene,jobQ,HUM,XI,GIM,get humOK(){return humOK},ag:AG,byr:BYR,get gp(){return gsM.pool},gsM,gsVis,GS,surfY,gsProj,gsHs,kar:()=>({kj:()=>kj,kStart,kEnd,kOpen,kClose,STOPS,HOSP,owns,price,kBuy,kRel}),get pv(){return pv},ckp:CKP,cm:n=>{camMode=n;camInit=true},get foot(){return foot},parked,footToggle,start,tick,render:()=>draw(),get s(){return{segs,V,setTarget,reroute,state,mode,pl,job,money,laps,rivals,tr,route,TR,inp,target,ren,V,edges,PLACES,near,cfg,placed,tgt,onLand,colH,fly,cones,lapBest,peds,cop,roads,P,fines,YDM,trams,TLA,nOv,nUn,clock,RBS,nodeE,nBr,MSIGN,roadAt}},set:setTod,day:h=>{dayH=h;dayTick(0,true)},place,cam,openMap,turnCar,trackD,SHOW,rot:()=>pv.gr.rotation.y};
 /* bütün modellər yüklənməmiş və şeyderlər hazırlanmamış "Sür" açılmır: oyun ortasında donma olmasın */
 let ldN=0,ldOK=false;const S1=[...new Set([cfg.car,'x_ail','x_seh','x_bsuv','r0'])].filter(k=>MDL[k]),LDT=1+(CKP?1:0)+1+S1.length+(MT[cfg.car]?1:0),wrt=new T.WebGLRenderTarget(64,64);
 /* sonradan gələn modellərin şeyderləri əvvəlcədən hazır olsun: kiçik nümunələr */const warmD=()=>{const G_=new T.Group,g=new T.BufferGeometry,tx=()=>{const t=new T.DataTexture(new Uint8Array(4),1,1);t.needsUpdate=true;return t},t1=tx(),ts=tx();ts.encoding=T.sRGBEncoding;for(const [a,n] of[['position',3],['normal',3],['uv',2],['color',3]])g.setAttribute(a,new T.BufferAttribute(new Float32Array(n*3),n));
