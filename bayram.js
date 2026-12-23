@@ -24,6 +24,7 @@ let sites=[],cols=[],cur='';
 const site=(x,z,far)=>{const o={x,z,far,ms:[],s:new G,b:new Bulbs,f:new G,r:new G,mesh(g,m){const q=new T.Mesh(g,m);scene.add(q);o.ms.push(q);return q},
   end(){if(o.s.p.length){const q=o.mesh(o.s.geo(),solidM);q.castShadow=q.receiveShadow=true}if(o.b.p.length){o.mesh(o.b.geo(),bulbM);if(o.b.hp.length){const q=new T.Points(o.b.halo(),haloM);q.renderOrder=3;q.halo=1;scene.add(q);o.ms.push(q)}}if(o.f.p.length)o.mesh(o.f.geo(),flagM);if(o.r.p.length)o.mesh(o.r.geo(),fireM).renderOrder=3;/* mənbə massivləri artıq lazım deyil */o.s=o.b=o.f=o.r=null;sites.push(o)}};return o};
 const col=(x,z,r)=>{const o={x,z,r};X.add(o);cols.push(o)};
+const cbox=(x,z,w,d,h)=>{const o={x,z,hw:w/2,hd:d/2,b:{x,z,h,hw:w/2,hl:d/2}};X.add(o);cols.push(o)};
 const gift=(o,x,z,s,c,rb,h)=>{o.s.box(x,.0,z,s,s*.8,s,c,{r:h});o.s.box(x,.01,z,s*1.02,s*.81,s*.2,rb,{r:h});o.s.box(x,.01,z,s*.2,s*.81,s*1.02,rb,{r:h});for(const k of[-1,1])o.s.box(x+Math.cos(h)*k*s*.17,s*.81,z-Math.sin(h)*k*s*.17,s*.3,s*.2,s*.14,rb,{r:h})};
 /* yolka: H hündürlük */
 const tree=(o,x,z,H)=>{const R=H*.34,n=7,g=o.s;g.cyl(x,0,z,R*.5,.5,0xb9382f,{n:20});g.cyl(x,.5,z,H*.03,H*.12,0x5b3d28,{n:8});for(let i=0;i<n;i++){const t=i/n,r=R*(1-t)**.92,y=H*(.1+.86*t),h=H*.2*(1-t*.35);g.cyl(x,y,z,r,h,i%2?0x1a4a2b:0x1f5632,{n:touch?14:22,r2:r*.42})}
@@ -54,19 +55,20 @@ const garland=ny=>{let id=0;for(const r of X.roads){const st=STREETS[r.name];if(
     const n=Math.max(8,Math.round(w*2/(touch?1.5:1.05)));for(let i=0;i<8;i++)kit.beam(o.s,at(i/8),at((i+1)/8),.035,0x2b2d33);for(let i=1;i<n;i++){const p=at(i/n);if(ny||i%2)o.b.add(p[0],p[1]-.12,p[2],.12,ny?[0xffe2a0,0xffffff,0x9fd6ff][(i+k)%3]:0xffe2a0);if(!ny){const c=at((i-.42)/n),d=at((i+.42)/n);o.f.q([c[0],c[1],c[2]],[d[0],d[1],d[2]],[p[0],p[1]-.85,p[2]],[p[0],p[1]-.85,p[2]],[0x1aa3d9,0xe03a3a,0x3aa655,0xf0b62e][i%4])}}
     const m=at(.5);motif(o,k,m[0],m[1]-.95,m[2],ux,uz,.95,ny);if(w>8)for(const t of[.25,.75]){const p=at(t);motif(o,k+1,p[0],p[1]-.85,p[2],ux,uz,.7,ny)}}
   if(o)o.end()}};
+/* Yeni il yarmarkaları (yarmarka.js) */const YRM=window.YARMARKA?window.YARMARKA(K,{site,col,cbox,tree,snowman,gift,beam:kit.beam,Bulbs,solidM,bulbM}):null;
 /* meydanlar: [x, z, yolkanın hündürlüyü, yazı] */
 const SQ=[[598,-613,20,1],[-683,737,17,1],[-117,589,22,1],[-701,1089,20,1],[-281,257,13],[-100,-835,13],[-2382,-2093,13],[309,521,13],[-1830,516,12]];
 const build=kind=>{for(const [x,z,H,tx] of SQ){const n=near(x,z,3);let h=0,fx=0,fz=1;if(n){const l=hyp(n.x-x,n.z-z)||1;fx=(n.x-x)/l;fz=(n.z-z)/l;h=Math.atan2(fx,fz)}const rx=fz,rz=-fx,o=site(x,z,touch?600:1200),ok=(a,b,r)=>{const q=near(a,b,2);return onLand(a,b)&&!hitCol(a,b,r)&&(!q||q.e>r+1)};
     const side=(d,r,f)=>{for(const s of[1,-1])for(const u of[0,3,-3,6]){const a=x+rx*s*d+fx*u,b=z+rz*s*d+fz*u;if(ok(a,b,r)){f(a,b);return}}};
     if(kind=='yeni'){tree(o,x,z,H);side(H*.34+3,1.1,(a,b)=>snowman(o,a,b,h));if(tx)side(H*.34+11,5.2,(a,b)=>board(o,'YENİ İLİNİZ MÜBARƏK '+X.year(),a,b,h,11,1.7,'#ffffff','#b3231f'))}
     else{semeni(o,x,z,H*.15);side(H*.15*1.7+4,1.8,(a,b)=>bonfire(o,a,b,1.3));if(tx)side(H*.15+13,5.2,(a,b)=>board(o,'NOVRUZ BAYRAMINIZ MÜBARƏK',a,b,h,11,1.5,'#ffffff','#2f8a4c'))}o.end()}
-  garland(kind=='yeni')};
+  garland(kind=='yeni');if(kind=='yeni'&&YRM)YRM.build()};
 /* atəşfəşanlıq (Yeni il gecəsi): bütün hesab videokartda gedir */
 const FW=[];{const N=touch?70:120,B=6,D=[],S=[];for(let b=0;b<B;b++)for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996,k=.85+.3*rn();D.push(Math.cos(a)*r*k,y*k,Math.sin(a)*r*k);S.push(b)}const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(D,3));g.setAttribute('b',new T.Float32BufferAttribute(S,1));
   const m=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{t:time,px:{value:1}},vertexShader:'attribute float b;uniform float t,px;varying vec4 c;float h(float x){return fract(sin(x*127.1)*43758.5);}void main(){float q=t*.3+b*.1667,k=floor(q)+b*17.,u=fract(q);vec3 o=vec3(h(k)*110.-55.,55.+h(k+3.)*45.,h(k+7.)*110.-55.);float e=1.-exp(-3.4*u);vec3 p=o+position*(20.+14.*h(k+9.))*e-vec3(0.,16.*u*u,0.);float z=h(k+5.);vec3 w=.5+.5*cos(6.283*(z+vec3(0.,.33,.67)));c=vec4(mix(w,vec3(1.),.25),pow(1.-u,1.3)*smoothstep(0.,.03,u));vec4 v=modelViewMatrix*vec4(p,1.);gl_PointSize=px*clamp(900./-v.z,1.6,7.);gl_Position=projectionMatrix*v;}',fragmentShader:'varying vec4 c;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(c.rgb*1.6,c.a*smoothstep(1.,.1,d));}'});
   for(const [x,z] of[[-560,1190],[-60,650],[500,-690]]){const q=new T.Points(g,m);q.position.set(x,0,z);q.frustumCulled=false;q.visible=false;scene.add(q);FW.push(q)}}
-const wipe=()=>{for(const o of sites)for(const q of o.ms){scene.remove(q);q.geometry.dispose();if(q.material.map){q.material.map.dispose();q.material.dispose()}}sites=[];for(const c of cols)X.del(c);cols=[]};
+const wipe=()=>{if(YRM)YRM.clear();for(const o of sites)for(const q of o.ms){scene.remove(q);q.geometry.dispose();if(q.material.map){q.material.map.dispose();q.material.dispose()}}sites=[];for(const c of cols)X.del(c);cols=[]};
 const auto=()=>{const d=new Date,m=d.getMonth()+1,n=d.getDate();return m==12&&n>=15||m==1&&n<=10?'yeni':m==3&&n>=10?'novruz':''};
 const set=v=>{const k=v=='yeni'||v=='novruz'?v:v=='off'?'':auto();if(k==cur)return;wipe();cur=k;sd=1231;if(k)build(k)};
-return{set,get cur(){return cur},get sites(){return sites},get n(){return cols.length},
-  update(c,hour,race,px){for(const o of sites){const v=!race&&hyp(o.x-c.x,o.z-c.z)<o.far;for(const q of o.ms)q.visible=v&&(!q.halo||glow.value>.05&&(!touch||hyp(o.x-c.x,o.z-c.z)<230))}haloM.uniforms.px.value=px;const d=new Date,ny=d.getMonth()==11&&d.getDate()==31||d.getMonth()==0&&d.getDate()==1,on=cur=='yeni'&&!race&&(hour>23.4||hour<.9||ny&&glow.value>.6);for(const q of FW){q.visible=on&&hyp(q.position.x-c.x,q.position.z-c.z)<1100;q.material.uniforms.px.value=px}}}};
+return{set,yrm:YRM,get cur(){return cur},get sites(){return sites},get n(){return cols.length},
+  update(c,hour,race,px){for(const o of sites){const v=!race&&hyp(o.x-c.x,o.z-c.z)<o.far;for(const q of o.ms)q.visible=v&&(!q.halo||glow.value>.05&&(!touch||hyp(o.x-c.x,o.z-c.z)<230))}if(YRM)YRM.update();haloM.uniforms.px.value=px;const d=new Date,ny=d.getMonth()==11&&d.getDate()==31||d.getMonth()==0&&d.getDate()==1,on=cur=='yeni'&&!race&&(hour>23.4||hour<.9||ny&&glow.value>.6);for(const q of FW){q.visible=on&&hyp(q.position.x-c.x,q.position.z-c.z)<1100;q.material.uniforms.px.value=px}}}};

@@ -38,6 +38,7 @@ Size: S = small, M = medium, L = large.
 | 8 | Traffic variety: motorcycles, trucks, ambulances | done |
 | 9 | Flyovers at Koroğlu (cable-stayed) and Xətai, with the real line and look of Heydar Aliyev Avenue | done |
 | 10 | New Year and Novruz decorations by calendar date (pause menu "Bəzək") | done |
+| 11 | New Year fairs: "Soyuq əllər, isti ürək" at Fountains Square, fair with an ice rink on the Boulevard (yarmarka.js) | done |
 | | **New gameplay** | |
 | 11 | Career 2: levels, daily tasks, new jobs (tow truck, intercity passengers), prize money for street races | L |
 | 12 | Garage upgrades: engine, brakes, tyres, tank (performance only, car looks stay) | M |
