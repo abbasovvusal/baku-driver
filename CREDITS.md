@@ -59,9 +59,10 @@ License: **CC0 1.0** (`LICENSES/CC0-1.0.txt`)
 | suv | Brown SUV |
 | taksi | Black City Taxi (recoloured purple) |
 | mini | Green City Car |
-| polis | Silver Sedan Car (https://mint.gg/free-3d-models/silver-sedan-car) |
+| polis | Four-Door Fastback Sedan (https://mint.gg/free-3d-models/four-door-fastback-sedan) |
+| tyard | White Delivery Van (https://mint.gg/free-3d-models/white-delivery-van) |
 
-Changes: simplified, re-baked into the game's JSON format, paint masks added. `polis`: badge removed, wheels separated, headlight texture repaired, Baku traffic police style livery and roof light bar made for this game.
+Changes: simplified, re-baked into the game's JSON format, paint masks added. `polis` and `tyard`: wheels separated, normals smoothed, windows, lamps, number plates and Baku style road police / ambulance liveries drawn for this game, roof light bars added. No maker badges; plates are fictional.
 
 ## Avtobuslar / Buses (`cars/bus*`)
 
