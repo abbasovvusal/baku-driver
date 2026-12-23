@@ -65,7 +65,7 @@ const far=m=>wrap(m,'fs',s=>{Object.assign(s.uniforms,{uFa:U.uFa,uFd:U.uFd,uFe:U
 if(id<4.5)diffuseColor=fsLeaf(diffuseColor,k,fsN(vUv*vec2(66.,44.)+vFh.xy*90.),tw);}`)});
 /* ---- yer: kind 'g' ot, 's' torpaq, 'p' səki. uv: dünya koordinatı ---- */
 const GF=`float fsG(vec2 p){p=mod(p,289.);return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-vec4 fsS(vec2 w,float dn,float el){vec2 p=w*3.4,i=floor(p);float fw=max(fwidth(p.x),fwidth(p.y)),h=fsG(i),h2=fsG(i+37.),h3=fsG(i+71.);float a=0.;if(h<dn){vec2 d=fract(p)-.5-(vec2(h2,h3)-.5)*.5;float t=h2*6.283;d=mat2(cos(t),sin(t),-sin(t),cos(t))*d;a=1.-smoothstep(.2-fw*.5,.2+fw,length(d*vec2(1.,el)));}
+vec4 fsS(vec2 w,float dn,float el){vec2 p=w*3.4,i=floor(p);float fw=max(fwidth(p.x),fwidth(p.y));/* uzaqda ayrı yarpaq görünmür: hesablama yoxdur */if(fw>1.1)return vec4(.5,.5,dn*.1,fw);float h=fsG(i),h2=fsG(i+37.),h3=fsG(i+71.);float a=0.;if(h<dn){vec2 d=fract(p)-.5-(vec2(h2,h3)-.5)*.5;float t=h2*6.283;d=mat2(cos(t),sin(t),-sin(t),cos(t))*d;a=1.-smoothstep(.2-fw*.5,.2+fw,length(d*vec2(1.,el)));}
 return vec4(h2,h3,mix(a,dn*.1,smoothstep(.35,1.1,fw)),fw);}
 `;
 const AC='mix(vec3(.42,.2,.025),vec3(.24,.07,.015),l.x)*(.55+.7*l.y)';
