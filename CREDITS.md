@@ -79,7 +79,7 @@ Changes: body smoothed, simplified and lengthened to 11.1 m; attached wheels rem
 ## Motosikllər və sürücü / Motorcycles and rider (`moto/`)
 
 - "Motorcycles" by vinish.dev (https://vinish.dev/free-3d-models/motorcycles/), CC BY 4.0: Street, Sport, Cafe Racer, Cruiser, Chopper, Touring, Adventure, Enduro, Scooter, Moped, Vintage and Police Motorcycle.
-- "Casual Man" by vinish.dev (https://vinish.dev/free-3d-models/people/), CC BY 4.0: used as the rider.
+- "Casual Man" by vinish.dev (https://vinish.dev/free-3d-models/people/), CC BY 4.0: used as the rider, and as the fallen rider after a crash (`moto/dus.json`: posed, fewer polygons, helmet added, recoloured).
 - "Construction" by vinish.dev (https://vinish.dev/free-3d-models/construction/), CC BY 4.0: Tipper Dump Truck and Concrete Mixer Truck, used for the trucks in traffic (`trafik/yuk.json`). Changes: fewer polygons, recoloured, shorter chute; the box and tarpaulin bodies on the same chassis were made for this game. `trafik/moto.json` holds simplified versions of five of the motorcycles above.
 - License: **CC BY 4.0** (`LICENSES/CC-BY-4.0.txt`)
 
