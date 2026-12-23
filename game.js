@@ -2458,7 +2458,7 @@ const touchOn=()=>{if(!document.body.classList.contains('touch')){document.body.
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dblclick',e=>e.preventDefault());
 
 /* ---------- DÖVR ---------- */
-let pr=1,drs=1;const size=()=>{rotChk();ren.setPixelRatio(pr*drs);ren.setSize(VW(),VH(),false);rtSize();cam.aspect=VW()/VH();cam.updateProjectionMatrix();if(state=='map')bigMap()};
+let pr=1,drs=1,hotT=0;const size=()=>{hotT=performance.now()+400;/* ölçü dəyişəndə kətan təmizlənir: dərhal yenidən çək */rotChk();ren.setPixelRatio(pr*drs);ren.setSize(VW(),VH(),false);rtSize();cam.aspect=VW()/VH();cam.updateProjectionMatrix();if(state=='map')bigMap()};
 /* son işləmə: HDR, parıltı (bloom), rəng tonu, kənar qaralması */
 const hdr=ren.capabilities.isWebGL2&&(ren.extensions.has('EXT_color_buffer_float')||ren.extensions.has('EXT_color_buffer_half_float'));
 const RTo={type:T.HalfFloatType,depthBuffer:false},rtS=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4}),rtB=[0,1,2,3].map(()=>new T.WebGLRenderTarget(4,4,RTo)),qS=new T.Scene,qC=new T.OrthographicCamera(-1,1,1,-1,0,1),qM=new T.Mesh(new T.PlaneGeometry(2,2));qM.frustumCulled=false;qS.add(qM);
@@ -2509,13 +2509,18 @@ let drsB=0,drsC=-99,drsMin=.5,drsP=null,drsK=0;const drsUpd=f=>{if(drsK>0){drsK-
   /* 60 FPS hədəfi: 2 ardıcıl zəif ölçmədən sonra azalır; artım yalnız uzun sabit 60-dan sonra. Ölçü dəyişməsi bufferləri yenidən yaradır, ona görə nadir olur */
   if(f<tg*.9){drsG=0;if(++drsB>=2&&since>6){n=Math.max(drsMin,drs-(f<tg*.6?.2:f<tg*.75?.12:.07));if(n<drs)drsP={f,d:drs};drsB=0}}else{drsB=0;if(f>=tg*.97&&drs<1){if(++drsG>=6&&since>30){n=Math.min(1,drs+.06);drsG=0}}else drsG=0}
   if(Math.abs(n-drs)>.001){drs=n;drsC=clock;drsK=1;size()}};
-const loop=t=>{requestAnimationFrame(loop);const raw=(t-last)/1000;last=t;if(state=='map')return;
-  let d=clamp(raw,.001,.05);if(d<.045){sdt+=(d-sdt)*.1;if(Math.abs(d-sdt)<sdt*.45)d=sdt}tick(d);draw();
+/* menyu və fasilədə az kadr (telefon qızmasın): menyu 30, fasilə 10, yağış/külək görünəndə 30. Sürərkən, foto rejimində, təkrarda, maşını barmaqla fırladanda hədd yoxdur; vəziyyət dəyişəndən və toxunuşdan sonra da qısa müddət tam sürət */
+const idleFps=t=>state=='play'||FT&&FT.on||drag||t<hotT?0:state=='menu'||WX.rn>.02||WX.wd>.02||WX.cur!==((cfg.wx||'auto')=='auto'?WX.k:cfg.wx)?30:10;
+for(const e of['click','keydown'])addEventListener(e,()=>{if(state!='play')hotT=Math.max(hotT,performance.now()+500)},true);
+let lpK='';const loop=t=>{requestAnimationFrame(loop);const k=state+(FT&&FT.on||''),nw=k!=lpK;if(nw){lpK=k;hotT=Math.max(hotT,t+1000)}
+  const lim=idleFps(t);if(lim&&state!='map'&&t-last<1000/lim-4)return;
+  const raw=nw?Math.min((t-last)/1000,sdt):(t-last)/1000;last=t;if(state=='map')return;
+  let d=clamp(raw,.001,lim?.15:.05);if(!lim&&d<.045){sdt+=(d-sdt)*.1;if(Math.abs(d-sdt)<sdt*.45)d=sdt}tick(d);draw();
   fpsN++;fpsT+=raw;if(fpsT>=.5){fpsV=fpsN/fpsT;fpsN=0;fpsT=0;fpsShow()}if(state=='play'&&raw<.3){drsA+=raw;drsN++;if(drsA>=2){drsUpd(drsN/drsA);drsA=drsN=0}}else if(state!='play'){drsA=drsN=0}
   /* keyfiyyət avtomatik dəyişmir: seçilən səviyyə qalır (dəyişmə şeyderləri yenidən qurur və donma yaradır) */};
 pl={...SPEC.sedan,vf:0,h:0,x:SHOW.x,z:SHOW.z,ti:0};
 picks();setTod(cfg.tod);showCar();
-window.__baki={FS,fsSet,fsNext,get lfM(){return lfM},get mk(){return MKT},covAt,cvU,get ft(){return FT},azp:AZP,RAD,REDL,camRules,MDL,mWait,scene,jobQ,HUM,XI,GIM,get humOK(){return humOK},ag:AG,byr:BYR,get gp(){return gsM.pool},gsM,gsVis,GS,surfY,gsProj,gsHs,kar:()=>({kj:()=>kj,kStart,kEnd,kOpen,kClose,STOPS,HOSP,owns,price,kBuy,kRel}),get pv(){return pv},ckp:CKP,cm:n=>{camMode=n;camInit=true},get foot(){return foot},parked,footToggle,start,tick,render:()=>draw(),get s(){return{segs,V,setTarget,reroute,state,mode,pl,job,money,laps,rivals,tr,route,TR,inp,target,ren,V,edges,PLACES,near,cfg,placed,tgt,onLand,colH,fly,cones,lapBest,peds,cop,roads,P,fines,YDM,trams,TLA,nOv,nUn,clock,RBS,nodeE,nBr,MSIGN,roadAt}},set:setTod,day:h=>{dayH=h;dayTick(0,true)},place,cam,openMap,turnCar,trackD,SHOW,rot:()=>pv.gr.rotation.y};
+window.__baki={FS,fsSet,fsNext,get lfM(){return lfM},get mk(){return MKT},covAt,cvU,get ft(){return FT},azp:AZP,RAD,REDL,camRules,MDL,mWait,scene,jobQ,HUM,XI,GIM,get humOK(){return humOK},ag:AG,byr:BYR,get gp(){return gsM.pool},gsM,gsVis,GS,surfY,gsProj,gsHs,kar:()=>({kj:()=>kj,kStart,kEnd,kOpen,kClose,STOPS,HOSP,owns,price,kBuy,kRel}),get pv(){return pv},ckp:CKP,cm:n=>{camMode=n;camInit=true},get foot(){return foot},parked,footToggle,start,tick,loop,render:()=>draw(),get s(){return{segs,V,setTarget,reroute,state,mode,pl,job,money,laps,rivals,tr,route,TR,inp,target,ren,V,edges,PLACES,near,cfg,placed,tgt,onLand,colH,fly,cones,lapBest,peds,cop,roads,P,fines,YDM,trams,TLA,nOv,nUn,clock,RBS,nodeE,nBr,MSIGN,roadAt}},set:setTod,day:h=>{dayH=h;dayTick(0,true)},place,cam,openMap,turnCar,trackD,SHOW,rot:()=>pv.gr.rotation.y};
 /* bütün modellər yüklənməmiş və şeyderlər hazırlanmamış "Sür" açılmır: oyun ortasında donma olmasın */
 let ldN=0,ldOK=false;const S1=[...new Set([cfg.car,'polis','x_ail','x_seh','x_bsuv','r0'])].filter(k=>MDL[k]),LDT=1+(CKP?1:0)+1+S1.length+(MT[cfg.car]?1:0),wrt=new T.WebGLRenderTarget(64,64);
 /* sonradan gələn modellərin şeyderləri əvvəlcədən hazır olsun: kiçik nümunələr */const warmD=()=>{const G_=new T.Group,g=new T.BufferGeometry,tx=()=>{const t=new T.DataTexture(new Uint8Array(4),1,1);t.needsUpdate=true;return t},t1=tx(),ts=tx();ts.encoding=T.sRGBEncoding;for(const [a,n] of[['position',3],['normal',3],['uv',2],['color',3]])g.setAttribute(a,new T.BufferAttribute(new Float32Array(n*3),n));
