@@ -66,7 +66,7 @@ const lodLoad=()=>{const mt=new T.MeshStandardMaterial({roughness:1,metalness:1,
 #ifdef USE_COLOR
 if(kd<.5)diffuseColor.rgb=vColor;
 #endif
-if(kd==1.)diffuseColor.rgb=vec3(.0035,.0056,.009);`).replace('#include <roughnessmap_fragment>','float roughnessFactor=kd<.5?.2:kd==1.?.04:kd==2.?.25:kd==5.?.35:.6;').replace('#include <metalnessmap_fragment>','float metalnessFactor=kd<.5?.45:kd==1.?.1:kd==2.?.9:kd==5.?.2:.05;').replace('#include <emissivemap_fragment>','if(kd==4.)totalEmissiveRadiance+=vC.rgb*.6;')};mt.customProgramCacheKey=()=>'azpl2';
+if(kd==1.)diffuseColor.rgb=vec3(.0035,.0056,.009);`).replace('#include <roughnessmap_fragment>','float roughnessFactor=kd<.5?.2:kd==1.?.04:kd==2.?.25:kd==5.?.35:.6;').replace('#include <metalnessmap_fragment>','float metalnessFactor=kd<.5?.45:kd==1.?.1:kd==2.?.9:kd==5.?.2:.05;').replace('#include <emissivemap_fragment>','if(kd==4.)totalEmissiveRadiance+=vC.rgb*.6;')};mt.customProgramCacheKey=()=>'azpl2';K.soft(mt);
  const mk=(k,g)=>{const m=new T.InstancedMesh(g,mt,CAP);m.frustumCulled=false;m.setColorAt(0,new T.Color(1,1,1));m.instanceMatrix.setUsage(T.DynamicDrawUsage);m.instanceColor.setUsage(T.DynamicDrawUsage);m.castShadow=!K.touch;m.receiveShadow=true;m.count=0;m.visible=false;K.scene.add(m);return LODS[k]={m,n:0}};
  /* şeyder "Sür"dən əvvəl hazır olsun deyə boş nümunə */const g0=new T.BufferGeometry;for(const [n,c] of[['position',3],['normal',3],['aC',4]])g0.setAttribute(n,new T.BufferAttribute(new Float32Array(3*c),c));for(const m of MIX){mk(m[0],g0);mk(m[0]+'~',g0)}
  const un=(b,A)=>{const q=atob(b),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);return new A(u.buffer)};return fetch('parked/lod2.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(J=>{
