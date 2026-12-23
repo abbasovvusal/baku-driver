@@ -155,7 +155,7 @@ License: **CC0 1.0** (`LICENSES/CC0-1.0.txt`)
 | palm bark | https://polyhaven.com/a/palm_bark |
 | grass ground | https://polyhaven.com/a/leafy_grass |
 
-The scans were cut down to leaf cards, simplified trunks and far billboards for phones, and recoloured. The palm's shape and fronds were made for this game.
+The scans were cut down to leaf cards, simplified trunks and far billboards for phones, and recoloured. The palm's shape and fronds were made for this game. The bare winter branches (`trees/qis.webp`, `trees/qis-far.webp`) were also made for this game.
 
 
 ## Roadside parking (Azparking)

@@ -16,7 +16,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #dj{position:fixed;left:calc(12px + var(--sl,0px));top:calc(126px + var(--st,0px));transform:translateX(-8px);width:max-content;max-width:min(40%,440px);background:#14101cdd;border-left:4px solid #e0a43a;border-radius:8px;padding:6px 12px;font:500 15px/1.3 sans-serif;color:#fff;z-index:5;pointer-events:none;opacity:0;transition:opacity .3s,transform .3s}#dj.on{opacity:1;transform:none}#dj b{display:block;font-size:12px;color:#e0a43a;font-weight:700;margin-bottom:2px}.cmp #dj{font-size:13px;top:calc(100px + var(--st,0px))}.cmp #dj b{font-size:11px}
 #stars{position:fixed;top:calc(env(safe-area-inset-top,0px) + 40px);left:50%;transform:translateX(-50%);font:700 20px/1 sans-serif;color:#ffd23a;text-shadow:0 1px 3px #000,0 0 6px #000;z-index:5;pointer-events:none;letter-spacing:3px}#stars.srch{animation:stb .7s steps(2) infinite}@keyframes stb{50%{opacity:.25}}
 #fps{position:fixed;top:calc(env(safe-area-inset-top,0px) + 36px);left:50%;transform:translateX(-50%);font:600 11px/1 'Fira Sans Extra Condensed',sans-serif;color:#fff;background:#0006;padding:3px 7px;border-radius:9px;z-index:5;pointer-events:none;font-variant-numeric:tabular-nums}
-#clock{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);font:700 15px/1 'Fira Sans Extra Condensed',sans-serif;color:#fff;background:#0007;padding:5px 10px;border-radius:12px;z-index:5;pointer-events:none;letter-spacing:.5px}
+#clock{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);font:700 15px/1 'Fira Sans Extra Condensed',sans-serif;color:#fff;background:#0007;padding:5px 10px;border-radius:12px;z-index:5;pointer-events:none;letter-spacing:.5px;text-align:center}#clock small{display:block;font-size:12px;font-weight:600;letter-spacing:0;margin-top:3px;opacity:.9}#fsSel{grid-template-columns:repeat(5,minmax(0,1fr))}
 .vol{display:flex;gap:16px;margin:0 0 4px}.vol label{flex:1 1 0;min-width:0;display:grid;grid-template-columns:1fr auto;align-items:center;font-weight:600;font-size:13px}.vol span{white-space:nowrap}.vol b{grid-row:1;grid-column:2}.vol input{grid-column:1/3;width:100%;accent-color:#ff6a2b;height:22px;margin:0}
 </style></head><body>
 <canvas id="gl" aria-label="Oyun səhnəsi"></canvas>
@@ -141,6 +141,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 <style>#go small{display:block;font-size:13px;font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#goNew{min-height:44px;font-weight:600}.cmp #goNew,.rot #goNew{min-height:38px}#cBuy{background:var(--deep);font-weight:700;min-height:44px}#cBuy:disabled{opacity:.8;background:#3ccf6e33}#jobSel{grid-template-columns:repeat(2,minmax(0,1fr))}#jStop{background:#7a1620;font-weight:700;min-height:44px}#jCash{font-weight:700}</style>
 <section class="sheet" id="pause" hidden><div class="pHd"><h2>Fasilə</h2><button id="pFoto">📷 Foto rejimi</button><button id="pRpl">⏪ Təkrar baxış</button></div>
   <div class="pick" id="times" role="group" aria-label="Günün vaxtı"></div>
+  <div class="pick" id="fsSel" role="group" aria-label="Fəsil"></div>
   <div class="pick" id="wxSel" role="group" aria-label="Hava"></div>
   <div class="vol"><label><span>Ətraf səsi</span><input type="range" id="vS" min="0" max="100" step="5"><b id="vSn"></b></label><label><span>Radio</span><input type="range" id="vR" min="0" max="100" step="5"><b id="vRn"></b></label></div>
   <div class="row"><button id="sSound"></button><button id="sGfx"></button><button id="sFps"></button><button id="sHelp"></button><button id="sPad"></button><button id="sBig"></button><button id="sLand"></button><button id="sDj"></button><button id="sByr"></button><button id="sCam"></button><button id="sMir"></button><button id="pAgain">Yenidən başla</button><button id="pMenu">Əsas menyu</button></div><div id="tiltHelp" hidden style="font:13px/1.35 system-ui,sans-serif;background:#2b1038;border-radius:12px;padding:10px 12px;display:grid;gap:8px"><span id="tiltHelpT"></span><button id="tiltOpen" hidden>📱 Brauzerdə aç</button><small id="tiltDbg" style="opacity:.6;font-size:10px;word-break:break-all"></small></div>
@@ -182,7 +183,7 @@ html.rot body{position:fixed;left:0;top:0;width:var(--gw);height:var(--gh);trans
 .rot #pause #times,.cmp #pause #times{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .rot #pause #times button,.cmp #pause #times button{min-height:30px;padding:4px;font-size:11px;align-items:center;justify-content:center;text-align:center}
 .rot #pause #times button small,.cmp #pause #times button small{display:none}
-.rot #pause #wxSel,.cmp #pause #wxSel{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.rot #pause #wxSel button,.cmp #pause #wxSel button{min-height:30px;padding:4px;align-items:center;justify-content:center}.rot #pause #wxSel b,.cmp #pause #wxSel b{font-size:12px}.rot #pause #wxSel small,.cmp #pause #wxSel small,.rot #pause #wxSel span,.cmp #pause #wxSel span{display:none}
+.rot #pause #wxSel,.cmp #pause #wxSel,.rot #pause #fsSel,.cmp #pause #fsSel{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.rot #pause #wxSel button,.cmp #pause #wxSel button,.rot #pause #fsSel button,.cmp #pause #fsSel button{min-height:30px;padding:4px;align-items:center;justify-content:center}.rot #pause #wxSel b,.cmp #pause #wxSel b,.rot #pause #fsSel b,.cmp #pause #fsSel b{font-size:12px}.rot #pause #wxSel small,.cmp #pause #wxSel small,.rot #pause #fsSel small,.cmp #pause #fsSel small,.rot #pause #wxSel span,.cmp #pause #wxSel span,.rot #pause #fsSel span,.cmp #pause #fsSel span{display:none}
 .rot #pause .row,.cmp #pause .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .rot #pause .row button,.cmp #pause .row button{min-height:32px;font-size:12px;padding:3px 4px;line-height:1.1}
 .rot #pause #pMenu,.cmp #pause #pMenu{grid-column:auto}
@@ -200,6 +201,7 @@ html.rot body{position:fixed;left:0;top:0;width:var(--gw);height:var(--gh);trans
 <script src="binalar.js"></script>
 <script src="prospekt.js"></script>
 <script src="cockpit.js"></script>
+<script src="fesil.js"></script>
 <script src="trees.js"></script>
 <script src="yarmarka.js"></script>
 <script src="bayram.js"></script>

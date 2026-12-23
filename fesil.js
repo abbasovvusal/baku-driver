@@ -1,0 +1,89 @@
+'use strict';
+/* Fəsillər. İl rejimində il 4 oyun günüdür: hər fəsil 1 gün (15 dəqiqə), bütün il 1 saat, keçid gecə olur; istəsən bir fəsil sabit qalır.
+   Hər şey uniformlarla dəyişir: şeyder yenidən qurulmur, əlavə çəkiliş çağırışı yoxdur (payız yarpağı və ləçək uçuşundan başqa).
+   Qar hələ yoxdur, ayrıca işlənəcək. */
+window.FESIL=({T,touch})=>{
+const SQ=['yaz','yay','payiz','qis'],SN={qis:'Qış',yaz:'Yaz',yay:'Yay',payiz:'Payız'},FIX={qis:.6,yaz:3.45,yay:6.9,payiz:10.15};/* sabit fəsildə görünüş cədvəlinin hansı anı göstərilir */
+/* il rejimi: günün saatı -> cədvəldəki an. Gündüz fəsil yavaş irəliləyir, 20:00-03:00 arası növbəti fəslə keçir */
+const DM=[[2.9,4.4],[6,7.6],[9.4,10.7],[12.1,13]],prog=(i,u)=>{const h=u*24,[a,b]=DM[i];if(h<3){const p=DM[(i+3)%4][1]-(i?0:12);return p+(a-p)*(h+4)/7}if(h<=20)return a+(b-a)*(h-3)/17;const n=DM[(i+1)%4][0]+(i==3?12:0);return b+(n-b)*(h-20)/7};
+/* görünüş cədvəli: il boyu 12 nöqtə (yanvardan dekabra), aralar hamar keçir. Oyunda ay yoxdur, bu yalnız rəng və işıq üçündür */
+const Y={
+ cov:[0,0,.3,.9,1,1,1,1,1,.93,.55,.1],/* tökülən ağaclarda yarpaq örtüyü */
+ aut:[1,0,0,0,0,0,0,.05,.22,.68,1,1],/* saralma */
+ blo:[0,.05,.75,.85,.1,0,0,0,0,0,0,0],/* çiçəkləmə */
+ dec:[[1,1,.8],[1.2,1.15,.7],[1.35,1.25,.6],[1.32,1.22,.62],[1.12,1.1,.8],[1,1,.9],[.98,.92,.8],[1,.9,.7],[1.05,.95,.68],[1.05,.95,.7],[1,.95,.7],[1,.95,.75]],
+ evg:[[.86,.86,.95],[.9,.92,.92],[1.02,1.06,.9],[1.1,1.12,.9],[1.06,1.06,.95],[1,1,1],[.98,.94,.88],[.98,.92,.85],[.98,.94,.88],[.96,.94,.9],[.92,.9,.92],[.86,.86,.95]],
+ gr:[[1.02,.92,.6],[.95,1,.55],[.75,1.18,.38],[.68,1.28,.32],[.78,1.2,.36],[1.15,1.12,.42],[1.5,1.12,.48],[1.56,1.12,.5],[1.4,1.08,.45],[1.2,1.04,.42],[1.12,.95,.45],[1.05,.92,.55]],
+ gm:[.7,.62,.6,.65,.5,.42,.72,.78,.66,.55,.65,.7],
+ so:[[.92,.92,.86],[.88,.96,.75],[.8,1.05,.55],[.76,1.08,.5],[.92,1.06,.6],[1.06,1.02,.74],[1.14,1.02,.74],[1.14,1.01,.74],[1.08,1,.76],[1,.97,.8],[.94,.92,.82],[.9,.9,.85]],
+ sm:[.55,.55,.65,.7,.6,.5,.6,.6,.5,.4,.5,.55],
+ lit:[.1,.03,0,0,0,0,0,.02,.06,.32,.6,.4],/* yerdə tökülmüş yarpaq */
+ flw:[0,0,.12,.3,.24,.06,0,0,0,0,0,0],/* otda lalə və sarı çiçəklər */
+ fall:[0,0,.35,.6,.05,0,0,0,.06,.6,1,.3],/* havada uçan yarpaq və ya ləçək */
+ sr:[8,7.6,6.85,6,5.4,5.2,5.4,5.85,6.3,6.8,7.35,7.85],ss:[17.65,18.2,18.75,19.3,19.8,20.2,20.1,19.6,18.75,18,17.4,17.3],/* Bakıda günəşin çıxması və batması */
+ el:[.5,.62,.8,.98,1.1,1.18,1.14,1.02,.84,.67,.54,.47],/* günəşin günorta hündürlüyü */
+ wq:[1,.8,.3,0,0,0,0,0,0,.05,.4,.9],wp:[0,0,0,0,0,0,0,.05,.4,1,.6,.1],wy:[0,0,0,0,.3,.8,1,.95,.5,0,0,0]};
+/* hava ehtimalları: açıq, yağış, xəzri (qalanı duman) */
+const WP={qis:[.34,.28,.22],yaz:[.5,.18,.18],yay:[.7,.04,.24],payiz:[.36,.32,.22]};
+/* gündüz səmasının fəsil çaları: [top, mid, hor, sun, günəş gücü, səma işığı] */
+const SKY={wq:[0x5f86a8,0x9fb6c4,0xd2d8da,0xffeed8,.8,.95],wp:[0x3f76aa,0x9ab8c8,0xeadfc9,0xffdfae,.96,.96],wy:[0x226fc2,0x84bddf,0xebe5cf,0xfff0cc,1.08,1.03]};
+const U={uFa:{value:new T.Vector4(1,0,0,1)},uFd:{value:new T.Vector3(1,1,1)},uFe:{value:new T.Vector3(1,1,1)},uTw:{value:null},uGr:{value:new T.Vector4(1,1,1,0)},uSo:{value:new T.Vector4(1,1,1,0)},uLi:{value:new T.Vector2},uFl:{value:0}},
+ farW={value:null};
+{const t=new T.DataTexture(new Uint8Array(4),1,1);t.needsUpdate=true;U.uTw.value=farW.value=t}
+let mo=6,cfg=null,frac=()=>0,ld=0;const v3=[0,0,0];
+const at=(k,m=mo)=>{const q=((m-.5)%12+12)%12,i=q|0,f=q-i,A=Y[k][i],B=Y[k][(i+1)%12];if(typeof A=='number')return A+(B-A)*f;for(let j=0;j<3;j++)v3[j]=A[j]+(B[j]-A[j])*f;return v3};
+const year=()=>!cfg||cfg.fs=='il',key=()=>year()?SQ[cfg.fsi]:cfg.fs;
+/* qış budaqları yalnız lazım olanda yüklənir */
+const loadW=n=>{if(ld)return;ld=1;const L=(u,s)=>new Promise((r,j)=>new T.TextureLoader().load(u,t=>{t.encoding=T.sRGBEncoding;t.flipY=false;t.anisotropy=touch?2:4;s.value=t;r()},0,j));
+ Promise.all([L('trees/qis.webp',U.uTw),L('trees/qis-far.webp',farW)]).catch(()=>{setTimeout(()=>{ld=0;loadW(n+1)},Math.min(20000,1500*(n+1)))})};
+const apply=()=>{mo=year()?(prog(cfg.fsi,frac())+12)%12:FIX[cfg.fs];const c=at('cov');U.uFa.value.set(c,at('aut'),at('blo'),0);U.uFd.value.set(...at('dec'));U.uFe.value.set(...at('evg'));
+ U.uGr.value.set(...at('gr'),at('gm'));U.uSo.value.set(...at('so'),at('sm'));U.uLi.value.set(at('lit'),at('flw'));if(c<.995)loadW(0)};
+/* ---- ağaclar: atlas xanaları 0-4 küçə ağacı, 5-9 akasiya (tökülən), 10-14 zeytun, 15-19 şam, 20-24 kol ---- */
+const HD='uniform vec4 uFa;uniform vec3 uFd,uFe;uniform sampler2D uTw;varying vec3 vFh;\n',
+ VH=p=>`{vec2 q=floor(${p}*4.);vFh=fract(sin(vec3(dot(q,vec2(12.9898,78.233)),dot(q,vec2(39.346,11.135)),dot(q,vec2(73.156,52.235))))*43758.5453);}`,
+ FN=`float fsH(vec2 p){p=mod(p,289.);return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float fsN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(fsH(i),fsH(i+vec2(1.,0.)),f.x),mix(fsH(i+vec2(0.,1.)),fsH(i+vec2(1.,1.)),f.x),f.y);}
+/* k: tökülən ağac; n: yarpaq dəstəsi küyü; tw: çılpaq budaq şəkli */
+vec4 fsLeaf(vec4 c,float k,float n,vec4 tw){float lf=smoothstep(0.,.25,(c.g-c.r)/max(c.g,.004)),L=dot(c.rgb,vec3(.25,.65,.1));
+if(k<.5){c.rgb*=mix(vec3(1.),uFe,lf);return c;}
+float bl=uFa.z*step(.66,vFh.y)*step(uFa.y,.5),cv=clamp(uFa.x*1.7-vFh.x*.7,0.,1.);cv=max(cv,min(1.,bl*1.15));
+if(clamp((n-.18)*1.56,0.,.999)>=cv)return tw;
+vec3 g=c.rgb*uFd;float a=clamp(uFa.y*2.-vFh.x*.9-n*.25,0.,1.);
+vec3 w=vFh.z<.5?mix(vec3(3.6,2.05,.16),vec3(3.5,1.35,.1),vFh.z*2.):mix(vec3(3.4,1.05,.09),vec3(1.9,.62,.13),vFh.z*2.-1.);
+g=mix(g,L*mix(w,vec3(3.2,2.1,.18),n*.45),a);
+g=mix(g,(vec3(.6,.36,.42)+vec3(0.,.2,.14)*vFh.z)*(.45+3.2*L),clamp(bl*1.5-n*.55,0.,1.));
+c.rgb=mix(c.rgb,g,lf);return c;}
+`;
+const wrap=(m,k,f)=>{const ob=m.onBeforeCompile,ck=m.customProgramCacheKey;m.onBeforeCompile=(s,r)=>{ob.call(m,s,r);f(s)};m.customProgramCacheKey=()=>ck.call(m)+k;return m};
+const near=m=>wrap(m,'fs',s=>{Object.assign(s.uniforms,{uFa:U.uFa,uFd:U.uFd,uFe:U.uFe,uTw:U.uTw});s.vertexShader='varying vec3 vFh;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\n'+VH('instanceMatrix[3].xz')+'\n#else\nvFh=vec3(.5);\n#endif\n');
+ s.fragmentShader=HD+FN+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+{vec2 q=vUv*vec2(8.,4.);float id=floor(q.y)*8.+floor(q.x),k=step(id,9.5);vec4 tw=vec4(0.);if(k>.5&&uFa.x<.995)tw=texture2D(uTw,(vec2(mod(id,5.),floor(id/5.))+fract(q))/vec2(5.,2.));
+if(id<24.5)diffuseColor=fsLeaf(diffuseColor,k,fsN(vUv*vec2(150.,75.)+vFh.xy*90.),tw);}`)});
+const far=m=>wrap(m,'fs',s=>{Object.assign(s.uniforms,{uFa:U.uFa,uFd:U.uFd,uFe:U.uFe,uTw:farW});s.vertexShader='varying vec3 vFh;\n'+s.vertexShader.replace('#include <begin_vertex>',VH('aP.xz')+'\n#include <begin_vertex>');
+ s.fragmentShader=HD+FN+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+{float id=floor(vUv.x*6.),k=step(id,1.5);vec4 tw=vec4(0.);if(k>.5&&uFa.x<.995)tw=texture2D(uTw,vec2(vUv.x*3.,vUv.y));
+if(id<4.5)diffuseColor=fsLeaf(diffuseColor,k,fsN(vUv*vec2(66.,44.)+vFh.xy*90.),tw);}`)});
+/* ---- yer: kind 'g' ot, 's' torpaq, 'p' səki. uv: dünya koordinatı ---- */
+const GF=`float fsG(vec2 p){p=mod(p,289.);return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+vec4 fsS(vec2 w,float dn,float el){vec2 p=w*3.4,i=floor(p);float fw=max(fwidth(p.x),fwidth(p.y)),h=fsG(i),h2=fsG(i+37.),h3=fsG(i+71.);float a=0.;if(h<dn){vec2 d=fract(p)-.5-(vec2(h2,h3)-.5)*.5;float t=h2*6.283;d=mat2(cos(t),sin(t),-sin(t),cos(t))*d;a=1.-smoothstep(.2-fw*.5,.2+fw,length(d*vec2(1.,el)));}
+return vec4(h2,h3,mix(a,dn*.1,smoothstep(.35,1.1,fw)),fw);}
+`;
+const AC='mix(vec3(.42,.2,.025),vec3(.24,.07,.015),l.x)*(.55+.7*l.y)';
+const ground=(m,kind,uv)=>wrap(m,'fg'+kind,s=>{Object.assign(s.uniforms,{uGt:kind=='s'?U.uSo:U.uGr,uLi:U.uLi});
+ const col=kind=='p'?'':'{float L=dot(diffuseColor.rgb,vec3(.25,.65,.1));diffuseColor.rgb=mix(diffuseColor.rgb,L*uGt.rgb,uGt.a);}\n';
+ s.fragmentShader='uniform vec4 uGt;uniform vec2 uLi;\n'+GF+s.fragmentShader.replace('#include <color_fragment>',col+(kind=='s'?'':`{float pt=.35+1.3*fsG(floor(${uv}*.13));if(uLi.x>.015){vec4 l=fsS(${uv},uLi.x*pt*${kind=='p'?'.22':'.8'},1.8);diffuseColor.rgb=mix(diffuseColor.rgb,${AC},l.z);}
+${kind=='g'?`if(uLi.y>.015){vec4 l=fsS(${uv}+.37,uLi.y*pt*.7,1.);diffuseColor.rgb=mix(diffuseColor.rgb,l.x<.5?vec3(.62,.03,.02):l.x<.8?vec3(.75,.5,.03):vec3(.75,.75,.7),l.z*.9);}`:''}}
+`)+'#include <color_fragment>')});
+/* yol teksturasındakı yaşıl orta zolaq (mikromobillik zolağı başqa çalardadır, dəyişmir) */
+const road=m=>wrap(m,'fr',s=>{s.uniforms.uGt=U.uGr;s.fragmentShader='uniform vec4 uGt;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+{vec3 c=diffuseColor.rgb;float k=smoothstep(1.12,1.3,c.g/max(c.r,.004))*smoothstep(1.7,2.4,c.g/max(c.b,.004))*step(c.g*.4,c.r);diffuseColor.rgb=mix(c,dot(c,vec3(.25,.65,.1))*uGt.rgb,uGt.a*k);}`)});
+/* ---- işıq ---- */
+const c1=new T.Color,c2=new T.Color;
+const tint=t=>{const w=1-Math.min(1,t.g*1.15),o={...t};if(w<=0)return o;for(const k in SKY){const q=at(k)*w;if(q<.01)continue;const S=SKY[k];['top','mid','hor','sun'].forEach((n,i)=>{o[n]=c1.set(o[n]).lerp(c2.set(S[i]),q*(n=='sun'?.6:.7)*(t.g>.02?.6:1)).getHex()});o.si*=1+(S[4]-1)*q;o.hi*=1+(S[5]-1)*q}return o};
+/* saatı "standart günə" çevir: çıxış 6.2, batış 18.8 */
+const warp=h=>{const a=at('sr'),b=at('ss');return h<a?h*6.2/a:h<b?6.2+(h-a)*12.6/(b-a):18.8+(h-b)*5.2/(24-b)};
+return{SQ,SN,near,far,ground,road,tint,warp,at,apply,U,load:()=>loadW(0),get mo(){return mo},get key(){return key()},get year(){return year()},
+ init(c,f){cfg=c;frac=f;if(cfg.fs!='il'&&!SN[cfg.fs])cfg.fs='il';if(!(cfg.fsi>=0&&cfg.fsi<4))/* ilk dəfə: cihazın tarixindəki fəsil */cfg.fsi=Math.floor(((new Date).getMonth()+10)%12/3);cfg.fsi|=0;apply()},
+ label:()=>SN[key()],
+ wx(){const p=WP[key()],r=Math.random();return r<p[0]?'clear':r<p[0]+p[1]?'rain':r<p[0]+p[1]+p[2]?'wind':'fog'},
+ next(){cfg.fsi=(cfg.fsi+1)%4}}};
