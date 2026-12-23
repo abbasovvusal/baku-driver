@@ -47,9 +47,10 @@ const LG=0xa9a69e,BK=0x1b1c1f,ST={
   kupe:{w:'sport',g:'d',s:[.22,.12,1],t:0x17181a,a:0x9a9da2,l:0x46474b,k:0x8a2a22,r:0,red:1},
   mini:{w:'squ',g:'d',s:[.18,.1,1],t:0x3a3f40,a:0x9fe0a0,l:0xb4b3ad,k:0x59636a,r:0},
   _:{w:'lux',g:'a',s:[.19,.11,0],t:0x1c1d20,a:0x6b4a2e,l:LG,k:0x4a3a2e,r:1}};
+ST.polis={...ST.x_ail,w:'sport',g:'d',a:0x9a9da2};ST.tyard={...ST.x_van};
 /* şüşənin xətti: [alt y, alt z, üst y, üst z, yarım en, damın sonu z] — modeldən ölçülür, bütöv teksturlu modellər üçün cədvəl */
-const FT={bsed:[1.15,1.06,1.5,.4,.8,-1.7],lux:[1.1,1.1,1.44,.45,.82,-1.8],kupe:[.95,.95,1.24,.35,.82,-1.2],mini:[1.04,.95,1.47,.6,.62,-1],sedan:[1.07,1.12,1.44,.42,.8,-1.7],suv:[1.42,1.12,2.14,.25,.86,-1.9],taksi:[1.2,1.12,1.7,.76,.76,-1.6],bus:[1.62,5.42,2.66,5.26,1.17,-5.3],yuk:[1.98,3.62,2.86,3.5,1.1,1.95],_:[1.0,1.0,1.4,.4,.76,-1.5]};
-const KM={polis:'x_ail',tyard:'x_van',busE:'bus',jiquli:'_',hecbek:'_',pikap:'_',miniven:'_'},base=k=>KM[k]||(k.startsWith('yuk')?'yuk':k);
+const FT={bsed:[1.15,1.06,1.5,.4,.8,-1.7],lux:[1.1,1.1,1.44,.45,.82,-1.8],kupe:[.95,.95,1.24,.35,.82,-1.2],mini:[1.04,.95,1.47,.6,.62,-1],sedan:[1.07,1.12,1.44,.42,.8,-1.7],suv:[1.42,1.12,2.14,.25,.86,-1.9],taksi:[1.2,1.12,1.7,.76,.76,-1.6],polis:[.99,1.12,1.38,.32,.80,-1.6],tyard:[1.52,2.08,2.17,1.4,.90,-2.1],bus:[1.62,5.42,2.66,5.26,1.17,-5.3],yuk:[1.98,3.62,2.86,3.5,1.1,1.95],_:[1.0,1.0,1.4,.4,.76,-1.5]};
+const KM={polis:'x_ail',tyard:'x_van',busE:'bus',jiquli:'_',hecbek:'_',pikap:'_',miniven:'_'},base=k=>(k=='polis'||k=='tyard')&&GM[k]?k:KM[k]||(k.startsWith('yuk')?'yuk':k);
 
 const tri=(P,I,t)=>{const a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3;return[(P[a]+P[b]+P[c])/3,(P[a+1]+P[b+1]+P[c+1])/3,(P[a+2]+P[b+2]+P[c+2])/3]};
 const fit=X=>{let y0=9,y1=0,z0=9,z1=-9;const h=X.h,zm=X.hl*.75;for(const [k,g] of X.body)if(k=='glass'){const P=g.attributes.position.array,I=g.index.array;for(let t=0;t<I.length;t+=3){const c=tri(P,I,t);if(c[1]<h*.5||c[2]<-.3||c[2]>zm||Math.abs(c[0])>.95)continue;va.fromArray(P,I[t]*3);vb.fromArray(P,I[t+1]*3).sub(va);vc.fromArray(P,I[t+2]*3).sub(va);vb.cross(vc).normalize();if(Math.abs(vb.x)>.6||Math.abs(vb.z)<.15)continue;for(let j=0;j<3;j++){const o=I[t+j]*3;if(Math.abs(P[o])>.35)continue;y0=Math.min(y0,P[o+1]);y1=Math.max(y1,P[o+1]);z0=Math.min(z0,P[o+2]);z1=Math.max(z1,P[o+2])}}}
