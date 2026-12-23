@@ -2,7 +2,7 @@
 /* İÇƏRİDƏN SÜRÜŞ: salon, sükan və sürücünün əlləri.
    Salon ayrıca səhnədir və dünyanın üstündə, öz yaxın kamerası ilə çəkilir (dərinlik təmizlənir), ona görə yol səthlərinə təsir etmir.
    Kapot isə maşının öz modelindən kəsilir və əsas səhnədə qalır. Maşının çöl görünüşü dəyişmir, yalnız bu baxışda gizlədilir. */
-window.mkCockpit=({T,scene,XG,GM,SPEC,sun,hemi,sky,touch,noMir})=>{
+window.mkCockpit=({T,scene,XG,GM,SPEC,sun,hemi,sky,touch,noMir,wipSnd})=>{
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sm=(v,a,b)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)},V3=T.Vector3,PI=Math.PI;
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const S=new T.Scene,C=new T.PerspectiveCamera(60,1,.03,16),G=new T.Group,HG=new T.Group;S.add(G);HG.visible=false;scene.add(HG);
@@ -135,36 +135,54 @@ let mOn=1,mL=0;
 
 /* ---------- şüşədə yağış və şüşəsilənlər ----------
    Damcılar şeyderdə hesablanır: hər nöqtə silgəcin oradan nə vaxt keçdiyini bilir, ondan sonra damcılar yenidən yığılır. */
-const gU={T:{value:0},ph:{value:0},ts:{value:.6},pp:{value:2},cy:{value:0},a:{value:0},r:{value:0},fl:{value:0},sf:{value:0},v:{value:0},c:{value:new T.Color},w1:{value:new T.Vector4},w2:{value:new T.Vector4}};
+const gU={T:{value:0},ph:{value:0},ts:{value:.6},pp:{value:2},cy:{value:0},a:{value:0},r:{value:0},fl:{value:0},sf:{value:0},v:{value:0},c:{value:new T.Color},w1:{value:new T.Vector4},w2:{value:new T.Vector4},pan:{value:new T.Vector3},mv:{value:new T.Vector4}};
 const gMat=new T.ShaderMaterial({uniforms:gU,transparent:true,depthWrite:false,side:2,vertexShader:'attribute vec3 aG;varying vec3 g;void main(){g=aG;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-fragmentShader:`precision highp float;uniform float T,ph,ts,pp,cy,a,r,fl,sf,v;uniform vec3 c;uniform vec4 w1,w2;varying vec3 g;
+fragmentShader:`precision highp float;uniform float T,ph,ts,pp,cy,a,r,fl,sf,v;uniform vec3 c;uniform vec4 w1,w2,mv;uniform vec3 pan;varying vec3 g;
 vec4 h4(vec2 p){vec4 q=fract(vec4(p.xyxy)*vec4(.1031,.1030,.0973,.1099));q+=dot(q,q.wzxy+33.33);return fract((q.xxyz+q.yzzw)*q.zywx);}
 vec3 A;/* rəng cəmi, örtük */float cv;
 void put(vec2 n,float k){float l=dot(n,n);if(l>1.)return;float e=1.-smoothstep(.7,1.,l);/* damcı şəkli tərsinə göstərir: altı göy kimi işıqlı, üstü tünd */vec3 q=c*mix(1.75,.28,smoothstep(-.75,.6,n.y+n.x*.15));q+=c*1.6*smoothstep(.3,0.,length(n-vec2(-.3,-.42)));float al=k*e*mix(.5,.85,l);A=mix(A,q,al);cv=1.-(1.-cv)*(1.-al);}
 void drops(vec2 p,float s,float t,float sd,float dn){vec2 i=floor(p/s),f=fract(p/s)-.5;vec4 h=h4(i+sd*17.3);float b=h.z*1.9/(.35+r);if(h.w>dn||t<b)return;float R=(.13+.24*h.w*h.w/(dn*dn))*min(1.,.55+(t-b)*1.5);put((f-(h.xy-.5)*(1.-2.2*R))/(R*vec2(1.,1.12)),1.);}
 void runs(vec2 p,float w,float L,float o,float t,float k){float i=floor(p.x/w);vec4 h=h4(vec2(i,7.));float y=(p.y-o*(.6+.8*h.x))/L+h.y*9.;float j=floor(y);vec4 q=h4(vec2(i,j+31.));if(q.z>k||t<.5*q.w+.25)return;float fx=fract(p.x/w)-.5-(q.x-.5)*.5-.05*sin(p.y*40.+q.y*6.),fy=fract(y)-.5,d=o>0.?1.:-1.;put(vec2(fx/.17,(fy-.3*sign(fl))*L/(w*.2)),1.);float tr=(.3-fy*sign(fl))/.75;if(tr>0.&&tr<1.){float z=(1.-smoothstep(.02,.09,abs(fx)))*(1.-tr)*.3;A=mix(A,c*1.35,z);cv=1.-(1.-cv)*(1.-z);}}
-/* silgəc bu nöqtədən nə qədər əvvəl keçib; .y keçid nömrəsi */
-vec2 wipe(vec2 p,vec4 w){vec2 d=p-vec2(w.x,-.03);float R=length(d);if(R>w.y||R<w.y*.17)return vec2(99.,0.);float x=(atan(d.y,d.x)-.05)/w.z;if(x<0.||x>1.)return vec2(99.,0.);float u=acos(1.-2.*x)/3.14159*ts,b=2.*ts-u;return ph<u?vec2(ph+pp-b,cy*2.-1.):ph<b?vec2(ph-u,cy*2.):vec2(ph-b,cy*2.+1.);}
-void main(){A=c;cv=0.;vec2 p=g.xy;float t=99.,sd=0.;if(g.z<.5){vec2 a1=wipe(p,w1),a2=wipe(p,w2);if(a2.x<a1.x)a1=a2;t=a1.x;sd=mod(a1.y,53.);}
+float n1(float x){float i=floor(x),f=fract(x);f*=f*(3.-2.*f);vec4 a=h4(vec2(i,3.7)),b=h4(vec2(i+1.,3.7));return mix(a.x,b.x,f);}
+/* silgəcin yığdığı su: rd zolağın eni boyunca yer (0 rezinə bitişik, 1 qabaq kənar), rk qalınlığı */
+float rd,rk;void ridge(float d,float w,float k){float q=d/w;if(q>0.&&q<1.&&k>rk){rd=q;rk=k;}}
+/* silgəc bu nöqtədən nə qədər əvvəl keçib; .y keçid nömrəsi. w: ox x, uzunluq, dönmə bucağı, başlanğıc bucaq; pan: ox y, avtobus silgəcinin yarım boyu, sürüşməsi (avtobusda rezin həmişə şaquli qalır); mv: silgəcin yeri 0..1, istiqamət, yolun nə qədəri keçilib, son yuxarı dönüşdən keçən vaxt */
+vec2 wipe(vec2 p,vec4 w){vec2 d=p-vec2(w.x,pan.x),no=vec2(99.,0.);float x,L,e,arc;
+if(pan.y>0.){float q=d.x/w.y;if(abs(q)>.999)return no;float th=acos(q);L=d.y-w.y*sin(th)-pan.z;e=pan.y-abs(L);arc=abs(w.z)*w.y*sin(th);x=(th-w.w)/w.z;}
+else{L=length(d);e=min(w.y-L,L-w.y*.18);arc=abs(w.z)*L;x=(atan(d.y,d.x)-w.w)/w.z;}
+if(e<-.02||x<-.05||x>1.08)return no;float wet=min(1.,r*1.4);
+if(e>0.){if(mv.y!=0.)ridge((x-mv.x)*arc*mv.y,(.004+.012*n1(L*46.+cy*7.))*(.3+.7*mv.z)*wet,1.);
+ridge((x-1.)*arc,.003+.011*n1(L*30.+T*1.3+cy*5.),wet*.8*exp(-mv.w*.8));}
+else if(x>0.&&x<1.){float z=n1(x*arc*40.+cy*3.);ridge(-e,.001+.007*z,.6*wet*smoothstep(.25,.7,z));};
+if(e<0.||x<0.||x>1.)return no;float u=acos(1.-2.*x)/3.14159*ts,b=2.*ts-u;return ph<u?vec2(ph+pp-b,cy*2.-1.):ph<b?vec2(ph-u,cy*2.):vec2(ph-b,cy*2.+1.);}
+void main(){A=c;cv=0.;rd=0.;rk=0.;vec2 p=g.xy;float t=99.,sd=0.;if(g.z<.5){vec2 a1=wipe(p,w1),a2=wipe(p,w2);if(a2.x<a1.x)a1=a2;t=a1.x;sd=mod(a1.y,53.);}
 float dn=(.35+.5*min(1.,r))*(g.z>.5?.6:1.);
-/* nazik su təbəqəsi: silgəcin arxasınca qısa zolaq */float fm=t<50.?.13*exp(-t*3.5)*(.6+.4*sin(length(p-vec2(w1.x,0.))*210.)):.05;A=c*1.25;cv=fm*r;
+/* nazik su təbəqəsi: silgəcin arxasınca qısa zolaq */float st=pan.y>0.?p.y:min(length(p-vec2(w1.x,pan.x)),99.),fm=.05;if(t<50.){float z=n1(st*170.);fm=exp(-t*4.)*(.05+.2*z*z)+.1*smoothstep(.86,.97,n1(st*61.+3.))*exp(-t*1.3);}A=c*1.25;cv=fm*r;
 drops(p+3.1,.0115,t*1.6,sd,dn);drops(p*mat2(.96,.28,-.28,.96),.021,t,sd+9.,dn*.85);
 if(g.z<.5)runs(p,.034,.3,fl,t,.3+.3*r);else{float k=smoothstep(5.,11.,v);if(k<1.)runs(p,.04,.34,-abs(sf),t,.35*(1.-k));if(k>0.)runs(p.yx,.028,.4,abs(fl),t,.5*k);}
+if(rk>0.){float q=1.-abs(rd*2.-1.),al=rk*smoothstep(0.,.45,q)*.8;A=mix(A,c*(mix(1.4,.35,smoothstep(.1,.9,rd))+.8*smoothstep(.16,0.,abs(rd-.3))),al);cv=1.-(1.-cv)*(1.-al);}
 gl_FragColor=vec4(A,cv*a);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`});
-/* şəffaf növbədə çəkilir ki, damcılar silgəcin üstünə düşməsin */const wMat=soft.clone();wMat.transparent=true;
-const glass=({yb,zb,yt,zt,W,ez,bus,own2,k,mp})=>{const grp=new T.Group,wp=new T.Group,H=Math.hypot(yt-yb,zt-zb),V=new V3(0,(yt-yb)/H,(zt-zb)/H),U=new V3(-1,0,0),N=new V3().crossVectors(U,V),P=[],A=[],I=[],Wt=W*(bus?1:.86),bl=Math.max(.04,.05-N.y*(mp[1]+.03-yb)-N.z*(mp[2]+.035-zb));
+/* şəffaf növbədə çəkilir ki, damcılar silgəcin üstünə düşməsin */const wMat=soft.clone();wMat.transparent=true;wMat.map=null;wMat.roughness=.42;wMat.envMapIntensity=.7;
+const glass=({yb,zb,yt,zt,W,ey,ez,bus,own2,k,mp})=>{const grp=new T.Group,wp=new T.Group,H=Math.hypot(yt-yb,zt-zb),V=new V3(0,(yt-yb)/H,(zt-zb)/H),U=new V3(-1,0,0),N=new V3().crossVectors(U,V),P=[],A=[],I=[],Wt=W*(bus?1:.86),bl=Math.max(.04,.05-N.y*(mp[1]+.03-yb)-N.z*(mp[2]+.035-zb));
   const quad=(q,a,k)=>{const o=P.length/3;for(let i=0;i<4;i++){P.push(...q[i]);A.push(...a[i],k)}I.push(o,o+1,o+2,o,o+2,o+3)};const w0=W+.05,w1=Wt+.05;/* ön şüşə ortada qabağa qabarıqdır, salon güzgüsü onun içində qalır */for(let j=0;j<8;j++){const c=[j,j+1].map(t=>{const u=t/4-1,b=bl*(1-u*u);return[u,N.y*-b,N.z*-b]}),f=([u,y,z],top)=>[-u*(top?w1:w0),(top?yt:yb)+y,(top?zt:zb)+z],h=([u],top)=>[u*(top?w1:w0),top?H:0];quad([f(c[0]),f(c[1]),f(c[1],1),f(c[0],1)],[h(c[0]),h(c[1]),h(c[1],1),h(c[0],1)],0)}
   /* qabaq qapı şüşələri */const yu=k=='x_van'?yt-.26:yt,so=k=='x_van'?.24:own2?.125:.035,zr=ez-(bus?.7:.55),za=bus?zb-.12:zb-.06;for(const e of[1,-1])quad([[e*(W+so),yb,za],[e*(W+so),yb,zr],[e*(Wt+so*.4),yu,zr],[e*(Wt+so*.4),yu,Math.min(za,zt)]],[[-za,yb],[-zr,yb],[-zr,yu],[-Math.min(za,zt),yu]],1);
   const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('aG',new T.Float32BufferAttribute(A,3));g.setIndex(I);const m=new T.Mesh(g,gMat);m.frustumCulled=false;m.renderOrder=1;m.visible=false;grp.add(m);
-  wp.applyMatrix4(new T.Matrix4().makeBasis(U,V,N).setPosition(0,yb-N.y*bl*.75,zb-N.z*bl*.75));grp.add(wp);const w=[[-W*.78,Math.min(W*.84,H*.95)],[W*.02,Math.min(W*.8,H*.9)]].map(([x,R],i)=>{const s=new B;s.cyl(0,0,-.012,.017,.019,.022,0x141517,PI/2,0,0,14);s.bar([0,0,-.02],[R*.6,.006,-.024],.013,.008,.003,0x141517);s.box(R*.6,.004,-.018,.05,.016,.012,.004,0x1a1b1e);s.box(R*.59,.0,-.012,R*.82,.011,.009,.004,0x0d0e10);s.box(R*.59,.0,-.005,R*.82,.004,.008,.0015,0x060607);const q=s.mesh(wMat);q.renderOrder=2;q.position.set(x,-.03,0);wp.add(q);return{q,v:new T.Vector4(x,R,i?1.62:1.55,0)}});return{grp,m,w}};
-/* silgəclərin vəziyyəti */const wS={ph:9,ts:.6,P:2,pp:2,cy:0,a:0,go:0,ex:0};
+  wp.applyMatrix4(new T.Matrix4().makeBasis(U,V,N).setPosition(0,yb-N.y*bl*.75,zb-N.z*bl*.75));grp.add(wp);/* şüşəsilən: ox qapağı, əyri qol, birləşdirici, yastı bıçaq, spoyler və şüşəyə dəyən nazik rezin; hamısı x boyunca qurulur, z şüşədən içəri baxır */
+  const AC=0x5a5f66,BC=0x383b40,seg=(s,a,b,w,d,c)=>s.box((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,Math.hypot(b[0]-a[0],b[1]-a[1])+w*.6,w,d,w*.3,c,0,0,Math.atan2(b[1]-a[1],b[0]-a[0])),
+    hub=s=>{s.cyl(0,0,-.026,.018,.021,.024,AC,PI/2,0,0,18);s.cyl(0,0,-.012,.009,.011,.006,0x35383c,PI/2,0,0,14)},
+    blade=(s,x0,x1,cx)=>{const m=(x0+x1)/2,l=x1-x0;s.box(m,0,-.013,l,.013,.006,.0025,BC);s.box(m,.0045,-.019,l*.985,.006,.011,.0025,0x4a4e54,.55);s.box(m,0,-.0075,l,.0075,.006,.002,0x1a1b1d);s.box(m,0,-.003,l,.0028,.007,.001,0x050506);for(const e of[x0+.008,x1-.008])s.box(e,.001,-.0135,.02,.0155,.012,.004,AC);s.box(cx,.001,-.02,.066,.019,.015,.005,AC);s.box(cx-.012,.001,-.0115,.016,.012,.004,.0015,0x3a3d41)},put=(s,x,y)=>{const q=s.mesh(wMat);q.renderOrder=2;q.position.set(x,y,0);q.rotation.order='ZYX';wp.add(q);return q},/* dayanacaq yeri: sürücünün gözündən torpedonun arxa kənarı üzərindən keçən xəttin şüşəni kəsdiyi yer; bıçaq oradan bir az görünür */lowY=(()=>{const oy=yb-N.y*bl*.75-ey,oz=zb-N.z*bl*.75-ez,dy=yb-.005-ey,dz=zb-ez,q=V.y*dz-V.z*dy;return Math.abs(q)<1e-4?-.045:clamp(-(oy*dz-oz*dy)/q-.004,-.26,-.03)})(),py=k=='bus'?-.02:lowY,pan=new V3(py,0,0);let w;
+  if(k=='bus'){/* avtobus: iki paralel qol, bıçaq şaquli qalır */const L=W*.51,h=H*.31;pan.set(py,h,.07);w=[-W*.5,W*.5].map(x=>{const rods=[0,.075].map(o=>{const s=new B;hub(s);seg(s,[0,0,-.03],[L*.3,0,-.032],.022,.012,AC);seg(s,[L*.3,0,-.032],[L,0,-.026],.012,.008,AC);return put(s,x,py+o)}),s=new B;blade(s,-h,h,-.035);s.box(-.035,0,-.027,.12,.018,.008,.004,AC);return{rods,q:put(s,x,py),v:new T.Vector4(x,L,-2.3,2.72)}})}
+  else w=[[-W*.78,Math.min(W*.84,H*.95)-lowY-.03],[W*.02,Math.min(W*.8,H*.9)-lowY-.03]].map(([x,R],i)=>{const s=new B,c=R*.58;hub(s);seg(s,[0,0,-.03],[R*.15,-.013,-.032],.026,.013,AC);seg(s,[R*.15,-.013,-.032],[R*.4,-.017,-.034],.0135,.009,AC);seg(s,[R*.4,-.017,-.034],[c,-.002,-.027],.011,.008,AC);blade(s,R*.18,R,c);return{q:put(s,x,py),v:new T.Vector4(x,R,i?1.6:1.54,.012)}});return{grp,m,w,pan}};
+/* silgəclərin vəziyyəti */const wS={ph:9,ts:.66,d:0,rl:0,up:0,P:2,pp:2,cy:0,a:0,go:0,ex:0};
 const rainStep=(i,c)=>{const r=clamp(i.rain||0,0,1.2),dt=Math.min(i.dt,.05),w=wS,g=c.gls;w.a=r>.02?Math.min(1,w.a+dt*.5):Math.max(0,w.a-dt*.09);if(!g)return;g.m.visible=w.a>.01;
-  /* az yağışda fasilə ilə, güclü yağışda fasiləsiz silir; yağış bitəndən sonra iki dəfə də silib dayanır */w.ph+=dt;if(w.go?w.ph>=w.P:r>.06){const was=w.go;if(r>.06)w.ex=2;else w.ex--;if(w.ex>=0){w.pp=was?w.P:4;w.ph=was?w.ph-w.P:0;w.go=1;w.cy=(w.cy+1)%26;w.P=2*w.ts+(r>.75?.04:lerp(2.6,.5,clamp(r/.75,0,1)))}else w.go=0}
-  const x=w.go&&w.ph<2*w.ts?.5-.5*Math.cos(PI*w.ph/w.ts):0;for(const q of g.w)q.q.rotation.z=.05+x*q.v.z;
-  if(!g.m.visible)return;const v=Math.abs(i.v),u=gU,wl=lerp(-.1,.9,sm(v,7,26));u.T.value+=dt;u.ph.value=w.go?w.ph:w.ph+w.P*.6;u.ts.value=w.ts;u.pp.value=w.pp;u.cy.value=w.cy;u.a.value=Math.min(1,w.a*1.4);u.r.value=Math.max(r,.12*w.a);u.fl.value+=wl*dt;if(Math.abs(u.fl.value)>60)u.fl.value=0;u.sf.value+=.14*dt;u.v.value=v;u.w1.value.copy(g.w[0].v);u.w2.value.copy(g.w[1].v);u.c.value.copy(scene.fog.color).multiplyScalar(1.05).addScalar(.02+(i.lf||0)*.5)};
+  /* az yağışda fasilə ilə, güclü yağışda fasiləsiz silir; yağış bitəndən sonra iki dəfə də silib dayanır */w.ph+=dt;if(w.go?w.ph>=w.P:r>.06){const was=w.go;if(r>.06)w.ex=2;else w.ex--;if(w.ex>=0){w.pp=was?w.P:4;w.ph=was?w.ph-w.P:0;w.go=1;w.cy=(w.cy+1)%26;/* iki sürət: adi və leysan */w.ts=r>.98?.47:.66;w.P=2*w.ts+(r>.75?.04:lerp(2.6,.5,clamp(r/.75,0,1)))}else w.go=0}
+  const run=w.go&&w.ph<2*w.ts,x=run?.5-.5*Math.cos(PI*w.ph/w.ts):0,d=run?(w.ph<w.ts?1:-1):0,v0=Math.abs(i.v);if(d!=w.d&&wipSnd){if(d)wipSnd(1,w.ts,r);if(w.d)wipSnd(0,0,r)}w.d=d;
+  /* rezin hərəkətin əksinə yatır və dönüş nöqtəsində o biri tərəfə aşır; yüksək sürətdə külək bıçağı azca titrədir */w.rl=lerp(w.rl,d*.3,1-Math.exp(-22*dt));const fl=sm(v0,24,50)*.006*Math.sin(gU.T.value*71)*(d?1:.3);
+  for(const q of g.w){const a=q.v.w+x*q.v.z+fl;if(q.rods){for(const o of q.rods)o.rotation.z=a;q.q.position.set(q.v.x+Math.cos(a)*q.v.y,g.pan.x+Math.sin(a)*q.v.y+g.pan.z,0);q.q.rotation.set(w.rl,0,PI/2)}else q.q.rotation.set(-w.rl,0,a)}
+  if(!g.m.visible)return;const v=Math.abs(i.v),u=gU,wl=lerp(-.1,.9,sm(v,7,26));u.T.value+=dt;u.ph.value=w.go?w.ph:w.ph+w.P*.6;u.ts.value=w.ts;u.pp.value=w.pp;u.cy.value=w.cy;u.a.value=Math.min(1,w.a*1.4);u.r.value=Math.max(r,.12*w.a);u.fl.value+=wl*dt;if(Math.abs(u.fl.value)>60)u.fl.value=0;u.sf.value+=.14*dt;u.v.value=v;u.pan.value.copy(g.pan);u.mv.value.set(x,d,d?(d>0?x:1-x):0,w.ph>w.ts?w.ph-w.ts:w.ph+w.pp-w.ts);u.w1.value.copy(g.w[0].v);u.w2.value.copy(g.w[1].v);u.c.value.copy(scene.fog.color).multiplyScalar(1.05).addScalar(.02+(i.lf||0)*.5)};
 
 /* ---------- salon ---------- */
 const CB={},seat=(b,x,y,z,c,w=.5)=>{const d=new T.Color(c).multiplyScalar(.72).getHex(),r=-.2;b.box(x,y,z,w,.15,.5,.06,c,-.1);for(const e of[1,-1]){b.box(x+e*w*.43,y+.03,z,.09,.15,.48,.045,d,-.1);b.box(x+e*w*.42,y+.36,z-.27,.1,.5,.15,.045,d,r)}b.box(x,y+.38,z-.3,w*.86,.62,.13,.06,c,r);b.box(x,y+.77,z-.375,.27,.17,.1,.045,c,r);b.box(x-.06,y+.68,z-.36,.012,.1,.012,.004,0x8a8d91,r);b.box(x+.06,y+.68,z-.36,.012,.1,.012,.004,0x8a8d91,r)};
@@ -198,7 +216,7 @@ const cabin=k0=>{const k=base(k0),X=XG[k]&&k!='bus'?XG[k]:null,ck=k+(X||GM[k]?1:
   /* yan güzgülər: gövdənin öz güzgüsü varsa şüşəsi onun arxa üzünə oturur, yoxdursa özümüz düzəldirik */
   {const q=X?sideM(X,W,yb,ez):null;for(const e of[1,-1]){if(q)mq.push({p:[e*q.x,q.y,q.z-.006],w:q.w,h:q.h,rx:q.rx,ry:e*q.ry,k:e});else{const w=bus?.2:.17,h=bus?.36:.115,x=W+(bus?.02:.16),y=bus?yb+.5:yb+.085,z=bus?zb+.38:zb-.42;s.box(e*x,y,z+.035,w+.022,h+.022,.075,bus?.03:.034,k=='taksi'?0x55247a:0x17181b);s.bar([e*(W+.01),bus?y+h*.4:yb-.01,z+.03],[e*(x-w*.3),bus?y+h*.4:y-h*.3,z+.035],.05,.03,.012,0x17181b);mq.push({p:[e*x,y,z-.0045],w,h,rx:0,ry:e*-.1,k:e})}}
     grp.add(mirMesh(mq))}
-  const gls=glass({yb,zb,yt,zt,W,ez,bus,own2:!!X,k,mp:mq[0].p});grp.add(gls.grp);
+  const gls=glass({yb,zb,yt,zt,W,ey,ez,bus,own2:!!X,k,mp:mq[0].p});grp.add(gls.grp);
   /* 5. sükan sütunu və qolları */const tilt=bus?.72:k=='x_van'||k=='taksi'?.55:.38,H=bus?[dx,ey-.44,ez+.52]:[dx,Math.min(ey-.35,yd-.045),ez+.55],D=new V3(0,-Math.sin(tilt),Math.cos(tilt));{const p=(d,x=0,y=0)=>[H[0]+x,H[1]+D.y*d+y*Math.cos(tilt),H[2]+D.z*d+y*Math.sin(tilt)];s.bar(p(.03),p(.28),.085,.085,.035,0x141517);if(!bus)for(const e of[1,-1]){s.bar(p(.055,e*.03,-.03),p(.05,e*.15,-.012),.013,.011,.005,0x101113);s.bar(p(.05,e*.135,-.014),p(.049,e*.172,-.009),.018,.014,.006,0x202226)}}
   const sh=(x,y,z)=>clamp(.34+.66*sm(y,fl,yd+.02),0,1)*(z>zf+.02&&y<yd-.03?.8:1);for(const m of[s.mesh(soft,sh),g.mesh(gloss,sh)])if(m)grp.add(m);
   const w=wheel(st.w,st);return CB[ck]={k,st,grp,hood,E,H,tilt,w,yb,W,bus,gls,mq}};
