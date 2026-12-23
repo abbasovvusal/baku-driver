@@ -38,31 +38,36 @@ const loadW=n=>{if(ld)return;ld=1;const L=(u,s)=>new Promise((r,j)=>new T.Textur
  Promise.all([L('trees/qis.webp',U.uTw),L('trees/qis-far.webp',farW)]).catch(()=>{setTimeout(()=>{ld=0;loadW(n+1)},Math.min(20000,1500*(n+1)))})};
 const apply=()=>{mo=year()?(prog(cfg.fsi,frac())+12)%12:FIX[cfg.fs];const c=at('cov');U.uFa.value.set(c,at('aut'),at('blo'),0);U.uFd.value.set(...at('dec'));U.uFe.value.set(...at('evg'));
  U.uGr.value.set(...at('gr'),at('gm'));U.uSo.value.set(...at('so'),at('sm'));U.uLi.value.set(at('lit'),at('flw'));if(c<.995)loadW(0)};
-/* ---- ağaclar: atlas xanaları 0-4 küçə ağacı, 5-9 akasiya (tökülən), 10-14 zeytun, 15-19 şam, 20-24 kol ---- */
+/* ---- ağaclar: atlas xanaları 0-4 küçə ağacı, 5-9 akasiya (tökülən), 10-14 zeytun (o da tökür), 15-19 şam, 20-24 kol ---- */
 const HD='uniform vec4 uFa;uniform vec3 uFd,uFe;uniform sampler2D uTw;varying vec3 vFh;\n',
  VH=p=>`{vec2 q=floor(${p}*4.);vFh=fract(sin(vec3(dot(q,vec2(12.9898,78.233)),dot(q,vec2(39.346,11.135)),dot(q,vec2(73.156,52.235))))*43758.5453);}`,
- FN=`float fsH(vec2 p){p=mod(p,289.);return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ FN=`float fsH(vec2 p){p=17.*fract(mod(p,289.)*.3183099+vec2(.11,.17));return fract(p.x*p.y*(p.x+p.y));}
 float fsN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(fsH(i),fsH(i+vec2(1.,0.)),f.x),mix(fsH(i+vec2(0.,1.)),fsH(i+vec2(1.,1.)),f.x),f.y);}
-/* k: tökülən ağac; n: yarpaq dəstəsi küyü; tw: çılpaq budaq şəkli */
-vec4 fsLeaf(vec4 c,float k,float n,vec4 tw){float lf=smoothstep(0.,.25,(c.g-c.r)/max(c.g,.004)),L=dot(c.rgb,vec3(.25,.65,.1));
-if(k<.5){c.rgb*=mix(vec3(1.),uFe,lf);return c;}
-float bl=uFa.z*step(.66,vFh.y)*step(uFa.y,.5),cv=clamp(uFa.x*1.7-vFh.x*.7,0.,1.);cv=max(cv,min(1.,bl*1.15));
-if(clamp((n-.18)*1.56,0.,.999)>=cv)return tw;
-vec3 g=c.rgb*uFd;float a=clamp(uFa.y*2.-vFh.x*.9-n*.25,0.,1.);
+/* k: 0 həmişəyaşıl, 1 tökülən ağac, 2 zeytun (payızda saralır, qışda tökür), 3 kol (yalnız bozarır); n: yarpaq dəstəsi küyü; tw: çılpaq budaq şəkli */
+vec4 fsLeaf(vec4 c,float k,vec2 nq,vec4 tw){if(c.a<.2&&uFa.x>.995)return c;float lf=smoothstep(0.,.25,(c.g-c.r)/max(c.g,.004)),L=dot(c.rgb,vec3(.25,.65,.1));
+if(k<.5||k>2.5){vec3 e=c.rgb*uFe;if(k>2.5)e=mix(e,L*vec3(1.75,1.12,.3),uFa.y*(.45+.4*vFh.x));c.rgb=mix(c.rgb,e,lf);return c;}
+float n=uFa.x+uFa.z<.005?1.:uFa.x>.995&&uFa.y+uFa.z<.005?0.:fsN(nq),bl=uFa.z*step(k,1.5)*step(.66,vFh.y)*step(uFa.y,.5),cv=clamp(uFa.x*1.7-vFh.x*.7,0.,1.);cv=max(cv,min(1.,bl*1.15));
+if(clamp((n-.18)*1.56,0.,.999)>=cv)/* nazik budaqlar uzaqda bir ləkəyə çevrilməsin: orta alfa nöqtələrlə seyrəldilir */return vec4(tw.rgb,step(.1+.75*fract(52.9829189*fract(dot(gl_FragCoord.xy+37.,vec2(.06711056,.00583715)))),tw.a*1.25));
+vec3 g=c.rgb*(k>1.5?uFe:uFd);if(k>1.5)L*=1.7;float a=clamp(uFa.y*2.-vFh.x*.9-n*.25,0.,1.);
 vec3 w=vFh.z<.5?mix(vec3(3.6,2.05,.16),vec3(3.5,1.35,.1),vFh.z*2.):mix(vec3(3.4,1.05,.09),vec3(1.9,.62,.13),vFh.z*2.-1.);
 g=mix(g,L*mix(w,vec3(3.2,2.1,.18),n*.45),a);
 g=mix(g,(vec3(.6,.36,.42)+vec3(0.,.2,.14)*vFh.z)*(.45+3.2*L),clamp(bl*1.5-n*.55,0.,1.));
 c.rgb=mix(c.rgb,g,lf);return c;}
 `;
 const wrap=(m,k,f)=>{const ob=m.onBeforeCompile,ck=m.customProgramCacheKey;m.onBeforeCompile=(s,r)=>{ob.call(m,s,r);f(s)};m.customProgramCacheKey=()=>ck.call(m)+k;return m};
-const near=m=>wrap(m,'fs',s=>{Object.assign(s.uniforms,{uFa:U.uFa,uFd:U.uFd,uFe:U.uFe,uTw:U.uTw});s.vertexShader='varying vec3 vFh;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\n'+VH('instanceMatrix[3].xz')+'\n#else\nvFh=vec3(.5);\n#endif\n');
+const near=m=>wrap(m,'fs',s=>{Object.assign(s.uniforms,{uFa:U.uFa,uFd:U.uFd,uFe:U.uFe,uTw:U.uTw});s.vertexShader='varying vec3 vFh;varying vec2 vFo;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFo=vec2(position.x+position.y*.8,position.z-position.y*.7)*1.7;\n#ifdef USE_INSTANCING\n'+VH('instanceMatrix[3].xz')+'\n#else\nvFh=vec3(.5);\n#endif\n');
+ s.fragmentShader='varying vec2 vFo;\n'+HD+FN+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+{vec2 q=vUv*vec2(8.,4.);float id=floor(q.y)*8.+floor(q.x),k=id<9.5?1.:id<14.5?2.:id<19.5?0.:3.;vec4 tw=vec4(0.);if(id<14.5&&uFa.x<.995)tw=texture2D(uTw,(vec2(mod(id,5.),floor(id/5.))+fract(q))/vec2(5.,3.));/* çılpaq çətir seyrək olsun: budaqların bir hissəsi yoxdur */tw.a*=1.-smoothstep(.56,.62,fsN(vFo));
+if(id<24.5)diffuseColor=fsLeaf(diffuseColor,k,vUv*vec2(150.,75.)+vFh.xy*90.,tw);}`)});
+const far=m=>wrap(m,'fs',s=>{Object.assign(s.uniforms,{uFa:U.uFa,uFd:U.uFd,uFe:U.uFe,uTw:farW});s.vertexShader='varying vec3 vFh;\n'+s.vertexShader.replace('#include <fog_vertex>',VH('aP.xz')+'\n#include <fog_vertex>')/* begin_vertex trees.js-də artıq əvəz olunub */;
  s.fragmentShader=HD+FN+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-{vec2 q=vUv*vec2(8.,4.);float id=floor(q.y)*8.+floor(q.x),k=step(id,9.5);vec4 tw=vec4(0.);if(k>.5&&uFa.x<.995)tw=texture2D(uTw,(vec2(mod(id,5.),floor(id/5.))+fract(q))/vec2(5.,2.));
-if(id<24.5)diffuseColor=fsLeaf(diffuseColor,k,fsN(vUv*vec2(150.,75.)+vFh.xy*90.),tw);}`)});
-const far=m=>wrap(m,'fs',s=>{Object.assign(s.uniforms,{uFa:U.uFa,uFd:U.uFd,uFe:U.uFe,uTw:farW});s.vertexShader='varying vec3 vFh;\n'+s.vertexShader.replace('#include <begin_vertex>',VH('aP.xz')+'\n#include <begin_vertex>');
- s.fragmentShader=HD+FN+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-{float id=floor(vUv.x*6.),k=step(id,1.5);vec4 tw=vec4(0.);if(k>.5&&uFa.x<.995)tw=texture2D(uTw,vec2(vUv.x*3.,vUv.y));
-if(id<4.5)diffuseColor=fsLeaf(diffuseColor,k,fsN(vUv*vec2(66.,44.)+vFh.xy*90.),tw);}`)});
+{float id=floor(vUv.x*6.),k=id<1.5?1.:id<2.5?2.:id<3.5?0.:3.;vec4 tw=vec4(0.);if(id<2.5&&uFa.x<.995)tw=texture2D(uTw,vec2(vUv.x*2.,vUv.y));
+if(id<4.5)diffuseColor=fsLeaf(diffuseColor,k,vUv*vec2(66.,44.)+vFh.xy*90.,tw);}`)});
+/* ---- yaxın model ilə uzaq lövhənin keçidi: zolaqda ikisi də çəkilir, biri nöqtə-nöqtə itir, o biri görünür. uFz = (sərhəd, zolağın eni) ---- */
+const FZ={value:new T.Vector2(42,14)},IGN='fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))',
+ fzV=(p,b)=>`{/* three Lambert materialına cameraPosition vermir (0 qalır), ona görə viewMatrix-dən */vec3 cp_=(-(transpose(mat3(viewMatrix))*viewMatrix[3].xyz));float d=distance(${p}.xz,cp_.xz)+max(0.,cp_.y-${p}.y-14.*uFs),s=(${b})?.6:1.;vFz=clamp((uFz.x*s-1.-d)/(uFz.y*s),0.,1.);}`,
+ fade=(m,isFar)=>wrap(m,'fz',s=>{s.uniforms.uFz=FZ;s.uniforms.uFs=FSc;s.vertexShader='uniform vec2 uFz;uniform float uFs;varying float vFz;\n'+s.vertexShader.replace('#include <fog_vertex>',(isFar?fzV('aP','aQ.z>3.5&&aQ.z<4.5')+'\nif(aQ.w>.5)vFz=0.;':'\n#ifdef USE_INSTANCING\n'+fzV('instanceMatrix[3]','uv.y>.5&&(uv.y<.75?uv.x>.5:uv.x<.125)')+'\n#else\nvFz=1.;\n#endif')+'\n#include <fog_vertex>');
+  s.fragmentShader='varying float vFz;\n'+s.fragmentShader.replace('#include <alphatest_fragment>',(isFar?`if(vFz>.38&&${IGN}<(vFz-.38)/.62)discard;`:`if(vFz<.625&&${IGN}>=vFz*1.6)discard;`)+'\n#include <alphatest_fragment>')}),FSc={value:1};
 /* ---- yer: kind 'g' ot, 's' torpaq, 'p' səki. uv: dünya koordinatı ---- */
 const GF=`float fsG(vec2 p){p=mod(p,289.);return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 vec4 fsS(vec2 w,float dn,float el){vec2 p=w*3.4,i=floor(p);float fw=max(fwidth(p.x),fwidth(p.y));/* uzaqda ayrı yarpaq görünmür: hesablama yoxdur */if(fw>1.1)return vec4(.5,.5,dn*.1,fw);float h=fsG(i),h2=fsG(i+37.),h3=fsG(i+71.);float a=0.;if(h<dn){vec2 d=fract(p)-.5-(vec2(h2,h3)-.5)*.5;float t=h2*6.283;d=mat2(cos(t),sin(t),-sin(t),cos(t))*d;a=1.-smoothstep(.2-fw*.5,.2+fw,length(d*vec2(1.,el)));}
@@ -82,7 +87,7 @@ const c1=new T.Color,c2=new T.Color;
 const tint=t=>{const w=1-Math.min(1,t.g*1.15),o={...t};if(w<=0)return o;for(const k in SKY){const q=at(k)*w;if(q<.01)continue;const S=SKY[k];['top','mid','hor','sun'].forEach((n,i)=>{o[n]=c1.set(o[n]).lerp(c2.set(S[i]),q*(n=='sun'?.6:.7)*(t.g>.02?.6:1)).getHex()});o.si*=1+(S[4]-1)*q;o.hi*=1+(S[5]-1)*q}return o};
 /* saatı "standart günə" çevir: çıxış 6.2, batış 18.8 */
 const warp=h=>{const a=at('sr'),b=at('ss');return h<a?h*6.2/a:h<b?6.2+(h-a)*12.6/(b-a):18.8+(h-b)*5.2/(24-b)};
-return{SQ,SN,near,far,ground,road,tint,warp,at,apply,U,load:()=>loadW(0),get mo(){return mo},get key(){return key()},get year(){return year()},
+return{SQ,SN,near,far,fade,setFade(d,w,s){FZ.value.set(d,w);FSc.value=s},ground,road,tint,warp,at,apply,U,load:()=>loadW(0),get mo(){return mo},get key(){return key()},get year(){return year()},
  init(c,f){cfg=c;frac=f;if(cfg.fs!='il'&&!SN[cfg.fs])cfg.fs='il';if(!(cfg.fsi>=0&&cfg.fsi<4))/* ilk dəfə: cihazın tarixindəki fəsil */cfg.fsi=Math.floor(((new Date).getMonth()+10)%12/3);cfg.fsi|=0;apply()},
  label:()=>SN[key()],
  wx(){const p=WP[key()],r=Math.random();return r<p[0]?'clear':r<p[0]+p[1]?'rain':r<p[0]+p[1]+p[2]?'wind':'fog'},
