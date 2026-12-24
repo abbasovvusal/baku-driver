@@ -40,7 +40,8 @@ Size: S = small, M = medium, L = large.
 | 10 | New Year and Novruz decorations by calendar date (pause menu "Bəzək") | done |
 | 10b | New Year fairs: "Soyuq əllər, isti ürək" at Fountains Square, fair with an ice rink on the Boulevard (yarmarka.js) | done |
 | | **New gameplay** | |
-| 11 | Career 2: levels, daily tasks, new jobs (tow truck, intercity passengers), prize money for street races | L |
+| 11 | Career 2 (karyera.js): 10 levels, three daily tasks, tow truck job, prize money and cups for street races | done |
+| 11b | Intercity passenger trips (put on hold by Vusal 2026-12-24) | M |
 | 12 | Garage upgrades: engine, brakes, tyres, tank (performance only, car looks stay) | M |
 | 13 | Traffic rules: fines for red lights and speed cameras; switch in the pause menu ("Yol cərimələri") | done |
 | 14 | Achievements, and rewards for discovering all 89 places | S |
@@ -49,7 +50,7 @@ Size: S = small, M = medium, L = large.
 | 17 | Photo mode (free camera, zoom, tilt, 6 filters, save picture) and replay of the last 20 seconds (6 cameras, slow motion); both in the pause menu | done |
 | 18 | Metro ride between stations as fast travel | M |
 | 19 | Gamepad support on the computer | S |
-| 20 | Driving with friends online (needs a server; feasibility study first) | L |
+| 20 | Driving with friends online (onlayn.js): room with a 6-digit code or link, up to 6 players, over the free public PeerJS server; works on GitHub Pages, not inside Claude | done, to be tried on real phones |
 | | **Carried over, waiting** | |
 | 21 | Real map: whole Baku, then Absheron (starts when Vusal says). Done: centre, H. Əliyev avenue, Gənclik–Nərimanov, Ağ Şəhər–Xətai, Nərimanov–Koroğlu–Olimpiya stadionu | L |
 | 22 | Tilt steering: test in Chrome on a phone (does not work inside the Claude app) | S |

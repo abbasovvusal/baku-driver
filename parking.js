@@ -6,7 +6,7 @@ const {T,G,FL,hyp,clamp,lerp,cv,tex}=K;
 const P=13.4,ISL=1.6,BL=(P-ISL)/2,OUT=2.2;/* ada (ağac/fənər) + 2 yer; yerin eni bordürdən 2,2 m */
 const hash=(a,b)=>{const t=Math.sin(a*12.9898+b*78.233)*43758.5453;return t-Math.floor(t)};
 /* avtobus zolağı, tramvay və ya yüksək sürət olan yollarda kənarda dayanmaq olmaz */
-const okRoad=r=>!r.ru&&!r.ring&&!r.ow&&!K.BUS(r)&&r.w>=6&&r.w<=23&&!/yolu$|şossesi|körpü|tunel/i.test(r.name||'');
+/* yeni zonalarda (lt) dayanacaq yalnız Yasamaldadır: hər yer yaddaş tutur */const okRoad=r=>(!r.lt||r.w>=8&&r.pts[0].x>-2700&&r.pts[0].x<-700&&r.pts[0].z>-1700)&&!r.ru&&!r.ring&&!r.ow&&!K.BUS(r)&&r.w>=6&&r.w<=23&&!/yolu$|şossesi|körpü|tunel/i.test(r.name||'');
 const ZN=[['Mərkəz','1.00'],['Zona I','0.70'],['Zona II','0.40'],['Zona III','0.30']];
 const zone=(x,z)=>(d=>d<3600&&K.inOZ(x,z)?0:d<2000?1:d<3600?2:3)(hyp(x-K.C0.x,z-K.C0.z))/* qəsəbələr mərkəz tarifində deyil */;
 /* saat üzrə doluluq: mərkəz iş saatlarında dolu, axşam seyrəlir; yaşayış yerlərində gecə dolu olur */
@@ -15,6 +15,7 @@ const OC=[[[0,.5],[6,.45],[8,.62],[10,.93],[13,.95],[18,.94],[20,.84],[22,.68],[
  [[0,.8],[6,.8],[8,.62],[10,.56],[13,.56],[18,.68],[20,.78],[22,.8],[24,.8]],
  [[0,.66],[6,.66],[8,.48],[10,.4],[13,.4],[18,.52],[20,.62],[22,.66],[24,.66]]];
 const occ=(z,h)=>{const L=OC[z];for(let i=1;i<L.length;i++)if(h<=L[i][0]){const a=L[i-1],b=L[i];return lerp(a[1],b[1],(h-a[0])/(b[0]-a[0]))}return L[0][1]};
+/* f = yerin istiqaməti, r = sağ tərəfi (h-dən hesablanır) */class Bay{constructor(x,z,e,d,s,h,zn,hs,hr,dis,id){this.x=x;this.z=z;this.e=e;this.d=d;this.s=s;this.h=h;this.zn=zn;this.hs=hs;this.hr=hr;this.dis=dis;this.id=id;this.st=0;this.slot=null;this.dead=0;this.pk=0;this.pv=0}get f(){return[Math.sin(this.h),Math.cos(this.h)]}get r(){return[-Math.cos(this.h),Math.sin(this.h)]}}
 const bays=[],cell=new Map,CS=40,key=(x,z)=>Math.floor(x/CS)*4096+Math.floor(z/CS);
 
 /* ---- yerlərin düzülüşü və çəkilişi ---- */
@@ -34,7 +35,7 @@ const layout=()=>{
     if(ok)for(const v of[-2,0,2])if(K.hit(...at(h+1.05,v),.95)){ok=false;break}
     const hs=hash(ri*7.3+k*3.1+j,sd*5.7+s*.01);/* həyət girişləri boş qalır */if(ok&&hash(ri+k*1.7,sd*3.3)<.07)ok=false;
     if(!ok){run=0;continue}
-    const [x,z]=at(h+1.02,0),dis=run==0&&hs<.16,b={x,z,e:e.e,d:sd,s:sd>0?s-e.s0:e.e.len-(s-e.s0),h:Math.atan2(fx*sd,fz*sd),f:[fx*sd,fz*sd],r:[rx,rz],zn:zone(x,z),hs,hr:hash(ri*3.7,1.3),dis,id:bays.length,st:0,slot:null};bays.push(b);const c=key(x,z);if(!cell.has(c))cell.set(c,[]);cell.get(c).push(b);
+    const [x,z]=at(h+1.02,0),dis=run==0&&hs<.16,b=new Bay(x,z,e.e,sd,sd>0?s-e.s0:e.e.len-(s-e.s0),Math.atan2(fx*sd,fz*sd),zone(x,z),hs,hash(ri*3.7,1.3),dis,bays.length);bays.push(b);const c=key(x,z);if(!cell.has(c))cell.set(c,[]);cell.get(c).push(b);
     /* asfalt və ağ xətlər: yolun kənar xəttinin üstünü örtür, xaricində bordür */
     const A=K.roadAt(r,s-BL/2,{}),B=K.roadAt(r,s+BL/2,{}),pt=(q,u)=>[q.x-q.fz*sd*u,q.z+q.fx*sd*u],u0=dis?.5:0,p0=pt(A,h-.34),p1=pt(A,h+OUT+.12),p2=pt(B,h+OUT+.12),p3=pt(B,h-.34);const pk=Math.floor(x/700)*4096+Math.floor(z/700);if(!pave.has(pk))pave.set(pk,new FL);const pv=pave.get(pk);b.pk=pk;b.pv=pv.p.length/3;const T3=(a,b,c,i,j,k)=>sd>0?pv.tri(a,b,c,i,j,k):pv.tri(a,c,b,i,k,j);T3(p0,p1,p2,[u0,0],[u0+.5,0],[u0+.5,1]);T3(p0,p2,p3,[u0,0],[u0+.5,1],[u0,1]);
     /* lövhə: hər cərgənin əvvəlində, uzun cərgədə ~80 m-dən bir, gələn sürücüyə baxır */
@@ -104,6 +105,6 @@ const step=(pl,cam,yaris,clock)=>{if(!D)return;if(yaris){if(lx<1e8)reset();retur
 let rL=[],rx=1e9,rz=0;const show=(cam,pl,rp,one)=>{if(!D||lx>1e8)return;q0=1;if(!rp){rx=1e9;return draw(cam,act)}
  if(hyp(pl.x-rx,pl.z-rz)>12){rx=pl.x;rz=pl.z;rL=[];const RR=Rg()+12,h=D.hour(),n=Math.ceil(RR/CS),cx=Math.floor(rx/CS),cz=Math.floor(rz/CS),gen=Math.floor(lt/240);
   for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)for(const b0 of cell.get((cx+i)*4096+cz+j)||[]){if(b0.st<0||hyp(b0.x-rx,b0.z-rz)>RR)continue;if(b0.st){rL.push(b0);continue}
-   const b={...b0,slot:null,mv:0,gen,st:1};if(empty(b,h))continue;pick(b);rest(b);rL.push(b)}}
+   /* Bay sinfi saxlanır: f və r onun hesablanan sahələridir */const b=Object.assign(Object.create(Bay.prototype),b0,{slot:null,mv:0,gen,st:1});if(empty(b,h))continue;pick(b);rest(b);rL.push(b)}}
  draw(cam,rL,rp,one)};
 return{P,okRoad,layout,wall,run,step,show,reset,bays,get act(){return act},LODS,occ,zone}};

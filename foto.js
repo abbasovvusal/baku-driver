@@ -6,14 +6,14 @@ const {T,$,cam,clamp,lerp,hyp,angd,PX,PY,VW,VH,tr,peds,trams}=A,HZ=24,SEC=20,MAX
 
 /* ---------- YAZI ---------- */
 const PLF=['x','z','h','y','vf','vx','vz','w','st','sl','slip','fall','fs'],PVF=['rl','pt','y','spin','sf','ln','wh','av'],nP=PLF.length,nV=PVF.length;
-const TRF=['x','z','h','y','v','blk','haz','ln_','fl','bay'],PDF=['x','z','h','y','rx','rz','ph','wait','hit'];
+const TRF=['x','z','h','y','v','blk','haz','ln_','fl','br','bay'],PDF=['x','z','h','y','rx','rz','ph','wait','hit'];
 /* bufer düzümü: oyunçu | əlavələr (əyləc işığı, zədə, saat, siren) | trafik | polis | rəqiblər | insanlar | tramvay */
 const oX=nP+nV,oT=oX+5,sT=TRF.length+1,oU=oT+tr.length*sT,sU=7,oR=oU+UN.length*sU,sR=6,oP=oR+NR*sR,sP=PDF.length+2,oM=oP+peds.length*sP,oQ=oM+trams.length*3,N=oQ+(A.qz?A.qz.SZ:0);/* oQ: qəzada yıxılan sürücülər (qeza.js) */const qOwn=o=>o===A.pl?0:tr.indexOf(o)>=0?1+tr.indexOf(o):1+tr.length+peds.indexOf(o),who=i=>i==0?A.pl:i<=tr.length?tr[i-1]:peds[i-1-tr.length];
 let buf=null,time=new Float64Array(MAX),head=0,cnt=0,rt=0,acc=0,own=null,lx=0,lz=0,hits=[],knocks=new Map;
 const clear=()=>{head=cnt=acc=0;hits=[];knocks.clear()};
 const uVis=u=>u===A.pat?u.on&&u.c:(u.act||u.lv)&&u.c,rH=()=>A.mode=='yaris'?'hs':'h',rS=()=>A.mode=='yaris'?'sw':'st';
 const write=(b,o)=>{const pl=A.pl,pv=A.pv;for(let i=0;i<nP;i++)b[o+i]=pl[PLF[i]]||0;for(let i=0;i<nV;i++)b[o+nP+i]=pv[PVF[i]]||0;
-  let q=o+oX;b[q]=pv.bl&&pv.bl.visible?1:0;b[q+1]=pv.bl&&pv.bl.br?1:0;b[q+2]=pv.dmg||0;b[q+3]=A.clock;b[q+4]=A.sirenHorn()?1:0;
+  let q=o+oX;b[q]=pv.bl&&pv.bl.st>0?1:0;b[q+1]=pv.bl&&pv.bl.st>1?1:0;b[q+2]=pv.dmg||0;b[q+3]=A.clock;b[q+4]=A.sirenHorn()?1:0;
   q=o+oT;for(const c of tr){b[q]=c.on?1:0;for(let i=1;i<sT-1;i++)b[q+i]=c[TRF[i-1]]||0;b[q+sT-1]=c.bay?c.bay.id+1:0;q+=sT}
   for(const u of UN){b[q]=uVis(u)?1:0;b[q+1]=u.x;b[q+2]=u.z;b[q+3]=u.h;b[q+4]=u.c&&u.c.ey||0;b[q+5]=u.v;b[q+6]=clamp((u.w||0)*.25,-.45,.45);q+=sU}
   const R=A.rivals,kh=rH(),ks=rS();for(let i=0;i<NR;i++){const r=R[i];b[q]=r?1:0;if(r){b[q+1]=r.x;b[q+2]=r.z;b[q+3]=r[kh]||0;b[q+4]=r.v||0;b[q+5]=r[ks]||0}q+=sR}
@@ -37,7 +37,7 @@ const idx=t=>{let a=0,b=cnt-1;const o=head-cnt+MAX;while(b-a>1){const m=a+b>>1;i
 /* bir obyekti iki kadr arasında yumşalt; yerini kəskin dəyişibsə (yenidən yaranıb) yaxın kadrı götür */
 const seg=(a,b,k,o,n,ix,iz,ang,near,on)=>{const A_=a+o,B_=b+o;if(on&&buf[A_]!==buf[B_]||hyp(buf[A_+ix]-buf[B_+ix],buf[A_+iz]-buf[B_+iz])>12){const s=k<.5?A_:B_;for(let i=0;i<n;i++)cur[o+i]=buf[s+i];return}
   for(let i=0;i<n;i++){const p=buf[A_+i],q=buf[B_+i];cur[o+i]=near.includes(i)?(k<.5?p:q):ang.includes(i)?p+angd(p,q)*k:lerp(p,q,k)}};
-const NO=[],AH=[3],mix=t=>{const [a,b,k]=idx(t);seg(a,b,k,0,oT,0,1,[2,nP+3,nP+4],[oX,oX+1,oX+4],0);let o=oT;for(let i=0;i<tr.length;i++,o+=sT)seg(a,b,k,o,sT,1,2,AH,[6,9,10],1);
+const NO=[],AH=[3],mix=t=>{const [a,b,k]=idx(t);seg(a,b,k,0,oT,0,1,[2,nP+3,nP+4],[oX,oX+1,oX+4],0);let o=oT;for(let i=0;i<tr.length;i++,o+=sT)seg(a,b,k,o,sT,1,2,AH,[6,9,10,11],1);
   for(let i=0;i<UN.length;i++,o+=sU)seg(a,b,k,o,sU,1,2,AH,NO,1);for(let i=0;i<NR;i++,o+=sR)seg(a,b,k,o,sR,1,2,AH,NO,1);for(let i=0;i<peds.length;i++,o+=sP)seg(a,b,k,o,sP,1,2,AH,[8,9,10],1);
   for(let i=0;i<trams.length;i++,o+=3){const s=buf[a+o+1]!==buf[b+o+1];cur[o]=s?buf[b+o]:lerp(buf[a+o],buf[b+o],k);cur[o+1]=buf[b+o+1];cur[o+2]=0}if(A.qz)for(;o<N;o+=41)seg(a,b,k,o,41,2,4,NO,[1],1)};
 /* vurulub tərpənmiş dayanacaq maşınının yazılmış yeri */
@@ -47,9 +47,9 @@ const RUN={};const apply=()=>{const pl=A.pl,pv=A.pv;for(let i=0;i<nP;i++)pl[PLF[
   const R=A.rivals,kh=rH(),ks=rS();for(let i=0;i<NR;i++){const r=R[i];if(r&&cur[q]){r.x=cur[q+1];r.z=cur[q+2];r[kh]=cur[q+3];r.v=cur[q+4];r[ks]=cur[q+5]}q+=sR}
   for(const p of peds){p.on=cur[q]>.5;for(let i=1;i<sP-1;i++)p[PDF[i-1]]=cur[q+i];p.run=cur[q+sP-1]>.5?RUN:null;q+=sP}for(const t of trams){t.s=cur[q];t.d=cur[q+1];t.v=0;q+=3}if(A.qz){A.qz.play(cur,oQ,who);A.qz.draw()}};
 const at=(c,x,z,y)=>{c.lx=x;c.ly=z;c.ey=y};
-const pose=(dt,x)=>{const pl=A.pl,pv=A.pv;at(pv,pl.x,pl.z,pl.y||0);A.poseCar(pv,pl.x,pl.z,pl.h,pl.vf,pl.st||0,0);if(pv.bl){pv.bl.visible=!!x[0];if(pv.bl.br!==!!x[1]){pv.bl.br=!!x[1];for(const m of pv.bl.children)m.material=x[1]?A.blM:A.blD}}if(pv.sr)A.sirenF(pv,!!x[4],x[3]);
-  for(const u of UN){if(!u.c)continue;if(!u.rv_){u.c.gr.position.set(1e5,0,1e5);continue}u.c.gr.visible=true;at(u.c,u.x,u.z,u.ry_);A.sirenF(u.c,true,x[3]+(u.ix||0)*.3);A.poseCar(u.c,u.x,u.z,u.h,u.v,u.rs_,dt)}
-  const kh=rH(),ks=rS();for(const r of A.rivals){r.c.gr.visible=hyp(r.x-cam.position.x,r.z-cam.position.z)<300;A.poseCar(r.c,r.x,r.z,r[kh]||0,r.v||0,r[ks]||0,dt)}
+const pose=(dt,x)=>{const pl=A.pl,pv=A.pv;at(pv,pl.x,pl.z,pl.y||0);A.poseCar(pv,pl.x,pl.z,pl.h,pl.vf,pl.st||0,0);A.blSet(pv,x[1]?2:x[0]?1:0);if(pv.sr)A.sirenF(pv,!!x[4],x[3]);
+  for(const u of UN){if(!u.c)continue;if(!u.rv_){u.c.gr.position.set(1e5,0,1e5);continue}u.c.gr.visible=true;at(u.c,u.x,u.z,u.ry_);A.sirenF(u.c,true,x[3]+(u.ix||0)*.3);A.blAuto(u.c,u.v,dt,1.6);A.poseCar(u.c,u.x,u.z,u.h,u.v,u.rs_,dt)}
+  const kh=rH(),ks=rS();for(const r of A.rivals){r.c.gr.visible=hyp(r.x-cam.position.x,r.z-cam.position.z)<300;A.blAuto(r.c,r.v||0,dt,A.mode=='yaris'?4:1.6);A.poseCar(r.c,r.x,r.z,r[kh]||0,r.v||0,r[ks]||0,dt)}
   A.tramStep(0);A.headUp()};
 const setM=(e,m)=>{e.m.instanceMatrix.array.set(m,e.i*16);e.m.instanceMatrix.needsUpdate=true};
 const world=t=>{if(hits.length){let i=hits.findIndex(h=>h.t>t);if(i!==shown){shown=i;geoPut(i<0?live.geo:hits[i].g)}}
@@ -58,7 +58,7 @@ let tlN=0;const showAt=(t,dt)=>{mix(t);apply();world(t);pose(dt,cur.subarray(oX,
   if(dt>0){const pl=A.pl,v=Math.abs(pl.vf),f=Math.sin(pl.h),g=Math.cos(pl.h);if(pl.slip>3.6&&v>4&&Math.random()<dt*42)for(const s of A.pv.mt?[0]:[-.8,.8])A.smoke(pl.x-f*pl.hl*.6-g*s,.4+(pl.y||0),pl.z-g*pl.hl*.6+f*s);if(cur[oX+2]>45&&Math.random()<dt*12)A.smoke(pl.x+f*pl.hl*.62,1.05+(pl.y||0),pl.z+g*pl.hl*.62);A.parts(dt)}};
 /* oyunun əsl vəziyyəti: sahələr olduğu kimi saxlanır və qaytarılır */
 const grab=()=>{const s=[],k=(o,F)=>s.push([o,Object.fromEntries(F.map(f=>[f,o[f]]))]);k(A.pl,PLF);k(A.pv,[...PVF,'lx','ly','ey']);for(const c of tr)k(c,['on',...TRF.slice(0,-1)]);for(const u of UN)k(u,['x','z','h','v']);for(const r of A.rivals)k(r,['x','z',rH(),'v',rS()]);for(const p of peds)k(p,['on','run','wk',...PDF]);for(const t of trams)k(t,['s','d','v','wait']);
-  const pv=A.pv;return{s,qz:A.qz&&A.qz.hold(),x:[pv.bl&&pv.bl.visible,pv.bl&&pv.bl.br,0,A.clock,0],u:UN.map(u=>[uVis(u),u.c&&u.c.ey||0]),geo:hits.length?geoCopy():null,kn:[...knocks.values()].map(k=>[k.e,k.e.m.instanceMatrix.array.slice(k.e.i*16,k.e.i*16+16)])}};
+  const pv=A.pv;return{s,qz:A.qz&&A.qz.hold(),x:[pv.bl&&pv.bl.st>0,pv.bl&&pv.bl.st>1,0,A.clock,0],u:UN.map(u=>[uVis(u),u.c&&u.c.ey||0]),geo:hits.length?geoCopy():null,kn:[...knocks.values()].map(k=>[k.e,k.e.m.instanceMatrix.array.slice(k.e.i*16,k.e.i*16+16)])}};
 const restore=()=>{if(A.qz)A.qz.back(live.qz);for(const [o,f] of live.s)Object.assign(o,f);UN.forEach((u,i)=>{u.rv_=live.u[i][0];u.ry_=live.u[i][1];u.rs_=0});if(live.geo)geoPut(live.geo);for(const [e,m] of live.kn)setM(e,m);pose(0,live.x);for(const [o,f] of live.s)Object.assign(o,f);A.tlUpd(A.clock);live=null;shown=-2};
 
 /* ---------- KAMERA ---------- */
@@ -77,8 +77,10 @@ const mkSpot=n=>{const t=oldest()+n*SEG,q=[.2,SEG*.55,SEG].map(k=>peek(t+k)),p=q
   for(const off of[7,10,5])for(const d of n%2?[1,-1]:[-1,1]){const x=p.x+c*off*d+(mv<10?s*5:0),z=p.z-s*off*d+(mv<10?c*5:0),gy=A.surfY(x,z,p.y);if(Math.abs(gy-p.y)<1.5&&q.every(e=>sees(x,z,e)))return{x,z,y:gy+1.5}}return null};
 /* kamera ilə maşın arasına başqa maşın girsə, həmin hissə arxadan göstərilir */
 const clearView=()=>{const pl=A.pl,dx=pl.x-spot.x,dz=pl.z-spot.z,l=hyp(dx,dz)||1,hit=c=>{const k=((c.x-spot.x)*dx+(c.z-spot.z)*dz)/l;return k>-3&&k<l-4.5&&Math.abs((c.x-spot.x)*dz-(c.z-spot.z)*dx)/l<2.2};if(A.mode=='yaris')return true;return!tr.some(c=>c.on&&hit(c))&&!A.rivals.some(hit)&&!UN.some(u=>u.rv_&&hit(u))};
-const rpCam=dt=>{const pl=A.pl,y0=pl.y||0,F=pl.hl||2.3;sh=rp.cut?pl.h:sh+angd(sh,pl.h)*(1-Math.exp(-5*dt));let m=rp.cam;const n=Math.max(0,Math.min(Math.floor((rp.t-oldest())/SEG),Math.ceil((newest()-oldest())/SEG)-1));
-  if(m==0)m=[2,1,4,2,3][n%5];if(y0<-1&&(m==2||m==3))m=1;if(m==2){if(sN!==n){sN=n;spot=mkSpot(n)}if(spot&&!clearView())spot=null;if(!spot)m=1}rp.cut=0;
+/* yıxılma anında baxış kamerası da motosikli yox, sürücünün bədənini izləyir */
+const fo={x:0,z:0,k:0},focus=dt=>{const p=A.pl,b=A.qz&&A.qz.of(p),q=rp.cut?0:Math.exp(-9*dt);let x=0,z=0;if(b){x=(b.P[0]+b.P[3])/2-p.x;z=(b.P[2]+b.P[5])/2-p.z}fo.x=x+(fo.x-x)*q;fo.z=z+(fo.z-z)*q;if(!b&&hyp(fo.x,fo.z)<.01)fo.x=fo.z=0;fo.b=!!b;return fo.x||fo.z?{x:p.x+fo.x,z:p.z+fo.z,y:p.y,h:p.h,hl:p.hl,hw:p.hw}:p};
+const rpCam=dt=>{const pl=focus(dt),y0=pl.y||0,F=pl.hl||2.3;if(!fo.b||rp.cut)sh=rp.cut?pl.h:sh+angd(sh,pl.h)*(1-Math.exp(-5*dt));let m=rp.cam;if(m==4&&fo.b)m=1;const n=Math.max(0,Math.min(Math.floor((rp.t-oldest())/SEG),Math.ceil((newest()-oldest())/SEG)-1));
+  if(m==0)m=[2,1,4,2,3][n%5];if(y0<-1&&(m==2||m==3)||m==4&&fo.b)m=1;if(m==2){if(sN!==n){sN=n;spot=mkSpot(n)}if(spot&&!clearView())spot=null;if(!spot)m=1}rp.cut=0;
   if(m==5)return orbit(fr,sh+fr.yaw);
   if(m==2){cp.set(spot.x,spot.y,spot.z);cl.set(pl.x,y0+.8,pl.z);return put(cp,cl,clamp(2*Math.atan(F*2.1/Math.max(cp.distanceTo(cl),3))*57.3,13,62))}
   const s=Math.sin(sh),c=Math.cos(sh);
