@@ -6,7 +6,7 @@ const {T,G,FL,hyp,clamp,lerp,cv,tex}=K;
 const P=13.4,ISL=1.6,BL=(P-ISL)/2,OUT=2.2;/* ada (ağac/fənər) + 2 yer; yerin eni bordürdən 2,2 m */
 const hash=(a,b)=>{const t=Math.sin(a*12.9898+b*78.233)*43758.5453;return t-Math.floor(t)};
 /* avtobus zolağı, tramvay və ya yüksək sürət olan yollarda kənarda dayanmaq olmaz */
-const okRoad=r=>!r.ru&&!r.ring&&!r.ow&&!K.BUS(r)&&r.w>=6&&r.w<=23&&!/yolu$|şossesi|körpü|tunel/i.test(r.name||'');
+/* yeni zonalarda (lt) dayanacaq yalnız Yasamaldadır: hər yer yaddaş tutur */const okRoad=r=>(!r.lt||r.w>=8&&r.pts[0].x>-2700&&r.pts[0].x<-700&&r.pts[0].z>-1700)&&!r.ru&&!r.ring&&!r.ow&&!K.BUS(r)&&r.w>=6&&r.w<=23&&!/yolu$|şossesi|körpü|tunel/i.test(r.name||'');
 const ZN=[['Mərkəz','1.00'],['Zona I','0.70'],['Zona II','0.40'],['Zona III','0.30']];
 const zone=(x,z)=>(d=>d<3600&&K.inOZ(x,z)?0:d<2000?1:d<3600?2:3)(hyp(x-K.C0.x,z-K.C0.z))/* qəsəbələr mərkəz tarifində deyil */;
 /* saat üzrə doluluq: mərkəz iş saatlarında dolu, axşam seyrəlir; yaşayış yerlərində gecə dolu olur */
