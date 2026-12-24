@@ -104,6 +104,8 @@ Changes: polygon count reduced to two detail levels, teeth and eyelash geometry 
 
 **three.js** r147, Copyright 2010-2022 three.js authors, License: **MIT** (`LICENSES/MIT.txt`), https://threejs.org
 
+**PeerJS** 1.5.5 (`peerjs.min.js`), Copyright (c) 2015 Michelle Bu and Eric Zhang, License: **MIT** (`LICENSES/PeerJS-MIT.txt`), https://peerjs.com. Online play uses the free public PeerJS server to connect players; the players' browsers then talk to each other directly where the network allows it.
+
 ## Trek / Track
 
 The race track follows the real Baku City Circuit layout; centreline based on the open f1-circuits dataset by Tomislav Bacinger (https://github.com/bacinger/f1-circuits, MIT). City roads and landmarks are drawn approximately by hand.

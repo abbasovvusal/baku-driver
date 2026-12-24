@@ -50,12 +50,12 @@ Size: S = small, M = medium, L = large.
 | 17 | Photo mode (free camera, zoom, tilt, 6 filters, save picture) and replay of the last 20 seconds (6 cameras, slow motion); both in the pause menu | done |
 | 18 | Metro ride between stations as fast travel | M |
 | 19 | Gamepad support on the computer | S |
-| 20 | Driving with friends online (needs a server; feasibility study first) | L |
+| 20 | Driving with friends online (onlayn.js): room with a 6-digit code or link, up to 6 players, over the free public PeerJS server; works on GitHub Pages, not inside Claude | done, to be tried on real phones |
 | | **Carried over, waiting** | |
 | 21 | Real map: whole Baku, then Absheron (starts when Vusal says). Done: centre, H. Əliyev avenue, Gənclik–Nərimanov, Ağ Şəhər–Xətai, Nərimanov–Koroğlu–Olimpiya stadionu | L |
 | 22 | Tilt steering: test in Chrome on a phone (does not work inside the Claude app) | S |
 | 23 | Remember the last position (free drive and career): place, direction, car, fuel, damage, on foot; menu button "Davam et" | done |
 | | **Added by Vusal 2026-12-22** | |
 | 24 | Police: follow the road instead of hitting walls, crash like other cars, no stars when nobody saw it, calm traffic police at accidents, chase after leaving the scene by 100 m, new traffic police sedan | done |
-| 25 | Seasons: year cycle (4 seasons, one 15-minute game day each, a year = 1 hour) or one fixed season, pause menu; trees, grass, fallen leaves, day length, sky and weather odds follow the season (fesil.js) | done, no snow yet |
+| 25 | Seasons: year cycle (4 seasons, one 15-minute game day each, a year = 1 hour) or one fixed season, pause menu; trees, grass, fallen leaves, day length, sky and weather odds follow the season (fesil.js); winter snow and slippery roads | done |
 | 26 | Snow in winter: separate, bigger piece of work (starts when Vusal says) | L |
