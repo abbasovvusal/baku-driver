@@ -25,6 +25,7 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 | `trafik/` | Trafikdəki yük maşınları və yüngül motosikllər (vinish.dev, CC BY 4.0) |
 | `people/` | piyadalar (CC0) |
 | `trees/`, `trees.js` | ağaclar, kollar və ot (Poly Haven, CC0) |
+| `karyera.js` | karyera: səviyyələr, gündəlik tapşırıqlar, yarış mükafatları, evakuator |
 
 ## Müəlliflər və lisenziyalar
 
