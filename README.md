@@ -2,7 +2,7 @@
 
 Bakı və Abşeron yollarında brauzerdə oynanan 3D maşın oyunu. Kompüterdə və telefonda (landşaft) işləyir.
 
-**Rejimlər:** sərbəst sürüş, taksi (beta), küçə yarışı (beta), sürücülük məktəbi (beta), karyera (beta).  
+**Rejimlər:** sərbəst sürüş, küçə yarışı (beta), sürücülük məktəbi (beta), karyera (beta).  
 **İdarə:** oxlar və ya WASD, Boşluq əl əyləci, H siqnal, F maşından və ya motosikldən düş/min, R radio, C kamera, M xəritə, Q/E/X yanlara və arxaya baxmaq, siçanı (telefonda barmağı) ekranda sürüşdürmək sağa-sola və yuxarı-aşağı baxmaq, T yola qayıt. Telefonda ekrandakı düymələr.
 
 ## Oynamaq
@@ -27,7 +27,7 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 | `trafik/` | Trafikdəki yük maşınları və yüngül motosikllər (vinish.dev, CC BY 4.0) |
 | `people/` | piyadalar (CC0) |
 | `trees/`, `trees.js` | ağaclar, kollar və ot (Poly Haven, CC0) |
-| `karyera.js` | karyera: səviyyələr, gündəlik tapşırıqlar, yarış mükafatları, evakuator |
+| `karyera.js` | karyera: səviyyələr, gündəlik tapşırıqlar, evakuator; küçə yarışının pul mükafatları |
 | `onlayn.js`, `peerjs.min.js` | dostlarla onlayn oyun: otaq kodu, dostların maşınları və adları (PeerJS 1.5.5, MIT) |
 
 ## Müəlliflər və lisenziyalar
