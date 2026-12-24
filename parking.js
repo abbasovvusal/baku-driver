@@ -15,6 +15,7 @@ const OC=[[[0,.5],[6,.45],[8,.62],[10,.93],[13,.95],[18,.94],[20,.84],[22,.68],[
  [[0,.8],[6,.8],[8,.62],[10,.56],[13,.56],[18,.68],[20,.78],[22,.8],[24,.8]],
  [[0,.66],[6,.66],[8,.48],[10,.4],[13,.4],[18,.52],[20,.62],[22,.66],[24,.66]]];
 const occ=(z,h)=>{const L=OC[z];for(let i=1;i<L.length;i++)if(h<=L[i][0]){const a=L[i-1],b=L[i];return lerp(a[1],b[1],(h-a[0])/(b[0]-a[0]))}return L[0][1]};
+/* f = yerin istiqaməti, r = sağ tərəfi (h-dən hesablanır) */class Bay{constructor(x,z,e,d,s,h,zn,hs,hr,dis,id){this.x=x;this.z=z;this.e=e;this.d=d;this.s=s;this.h=h;this.zn=zn;this.hs=hs;this.hr=hr;this.dis=dis;this.id=id;this.st=0;this.slot=null;this.dead=0;this.pk=0;this.pv=0}get f(){return[Math.sin(this.h),Math.cos(this.h)]}get r(){return[-Math.cos(this.h),Math.sin(this.h)]}}
 const bays=[],cell=new Map,CS=40,key=(x,z)=>Math.floor(x/CS)*4096+Math.floor(z/CS);
 
 /* ---- yerlərin düzülüşü və çəkilişi ---- */
@@ -34,7 +35,7 @@ const layout=()=>{
     if(ok)for(const v of[-2,0,2])if(K.hit(...at(h+1.05,v),.95)){ok=false;break}
     const hs=hash(ri*7.3+k*3.1+j,sd*5.7+s*.01);/* həyət girişləri boş qalır */if(ok&&hash(ri+k*1.7,sd*3.3)<.07)ok=false;
     if(!ok){run=0;continue}
-    const [x,z]=at(h+1.02,0),dis=run==0&&hs<.16,b={x,z,e:e.e,d:sd,s:sd>0?s-e.s0:e.e.len-(s-e.s0),h:Math.atan2(fx*sd,fz*sd),f:[fx*sd,fz*sd],r:[rx,rz],zn:zone(x,z),hs,hr:hash(ri*3.7,1.3),dis,id:bays.length,st:0,slot:null};bays.push(b);const c=key(x,z);if(!cell.has(c))cell.set(c,[]);cell.get(c).push(b);
+    const [x,z]=at(h+1.02,0),dis=run==0&&hs<.16,b=new Bay(x,z,e.e,sd,sd>0?s-e.s0:e.e.len-(s-e.s0),Math.atan2(fx*sd,fz*sd),zone(x,z),hs,hash(ri*3.7,1.3),dis,bays.length);bays.push(b);const c=key(x,z);if(!cell.has(c))cell.set(c,[]);cell.get(c).push(b);
     /* asfalt və ağ xətlər: yolun kənar xəttinin üstünü örtür, xaricində bordür */
     const A=K.roadAt(r,s-BL/2,{}),B=K.roadAt(r,s+BL/2,{}),pt=(q,u)=>[q.x-q.fz*sd*u,q.z+q.fx*sd*u],u0=dis?.5:0,p0=pt(A,h-.34),p1=pt(A,h+OUT+.12),p2=pt(B,h+OUT+.12),p3=pt(B,h-.34);const pk=Math.floor(x/700)*4096+Math.floor(z/700);if(!pave.has(pk))pave.set(pk,new FL);const pv=pave.get(pk);b.pk=pk;b.pv=pv.p.length/3;const T3=(a,b,c,i,j,k)=>sd>0?pv.tri(a,b,c,i,j,k):pv.tri(a,c,b,i,k,j);T3(p0,p1,p2,[u0,0],[u0+.5,0],[u0+.5,1]);T3(p0,p2,p3,[u0,0],[u0+.5,1],[u0,1]);
     /* lövhə: hər cərgənin əvvəlində, uzun cərgədə ~80 m-dən bir, gələn sürücüyə baxır */

@@ -1,10 +1,12 @@
 /* Ağaclar və kollar. Modellər Poly Haven skanlarından (CC0) hazırlanıb: yaxında gövdə + yarpaq kartları (növ başına 1 çağırış),
    uzaqda bütün növlər üçün bir çağırışla çəkilən 4 baxışlı şəkil-lövhələr. K: game.js-dən köməkçilər. */
 window.AGAC=K=>{const {T,scene,sway,touch,FS}=K,SP=['street','acacia','olive','pine','bush','palm'],C=40;
-const cells=new Map,all=[];let near_=null,far=null,ready=false,on=false,scl=null,last='',lt=-9,back=false;
-/* e: put() ilə eyni düzülüş [x,y,z,dönmə,sx,sy,sz,rəng] + k (növ) */
-const add=(k,x,y,z,r,sx,sy,sz,col)=>{const e=[x,y,z,r,sx,sy,sz,col];e.k=SP.indexOf(k);e.tr=1;const c=Math.cos(r),s=Math.sin(r);e.f=[c*sx,s*sz,-s*sx,c*sz];e.c=col?[col.r,col.g,col.b]:[1,1,1];
-  const h=Math.floor(x/C)*4096+Math.floor(z/C);let q=cells.get(h);if(!q)cells.set(h,q={x:(Math.floor(x/C)+.5)*C,z:(Math.floor(z/C)+.5)*C,l:[]});q.l.push(e);all.push(e);return e};
+const cells=new Map;let near_=null,far=null,ready=false,on=false,scl=null,last='',lt=-9,back=false;
+/* ağaclar yığcam massivlərdə: W = [x,y,z,dönmə,sx,sy,sz], RC = rəng 0..255, KD = növ, OFF = gizli. add() yalnız gizlətmək üçün kiçik tutacaq qaytarır */
+let n_=0,cap=16384,W=new Float32Array(cap*7),CL=new Uint8Array(cap*3),KD=new Uint8Array(cap),OFF=new Uint8Array(cap);const grow=(a,m)=>{const b=new a.constructor(cap*m);b.set(a);return b};
+class Ref{constructor(i){this.i=i;this.tr=1}get off(){return!!OFF[this.i]}set off(v){OFF[this.i]=v?1:0}}
+const add=(k,x,y,z,r,sx,sy,sz,col)=>{if(n_==cap){cap*=2;W=grow(W,7);CL=grow(CL,3);KD=grow(KD,1);OFF=grow(OFF,1)}const i=n_++;W.set([x,y,z,r,sx,sy,sz],i*7);KD[i]=SP.indexOf(k);for(const [j,v] of(col?[col.r,col.g,col.b]:[1,1,1]).entries())CL[i*3+j]=Math.round(Math.min(1,Math.max(0,v))*255);
+  const h=Math.floor(x/C)*4096+Math.floor(z/C);let q=cells.get(h);if(!q)cells.set(h,q={x:(Math.floor(x/C)+.5)*C,z:(Math.floor(z/C)+.5)*C,l:[]});q.l.push(i);return new Ref(i)};
 /* uzaq mip səviyyələrində alfa itməsin (ağac seyrəlməsin) */
 const MIP='\n#ifdef USE_MAP\n{vec2 q_=vUv*uTs;vec2 a_=dFdx(q_),b_=dFdy(q_);diffuseColor.a*=1.+.16*max(0.,.5*log2(max(max(dot(a_,a_),dot(b_,b_)),1e-6)));}\n#endif\n';
 const mipFix=(m,w,h)=>{const ob=m.onBeforeCompile,ck=m.customProgramCacheKey;m.onBeforeCompile=(s,r)=>{ob.call(m,s,r);s.uniforms.uTs={value:new T.Vector2(w,h)};s.fragmentShader='uniform vec2 uTs;\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>'+MIP).replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);geometryNormal=normal;')};m.customProgramCacheKey=()=>ck.call(m)+'mp';return m};
@@ -33,9 +35,9 @@ const update=(cam,f,gfx,maxD)=>{if(!ready||f-lt<(touch?4:2)&&f>=lt)return;lt=f;c
   const N1=(touch?gfx?55:42:gfx?110:75)/sc,F1=Math.min(maxD,touch?gfx?420:330:gfx?800:520)/sc,B1=(touch?90:150)/sc,R=Math.ceil(F1/C),ix=Math.floor(cx/C),iz=Math.floor(cz/C),{A,B,D}=far.userData,cw=cam.matrixWorld.elements,bl_=Math.hypot(cw[8],cw[10])||1,bx=cw[8]/bl_,bz=cw[10]/bl_;let nf=0;for(const m of near_)m.count=0;const BW=(touch?15:26)/sc;/* bu zolaqda həm model, həm lövhə çəkilir (fesil.js fade) */FS.setFade(N1*sc,BW*sc,sc);
   for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++){const q=cells.get((ix+i)*4096+iz+j);if(!q)continue;const dc=Math.hypot(q.x-cx,q.z-cz);if(dc>F1+30)continue;const nr=dc<30+28/sc;
     sph.center.set(S?S.x+(q.x-S.x)*sc:q.x,5*sc,S?S.z+(q.z-S.z)*sc:q.z);sph.radius=48*sc;const bh=!nr&&!fr.intersectsSphere(sph);/* güzgü üçün arxadakı ağaclar: yalnız uzaq lövhə kimi */if(bh&&!(back&&dc<(touch?130:190)&&(q.x-cx)*bx+(q.z-cz)*bz>dc*.7))continue;
-    for(const e of q.l){if(e.off)continue;const dx=e[0]-cx,dz=e[2]-cz,d=Math.sqrt(dx*dx+dz*dz),bu=e.k==4,q1=bu?.6:1,dv=d+Math.max(0,cy-e[1]-14);let nr1=0;if(d>(bu?B1:F1))continue;const x=S?S.x+(e[0]-S.x)*sc:e[0],y=e[1]*sc,z=S?S.z+(e[2]-S.z)*sc:e[2],m=near_[e.k];
-      if(!bh&&dv<N1*q1&&m.count<m.cap){nr1=1;const n=m.count++,a=m.instanceMatrix.array,o=n*16,f=e.f;a[o]=f[0]*sc;a[o+1]=0;a[o+2]=f[2]*sc;a[o+3]=0;a[o+4]=0;a[o+5]=e[5]*sc;a[o+6]=0;a[o+7]=0;a[o+8]=f[1]*sc;a[o+9]=0;a[o+10]=f[3]*sc;a[o+11]=0;a[o+12]=x;a[o+13]=y;a[o+14]=z;a[o+15]=1;m.instanceColor.array.set(e.c,n*3)}
-      if((!nr1||dv>(N1-BW-3)*q1)&&nf<FN){const o=nf*4;A.array[o]=x;A.array[o+1]=y;A.array[o+2]=z;A.array[o+3]=e[4]*sc;B.array[o]=e[5]*sc;B.array[o+1]=e[3];B.array[o+2]=e.k;B.array[o+3]=nr1?0:1;D.array.set(e.c,nf*3);nf++}}}
+    for(const t of q.l){if(OFF[t])continue;const w=t*7,ex=W[w],ey=W[w+1],ez=W[w+2],kd=KD[t],dx=ex-cx,dz=ez-cz,d=Math.sqrt(dx*dx+dz*dz),bu=kd==4,q1=bu?.6:1,dv=d+Math.max(0,cy-ey-14);let nr1=0;if(d>(bu?B1:F1))continue;const x=S?S.x+(ex-S.x)*sc:ex,y=ey*sc,z=S?S.z+(ez-S.z)*sc:ez,m=near_[kd],c0=CL[t*3]/255,c1=CL[t*3+1]/255,c2=CL[t*3+2]/255;
+      if(!bh&&dv<N1*q1&&m.count<m.cap){nr1=1;const n=m.count++,a=m.instanceMatrix.array,o=n*16,co=Math.cos(W[w+3])*sc,si=Math.sin(W[w+3])*sc,ic=m.instanceColor.array;a[o]=co*W[w+4];a[o+1]=0;a[o+2]=-si*W[w+4];a[o+3]=0;a[o+4]=0;a[o+5]=W[w+5]*sc;a[o+6]=0;a[o+7]=0;a[o+8]=si*W[w+6];a[o+9]=0;a[o+10]=co*W[w+6];a[o+11]=0;a[o+12]=x;a[o+13]=y;a[o+14]=z;a[o+15]=1;ic[n*3]=c0;ic[n*3+1]=c1;ic[n*3+2]=c2}
+      if((!nr1||dv>(N1-BW-3)*q1)&&nf<FN){const o=nf*4;A.array[o]=x;A.array[o+1]=y;A.array[o+2]=z;A.array[o+3]=W[w+4]*sc;B.array[o]=W[w+5]*sc;B.array[o+1]=W[w+3];B.array[o+2]=kd;B.array[o+3]=nr1?0:1;D.array[nf*3]=c0;D.array[nf*3+1]=c1;D.array[nf*3+2]=c2;nf++}}}
   for(const m of near_){m.visible=m.count>0;for(const a of[m.instanceMatrix,m.instanceColor]){a.updateRange.count=m.count*a.itemSize;a.needsUpdate=true}}
   far.visible=nf>0;far.geometry.instanceCount=nf;for(const a of[A,B,D]){a.updateRange.count=nf*a.itemSize;a.needsUpdate=true}};
-return{SP,add,all,cells,load:()=>load(0),update,parse,nearMat,build,set back(v){back=v},set scale(v){scl=v;lt=-9},get near(){return near_},get far(){return far},get ready(){return ready}}};
+return{SP,add,cells,get count(){return n_},get data(){return{W,KD,OFF}},load:()=>load(0),update,parse,nearMat,build,set back(v){back=v},set scale(v){scl=v;lt=-9},get near(){return near_},get far(){return far},get ready(){return ready}}};
