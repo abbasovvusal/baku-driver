@@ -1,7 +1,7 @@
 'use strict';
 /* Fəsillər. İl rejimində il 4 oyun günüdür: hər fəsil 1 gün (15 dəqiqə), bütün il 1 saat, keçid gecə olur; istəsən bir fəsil sabit qalır.
    Hər şey uniformlarla dəyişir: şeyder yenidən qurulmur, əlavə çəkiliş çağırışı yoxdur (payız yarpağı və ləçək uçuşundan başqa).
-   Qar hələ yoxdur, ayrıca işlənəcək. */
+   Qar: yer, dam, ağac və yol örtüyü aşağıdakı snow bölməsindədir; yağan qar və sürüşkənlik game.js-də (wxStep, drive). */
 window.FESIL=({T,touch})=>{
 const SQ=['yaz','yay','payiz','qis'],SN={qis:'Qış',yaz:'Yaz',yay:'Yay',payiz:'Payız'},FIX={qis:.6,yaz:3.45,yay:6.9,payiz:10.15};/* sabit fəsildə görünüş cədvəlinin hansı anı göstərilir */
 /* il rejimi: günün saatı -> cədvəldəki an. Gündüz fəsil yavaş irəliləyir, 20:00-03:00 arası növbəti fəslə keçir */
@@ -22,9 +22,10 @@ const Y={
  fall:[0,0,.35,.6,.05,0,0,0,.06,.6,1,.3],/* havada uçan yarpaq və ya ləçək */
  sr:[8,7.6,6.85,6,5.4,5.2,5.4,5.85,6.3,6.8,7.35,7.85],ss:[17.65,18.2,18.75,19.3,19.8,20.2,20.1,19.6,18.75,18,17.4,17.3],/* Bakıda günəşin çıxması və batması */
  el:[.5,.62,.8,.98,1.1,1.18,1.14,1.02,.84,.67,.54,.47],/* günəşin günorta hündürlüyü */
+ sno:[1,.9,.12,0,0,0,0,0,0,0,0,.75],/* yerdə qar */
  wq:[1,.8,.3,0,0,0,0,0,0,.05,.4,.9],wp:[0,0,0,0,0,0,0,.05,.4,1,.6,.1],wy:[0,0,0,0,.3,.8,1,.95,.5,0,0,0]};
-/* hava ehtimalları: açıq, yağış, xəzri (qalanı duman) */
-const WP={qis:[.34,.28,.22],yaz:[.5,.18,.18],yay:[.7,.04,.24],payiz:[.36,.32,.22]};
+/* hava ehtimalları: açıq, yağış, xəzri, qar (qalanı duman) */
+const WP={qis:[.38,.06,.14,.34],yaz:[.5,.18,.18],yay:[.7,.04,.24],payiz:[.36,.32,.22]};
 /* gündüz səmasının fəsil çaları: [top, mid, hor, sun, günəş gücü, səma işığı] */
 const SKY={wq:[0x5f86a8,0x9fb6c4,0xd2d8da,0xffeed8,.8,.95],wp:[0x3f76aa,0x9ab8c8,0xeadfc9,0xffdfae,.96,.96],wy:[0x226fc2,0x84bddf,0xebe5cf,0xfff0cc,1.08,1.03]};
 const U={uFa:{value:new T.Vector4(1,0,0,1)},uFd:{value:new T.Vector3(1,1,1)},uFe:{value:new T.Vector3(1,1,1)},uTw:{value:null},uGr:{value:new T.Vector4(1,1,1,0)},uSo:{value:new T.Vector4(1,1,1,0)},uLi:{value:new T.Vector2},uFl:{value:0}},
@@ -82,13 +83,52 @@ ${kind=='g'?`if(uLi.y>.015){vec4 l=fsS(${uv}+.37,uLi.y*pt*.7,1.);diffuseColor.rg
 /* yol teksturasındakı yaşıl orta zolaq (mikromobillik zolağı başqa çalardadır, dəyişmir) */
 const road=m=>wrap(m,'fr',s=>{s.uniforms.uGt=U.uGr;s.fragmentShader='uniform vec4 uGt;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
 {vec3 c=diffuseColor.rgb;float k=smoothstep(1.12,1.3,c.g/max(c.r,.004))*smoothstep(1.7,2.4,c.g/max(c.b,.004))*step(c.g*.4,c.r);diffuseColor.rgb=mix(c,dot(c,vec3(.25,.65,.1))*uGt.rgb,uGt.a*k);}`)});
+/* ---- QAR ÖRTÜYÜ: three-nin işıq hissəsinə əlavə olunur, hər materialda eyni SNV massivi oxunur (x yer və dam, y yol, z ağac). Material snowM ilə nişanlanır:
+   0 yer, dam, divar üstü; 1 yol (təkər izləri açıq qalır); 2 ağac; 3 yolayrıcı (uv dünya koordinatıdır, iz yoxdur). Maşın, adam və salon nişanlanmır. Qar olmayanda yalnız bir şərt yoxlanır */
+const SNV=new Float32Array(4);
+{const C=T.ShaderChunk,pars=`
+#ifdef SNW
+uniform vec4 uSn;
+float snH(vec2 p){p=17.*fract(mod(p,289.)*.3183099+vec2(.11,.17));return fract(p.x*p.y*(p.x+p.y));}
+float snN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(snH(i),snH(i+vec2(1.,0.)),f.x),mix(snH(i+vec2(0.,1.)),snH(i+vec2(1.,1.)),f.x),f.y);}
+/* rgb qar rəngi, a örtük */
+vec4 snA(vec3 nr){vec3 w=transpose(mat3(viewMatrix))*(-vViewPosition-viewMatrix[3].xyz);float up=dot(nr,viewMatrix[1].xyz),d=length(vViewPosition),fn=1.-smoothstep(35.,110.,d),a,k;
+if(up<.05)return vec4(0.);
+float n=snN(w.xz*.21),m=fn>0.?mix(.5,snN(w.xz*2.3),fn):.5;
+#if SNW==1||SNW==3
+float s=.5,e=0.;
+#if defined(USE_UV)&&SNW==1
+vec2 fu=fwidth(vUv);if(fu.x+fu.y>1e-7){float q=1.-smoothstep(.02,.07,fu.x);s=mix(.5,snN(vec2(vUv.x*13.,vUv.y*.4+3.)),q);e=smoothstep(.41,.5,abs(vUv.x-.5))*step(vUv.x,1.001);}
+#endif
+k=uSn.y*1.5+e*.55*min(1.,uSn.y*3.)+(s-.5)*1.15+(n-.5)*.5+(m-.5)*.3-.62;a=smoothstep(0.,.42,k)*(.35+.65*smoothstep(.1,.7,uSn.y+e*.4));
+a*=smoothstep(-1.4,-.2,w.y)*step(.4,up);return vec4(mix(vec3(.24,.25,.28),vec3(.5,.54,.6),smoothstep(.15,.9,a))*(.93+.14*m),a);
+#elif SNW==2
+a=smoothstep(.3,.85,up+(m-.5)*.7)*uSn.z*.62;return vec4(vec3(.5,.54,.6),a);
+#else
+k=uSn.x*1.6-.42-(1.-n)*.32-(1.-m)*.2;a=smoothstep(0.,.3,k)*smoothstep(.3,.62,up)*smoothstep(-1.4,-.2,w.y);return vec4(vec3(.52,.56,.62)*(.9+.12*n+.06*m),a);
+#endif
+}
+#endif
+`;C.lights_lambert_pars_fragment+=pars;C.lights_physical_pars_fragment+=pars;
+ const w=`#ifdef SNW
+#if SNW==1||SNW==3
+if(uSn.y>.01)
+#elif SNW==2
+if(uSn.z>.01)
+#else
+if(uSn.x>.01)
+#endif
+{vec4 sn=snA(normal);sn.rgb*=mix(vec3(1.),vec3(.8,.7,.46),uSn.w);/* gecə göy işığı qarı bənövşəyi etməsin */material.diffuseColor=mix(material.diffuseColor,sn.rgb,sn.a);`;
+ C.lights_lambert_fragment+='\n'+w+'}\n#endif\n';C.lights_physical_fragment+='\n'+w+'material.roughness=mix(material.roughness,.92,sn.a);material.specularColor*=1.-.8*sn.a;}\n#endif\n';
+ for(const k of['lambert','physical'])T.ShaderLib[k].uniforms.uSn={value:SNV}}
+const snowM=(m,k=0)=>{for(const q of Array.isArray(m)?m:[m])if(q&&(q.isMeshLambertMaterial||q.isMeshStandardMaterial)&&!(q.defines&&q.defines.SNW!=null)&&!q.userData.noSn)q.defines={...q.defines,SNW:k};return m};
 /* ---- işıq ---- */
 const c1=new T.Color,c2=new T.Color;
 const tint=t=>{const w=1-Math.min(1,t.g*1.15),o={...t};if(w<=0)return o;for(const k in SKY){const q=at(k)*w;if(q<.01)continue;const S=SKY[k];['top','mid','hor','sun'].forEach((n,i)=>{o[n]=c1.set(o[n]).lerp(c2.set(S[i]),q*(n=='sun'?.6:.7)*(t.g>.02?.6:1)).getHex()});o.si*=1+(S[4]-1)*q;o.hi*=1+(S[5]-1)*q}return o};
 /* saatı "standart günə" çevir: çıxış 6.2, batış 18.8 */
 const warp=h=>{const a=at('sr'),b=at('ss');return h<a?h*6.2/a:h<b?6.2+(h-a)*12.6/(b-a):18.8+(h-b)*5.2/(24-b)};
-return{SQ,SN,near,far,fade,setFade(d,w,s){FZ.value.set(d,w);FSc.value=s},ground,road,tint,warp,at,apply,U,load:()=>loadW(0),get mo(){return mo},get key(){return key()},get year(){return year()},
+return{SQ,SN,SNV,snowM,near,far,fade,setFade(d,w,s){FZ.value.set(d,w);FSc.value=s},ground,road,tint,warp,at,apply,U,load:()=>loadW(0),get mo(){return mo},get key(){return key()},get year(){return year()},
  init(c,f){cfg=c;frac=f;if(cfg.fs!='il'&&!SN[cfg.fs])cfg.fs='il';if(!(cfg.fsi>=0&&cfg.fsi<4))/* ilk dəfə: cihazın tarixindəki fəsil */cfg.fsi=Math.floor(((new Date).getMonth()+10)%12/3);cfg.fsi|=0;apply()},
  label:()=>SN[key()],
- wx(){const p=WP[key()],r=Math.random();return r<p[0]?'clear':r<p[0]+p[1]?'rain':r<p[0]+p[1]+p[2]?'wind':'fog'},
+ wx(){const p=WP[key()],r=Math.random();return r<p[0]?'clear':r<p[0]+p[1]?'rain':r<p[0]+p[1]+p[2]?'wind':r<p[0]+p[1]+p[2]+(p[3]||0)?'snow':'fog'},
  next(){cfg.fsi=(cfg.fsi+1)%4}}};
