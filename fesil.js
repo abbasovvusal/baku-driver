@@ -98,9 +98,11 @@ float n=snN(w.xz*.21),m=fn>0.?mix(.5,snN(w.xz*2.3),fn):.5;
 #if SNW==1||SNW==3
 float s=.5,e=0.;
 #if defined(USE_UV)&&SNW==1
-vec2 fu=fwidth(vUv);if(fu.x+fu.y>1e-7){float q=1.-smoothstep(.02,.07,fu.x);s=mix(.5,snN(vec2(vUv.x*13.,vUv.y*.4+3.)),q);e=smoothstep(.41,.5,abs(vUv.x-.5))*step(vUv.x,1.001);}
+vec2 fu=fwidth(vUv);if(fu.x+fu.y>1e-7){float q=1.-smoothstep(.02,.07,fu.x);s=mix(.5,snN(vec2(vUv.x*13.,vUv.y*.4+3.)),q);e=smoothstep(.39,.5,abs(vUv.x-.5)+(n-.5)*.04+(m-.5)*.025)*step(vUv.x,1.001);}
 #endif
-k=uSn.y*1.5+e*.55*min(1.,uSn.y*3.)+(s-.5)*1.15+(n-.5)*.5+(m-.5)*.3-.62;a=smoothstep(0.,.42,k)*(.35+.65*smoothstep(.1,.7,uSn.y+e*.4));
+/* asfalt açıq qalır: ortada yalnız nazik, zolaq-zolaq qalıq; qar kənarda yığılır */
+k=uSn.y*1.05+(s-.5)*1.35+(n-.5)*.8+(m-.5)*.45-.72;a=smoothstep(0.,.6,k)*.5*smoothstep(.05,.5,uSn.y);
+float bk=smoothstep(.32,.62,e)*smoothstep(.04,.3,uSn.y),sl=smoothstep(.02,.4,e)*smoothstep(.1,.4,uSn.y)*(.3+.4*m);a=max(max(a,sl),bk);
 a*=smoothstep(-1.4,-.2,w.y)*step(.4,up);return vec4(mix(vec3(.24,.25,.28),vec3(.5,.54,.6),smoothstep(.15,.9,a))*(.93+.14*m),a);
 #elif SNW==2
 a=smoothstep(.3,.85,up+(m-.5)*.7)*uSn.z*.62;return vec4(vec3(.5,.54,.6),a);
