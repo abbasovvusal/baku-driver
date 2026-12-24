@@ -1160,11 +1160,11 @@ const formula=o=>{const c=new Car,k=o.col,w=o.c2??0xf2f4f6,a3=o.c3??w,K=0x0d0e10
   for(const g of[c.P,c.S,c.D])for(let i=0;i<g.p.length;i+=3){g.p[i]*=.95;g.p[i+2]*=1.07}for(const w of c.W){w[0]*=.95;w[2]*=1.07}return c};
 
 const SPEC={
-bus:{n:'Avtobus (LNG)',d:'Qırmızı, maye təbii qazla işləyən şəhər avtobusu',max:24,acc:4.2,lat:11,gr:3.2,m:9,hw:1.25,hl:5.55,wh:['steel',.3],snd:.6,fc:2.6,cols:[0xb91f27]},
-busE:{n:'Elektrik avtobus',d:'Yaşıl, tam elektrikli şəhər avtobusu',max:23,acc:4.8,lat:11,gr:3.2,m:9.4,hw:1.25,hl:5.55,wh:['steel',.3],snd:.5,fc:1.4,cols:[0x1f9a4a]},
+bus:{n:'Avtobus (LNG)',d:'Qırmızı, maye təbii qazla işləyən şəhər avtobusu',max:36,acc:6.4,lat:12,gr:3.2,m:9,hw:1.25,hl:5.55,wh:['steel',.3],snd:.6,fc:2.6,cols:[0xb91f27]},
+busE:{n:'Elektrik avtobus',d:'Yaşıl, tam elektrikli şəhər avtobusu',max:33,acc:7.4,lat:12,gr:3.2,m:9.4,hw:1.25,hl:5.55,wh:['steel',.3],snd:.5,fc:1.4,cols:[0x1f9a4a]},
 sedan:{n:'Biznes sedan',d:'Arxa çəkişli alman sedanı tipi, 4 qapı',max:66,acc:15.5,lat:26,gr:10,m:1.8,hw:.95,hl:2.47,wh:['multi',.27],snd:1,cols:[0x1c2b45,0x0f1114,0xc9ced3,0xf2f3f4,0x6b1620,0x31453a]},
 formula:{n:'Formula bolidi',d:'Açıq təkər, halo, qanadlar',max:92,acc:31,lat:44,gr:14,m:.85,hw:.98,hl:2.75,wh:['f1',.38],snd:2.3,cols:[0x00a3ad,0xc8102e,0x17305e,0xff6b1a,0x111317,0xe9ecef]},
-taksi:{n:'Badımcan taksi',d:'Bakının bənövşəyi taksisi',max:48,acc:11,lat:22,gr:8.5,m:1.9,hw:.89,hl:2.3,wh:['steel',.22],snd:.85,cols:[0x55247a,0x111317]},
+taksi:{n:'Badımcan taksi',d:'Bakının bənövşəyi taksisi',max:53,acc:11.5,lat:22,gr:8.5,m:1.9,hw:.89,hl:2.3,wh:['steel',.22],snd:.85,cols:[0x55247a,0x111317]},
 kupe:{n:'İdman kupesi',d:'Alçaq, iki qapılı, arxa qanadlı',max:78,acc:21,lat:29,gr:10.5,m:1.4,hw:.98,hl:2.25,wh:['star',.3],snd:1.35,cols:[0xd6361f,0xf0b81c,0xeceff1,0x12151a,0x1d5fa8,0x2f7d4a]},
 jiquli:{n:'Jiquli 07',d:'Dördkünc klassika, asan sürüşür',max:45,acc:10.5,lat:20,gr:5.6,m:1.05,hw:.82,hl:2.1,wh:['steel',.18],snd:.75,cols:[0xb9342a,0xf1efe6,0x27466f,0x3d5c50,0xd9b25a,0x15171b]},
 suv:{n:'Krossover',d:'Hündür gövdə, tam ötürücü, ailə maşını',max:58,acc:13.5,lat:23,gr:9,m:2.0,hw:.96,hl:2.35,wh:['multi',.3],snd:.95,cols:[0xf2f3f4,0x15171b,0x8a9198,0x1f3d66,0x7a1818,0x5b4636]},
@@ -1175,7 +1175,7 @@ polis:{n:'Polis sedanı',d:'Ağ-mavi, işıq paneli. Siqnal düyməsi sirenanı 
 Object.assign(SPEC,{
 bsed:{n:'Qara biznes sedan',d:'Premium sedan, real 3D model',max:68,acc:16,lat:26,gr:10,m:1.85,hw:.95,hl:2.47,wh:['multi',.27],snd:1,cols:[0x15171b]},
 lux:{n:'Lüks limuzin',d:'Uzun, sakit, rahat. Real 3D model',max:64,acc:14,lat:24,gr:9,m:2.2,hw:.98,hl:2.6,wh:['multi',.27],snd:.9,fc:1.25,cols:[0x8b8270]},
-mini:{n:'Elektro mini',d:'Kiçik şəhər maşını, çox az enerji yandırır',max:38,acc:10,lat:21,gr:9,m:.9,hw:.82,hl:1.3,wh:['multi',.2],snd:.6,fc:.45,cols:[0x9fe0a0]}});
+mini:{n:'Elektro mini',d:'Kiçik şəhər maşını, çox az enerji yandırır',max:43,acc:10.3,lat:21,gr:9,m:.9,hw:.82,hl:1.3,wh:['multi',.2],snd:.6,fc:.45,cols:[0x9fe0a0]}});
 Object.assign(SPEC.sedan,{d:'Arxa çəkişli sedan, real 3D model',hw:.95,hl:2.45,cols:[0x26386e]});Object.assign(SPEC.kupe,{d:'Alçaq idman kupesi, real 3D model',hw:1.0,hl:2.3,cols:[0xf2f3f4]});Object.assign(SPEC.suv,{d:'Hündür, tam ötürücü, damda baqaj. Real 3D model',hw:1.0,hl:2.42,cols:[0xc08a5e]});Object.assign(SPEC.taksi,{d:'Bakının bənövşəyi London tipli taksisi, real 3D model',hw:.9,hl:2.3,cols:[0x55247a]});
 /* real avtomobil modelləri: OpenX Assets (CC-BY-4.0), loqosuz və nömrəsiz, materiallı */
 const XM={x_rod:['m1_mercedes_sl65amg_2008','Lüks rodster','V12 mühərrikli, açılan damlı böyük lüks kupe',74,19,28,1.75,1.25,[0x15171b,0xc9ced3,0xf2f3f4,0x7a1620,0x1c2f5e],[12,650,6500,7,4]],
@@ -1187,7 +1187,7 @@ const XM={x_rod:['m1_mercedes_sl65amg_2008','Lüks rodster','V12 mühərrikli, a
  x_seh:['m1_mini_countryman_2016','Şəhər krossoveri','Kiçik ölçülü, oynaq, damı fərqli rəngdə',56,13.5,25,1.4,.85,[0x0e4a5e,0xc8202a,0xf2f3f4,0x15171b],[4,850,6500,6,5]],
  x_el:['m1_volvo_ex30_2024','Elektrik krossover','Səssiz, ani təkan, yanacaq yox: batareya',58,17,25,1.8,.3,[0x5a6068,0xf2f3f4,0x15171b,0x1c2f5e],[0,0,0,0,0]],
  x_uni:['m1_volvo_v60_polestar_2013','İdman universalı','Uzun, alçaq, güclü ailə universalı',70,17.5,27,1.7,1.1,[0x2f6fd0,0xf2f3f4,0x15171b,0x9aa1a8],[6,750,6800,8,4]],
- x_van:['n1_fiat_ducato_2014','Furqon','Böyük yük və sərnişin furqonu',42,8.5,18,2.4,1.25,[0xf2f3f4,0x9aa1a8,0x1c2f5e],[4,700,4500,6,7]],
+ x_van:['n1_fiat_ducato_2014','Furqon','Böyük yük və sərnişin furqonu',54,10,18,2.4,1.25,[0xf2f3f4,0x9aa1a8,0x1c2f5e],[4,700,4500,6,7]],
  x_pik:['n2_gmc_hummer_2021_pickup','Elektrik pikap','Nəhəng, ağır, çox güclü elektrik pikap',58,16,20,3.0,.35,[0xf2f3f4,0x15171b,0x6f8f3a],[0,0,0,0,0]],
  x_cyb:['n2_tesla_cybertruck_2024','Polad pikap','Paslanmayan polad gövdəli, bucaqlı elektrik pikap',62,18,21,2.9,.35,[0xb9bec4,0x15171b],[0,0,0,0,0]]};
 for(const k in XM){const x=XM[k];SPEC[k]={n:x[1],d:x[2]+'. Real 3D model',max:x[3],acc:x[4],lat:x[5],gr:x[5]*.38,m:x[6],hw:.95,hl:2.4,wh:['multi',.3],snd:x[4]/14,fc:x[7],cols:x[8],xm:x[0]}}
@@ -1201,7 +1201,7 @@ const MT={m_nak:['street-motorcycle','Şəhər motosikli','Yüngül, oynaq, şə
  m_adv:['adventure-motorcycle','Macəra motosikli','Hündür, torpaq yolda da yaxşı gedir',56,18.5,25,.3,.5,[2,1100,8500,6,6],0xb7965c],
  m_end:['enduro-motorcycle','Enduro','Yolsuzluq ustası: torpaqda sürəti az itir',42,19,24,.17,.35,[1,1500,9500,5,8],0xc41d1a],
  m_sku:['scooter','Skuter','Balaca, asan, az yanacaq yandırır',30,12,22,.16,.25,[1,1500,8000,0,4],0x86bda6],
- m_mop:['moped','Moped','Nostalji moped: yüngül, yavaş, çox qənaətcil',21,9,19,.13,.18,[1,1700,7000,0,5],0xd99a12],
+ m_mop:['moped','Moped','Nostalji moped: yüngül, yavaş, çox qənaətcil',22.5,10.5,19,.13,.18,[1,1700,7000,0,5],0xd99a12],
  m_vin:['vintage-motorcycle','Köhnə klassika','Sadə, yavaş, xarakterli',38,12.5,20,.24,.4,[1,900,5500,4,9],0x0c0d0f],
  m_pol:['police-motorcycle','Polis motosikli','Siqnal düyməsi sirenanı yandırır',66,21,25,.36,.55,[4,1000,9000,6,4],0xe9ebec]};
 for(const k in MT){const x=MT[k];SPEC[k]={n:x[1],d:x[2]+'. Real 3D model',max:x[3],acc:x[4],lat:x[5],gr:x[5]*.4,m:x[6],hw:.4,hl:1.05,wh:['multi',.2],snd:1,fc:x[7],cols:[x[9]],mt:1,off:k=='m_end'?.25:k=='m_adv'?.45:1}}
@@ -1209,8 +1209,9 @@ for(const k in MT){const x=MT[k];SPEC[k]={n:x[1],d:x[2]+'. Real 3D model',max:x[
   for(const k in SPEC){const c=SPEC[k];if(k=='formula'||k=='bsed'||k=='lux'||k=='bus'||k=='busE'||k=='polis'||k=='m_pol')continue;c.cols=[...new Set([...c.cols,...PG])]}}
 for(const t in TEAMS)SPEC['f1_'+t]={...SPEC.formula,n:TEAMS[t].n+' bolidi',d:'2026 Formula 1 maşını, '+DRV.filter(d=>d[3]==t).map(d=>d[1].split(' ').at(-1)).join(' və ')+' sürür',team:t,cols:[TEAMS[t].c[0]]};
 /* NPC yük maşınları (kabin və şassi bir, kuzov dörd növ): [kuzov, ad] */
-const YUK={yuk_tip:['tip','Özüboşaldan yük maşını'],yuk_mix:['mix','Betonqarışdıran'],yuk_box:['box','Furqonlu yük maşını'],yuk_tnt:['tnt','Tentli yük maşını']};
-for(const k in YUK)SPEC[k]={n:YUK[k][1],d:'Ağır yük maşını',max:26,acc:5,lat:11,gr:3.2,m:8.5,hw:1.25,hl:3.78,wh:['steel',.3],snd:.7,fc:2.4,cols:[0xf4f4f2],tk:1};
+/* [kuzov, ad, max, acc]: yüngül furqon cəld, dolu betonqarışdıran ən ağır */
+const YUK={yuk_tip:['tip','Özüboşaldan yük maşını',38,6.4],yuk_mix:['mix','Betonqarışdıran',36,6],yuk_box:['box','Furqonlu yük maşını',42,7.2],yuk_tnt:['tnt','Tentli yük maşını',41,6.8]};
+for(const k in YUK)SPEC[k]={n:YUK[k][1],d:'Ağır yük maşını',max:YUK[k][2],acc:YUK[k][3],lat:12,gr:3.2,m:8.5,hw:1.25,hl:3.78,wh:['steel',.3],snd:.7,fc:2.4,cols:[0xf4f4f2],tk:1};
 const isTk=k=>!!SPEC[k]?.tk;
 const carX=k=>{const t=SPEC[k]?.team;return t?{team:t,num:DRV.find(d=>d[3]==t)[2]}:undefined};
 const mkGeo=(k,col,hi,x)=>{if(k=='bus'||k=='busE')return busCar(col);if(k=='formula'||SPEC[k]?.team)return formula({col,...x});const o={...O[k],col};return body(o,hi)};
@@ -1385,7 +1386,7 @@ const moPark=(c,on)=>{c.pk=on;c.stand.visible=!!on;c.rider.visible=!on;c.ln=on?.
 const moPose=(c,x,z,h,v,st,dt,pitch)=>{poseY(c,x,z,h);c.spin=(c.spin+v*dt/c.r)%6.28319;c.sf=(c.sf+v*dt/c.rf)%6.28319;c.wr.rotation.x=c.spin;c.wf.rotation.x=c.sf;
   const me=c===pv&&state!='menu',fl=me&&pl.fall>.6,ac=me?pl.ac||0:0,tg=fl?pl.fs*1.32:-Math.atan(c.av/21)*(me&&camMode==2?.45:1);c.ln=lerp(c.ln,tg,1-Math.exp(-(fl?6:lerp(8,6,clamp(v/45,0,1)))*dt));
   c.wh=lerp(c.wh,!fl&&v>1.5&&v<24?clamp((ac-11)*.018,0,.2):0,1-Math.exp(-5*dt));c.vp+=((pitch-c.pt)*130-c.vp*11)*dt;c.pt=clamp(c.pt+c.vp*dt,-.05,.07);c.vy+=(-c.y*190-c.vy*13)*dt;c.y=clamp(c.y+c.vy*dt,-.04,.3);
-  c.lg.rotation.set(-c.wh,0,c.ln);c.lg.position.y=Math.abs(c.zr)*Math.sin(c.wh)+Math.max(0,c.y)+(fl?.12*Math.abs(Math.sin(c.ln)):0);c.body.rotation.x=c.rider.rotation.x=c.pt;c.rider.rotation.z=c.ln*.1;{const a=-clamp(st,-.42,.42)*.75,in_=me&&camMode==2&&!(FT&&FT.on)?VW()<VH()?2:1:0;c.fork.quaternion.setFromAxisAngle(c.ax,a);c.rider.visible=!c.pk&&!(me&&QZ&&QZ.of(pl));if((c.fp||0)!==in_)moFp(c,in_);if(c.rider.visible)moArms(c,a)}};
+  c.lg.rotation.set(-c.wh,0,c.ln);c.lg.position.y=Math.abs(c.zr)*Math.sin(c.wh)+Math.max(0,c.y)+(fl?.12*Math.abs(Math.sin(c.ln)):0);c.body.rotation.x=c.rider.rotation.x=c.pt;c.rider.rotation.z=c.ln*.1;{const in_=me&&camMode==2&&!(FT&&FT.on)?VW()<VH()?2:1:0;let a=-clamp(st,-.42,.42)*.75;/* içəridən baxışda sükan yumşaq yayla dönür */if(in_){if(c.sa===undefined||!c.fp){c.sa=a;c.sv=0}const o=c.sa-a,b=c.sv+o*8,e=Math.exp(-8*dt);c.sa=a+(o+b*dt)*e;c.sv=(c.sv-b*8*dt)*e;a=c.sa}c.fork.quaternion.setFromAxisAngle(c.ax,a);c.rider.visible=!c.pk&&!(me&&QZ&&QZ.of(pl));if((c.fp||0)!==in_)moFp(c,in_);if(c.rider.visible)moArms(c,a)}};
 const blobT=new T.CanvasTexture(cv(64,128,g=>{g.filter='blur(7px)';g.fillStyle='#000';g.fillRect(12,14,40,100)})),blobM=new T.MeshBasicMaterial({map:blobT,transparent:true,depthWrite:false,opacity:.62});
 /* asqı yayı: gövdə sürətlənmədə, döngədə və zərbədə yırğalanır */
 const poseY=(c,x,z,h)=>{if(c.ly===undefined||hyp(x-c.lx,z-c.ly)>25)c.ey=deckY(x,z,h);c.lx=x;c.ly=z;c.ey=surfY(x,z,c.ey||0,c.ey>.3?2.4:0);c.gr.position.set(x,c.ey,z);c.gr.rotation.set(-Math.atan(slopeOf(h)),h,0,'YXZ')};
@@ -2141,7 +2142,7 @@ const HOSP=[['Mərkəzi Klinik Xəstəxana',.3876,.8366],['Kliniki Tibbi Mərkə
  for(const h of HOSP){const n=near(h.sx,h.sz,4);if(!n)continue;const s=n.s,l=hyp(s.bx-s.ax,s.bz-s.az)||1;let rx=-(s.bz-s.az)/l,rz=(s.bx-s.ax)/l;if((h.x-n.x)*rx+(h.z-n.z)*rz<0){rx=-rx;rz=-rz}const x=n.x+rx*(s.half+2.6),z=n.z+rz*(s.half+2.6),g=new T.Group;g.add(new T.Mesh(pg,pm));const b=new T.Mesh(bg,sm);b.position.y=3.3;g.add(b);g.position.set(x,0,z);g.rotation.y=Math.atan2(s.bx-s.ax,s.bz-s.az)+Math.PI/2;scene.add(g);cCir(x,z,.15)}}
 /* təcili yardım maşını: furqon modeli, ağ, qırmızı zolaq + "TƏCİLİ YARDIM 103", damda işıq paneli */
 const tydTx=new T.CanvasTexture(cv(512,64,g=>{g.fillStyle='#d8262b';g.fillRect(0,14,512,36);g.fillStyle='#fff';g.font='800 27px "Arial Narrow",Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('TƏCİLİ TİBBİ YARDIM  103',256,33)}));tydTx.colorSpace=T.SRGBColorSpace;
-SPEC.tyard={...SPEC.x_van,n:'Təcili yardım',d:'Xidməti maşın. Siqnal düyməsi sirenanı yandırır',cols:[0xf4f5f7],hw:1.02,hl:2.94};EP.tyard=EP.x_van||EP.sedan;
+SPEC.tyard={...SPEC.x_van,max:58,acc:12,lat:20,n:'Təcili yardım',d:'Xidməti maşın. Siqnal düyməsi sirenanı yandırır',cols:[0xf4f5f7],hw:1.02,hl:2.94};EP.tyard=EP.x_van||EP.sedan;
 const tydQ=X=>{if(!X.tyd){let ry=0,sx=0;for(const [kk,g] of X.body){const p=g.attributes.position.array;for(let i=0;i<p.length;i+=3){if(Math.abs(p[i+2])<.5&&Math.abs(p[i])<.3)ry=Math.max(ry,p[i+1])}}
    const yd=ry*.5;for(const [kk,g] of X.body){if(kk!='paint')continue;const p=g.attributes.position.array;for(let i=0;i<p.length;i+=3)if(Math.abs(p[i+1]-yd)<.08&&Math.abs(p[i+2])<1.2)sx=Math.max(sx,Math.abs(p[i]))}X.tyd={ry,sx,yd}}return X.tyd};
 const mkTyd=()=>{if(GM.tyard){const G=GM.tyard,c=mkGlbCar('tyard',0xf4f5f7);c.col=0xf4f5f7;c.px=2;lightBar(c,roofAt(G,.55,.5)-.01,.55,1.5);for(const s of[-1,1]){const q=new T.Mesh(lbG(.24,.16,.085,.05),c.sl[s<0?0:1]),k=new T.Mesh(lbG(.27,.19,.035,.05),sirK);q.position.set(s*.62,G.ry+.0,-2.62);k.position.set(s*.62,G.ry-.03,-2.62);c.body.add(q,k)}return c}if(mWait('tyard')){const c=mkAlt('tyard',0xf4f5f7);if(c)return c}const X=XG.x_van;if(!X){const c=mkCar('x_van',0xf4f5f7);c.k='tyard';return c}const c=mkXCar('x_van',0xf4f5f7);c.k='tyard';c.col=0xf4f5f7;tydKit(c,tydQ(X));return c};
@@ -2280,13 +2281,16 @@ const drive=dt=>{const mk=mode=='mek'&&MKT?MKT.ctl(Math.max(inp.u,inp.tg),Math.m
   if(ok){const a0=Math.abs(vf);if(gas&&!(fe&&vf>6))vf+=(fe?.25:1)*dmgK()*(vf<0?30:ENG(xm||bo?{acc:pl.acc*(bo?1.14:1),max:pl.max*(xm?1.05:1)*(bo?1.02:1)}:pl,a0))*gas*dt*(hb?.5:1);if(mode!='yaris'&&pv&&pv.dmg>=100&&vf>9)vf-=6*dt;if(brk)vf+=vf>.6?-pl.brk*wxB()*brk*dt:-9*Math.max(0,1+vf/13)*brk*dt;
     // yuvarlanma + hava müqaviməti həmişə; qaz buraxılanda mühərrik əyləci
     const rs=.3+.00042*(xm?.65:1)*a0*a0+(gas?0:1.3+.04*a0);vf-=Math.sign(vf)*Math.min(Math.abs(vf),rs*dt)}else if(fall){vf*=Math.exp(-1.9*dt);vr*=Math.exp(-1.9*dt)}else{vf=0;vr=0}
-  if(hb)vf-=Math.sign(vf)*Math.min(Math.abs(vf),8*dt);if(offR)vf*=Math.exp(-(Math.abs(vf)>22?1.5:.2)*(pl.off??1)*dt);
+  /* əl əyləci yalnız arxa təkərləri kilidləyir; yan sürüşəndə təsiri azalır. Dayanana yaxın güclü tutur (yoxuş) */if(hb)vf-=Math.sign(vf)*Math.min(Math.abs(vf),lerp(8,4.5*wxB(),clamp((Math.abs(vf)-1)/5,0,1))*Math.abs(vf)/Math.max(hyp(vf,vr),.1)*dt);if(offR)vf*=Math.exp(-(Math.abs(vf)>22?1.5:.2)*(pl.off??1)*dt);
   const av=Math.abs(vf),sa=pl.ks*lerp(.58,.085,clamp(av/48,0,1)**.6)*Math.min(1,(50/Math.max(av,1))**1.3)*(hb?1.5:1),cap=(hb?34:Math.max(26,pl.lat))/Math.max(av,4);let yt=-clamp(vf*Math.tan(sa)/(pl.mt?2.05:2.7),-cap,cap);
   if(pv.bl){const bOn=ok&&brk>0&&vf>.3;pv.bl.visible=bOn||headI>1;if(pv.bl.br!==bOn){pv.bl.br=bOn;for(const m of pv.bl.children)m.material=bOn?blM:blD}}if(cfg.assist&&!sx&&!hb&&av>7&&vf>0){let a=null;if(mode=='yaris'){const p=TR.p[(pl.ti+Math.round(av*.14/TR.step))%TR.n];a=Math.atan2(p.fx,p.fz)}else if(n&&n.e<0){a=Math.atan2(n.s.bx-n.s.ax,n.s.bz-n.s.az);if(Math.cos(a-pl.h)<0)a+=Math.PI}if(a!==null){const d=angd(pl.h,a);if(Math.abs(d)<.35)yt+=clamp(d*1.8,-cap*.5,cap*.5)}}
   // zərbədən gələn fırlanma sükandan ayrı saxlanır və tez sönür
   pl.sp=clamp((pl.sp||0)+pl.w-(pl.ws||0),-5,5)*Math.exp(-(dz>0?3.2:7)*dt);pl.yw=lerp(pl.yw||0,yt,1-Math.exp(-(pl.mt?lerp(10,7.5,clamp(av/45,0,1)):11)*dt));pl.ws=pl.w=pl.yw*ctl+pl.sp;pl.h+=pl.w*dt;
   const gx=Math.sin(pl.h),gz=Math.cos(pl.h),vx=fx*vf-fz*vr,vz=fz*vf+fx*vr;let f2=vx*gx+vz*gz,r2=-vx*gz+vz*gx;
-  const r0=r2,gr=(hb?1.7:pl.gr*(1+clamp((Math.abs(r0)-1.2)*.3,0,.8)))*(offR?lerp(.95,.6,pl.off??1):1)*wxG()*lerp(.25,1,ctl);r2*=Math.exp(-gr*dt);f2=Math.sign(f2)*Math.sqrt(f2*f2+Math.max(0,r0*r0-r2*r2)*(hb?.55:.9));pl.slip=Math.abs(r2)+(dz>.1?Math.abs(pl.w)*2:0);pl.ac=lerp(pl.ac||0,(f2-(pl.vf||0))/dt,.12);pl.vf=f2;
+  const r0=r2,gr=(hb?1.7:pl.gr*(1+clamp((Math.abs(r0)-1.2)*.3,0,.8)))*(offR?lerp(.95,.6,pl.off??1):1)*wxG()*lerp(.25,1,ctl);r2*=Math.exp(-gr*dt);
+  /* drift: şin yan sürüşməni ani yox, sürtünmə həddi ilə yığır; sürət sürüşmə bucağına görə itir (yaşda az) */
+  {const m=Math.max(30,1.8*Math.max(26,pl.lat)*wxG())*dt;if(Math.abs(r0-r2)>m)r2=r0-Math.sign(r0)*m;f2=Math.sign(f2)*Math.sqrt(f2*f2+Math.max(0,r0*r0-r2*r2)*(hb?.97:.9));const V=hyp(f2,r2),q=1-Math.min(1,8*wxG()*clamp(Math.abs(r2)/Math.max(V,2)-(hb?.1:.3),0,1)*dt/Math.max(V,.01));f2*=q;r2*=q}
+  pl.slip=Math.abs(r2)+(dz>.1?Math.abs(pl.w)*2:0);pl.ac=lerp(pl.ac||0,(f2-(pl.vf||0))/dt,.12);pl.vf=f2;
   pl.vx=gx*f2-gz*r2;pl.vz=gz*f2+gx*r2;pl.x+=pl.vx*dt;pl.z+=pl.vz*dt;statics(pl);pl.y=surfY(pl.x,pl.z,pl.y||0);pl.sl=slopeOf(pl.h);if(!pl.fall&&Math.abs(pl.vf)>.5)pl.vf-=5*pl.sl*dt;pv.ey=pl.y;pv.lx=pl.x;pv.ly=pl.z;
   if(mode=='yaris'){const t=TR.p[pl.ti];pl.toff=(pl.x-t.x)*t.rx+(pl.z-t.z)*t.rz}
   if(inp.horn||inp.thn)for(const c of tr)if(c.on&&!c.park){const dx=c.x-pl.x,dz=c.z-pl.z;if(dx*gx+dz*gz>0&&hyp(dx,dz)<45)c.yl=2.5}
@@ -2350,7 +2354,7 @@ const camera=dt=>{const W=VW(),H=VH();if(state=='menu'){if(CKP)CKP.leave();if(!d
   const por=cam.aspect<1,F=isF(),TZ=isTk(curK||cfg.car)&&!foot&&camMode<2,BZ=(isBus(curK||cfg.car)||TZ)&&!foot&&camMode<2,MB=pv.mt&&!foot,D=foot?3.6*(por?1.2:1):([7.4,12.5,-.2][camMode]+(F?-.7:0)+(TZ?4.6:BZ?6.5:0)-(MB&&camMode<2?1.9:0))*(por?1.14:1),Hh=foot?2.1:([2.55,5.6,1.28][camMode]-(F&&camMode<2?.35:0)+(BZ?1.9:0)-(MB&&!camMode?.25:0))*(por&&!(MB&&camMode==2)?1.22:1),v=clamp(Math.abs(pl.vf)/80,0,1);let h=pl.h;const bh=Math.abs(pl.vf)>4?Math.atan2(pl.vx,pl.vz):h;if(camMode<2&&pl.vf>4&&!MB)h+=clamp(angd(h,bh),-.6,.6)*.5;
   if(camInit||!MB){if(camInit)pl.ch=h;pl.cw=0}
   /* motosikl: yaylı (kritik sönümlü) izləmə, kamera döngəyə yumşaq girib yumşaq çıxır, titrəmir */
-  if(MB&&!camInit){const o=camMode==2?11:lerp(8.5,6.5,clamp(Math.abs(pl.vf)/45,0,1)),n=Math.max(1,Math.ceil(dt*60)),q=dt/n;for(let i=0;i<n;i++){pl.cw+=(angd(pl.ch,h)*o*o-2*o*pl.cw)*q;pl.ch+=pl.cw*q}}else pl.ch+=angd(pl.ch,h)*(1-Math.exp(-(camMode==2?40:mode=='yaris'?9:7)*dt));
+  if(MB&&!camInit){const o=camMode==2?9:lerp(8.5,6.5,clamp(Math.abs(pl.vf)/45,0,1)),n=Math.max(1,Math.ceil(dt*60)),q=dt/n;for(let i=0;i<n;i++){pl.cw+=(angd(pl.ch,h)*o*o-2*o*pl.cw)*q;pl.ch+=pl.cw*q}}else pl.ch+=angd(pl.ch,h)*(1-Math.exp(-(camMode==2?40:mode=='yaris'?9:7)*dt));
   lookStep(dt);
   const s=Math.sin(pl.ch+look.y),c=Math.cos(pl.ch+look.y);
   if(camMode==2){const bf=isBus(curK||cfg.car)?4.75:MB?(pv.fpv||pv.fp0)[1]:.55;cp.set(pl.x+Math.sin(pl.h)*bf,(MB?(pv.fpv||pv.fp0)[0]:Hh)+(F?-.1:MB?0:.12)+(isBus(curK||cfg.car)?1.15:0),pl.z+Math.cos(pl.h)*bf);if(MB){const e=cp.y,q=-Math.sin(pv.ln)*e;cp.x+=Math.cos(pl.h)*q;cp.z-=Math.sin(pl.h)*q;cp.y=e*Math.cos(pv.ln)}cl.set(cp.x+s*30,MB?cp.y-7.8:1.1,cp.z+c*30)}else{cp.set(pl.x-s*(D+v*.8),Hh,pl.z-c*(D+v*.8));cl.set(pl.x+s*8,1.15,pl.z+c*8)}
