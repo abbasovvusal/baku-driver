@@ -2,7 +2,7 @@
 
 Bakı və Abşeron yollarında brauzerdə oynanan 3D maşın oyunu. Kompüterdə və telefonda (landşaft) işləyir.
 
-**Rejimlər:** sərbəst sürüş, F1 yarışı (beta), küçə yarışı (beta), sürücülük məktəbi (beta), karyera (beta).  
+**Rejimlər:** sərbəst sürüş, küçə yarışı (beta), sürücülük məktəbi (beta), karyera (beta).  
 **İdarə:** oxlar və ya WASD, Boşluq əl əyləci, H siqnal, F maşından və ya motosikldən düş/min, R radio, C kamera, M xəritə, Q/E/X yanlara və arxaya baxmaq, siçanı (telefonda barmağı) ekranda sürüşdürmək sağa-sola və yuxarı-aşağı baxmaq, T yola qayıt. Telefonda ekrandakı düymələr.
 
 ## Oynamaq
@@ -32,4 +32,4 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 
 ## Müəlliflər və lisenziyalar
 
-Üçüncü tərəf modellərinin müəllifləri və lisenziyaları [CREDITS.md](CREDITS.md) faylında, lisenziya mətnləri isə [LICENSES/](LICENSES/) qovluğundadır. Bu oyun heç bir avtomobil istehsalçısı, Formula 1, FIA və ya komandalarla əlaqəli deyil.
+Üçüncü tərəf modellərinin müəllifləri və lisenziyaları [CREDITS.md](CREDITS.md) faylında, lisenziya mətnləri isə [LICENSES/](LICENSES/) qovluğundadır. Bu oyun heç bir avtomobil istehsalçısı ilə əlaqəli deyil.

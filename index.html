@@ -2,7 +2,7 @@
 <html lang="az"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Bakı sürücüsü</title>
-<meta name="claude:search" content="3D maşın oyunu: Bakının əsas prospektləri üzrə sürüş. Bakı Şəhər Halqasında 22 bolidlik formula yarışı (sürücü və komanda seçimi, asan, orta və çətin rejim, start işıqları, canlı sıralama, qala divarları) və sərbəst sürüş var; dostlarla onlayn sürüş (otaq kodu ilə, brauzer versiyasında); qarajda beş maşından biri seçilir, telefonda yan (landscape) ekranda düymələr, kompüterdə klaviatura ilə idarə olunur. Alov qüllələri, Qız qalası və Xəzər sahili olan açıq şəhər. Browser 3D driving game, open city, crazy taxi and circuit racing in Baku.">
+<meta name="claude:search" content="3D maşın oyunu: Bakının əsas prospektləri üzrə sürüş. Sərbəst sürüş, küçə yarışı (asan, orta və çətin rejim), sürücülük məktəbi və karyera (taksi, kuryer, avtobus və başqa işlər) rejimləri var; dostlarla onlayn sürüş (otaq kodu ilə, brauzer versiyasında); qarajda beş maşından biri seçilir, telefonda yan (landscape) ekranda düymələr, kompüterdə klaviatura ilə idarə olunur. Alov qüllələri, Qız qalası və Xəzər sahili olan açıq şəhər. Browser 3D driving game, open city, taxi, street racing and career in Baku.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--plum:#4a1f5e;--deep:#2b1038;--fire:#ff6b2c;--ink:#fff;--sign:#1557b0;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
@@ -49,8 +49,6 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div class="pick" id="modes" role="group" aria-label="Rejim"></div>
   <div class="pick" id="vTab" role="group" aria-label="Nəqliyyat növü"><button data-v="c"><b>Maşınlar</b></button><button data-v="m"><b>Motosikllər</b></button></div>
   <div id="garage"><button id="cPrev" aria-label="Əvvəlki maşın">‹</button><div><b id="cName"></b><span id="cDesc"></span></div><button id="cNext" aria-label="Növbəti maşın">›</button></div>
-  <div id="drv"><button id="dPrev" aria-label="Əvvəlki sürücü">‹</button><div><b id="dName"></b><span id="dDesc"></span></div><button id="dNext" aria-label="Növbəti sürücü">›</button></div>
-  <div class="pick" id="lapsSel" role="group" aria-label="Dövrə sayı" hidden></div>
   <div class="pick" id="srSel" role="group" aria-label="Marşrut" hidden></div>
   <div class="pick" id="diffSel" role="group" aria-label="Çətinlik" hidden></div>
   <div id="stats"></div>
@@ -110,7 +108,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div id="goal"></div>
   <canvas id="mini" width="256" height="256" role="button" aria-label="Xəritəni aç"></canvas>
   <div id="tools"><button id="bPause">Fasilə</button><button id="bCam">Kamera</button><button id="bReset">Yola qayıt</button><button id="bRadio">Radio</button><button id="bFoot" hidden>Düş (F)</button><button id="bJob" hidden>İşlər (J)</button><button id="bBack">Arxa (X)</button></div>
-  <div id="msg" role="status"></div><div id="lights" hidden></div><div id="tower" hidden></div>
+  <div id="msg" role="status"></div><div id="lights" hidden></div>
   <div id="clock" hidden></div><div id="fps" hidden></div>
   <div id="stars" hidden></div>
   <div id="dj" role="status" aria-live="polite"></div>
