@@ -14,10 +14,10 @@ const add=n=>{const a=lvl();C().xp=xp()+Math.round(n);const b=lvl();for(let l=a+
 /* ---------- gündəlik tapşırıqlar: [qrup, say, ₼, mətn, lazım olan iş] ---------- */
 const DAY={kur:[0,3,60,'Kuryer: 3 bağlama çatdır'],tak:[0,4,60,'Taksi: 4 sərnişin daşı'],tyd:[0,2,70,'Təcili yardım: 2 xəstə çatdır'],pol:[0,2,80,'Polis: 2 qayda pozanı saxla'],avt:[0,1,60,'Avtobus: 1 marşrutu başa vur'],
  evk:[1,2,90,'Evakuator: 2 maşını servisə apar','evk'],pay:[1,150,60,'İşlərdən 150 ₼ qazan'],clean:[1,2,70,'2 işi heç yerə vurmadan bitir'],any:[1,4,80,'İstənilən 4 işi gör'],
- km:[2,20,50,'Karyerada 20 km sür'],race:[2,1,90,'Küçə yarışında ilk üçlüyə düş'],seen:[2,2,60,'2 yeni məkan kəşf et']};
+ km:[2,20,50,'Karyerada 20 km sür'],seen:[2,2,60,'2 yeni məkan kəşf et']};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const yest=()=>{const d=new Date;d.setDate(d.getDate()-1);return ymd(d)};
-const day=()=>{const c=C(),d=ymd(new Date);if(c.day&&c.day.d===d&&Array.isArray(c.day.t)&&c.day.t.every(t=>DAY[t.k]))return c.day;
+const day=()=>{const c=C(),d=ymd(new Date);if(c.day&&c.day.d===d&&Array.isArray(c.day.t)){/* siyahıdan çıxarılmış tapşırığın yerinə km, qalanları itmir */c.day.t=c.day.t.map(t=>DAY[t.k]?t:{k:'km',n:t.ok?DAY.km[1]:0,ok:t.ok});return c.day}
   const old=c.day&&Array.isArray(c.day.t)?c.day.t.map(t=>t.k):[],left=PLACES.filter(p=>!c.seen.includes(p.name)).length;
   let h=2166136261;for(const q of d)h=Math.imul(h^q.charCodeAt(0),16777619);const rnd=()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296};
   const t=[0,1,2].map(g=>{const L=Object.keys(DAY).filter(k=>DAY[k][0]==g&&(!DAY[k][4]||open(DAY[k][4]))&&(k!='seen'||left>=2)),N=L.filter(k=>!old.includes(k)),A=N.length?N:L;return{k:A[rnd()*A.length|0],n:0}});
@@ -34,7 +34,7 @@ const tick=(dt,drv)=>{if(drv){kmA+=Math.abs(K.pl.vf)*dt/S/1000;if(kmA>.1){ev('km
 /* ---------- küçə yarışı: mükafat yerə, çətinliyə və marşrutun uzunluğuna görə ---------- */
 const PL=[1,.5,.25,0],DF=[.7,1,1.4],CUP=100,r5=x=>Math.round(x/5)*5,prize=(b,p,d)=>r5(b*(PL[p-1]||0)*(DF[d]||1)),cup=i=>!!(C().cup&&C().cup[i]);
 const prizes=(i,d,b)=>'Mükafat: '+[1,2,3].map(p=>p+'-ci yer '+prize(b,p,d)+' ₼').join(', ').replace('3-ci','3-cü')+'.'+(cup(i)?'':' İlk qələbəyə kubok və +'+CUP+' ₼.');
-const race=(i,p,d,b)=>{kInit();const c=C();let m=prize(b,p,d),t='';if(p==1&&!cup(i)){c.cup={...c.cup,[i]:1};m+=CUP;t=' Marşrutun kuboku sənindir 🏆'}if(m)kPay(m);add(m*.5+10);if(p<=3)ev('race',1);save();
+const race=(i,p,d,b)=>{kInit();const c=C();let m=prize(b,p,d),t='';if(p==1&&!cup(i)){c.cup={...c.cup,[i]:1};m+=CUP;t=' Marşrutun kuboku sənindir 🏆'}if(m)kPay(m);save();
   return[(m?'Mükafat: +'+m+' ₼.':'Mükafat ilk üç yerə verilir.')+t+' Cəmi: '+c.cash+' ₼.',...drain()].join('\n')};
 
 /* ---------- evakuator: yerdəki maşın → pillə → meydança. Vəziyyət yalnız u-dan (0 yerdə, 1 yüklənib) asılıdır ---------- */
