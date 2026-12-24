@@ -168,7 +168,7 @@ const ground=dt=>{const p=K.pl,e=EL[R.el],[lx,lz]=loc(),C=crn(),v=p.vf,av=Math.a
 /* ---------- ŞƏHƏR MARŞRUTLARI ----------
    Təlimat: əhalisi 500 mindən çox şəhərdə 5-10 marşrut, hər biri 1,5-4 km. Hər rayon üçün biri yol şəbəkəsindən qurulur (həmişə eyni). */
 const AREA=[['28 May',.3797,.8487],['Gənclik',.4004,.8513],['Nərimanov',.4027,.8705],['Akademiya',.3752,.8158],['Yasamal',.3911,.8034]].map(([n,a,b])=>{const p=K.P(a,b);return[n,p.x,p.z]});
-const RT=[];const badE=new Map,isBad=e=>{if(badE.has(e))return badE.get(e);const r=roads[e.road];let b=!!(r.ru||r.ring||e.half<3.4||RBN.has(e.a)||RBN.has(e.b));for(let s=6;s<e.len&&!b;s+=10){const o=along(e,s,{});if(inGS(o.x,o.z,14))b=true}badE.set(e,b);return b};
+const RT=[];const badE=new Map,isBad=e=>{if(badE.has(e))return badE.get(e);const r=roads[e.road];let b=!!(r.ru||r.ring||r.ow||e.half<3.4||RBN.has(e.a)||RBN.has(e.b));for(let s=6;s<e.len&&!b;s+=10){const o=along(e,s,{});if(inGS(o.x,o.z,14))b=true}badE.set(e,b);return b};
 const dirAt=(e,d,s)=>{const o=along(e,d>0?s:e.len-s,{});return Math.atan2(o.fx*d,o.fz*d)};
 const mkRoute=i=>{if(RT[i])return RT[i];const [nm,ax,az]=AREA[i];let seed=97+i*131;const rn=()=>(seed=(seed*16807)%2147483647)/2147483647;
  const mid=e=>along(e,e.len/2,{}),D=e=>{const o=mid(e);return hyp(o.x-ax,o.z-az)};const S0=edges.filter(e=>!isBad(e)&&e.len>75&&!BUS(roads[e.road])&&e.half<=10).sort((a,b)=>D(a)-D(b)).slice(0,24);let best=null,bs=-1e9;
