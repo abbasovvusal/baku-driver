@@ -6,7 +6,7 @@ const {T,$,cam,clamp,lerp,hyp,angd,PX,PY,VW,VH,tr,peds,trams}=A,HZ=24,SEC=20,MAX
 
 /* ---------- YAZI ---------- */
 const PLF=['x','z','h','y','vf','vx','vz','w','st','sl','slip','fall','fs'],PVF=['rl','pt','y','spin','sf','ln','wh','av'],nP=PLF.length,nV=PVF.length;
-const TRF=['x','z','h','y','v','blk','haz','ln_','fl','bay'],PDF=['x','z','h','y','rx','rz','ph','wait','hit'];
+const TRF=['x','z','h','y','v','blk','haz','ln_','fl','br','bay'],PDF=['x','z','h','y','rx','rz','ph','wait','hit'];
 /* bufer düzümü: oyunçu | əlavələr (əyləc işığı, zədə, saat, siren) | trafik | polis | rəqiblər | insanlar | tramvay */
 const oX=nP+nV,oT=oX+5,sT=TRF.length+1,oU=oT+tr.length*sT,sU=7,oR=oU+UN.length*sU,sR=6,oP=oR+NR*sR,sP=PDF.length+2,oM=oP+peds.length*sP,oQ=oM+trams.length*3,N=oQ+(A.qz?A.qz.SZ:0);/* oQ: qəzada yıxılan sürücülər (qeza.js) */const qOwn=o=>o===A.pl?0:tr.indexOf(o)>=0?1+tr.indexOf(o):1+tr.length+peds.indexOf(o),who=i=>i==0?A.pl:i<=tr.length?tr[i-1]:peds[i-1-tr.length];
 let buf=null,time=new Float64Array(MAX),head=0,cnt=0,rt=0,acc=0,own=null,lx=0,lz=0,hits=[],knocks=new Map;
@@ -37,7 +37,7 @@ const idx=t=>{let a=0,b=cnt-1;const o=head-cnt+MAX;while(b-a>1){const m=a+b>>1;i
 /* bir obyekti iki kadr arasında yumşalt; yerini kəskin dəyişibsə (yenidən yaranıb) yaxın kadrı götür */
 const seg=(a,b,k,o,n,ix,iz,ang,near,on)=>{const A_=a+o,B_=b+o;if(on&&buf[A_]!==buf[B_]||hyp(buf[A_+ix]-buf[B_+ix],buf[A_+iz]-buf[B_+iz])>12){const s=k<.5?A_:B_;for(let i=0;i<n;i++)cur[o+i]=buf[s+i];return}
   for(let i=0;i<n;i++){const p=buf[A_+i],q=buf[B_+i];cur[o+i]=near.includes(i)?(k<.5?p:q):ang.includes(i)?p+angd(p,q)*k:lerp(p,q,k)}};
-const NO=[],AH=[3],mix=t=>{const [a,b,k]=idx(t);seg(a,b,k,0,oT,0,1,[2,nP+3,nP+4],[oX,oX+1,oX+4],0);let o=oT;for(let i=0;i<tr.length;i++,o+=sT)seg(a,b,k,o,sT,1,2,AH,[6,9,10],1);
+const NO=[],AH=[3],mix=t=>{const [a,b,k]=idx(t);seg(a,b,k,0,oT,0,1,[2,nP+3,nP+4],[oX,oX+1,oX+4],0);let o=oT;for(let i=0;i<tr.length;i++,o+=sT)seg(a,b,k,o,sT,1,2,AH,[6,9,10,11],1);
   for(let i=0;i<UN.length;i++,o+=sU)seg(a,b,k,o,sU,1,2,AH,NO,1);for(let i=0;i<NR;i++,o+=sR)seg(a,b,k,o,sR,1,2,AH,NO,1);for(let i=0;i<peds.length;i++,o+=sP)seg(a,b,k,o,sP,1,2,AH,[8,9,10],1);
   for(let i=0;i<trams.length;i++,o+=3){const s=buf[a+o+1]!==buf[b+o+1];cur[o]=s?buf[b+o]:lerp(buf[a+o],buf[b+o],k);cur[o+1]=buf[b+o+1];cur[o+2]=0}if(A.qz)for(;o<N;o+=41)seg(a,b,k,o,41,2,4,NO,[1],1)};
 /* vurulub tərpənmiş dayanacaq maşınının yazılmış yeri */
