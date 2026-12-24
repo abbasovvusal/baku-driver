@@ -82,6 +82,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 #touch{display:none}
 .touch #touch{display:block}.touch #keys{display:none}
 .touch #speed{right:auto;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sb));text-align:center;font-size:42px}
+#lic{background:var(--deep);border-radius:10px;padding:10px 12px;display:grid;gap:6px;font-size:15px;line-height:1.25}.licT{display:flex;justify-content:space-between;font-size:17px;font-weight:700}.licK{height:8px;border-radius:4px;background:#ffffff2b;overflow:hidden}.licK i{display:block;height:100%;background:#ffb81a}#lic.hot .licK i{background:#ff3b2f}#licD summary{cursor:pointer;min-height:32px;display:flex;align-items:center}#licD ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}#licD li{display:flex;justify-content:space-between;gap:10px}#licD li b{white-space:nowrap}
 #lim{position:absolute;right:calc(100% + 12px);top:0;width:max-content;font-size:22px;line-height:1;display:grid;justify-items:center;gap:4px}#lim b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:#111;border:5px solid #d8262b;font-weight:800;text-shadow:none}#lim i{font:700 14px/1 'Fira Sans Extra Condensed',sans-serif;height:14px;white-space:nowrap}#lim.over b{background:#ffd21f}.cmp #lim{font-size:17px;right:calc(100% + 8px)}.cmp #lim b{width:36px;height:36px;border-width:4px}.cmp #lim i{font-size:12px}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}#flash.on{animation:flsh .35s ease-out}@keyframes flsh{0%{opacity:.45}100%{opacity:0}}
 .touch #speed small{font-size:14px;line-height:1.1}
@@ -144,6 +145,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div class="pick" id="fsSel" role="group" aria-label="Fəsil"></div>
   <div class="pick" id="wxSel" role="group" aria-label="Hava"></div>
   <div class="vol"><label><span>Ətraf səsi</span><input type="range" id="vS" min="0" max="100" step="5"><b id="vSn"></b></label><label><span>Radio</span><input type="range" id="vR" min="0" max="100" step="5"><b id="vRn"></b></label></div>
+  <div id="lic" hidden><div class="licT"><b>Sürücülük vəsiqəsi</b><span id="licB"></span></div><div class="licK"><i id="licP"></i></div><small id="licF"></small><details id="licD"><summary>Son pozuntular</summary><ul id="licL"></ul></details></div>
   <div class="row"><button id="sSound"></button><button id="sGfx"></button><button id="sFps"></button><button id="sHelp"></button><button id="sPad"></button><button id="sBig"></button><button id="sLand"></button><button id="sDj"></button><button id="sByr"></button><button id="sCam"></button><button id="sMir"></button><button id="pAgain">Yenidən başla</button><button id="pMenu">Əsas menyu</button></div><div id="tiltHelp" hidden style="font:13px/1.35 system-ui,sans-serif;background:#2b1038;border-radius:12px;padding:10px 12px;display:grid;gap:8px"><span id="tiltHelpT"></span><button id="tiltOpen" hidden>📱 Brauzerdə aç</button><small id="tiltDbg" style="opacity:.6;font-size:10px;word-break:break-all"></small></div>
   <button class="go" id="pGo">Davam et</button></section>
 <section class="sheet" id="over" hidden><h2 id="oT"></h2><div id="score"></div><p id="oP"></p>
@@ -192,7 +194,7 @@ html.rot body{position:fixed;left:0;top:0;width:var(--gw);height:var(--gh);trans
 .rot #pause .go,.cmp #pause .go{min-height:38px}
 </style>
 <script src="three.min.js"></script>
-<script src="osm/roads.js"></script><script src="osm/roads2.js"></script>
+<script src="osm/roads.js"></script><script src="osm/roads2.js"></script><script src="osm/zabrat.js"></script><script src="osm/mastaga.js"></script>
 <script src="osm/bulvar.js"></script>
 <script src="osm/binalar.js"></script>
 <script src="osm/avenue.js"></script>
