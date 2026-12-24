@@ -4,7 +4,7 @@
    MEKG: meydançanın yeri və yoxuşun hündürlüyü (game.js yolları quranda da lazımdır). mkMekteb(K): oyunun köməkçiləri ilə rejimin özü.
    Yerli koordinatlar: z yola tərəf (H istiqaməti), x onun soluna. Ölçülər metrlədir. */
 window.MEKG=(()=>{
-const cx=-3407.1,cz=-3439.9,H=Math.atan2(78,-42.1),s=Math.sin(H),c=Math.cos(H),HW=48,HL=37;
+const cx=-3410.9,cz=-3489.6,H=Math.atan2(0.8214,0.5703),s=Math.sin(H),c=Math.cos(H),HW=48,HL=37;
 /* yoxuş: 16 dərəcə (mailliyi .2867), qabaqda və arxada eyni, üstü düz */
 const RX=40,RW=2.3,K=.2867,Z=[-14,-12.5,-3.5,-2,3,4.5,13.5,15];
 const slope=z=>z<Z[0]||z>Z[7]?0:z<Z[1]?K*(z-Z[0])/1.5:z<Z[2]?K:z<Z[3]?K*(Z[3]-z)/1.5:z<Z[4]?0:z<Z[5]?-K*(z-Z[4])/1.5:z<Z[6]?-K:-K*(Z[7]-z)/1.5;

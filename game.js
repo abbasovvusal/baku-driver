@@ -174,9 +174,12 @@ const trH=new Map;for(const p of TRACK.p){const k=Math.floor(p.x/30)*4096+Math.f
 
 /* hədəfə məsafə sahəsi (Dijkstra) */
 let field=null;
-/* wd: yarış üçün enli küçələrə üstünlük verilir */const makeField=(v0,wd)=>{const d=new Float64Array(V.length).fill(1e9),nx=new Int32Array(V.length).fill(-1),h=[[0,v0]];d[v0]=0;
-  const up=i=>{while(i){const p=(i-1)>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p}},dn=()=>{let i=0;for(;;){let m=2*i+1;if(m>=h.length)break;if(m+1<h.length&&h[m+1][0]<h[m][0])m++;if(h[i][0]<=h[m][0])break;[h[m],h[i]]=[h[i],h[m]];i=m}};
-  while(h.length){const [c,v]=h[0],l=h.pop();if(h.length){h[0]=l;dn()}if(c>d[v])continue;const A_=V[v].adj;for(let q=0;q<A_.length;q+=3){const u=A_[q],l_=A_[q+1],hw=A_[q+2],w=wd&&hw<6?l_*2:l_;if(c+w<d[u]){d[u]=c+w;nx[u]=v;h.push([c+w,u]);up(h.length-1)}}}
+let mfK=new Float64Array(4096),mfV=new Int32Array(4096);
+/* wd: yarış üçün enli küçələrə üstünlük verilir */const makeField=(v0,wd,cap=1e9)=>{/* cap: polis üçün yalnız yaxın ətraf hesablanır */const d=new Float64Array(V.length).fill(1e9),nx=new Int32Array(V.length).fill(-1);let hk=mfK,hv=mfV,n=1;hk[0]=0;hv[0]=v0;d[v0]=0;
+  while(n){const c=hk[0],v=hv[0];if(--n){const k=hk[n],q=hv[n];let i=0;for(;;){let m=2*i+1;if(m>=n)break;if(m+1<n&&hk[m+1]<hk[m])m++;if(k<=hk[m])break;hk[i]=hk[m];hv[i]=hv[m];i=m}hk[i]=k;hv[i]=q}
+    if(c>d[v])continue;if(c>cap)break;const A_=V[v].adj;for(let q=0;q<A_.length;q+=3){const u=A_[q],l_=A_[q+1],w=c+(wd&&A_[q+2]<6?l_*2:l_);if(w<d[u]){d[u]=w;nx[u]=v;
+      if(n==hk.length){const a=new Float64Array(n*2),b=new Int32Array(n*2);a.set(hk);b.set(hv);hk=mfK=a;hv=mfV=b}
+      let i=n++;while(i){const p=(i-1)>>1;if(hk[p]<=w)break;hk[i]=hk[p];hv[i]=hv[p];i=p}hk[i]=w;hv[i]=u}}}
   return{d,nx}};
 
 /* ---------- SƏHNƏ ---------- */
@@ -2028,7 +2031,7 @@ let spdT=0;const copStep=dt=>{CUA=UNP.filter(u=>u===pat?u.on:u.act||u.lv);if(!GZ
   /* polisin yanında kobud sürət həddi pozuntusu */
   if(!WL&&!foot&&(spdT-=dt)<0){spdT=.3;const r=pl.n&&roads[pl.n.s.road],v=Math.abs(pl.vf);if(v>25&&(!r||v*3.6>roadLim(r)+25)&&!camExempt()){const w=copSees(45);if(w)addStar(1,'Polisin yanında sürət həddini aşdın','',w,spdVio(Math.floor(v*3.6-(r?roadLim(r):60)))||'s2')}}
   balStep(dt);if(!WL){starsHud();return}
-  Wrb+=dt;Wsp-=dt;PFt-=dt;if(PFt<=0||!PF){PFt=.8;const n=near(pl.x,pl.z,3);if(n)PF=makeField(n.t<.5?n.s.a:n.s.b)}
+  Wrb+=dt;Wsp-=dt;PFt-=dt;if(PFt<=0||!PF){PFt=.8;const n=near(pl.x,pl.z,3);if(n)PF=makeField(n.t<.5?n.s.a:n.s.b,0,5000)}
   const need=CHN[WL];let nC=CU.filter(u=>u.act&&!u.blk&&!u.wr).length;
   if(nC<need&&Wsp<=0){const lv=CU.filter(u=>u.lv&&!u.wr).sort((a,b)=>hyp(a.x-pl.x,a.z-pl.z)-hyp(b.x-pl.x,b.z-pl.z))[0];if(lv){lv.lv=0;lv.act=1;lv.t=0;nC++}else{let u=CU.find(u=>!u.act&&!u.lv);if(!u&&nC==0)u=CU.filter(u=>u.wr).sort((a,b)=>b.wt-a.wt)[0];if(u){uOn(u,0);copPlace(u,150+u.ix*20,240+u.ix*30);nC++}}Wsp=nC>=need?3:.4}
   let dmin=1e9,see=false;for(const u of CU)if(u.act&&(!u.wr||u.blk)){const d=unitStep(u,dt);if(!u.act||u.wr||u.blk)continue;if(d<dmin)dmin=d;if(!see&&uSee(u))see=true}Wd=dmin;
