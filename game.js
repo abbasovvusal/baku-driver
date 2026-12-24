@@ -698,24 +698,37 @@ const tlB=(()=>{const g=new G,D=0x20282a,B=0x15181a;g.cyl(0,0,0,.44,.2,D,{n:8,r2
   g.box(-.16,3.3,0,.2,.08,.08,TLC);g.box(-.16,4.15,0,.2,.08,.08,TLC);g.box(-.24,1.98,0,.24,.74,.34,B);g.box(-.42,2.6,0,.2,.04,.3,B);g.box(-.42,2.27,0,.2,.04,.3,B);return new T.InstancedMesh(g.geo(),plainMat,TLP.length||1)})(),
 tlD=(()=>{const g=new G,P=(x,y,z)=>[x,y,z],Y=6.65,at=(q,a)=>[q*(.95-.82*Math.sin(a)),Y-.95*(1-Math.cos(a))];g.box(0,Y-.06,0,.34,.32,.3,TLC);
   for(const q of[-1,1]){for(let i=0;i<5;i++)tlBar(g,P,...at(q,i*.31416),...at(q,(i+1)*.31416),.07,.08);for(const a of[.45,.8,1.15])tlBar(g,P,q*.1,Y-.02,...at(q,a),.045,.05)}return new T.InstancedMesh(g.geo(),plainMat,TLP.length||1)})();
-const tlH=new T.InstancedMesh(tlHG,plainMat,TLH.length||1),tlM=new T.InstancedMesh(new T.CircleGeometry(.235,16),new T.MeshBasicMaterial({toneMapped:false}),TLH.length*3+TLP.length*2||1);
-/* parıltı: yanan lampanın ətrafında, uzaqda ekranda ən azı bir neçə piksel qalır; yalnız işığın baxdığı tərəfdən görünür. uF: dumanın uzaqlığı */
+const tlH=new T.InstancedMesh(tlHG,plainMat,TLH.length||1),tlM=new T.InstancedMesh(new T.CircleGeometry(.235,16),/* LED linza: yaxında nöqtə-nöqtə diodlar, kənarı kəskin; sönük lampa tünd şüşədir. Parlaqlıq bloom həddindən aşağıdır ki, duman kimi yayılmasın */
+ new T.ShaderMaterial({toneMapped:false,fog:true,extensions:{derivatives:true},uniforms:T.UniformsUtils.merge([T.UniformsLib.fog]),
+ vertexShader:`varying vec2 vP;varying vec3 vC;
+#include <fog_pars_vertex>
+void main(){vP=position.xy/.235;vC=instanceColor;vec4 mvPosition=modelViewMatrix*instanceMatrix*vec4(position,1.);gl_Position=projectionMatrix*mvPosition;
+#include <fog_vertex>
+}`,
+ fragmentShader:`varying vec2 vP;varying vec3 vC;
+#include <fog_pars_fragment>
+void main(){float r=length(vP),on=step(.5,max(vC.r,vC.g));vec2 g=vP*6.5,q=fract(g)-.5;float w=max(fwidth(g.x),fwidth(g.y)),d=mix(1.-smoothstep(.26,.26+max(.12,w),length(q)),.55,smoothstep(.3,.8,w));
+vec3 c=mix(vC*(.7+.8*d),vC*(.5+.55*d)+vec3(.2)*d*(1.-r*r),on);c*=mix(1.,.3,smoothstep(.9,.97,r));gl_FragColor=vec4(c,1.);
+#include <encodings_fragment>
+#include <fog_fragment>
+}`}),TLH.length*3+TLP.length*2+RADL.length||1);
+/* uzaqdan görünmə: lampa ekranda çox kiçiləndə yerində kənarı kəskin dairə qalır; hale yalnız gecə, dar və zəifdir. uF: dumanın uzaqlığı */
 const tlG=new T.InstancedMesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uN:glow,uF:{value:900}},
- vertexShader:`uniform float uN,uF;varying vec2 vP;varying vec3 vC;varying float vA;
-void main(){vP=position.xy;vC=instanceColor;vec4 c=modelViewMatrix*instanceMatrix*vec4(0.,0.,0.,1.);vec3 n=(modelViewMatrix*instanceMatrix*vec4(0.,0.,1.,0.)).xyz;float k=length(n),D=length(c.xyz);
-vA=smoothstep(.05,.4,dot(n/k,-c.xyz/D))*(1.-smoothstep(.6,.95,D/min(uF,420.)))*mix(.5,.95,max(uN,smoothstep(30.,90.,D)));
-c.xy+=position.xy*max(k*mix(.42,.95,uN),D*.0125);c.xyz*=1.-min(.5,.35/D);gl_Position=projectionMatrix*c;}`,
- fragmentShader:`varying vec2 vP;varying vec3 vC;varying float vA;void main(){float r=1.-min(1.,length(vP));gl_FragColor=vec4(vC*(1.+.5*r*r),vA*min(1.,r*r*1.9));
+ vertexShader:`uniform float uN,uF;varying vec2 vP;varying vec3 vC;varying vec3 vA;
+void main(){vP=position.xy*3.2;vC=instanceColor;vec4 c=modelViewMatrix*instanceMatrix*vec4(0.,0.,0.,1.);vec3 n=(modelViewMatrix*instanceMatrix*vec4(0.,0.,1.,0.)).xyz;float k=length(n),D=length(c.xyz),R=k*.235,m=D*.0072;
+float a=smoothstep(.05,.4,dot(n/k,-c.xyz/D))*(1.-smoothstep(.6,.95,D/min(uF,420.)));vA=vec3(a*smoothstep(.75,1.1,m/R),a*uN*.3,.16+.1*step(D,40.));
+c.xy+=position.xy*3.2*max(R,m);c.xyz*=1.-min(.5,.35/D);gl_Position=projectionMatrix*c;}`,
+ fragmentShader:`varying vec2 vP;varying vec3 vC;varying vec3 vA;void main(){float r=length(vP),h=max(0.,1.-r/3.2),a=max(vA.x*(1.-smoothstep(1.-vA.z,1.+vA.z,r)),vA.y*h*h*h);if(a<.004)discard;gl_FragColor=vec4(vC*.95,a);
 #include <encodings_fragment>
 }`}),TLH.length+RADL.length||1);
 for(const m of[tlB,tlD]){m.frustumCulled=false;m.count=0;scene.add(m)}for(const m of[tlH,tlM,tlG]){m.frustumCulled=false;m.setColorAt(0,new T.Color(1,1,1));m.count=0;scene.add(m)}tlH.instanceColor=null;tlG.renderOrder=6;
 /* bütün şəhərin işıqforları yox: başlar kameraya 240 m-dən (telefonda 170), parıltı 420 m-dən yaxın olanda çəkilir */
-const tlF={x:1e9,z:1e9},TLW=[0x22ff7a,0xffb81a,0xff2a1f],TLO=[0x0f2e1a,0x33280d,0x351210],tlNear=(x,z,force)=>{const F=tlF;if(!force&&Math.abs(x-F.x)+Math.abs(z-F.z)<30)return;F.x=x;F.z=z;let n=0,m=0;
+const tlF={x:1e9,z:1e9},TLW=[0x03e468,0xff7a04,0xff0e07],TLO=[0x031208,0x140a02,0x160403],tlNear=(x,z,force)=>{const F=tlF;if(!force&&Math.abs(x-F.x)+Math.abs(z-F.z)<30)return;F.x=x;F.z=z;let n=0,m=0;
  const put=(M,i,X,Y,Z,h,k,c)=>{dm.position.set(X,Y,Z);dm.rotation.set(0,h,0);dm.scale.setScalar(k);dm.updateMatrix();M.setMatrixAt(i,dm.matrix);if(c!==undefined)M.setColorAt(i,tlC.set(c))};
  for(const q of TLH){const d=Math.max(Math.abs(q.x-x),Math.abs(q.z-z));if(d>420)continue;const s=q.t.ls<0?2:q.t.ls,fx=Math.sin(q.h),fz=Math.cos(q.h),X=q.x,Y=q.y+(s-1)*TLD*q.k;
   put(tlG,m++,X+fx*.3*q.k,Y,q.z+fz*.3*q.k,q.h,q.k,TLW[s]);if(d>(CTO?170:240))continue;put(tlH,n,q.x,q.y,q.z,q.h,q.k);for(let j=0;j<3;j++)put(tlM,n*3+j,q.x+fx*.14*q.k,q.y+(j-1)*TLD*q.k,q.z+fz*.14*q.k,q.h,q.k,j==s?TLW[j]:TLO[j]);n++}
- /* radarın sarı mayakı yanıb-sönür */if(F.b)for(const r of RADL)if(Math.abs(r[0]-x)<420&&Math.abs(r[2]-z)<420)put(tlG,m++,r[0],r[1],r[2],r[3],1,0xffa514);
- let u=n*3,bn=0,dn=0;for(const q of TLP){const d=Math.max(Math.abs(q.x-x),Math.abs(q.z-z));if(d>130)continue;put(tlB,bn++,q.x,0,q.z,q.h,1);if(q.A)put(tlD,dn++,q.x,0,q.z,q.h,1);if(d>90)continue;
+ let u=n*3;/* radarın sarı mayakı yanıb-sönür */if(F.b)for(const r of RADL)if(Math.abs(r[0]-x)<420&&Math.abs(r[2]-z)<420){put(tlG,m++,r[0],r[1],r[2],r[3],1,TLW[1]);put(tlM,u++,r[0],r[1],r[2],r[3],1,TLW[1])}
+ let bn=0,dn=0;for(const q of TLP){const d=Math.max(Math.abs(q.x-x),Math.abs(q.z-z));if(d>130)continue;put(tlB,bn++,q.x,0,q.z,q.h,1);if(q.A)put(tlD,dn++,q.x,0,q.z,q.h,1);if(d>90)continue;
   const go=q.t.ls==2;put(tlM,u++,q.p[0],q.p[1]+.18,q.p[2],q.h-Math.PI/2,.5,go?TLO[2]:TLW[2]);put(tlM,u++,q.p[0],q.p[1]-.16,q.p[2],q.h-Math.PI/2,.5,go?TLW[0]:TLO[0])}instN(tlB,bn);instN(tlD,dn);
  instN(tlH,n);instN(tlM,u);instN(tlG,m)};
 const tlS=(t,tm)=>{const q=(tm+t.off)%26,a=t.grp?(q+13)%26:q;return a<10?0:a<12.5?1:2};
