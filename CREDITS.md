@@ -166,3 +166,7 @@ The scans were cut down to leaf cards, simplified trunks and far billboards for 
 ## Roadside parking (Azparking)
 
 Bay layout, zone signs and `parked/` (light far copies of the car models) were made for this game. The far copies are derived from the car models listed above and keep their authors and licences. Tariffs and hours follow Cabinet of Ministers decision No. 213 of 25 June 2023; zone borders and occupancy are approximate.
+
+## Hündürlüklər (yamaclar)
+
+`osm/yamac.js` — Bayıl, Badamdar və Yasamal yerinin hündürlükləri: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen/Tilezen, AWS Open Data). Bu ərazi üçün mənbə SRTM məlumatıdır: "SRTM courtesy of the U.S. Geological Survey" (ictimai istifadə). Hündürlüklər hamarlanıb, yolların meyili oyun üçün məhdudlaşdırılıb.

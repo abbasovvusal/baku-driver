@@ -31,7 +31,7 @@ const load=n=>Promise.all([J('trees/trees.json'),tx('trees/atlas.webp'),tx('tree
 const fr=new T.Frustum,pm=new T.Matrix4,sph=new T.Sphere;
 /* hər bir neçə kadrda: kameranın qarşısındakı xanaları seç, yaxın/uzaq siyahıları doldur */
 const update=(cam,f,gfx,maxD)=>{if(!ready||f-lt<(touch?4:2)&&f>=lt)return;lt=f;const S=scl,sc=S?S.k:1,cx=S?S.x+(cam.position.x-S.x)/sc:cam.position.x,cz=S?S.z+(cam.position.z-S.z)/sc:cam.position.z,cy=cam.position.y/sc;
-  cam.updateMatrixWorld();fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
+  cam.updateMatrixWorld();{const y=window.YM&&YM.push(cam);fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));if(y)YM.pop(cam)}
   const N1=(touch?gfx?55:42:gfx?110:75)/sc,F1=Math.min(maxD,touch?gfx?420:330:gfx?800:520)/sc,B1=(touch?90:150)/sc,R=Math.ceil(F1/C),ix=Math.floor(cx/C),iz=Math.floor(cz/C),{A,B,D}=far.userData,cw=cam.matrixWorld.elements,bl_=Math.hypot(cw[8],cw[10])||1,bx=cw[8]/bl_,bz=cw[10]/bl_;let nf=0;for(const m of near_)m.count=0;const BW=(touch?15:26)/sc;/* bu zolaqda həm model, həm lövhə çəkilir (fesil.js fade) */FS.setFade(N1*sc,BW*sc,sc);
   for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++){const q=cells.get((ix+i)*4096+iz+j);if(!q)continue;const dc=Math.hypot(q.x-cx,q.z-cz);if(dc>F1+30)continue;const nr=dc<30+28/sc;
     sph.center.set(S?S.x+(q.x-S.x)*sc:q.x,5*sc,S?S.z+(q.z-S.z)*sc:q.z);sph.radius=48*sc;const bh=!nr&&!fr.intersectsSphere(sph);/* güzgü üçün arxadakı ağaclar: yalnız uzaq lövhə kimi */if(bh&&!(back&&dc<(touch?130:190)&&(q.x-cx)*bx+(q.z-cz)*bz>dc*.7))continue;

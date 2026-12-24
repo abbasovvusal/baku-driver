@@ -66,7 +66,7 @@ const far=m=>wrap(m,'fs',s=>{Object.assign(s.uniforms,{uFa:U.uFa,uFd:U.uFd,uFe:U
 if(id<4.5)diffuseColor=fsLeaf(diffuseColor,k,vUv*vec2(66.,44.)+vFh.xy*90.,tw);}`)});
 /* ---- yaxın model ilə uzaq lövhənin keçidi: zolaqda ikisi də çəkilir, biri nöqtə-nöqtə itir, o biri görünür. uFz = (sərhəd, zolağın eni) ---- */
 const FZ={value:new T.Vector2(42,14)},IGN='fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))',
- fzV=(p,b)=>`{/* three Lambert materialına cameraPosition vermir (0 qalır), ona görə viewMatrix-dən */vec3 cp_=(-(transpose(mat3(viewMatrix))*viewMatrix[3].xyz));float d=distance(${p}.xz,cp_.xz)+max(0.,cp_.y-${p}.y-14.*uFs),s=(${b})?.6:1.;vFz=clamp((uFz.x*s-1.-d)/(uFz.y*s),0.,1.);}`,
+ fzV=(p,b)=>`{/* three Lambert materialına cameraPosition vermir (0 qalır), ona görə viewMatrix-dən */vec3 cp_=(-(transpose(mat3(viewMatrix))*viewMatrix[3].xyz));\n#ifdef YREL\ncp_.y-=yG(cp_.xz).x;\n#endif\nfloat d=distance(${p}.xz,cp_.xz)+max(0.,cp_.y-${p}.y-14.*uFs),s=(${b})?.6:1.;vFz=clamp((uFz.x*s-1.-d)/(uFz.y*s),0.,1.);}`,
  fade=(m,isFar)=>wrap(m,'fz',s=>{s.uniforms.uFz=FZ;s.uniforms.uFs=FSc;s.vertexShader='uniform vec2 uFz;uniform float uFs;varying float vFz;\n'+s.vertexShader.replace('#include <fog_vertex>',(isFar?fzV('aP','aQ.z>3.5&&aQ.z<4.5')+'\nif(aQ.w>.5)vFz=0.;':'\n#ifdef USE_INSTANCING\n'+fzV('instanceMatrix[3]','uv.y>.5&&(uv.y<.75?uv.x>.5:uv.x<.125)')+'\n#else\nvFz=1.;\n#endif')+'\n#include <fog_vertex>');
   s.fragmentShader='varying float vFz;\n'+s.fragmentShader.replace('#include <alphatest_fragment>',(isFar?`if(vFz>.38&&${IGN}<(vFz-.38)/.62)discard;`:`if(vFz<.625&&${IGN}>=vFz*1.6)discard;`)+'\n#include <alphatest_fragment>')}),FSc={value:1};
 /* ---- yer: kind 'g' ot, 's' torpaq, 'p' səki. uv: dünya koordinatı ---- */
