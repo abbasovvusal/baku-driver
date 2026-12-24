@@ -22,6 +22,12 @@ const leave=(n='')=>{leaving=true;drop();host=false;code='';everIn=false;set('of
 /* Yalnız birbaşa bağlantı: ötürücü server yoxdur. STUN hər telefona öz xarici ünvanını göstərir */
 const STUN=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
 const opt=()=>({debug:0,config:{iceServers:STUN},...window.__PEER});
+/* Şəbəkə yoxlaması: telefon iki STUN serverinə eyni portdan yazır. Xarici port ikisində eynidirsə, birbaşa yol açmaq olur;
+   fərqlidirsə (simmetrik NAT), başqa şəbəkədəki dost bizə düzgün ünvanla yaza bilmir */
+let netR='',netB=false;
+const netTest=async()=>{if(netB)return;netB=true;netR='Şəbəkə yoxlanır…';ui();const S=[];let pc=null;try{pc=new RTCPeerConnection(opt().config);pc.createDataChannel('x');await new Promise(async ok=>{setTimeout(ok,6000);pc.onicecandidate=e=>{const c=e.candidate;if(!c||!c.candidate)return e.candidate?0:ok();const f=c.candidate.split(' ');if(f[7]=='srflx'&&f[2].toLowerCase()=='udp')S.push([f[4],f[5]])};await pc.setLocalDescription(await pc.createOffer())})}catch(e){}try{pc&&pc.close()}catch(e){}
+  const v4=S.filter(q=>!q[0].includes(':')),sym=v4.some(a=>v4.some(b=>a[0]===b[0]&&a[1]!==b[1]));netB=false;
+  netR=!S.length?'Şəbəkən: BAĞLI. Xarici ünvan alınmadı, yalnız eyni şəbəkədə və ya hotspot ilə oynamaq olar.':sym?'Şəbəkən: ÇƏTİN. Başqa şəbəkədəki dosta birbaşa qoşulmaq çox vaxt alınmır, hotspot ilə oynayın.':'Şəbəkən: UYĞUN. Dostunun telefonunda da «UYĞUN» yazılırsa, birbaşa qoşula bilərsiniz.';ui()};
 const newCode=()=>String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
 const reopen=p=>{if(p===peer&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}};
 const netErr='Bağlantı xidmətinə qoşulmaq olmadı. İnterneti yoxla və yenidən cəhd et.';
@@ -42,7 +48,9 @@ const WHY={ver:'Dostunun oyunu başqa versiyadadır. Hər ikiniz səhifəni yeni
 const join=async c=>{c=String(c).replace(/\D/g,'').slice(0,6);if(c.length!=6)return;drop();host=false;code=c;tries=fails=0;everIn=false;set('wait','Otağa qoşulur…');try{await lib()}catch(e){return leave(netErr)}if(st!='wait'||host||code!==c)return;dial()};
 const again=(ms,n)=>{if(leaving||!code||host)return;clearTimeout(retT);clearTimeout(opT);if(++tries>40)return leave(everIn?'Otaq bağlandı.':'Otaq tapılmadı. Kodu yoxla, dostunun oyunu açıq olmalıdır.');for(const r of[...R.values()])gone(r,true);R.clear();const o=conn;conn=null;if(o)try{o.close()}catch(e){}set('wait',n);retT=setTimeout(dial,ms)};
 const dial=()=>{if(!code||host)return;const go=p=>{const c=conn=p.connect(PRE+code,{reliable:false,serialization:'json'});if(!c)return again(3000,'Yenidən qoşulur…');
-    opT=setTimeout(()=>{if(c!==conn||st=='in')return;if(++fails>=3)return leave('Dostunla birbaşa bağlantı qurulmadı. Mobil internet bəzən buna imkan vermir: biriniz Wi-Fi-a keçib yenidən yoxlayın.');again(500,'Bağlantı qurulur, bir az çəkə bilər…')},14000);
+    opT=setTimeout(()=>{if(c!==conn||st=='in')return;
+      /* cavab ümumiyyətlə gəlməyibsə, günah şəbəkədə deyil: dostun oyunu arxa plandadır və telefon onu dayandırıb */const pc=c.peerConnection;if(!pc||!pc.remoteDescription)return again(300,'Dostunun oyunu cavab vermir. O, oyunu ekranda açıq saxlamalıdır. Gözləyirik…');
+      if(++fails>=2){leave('Dostunun oyunu cavab verdi, amma iki şəbəkə arasında birbaşa yol açılmadı. Biriniz telefonda hotspot (modem) açsın, o biri həmin Wi-Fi-a qoşulsun, sonra yenidən yoxlayın.');netTest();return}again(300,'Bağlantı qurulur, bir az çəkə bilər…')},14000);
     c.on('open',()=>{if(c===conn)put(c,{t:'hi',v:VER,n:cleanN(cfg.nick),u:ME})});
     c.on('data',m=>{if(c!==conn||!m||typeof m!='object'||typeof m.t!='string'||!m.t)return;hostAt=now();
       if(m.t=='no'){leave(WHY[m.w]||'Otağa qoşulmaq olmadı.')}
@@ -68,7 +76,7 @@ const r2=v=>Math.round((v||0)*100)/100,r3=v=>Math.round((v||0)*1e3)/1e3,wrap=h=>
 const mine=()=>{const pl=A.pl,t=Math.round(now()),off=A.state=='menu'||A.state=='load'||A.state=='over'||!A.GZ()||!pl||!A.pv;if(off)return[t,'',0,0,0,0,0,0,0,0,0,0,0,0,0,0];
   const f=A.foot,q=f?f.car:null,b=f?q:pl,car=f?q&&q.car:A.pv,k=f?q&&q.k:A.curK||cfg.car,bs=!f&&A.pv.bl?A.pv.bl.st:0;
   return[t,b&&k||'',(car&&car.col)|0,r2(b&&b.x),r2(b&&b.z),r3(wrap(b&&b.h)),r2(b&&b.y),f?0:r2(pl.vf),f?0:r3(pl.st),f?0:r3(pl.w),1|(bs>1?2:0)|(bs==1?4:0)|(!f&&A.horn()?8:0)|(f?16:0)|(A.state!='play'?32:0)|(pl.fall>.6?64:0),f?r2(pl.x):0,f?r2(pl.z):0,f?r3(wrap(pl.h)):0,f?r2(pl.y):0,f?r2(pl.vf):0]};
-let envT=0;setInterval(()=>{if(st!='in')return;const t=now();
+let envT=0,ivT=0;setInterval(()=>{const t=now(),slept=t-ivT>4000;ivT=t;if(st!='in')return;/* oyun arxa planda dayanıbsa, dostları vaxtı bitmiş saymırıq */if(slept){hostAt=t;for(const q of cl.values())q.at=t}
   if(host){for(const q of[...cl.values()])if(t-q.at>30000)kick(q);if(!cl.size)return;const me=mine();for(const q of cl.values()){const m={0:me};for(const o of cl.values())if(o!==q&&o.s)m[o.id]=o.s;put(q.c,{t:'S',m})}if(t-envT>10000){envT=t;env()}}
   else{if(t-hostAt>12000&&!document.hidden){hostAt=t;again(500,'Bağlantı kəsildi, yenidən qoşulur…');return}put(conn,{t:'s',s:mine()})}},66);
 
@@ -173,16 +181,17 @@ const ui=()=>{const n=R.size+1,on=st=='in';for(const i of['mOnl','pOnl'])if($(i)
   else if(st=='off'){if(note)L.push(el('p',{className:'onN',textContent:note}));const nk=el('input',{id:'onNick',type:'text',maxLength:14,value:cfg.nick,autocomplete:'off',enterKeyHint:'done'});nk.oninput=()=>{const v=cleanN(nk.value);if(v){cfg.nick=v;A.save()}};nk.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')nk.blur()};
     const jn=el('button',{className:'go',id:'onJoin',textContent:'Kodla qoşul',disabled:typed.length!=6,onclick:()=>join(typed)}),cd=el('div',{id:'onCode',textContent:typed.padEnd(6,'·')}),pad=el('div',{id:'onPad'});
     for(const k of['1','2','3','4','5','⌫','6','7','8','9','0','C'])pad.append(el('button',{textContent:k,ariaLabel:k=='⌫'?'Sonuncu rəqəmi sil':k=='C'?'Hamısını sil':k,onclick:()=>{typed=k=='⌫'?typed.slice(0,-1):k=='C'?'':(typed+k).slice(0,6);ui()}}));
-    L.push(el('label',{className:'onL'},'Adın',nk),el('button',{className:'go',id:'onNew',textContent:'Otaq yarat',onclick:()=>create()}),el('div',{className:'onL'},'Dostunun kodu',cd),pad,jn,el('small',{textContent:'Qoşulma pulsuz PeerJS xidməti ilə gedir: həmin xidmət və otaqdakılar IP ünvanını görə bilər. Kodu yalnız tanıdıqlarına ver.'}))}
+    if(netR)L.push(el('p',{className:'onN',id:'onNet',textContent:netR}));
+    L.push(el('label',{className:'onL'},'Adın',nk),el('button',{className:'go',id:'onNew',textContent:'Otaq yarat',onclick:()=>create()}),el('div',{className:'onL'},'Dostunun kodu',cd),pad,jn,el('button',{id:'onNt',textContent:'📶 Şəbəkəmi yoxla',disabled:netB,onclick:netTest}),el('small',{textContent:'Qoşulma pulsuz PeerJS xidməti ilə gedir: həmin xidmət və otaqdakılar IP ünvanını görə bilər. Kodu yalnız tanıdıqlarına ver.'}))}
   else if(st=='wait')L.push(P(note),el('button',{id:'onOut',textContent:'Ləğv et',onclick:()=>leave()}));
   else if(raceUi(L,P));
   else{L.push(el('div',{className:'onL'},'Otaq kodu',el('div',{id:'onCode',textContent:code})),el('button',{id:'onShare',textContent:'Linki dostuna göndər',onclick:share}));if(tip)L.push(el('p',{className:'onN',textContent:tip}));const u=el('ul',{id:'onList'}),row=(c,t,s,...k)=>{const d=el('i');d.style.background=c;u.append(el('li',{},d,el('b',{textContent:t}),el('span',{textContent:s}),...k))};row(COL[myId%COL.length],cleanN(cfg.nick),'sən');
     for(const r of R.values()){const f=r.buf.length?r.buf[r.buf.length-1][10]:0;row(r.col,r.n,f&1?f&32?'fasilədə':'oyunda':'menyuda',...(A.state=='pause'&&A.GZ()&&f&1?[el('button',{textContent:'Yanına get',onclick:()=>{const e=goTo(r);if(e){tip=e;ui()}else{tip='';A.resume()}}})]:[]))}
-    L.push(u);if(R.size==0)L.push(P('Dostun qoşulanda burada görünəcək.'));const g=el('button',{className:'go',id:'onGo',textContent:A.state=='pause'?'Davam et':$('go').disabled?'Oyun yüklənir…':'Oyuna gir',disabled:A.state!='pause'&&$('go').disabled,onclick:enter});L.push(g);if(host&&R.size)L.push(btn('onRace','🏁 Küçə yarışı',()=>{pickR=true;ui()}));L.push(el('button',{id:'onOut',textContent:host?'Otağı bağla':'Otaqdan çıx',onclick:()=>{if(host)for(const q of cl.values())put(q.c,{t:'bye'});else put(conn,{t:'bye'});tip='';setTimeout(()=>leave(),60)}}));L.push(el('small',{textContent:(host?'':'Küçə yarışını otaq sahibi başladır. ')+'Data qənaəti üçün otaqda radio sönür. İstəsən, «Radio» düyməsi ilə aça bilərsən.'}))}
+    L.push(u);if(R.size==0)L.push(P(host?'Linki göndərəndən sonra bura qayıt: dostun qoşulana qədər oyun ekranda açıq qalmalıdır.':'Dostun qoşulanda burada görünəcək.'));const g=el('button',{className:'go',id:'onGo',textContent:A.state=='pause'?'Davam et':$('go').disabled?'Oyun yüklənir…':'Oyuna gir',disabled:A.state!='pause'&&$('go').disabled,onclick:enter});L.push(g);if(host&&R.size)L.push(btn('onRace','🏁 Küçə yarışı',()=>{pickR=true;ui()}));L.push(el('button',{id:'onOut',textContent:host?'Otağı bağla':'Otaqdan çıx',onclick:()=>{if(host)for(const q of cl.values())put(q.c,{t:'bye'});else put(conn,{t:'bye'});tip='';setTimeout(()=>leave(),60)}}));L.push(el('small',{textContent:(host?'':'Küçə yarışını otaq sahibi başladır. ')+'Data qənaəti üçün otaqda radio sönür. İstəsən, «Radio» düyməsi ilə aça bilərsən.'}))}
   const s=box.scrollTop;box.replaceChildren(...L);box.scrollTop=s};
 const open=()=>{tip='';pickR=false;A.show('onl');ui()},close=()=>{if(pickR){pickR=false;ui()}else if(A.state=='over')A.menu();else A.show(A.state=='pause'?'pause':'menu')};
 /* oyunçuların vəziyyəti dəyişəndə siyahı təzələnir (ad yazılarkən yox) */let uk='';setInterval(()=>{if(box.hidden||st=='off')return;const k=[st,$('go').disabled,A.state,...[...R.values()].map(r=>r.buf.length?r.buf[r.buf.length-1][10]&33:0)].join();if(k!==uk){uk=k;ui()}},500);
 const fromHash=()=>{const m=/^#otaq-(\d{6})$/.exec(location.hash);if(!m||st!='off')return;typed=m[1];if(A.state=='play')A.pause();if(A.state=='menu'||A.state=='pause')open()};
 for(const i of['mOnl','pOnl'])if($(i))$(i).onclick=open;addEventListener('hashchange',fromHash);fromHash();ui();
-return{step,peds,mini,big,cars,open,started,get R(){return R},get st(){return st},get code(){return code},get ra(){return ra},get hr(){return hr},finish,racers,raceAsk,raceEnd,get note(){return note},create,join,leave,goTo,view,mine,good};
+return{step,peds,mini,big,cars,open,started,get R(){return R},get st(){return st},get code(){return code},get ra(){return ra},get hr(){return hr},netTest,get net(){return netR},finish,racers,raceAsk,raceEnd,get note(){return note},create,join,leave,goTo,view,mine,good};
 };
