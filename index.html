@@ -36,7 +36,8 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 #vTab{grid-template-columns:1fr 1fr}#lapsSel{grid-template-columns:repeat(4,minmax(0,1fr))}
 #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px}
 #stats i{display:block;height:7px;background:var(--deep);border-radius:4px;overflow:hidden}#stats u{display:block;height:100%;background:#fff}
-#cols{display:flex;gap:4px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}#cols::-webkit-scrollbar{display:none}#cols button{flex:0 0 40px;width:40px;height:40px;padding:0;display:grid;place-items:center}
+#colW{position:relative;min-width:0;touch-action:pan-y}#colW[hidden],#colW [hidden]{display:none}.rot #colW,.rot #cols{touch-action:none}#colL,#colR{position:absolute;top:0;bottom:0;width:38px;min-height:0;padding:0;border-radius:0;font-size:30px;line-height:1;color:#fff}#colL{left:0;text-align:left;background:linear-gradient(90deg,#4a1f5e 60%,#4a1f5e00)}#colR{right:0;text-align:right;background:linear-gradient(270deg,#4a1f5e 60%,#4a1f5e00)}
+#cols{position:relative;display:flex;gap:4px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;touch-action:pan-y;padding:2px 0}#cols::-webkit-scrollbar{display:none}#cols button{flex:0 0 40px;width:40px;height:40px;padding:0;display:grid;place-items:center}
 #cols button::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);border:2px solid #ffffff80}#cols [aria-pressed=true]::before{border-color:#fff;box-shadow:0 0 0 3px var(--fire)}
 .go{background:var(--fire);color:#250a02;font-weight:800;font-size:24px;min-height:56px;width:100%}
 .go:disabled{opacity:.6}
@@ -52,7 +53,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div class="pick" id="srSel" role="group" aria-label="Marşrut" hidden></div>
   <div class="pick" id="diffSel" role="group" aria-label="Çətinlik" hidden></div>
   <div id="stats"></div>
-  <div id="cols" role="group" aria-label="Rəng"></div>
+  <div id="colW"><div id="cols" role="group" aria-label="Rəng"></div><button id="colL" aria-label="Əvvəlki rənglər" hidden>‹</button><button id="colR" aria-label="Növbəti rənglər" hidden>›</button></div>
   <button id="cBuy" hidden></button>
   <button id="kGar" hidden></button>
   <button class="go" id="go" disabled>Yüklənir…</button>
