@@ -1668,28 +1668,31 @@ const on0=()=>state=='play'||state=='pause'||state=='menu',WXD=new T.Vector3(.25
 const plwO={},plwP=()=>{plwO.x=pl.x;plwO.z=pl.z;plwO.h=pl.h;plwO.y=pl.y;plwO.v=Math.abs(pl.vf||0);return plwO};
 /* güclü yağışda günəş yoxdur: kölgə xəritəsi bir dəfə boşaldılır və daha çəkilmir (şeyder dəyişmir, donma olmur) */
 const shOff=off=>{const sh=sun.shadow;if(off==!sh.autoUpdate||off&&!sh.map)return;sh.autoUpdate=!off;if(off){const o=ren.getRenderTarget(),a=ren.getClearAlpha();ren.getClearColor(tc3);ren.setRenderTarget(sh.map);ren.setClearColor(0xffffff,1);ren.clear();ren.setRenderTarget(o);ren.setClearColor(tc3,a)}};
-const wxHeavy=()=>{const rn=state=='menu'?0:WX.rn;shOff(rn>(sun.shadow.autoUpdate?.9:.8));const w=rn>(wetR?.15:.4);if(w!=wetR&&state=='play'){wetR=w;/* hava dəyişdi: keyfiyyət həddini yenidən ölç */drsMin=cfg.gfx?.6:.5;drsP=null;drsB=0;drsK=2;drsC=clock;if(pr>1.5&&TOUCH)size()}};
+const wxHeavy=()=>{const rn=state=='menu'?0:WX.rn;shOff(rn>0&&WX.gl>(sun.shadow.autoUpdate?.8:.7));const w=rn>(wetR?.15:.4);if(w!=wetR&&state=='play'){wetR=w;/* hava dəyişdi: keyfiyyət həddini yenidən ölç */drsMin=cfg.gfx?.6:.5;drsP=null;drsB=0;drsK=2;drsC=clock;if(pr>1.5&&TOUCH)size()}};
+/* yağışın gücü fəslə görədir: k damcı miqdarı, g səmanın tutqunluğu, w yolun yaşlığı, s tufan ehtimalı. Yazda yüngül, işıqlı leysan, payızda sıx yağış */
+const RSN={yaz:{k:.4,g:.5,w:.7,s:.06},yay:{k:.45,g:.55,w:.7,s:.25},payiz:{k:.78,g:.88,w:1,s:.3},qis:{k:.55,g:.85,w:.9,s:.06}},rsn=()=>RSN[FS.key]||RSN.payiz;
 const wxStep=dt=>{const au=(cfg.wx||'auto')=='auto',want=au?WX.k:cfg.wx;/* fasilədə mənzərə yerində durur; yalnız yeni seçilən hava və ya fəsil görünsün deyə bir az irəliləyir */if(state=='pause'&&!(FT&&FT.on)&&WX.cur===want&&!(clock<WX.pv))dt=0;
   if(au&&state=='play'){WX.t-=dt;if(WX.t<=0){WX.t=MR(150,300);WX.k=wxPick()}}
-  if(WX.cur!==want){WX.a=Math.max(0,WX.a-dt/5);if(WX.a<=0){WX.cur=want;WX.storm=Math.random()<.55;if(state=='play'&&want!='clear')say({snow:'❄️ Qar yağır',rain:WX.storm?'⛈ Tufan başlayır':'🌧 Yağış başlayır',wind:'🌬 Xəzri əsir',fog:'🌫 Duman çökür'}[want],{snow:'Yol çox sürüşkəndir: yavaş sür, əvvəlcədən tormoz ver',rain:'Yol yaş və sürüşkəndir, əyləc yolu uzanır',wind:'Güclü külək maşını yana itələyir',fog:'Görmə məsafəsi azdır, ehtiyatlı sür'}[want],2.6)}}else WX.a=Math.min(1,WX.a+dt/8);
+  if(WX.cur!==want){WX.a=Math.max(0,WX.a-dt/5);if(WX.a<=0){WX.cur=want;WX.storm=Math.random()<rsn().s;if(state=='play'&&want!='clear')say({snow:'❄️ Qar yağır',rain:WX.storm?'⛈ Tufan başlayır':FS.key=='yaz'?'🌦 Yaz yağışı başlayır':'🌧 Yağış başlayır',wind:'🌬 Xəzri əsir',fog:'🌫 Duman çökür'}[want],{snow:'Yol çox sürüşkəndir: yavaş sür, əvvəlcədən tormoz ver',rain:'Yol yaş və sürüşkəndir, əyləc yolu uzanır',wind:'Güclü külək maşını yana itələyir',fog:'Görmə məsafəsi azdır, ehtiyatlı sür'}[want],2.6)}}else WX.a=Math.min(1,WX.a+dt/8);
   const k=WX.cur,a=k=='clear'?0:WX.a,rn=k=='rain'?a:0,wd=k=='wind'?a:0,fg=k=='fog'?a:0,sn=k=='snow'?a:0;WX.sn=sn;WX.rn=rn;
+  const rs=rsn(),rq=WX.rk===undefined||!rn?1:Math.min(1,dt*.4);WX.rk=lerp(WX.rk??rs.k,rs.k,rq);WX.rg=lerp(WX.rg??rs.g,rs.g,rq);const rg=WX.gl=rn*WX.rg;
   {/* qar yağanda örtük qalınlaşır, dayananda yol təmizlənir, yağış qarı əridir */const b=snBase()*(1-.45*rn),g=Math.max(b,sn),r=Math.max(b*.62,sn*.8)*(1-.6*rn);WX.gc+=(g-WX.gc)*Math.min(1,dt*(g>WX.gc?.05:.012));WX.rc+=(r-WX.rc)*Math.min(1,dt*(r>WX.rc?.045:.014));snPut();
   const i=WX.rc*(mode=='yaris'?.35:mode=='mek'?.3:1)*(1-WX.cv)*(QR&&pl&&WX.rc>.1&&QR.grit(pl.x,pl.z)?.45:1);WX.ice+=(i-WX.ice)*Math.min(1,dt*3)}
-  WX.wd=wd;WX.fg=fg;WX.wet+=(rn-WX.wet)*Math.min(1,dt*(rn>WX.wet?.25:.02));
-  const st=WX.st+=((k=='rain'&&WX.storm?rn:0)-WX.st)*Math.min(1,dt*.6);
+  WX.wd=wd;WX.fg=fg;{const w=rn*rs.w;WX.wet+=(w-WX.wet)*Math.min(1,dt*(w>WX.wet?.25:.02))}
+  const st=WX.st+=((k=='rain'&&WX.storm?rn*.75:0)-WX.st)*Math.min(1,dt*.6);
   WX.gs=wd||st>.02?clamp(.55+.35*Math.sin(clock*.53)+.3*Math.sin(clock*1.71+1)+.15*Math.sin(clock*4.3),0,1.3):0;
-  WX.ri=rn?clamp(.72+.2*Math.sin(clock*.11)+.14*Math.sin(clock*.37+2)+.3*st,.4,1.2):0;
+  WX.ri=rn?clamp(.72+.2*Math.sin(clock*.11)+.14*Math.sin(clock*.37+2)+.3*st,.4,1.2)*WX.rk:0;
   /* şimşək: fırtınalı yağışda 7-22 saniyədən bir, 2-3 çaxma, sonra gurultu (uzaqlıq qədər gecikmə) */
   if(rn>.6&&WX.storm&&state=='play'){WX.lt=(WX.lt??5)-dt;if(WX.lt<=0){WX.lt=MR(7,22);lnS=clock;lnN=Math.random()<.6?3:2;const d=MR(.25,3.2);WX.bo=d<2;if(WX.bo)boltNew();thunder(d,d<1.1)}}
   let lf=0;{const t=clock-lnS;if(t>=0&&t<.6)for(let i=0;i<lnN;i++){const u=t-[0,.11,.26][i];if(u>=0)lf=Math.max(lf,Math.exp(-u*22)*(i==1?.6:1))}}WX.lf=lf;boltM.visible=lf>.02&&!!WX.bo;boltU.uA.value=Math.min(1,lf*1.3);
-  const b=WX.base;if(b){const dim=Math.max(rn*.92,fg*.7,wd*.68,sn*.85);tc2.set(b.hor);const l=(tc2.r+tc2.g+tc2.b)/3;if(wd>fg&&wd>rn)tc2.setRGB(l*1.18,l*.95,l*.6);else if(rn>fg){const q=l*(1-.38*st);tc2.setRGB(.45*q,.475*q,.51*q)}else if(sn>fg)tc2.setRGB(l*.86,l*.91,l*.97);else tc2.setRGB(l*.92,l*.95,l);
+  const b=WX.base;if(b){const dim=Math.max(rg*.92,fg*.7,wd*.68,sn*.85);tc2.set(b.hor);const l=(tc2.r+tc2.g+tc2.b)/3;if(wd>fg&&wd>rn)tc2.setRGB(l*1.18,l*.95,l*.6);else if(rn>fg){const q=l*(1-.38*st);tc2.setRGB(.45*q,.475*q,.51*q)}else if(sn>fg)tc2.setRGB(l*.86,l*.91,l*.97);else tc2.setRGB(l*.92,l*.95,l);
     scene.fog.color.set(b.hor).lerp(tc2,dim);for(const [u,c] of [[skyU.top,b.top],[skyU.mid,b.mid],[skyU.hor,b.hor]])u.value.set(c).lerp(tc2,dim*(u===skyU.hor?1:.85));skyU.st.value=b.st*(1-dim);skyU.sc.value.set(b.sc).multiplyScalar(1-dim*.9);
-    skyU.rc.value=rn;skyU.wo.value.x+=dt*(.002+.02*rn+.03*st);skyU.wo.value.y+=dt*(.001+.012*rn);if(envQ||Math.abs(dim-envD)>.45||dim<.02&&envD>.1)bakeNow(dim);
-    /* yağışda faralar gündüz də yanır */headI=Math.max(b.sp,1.2*Math.max(rn,sn));
-    sun.intensity=b.si*(1-.74*rn-.16*st-.55*fg-.2*wd-.62*sn)*(1-.12*WX.gc);hemi.intensity=b.hi*(1-.14*sn-.42*rn-.2*st-.05*fg)+lf*2.4;
+    skyU.rc.value=rg;skyU.wo.value.x+=dt*(.002+.02*rn+.03*st);skyU.wo.value.y+=dt*(.001+.012*rn);if(envQ||Math.abs(dim-envD)>.45||dim<.02&&envD>.1)bakeNow(dim);
+    /* yağışda faralar gündüz də yanır */headI=Math.max(b.sp,1.2*Math.max(rg,sn));
+    sun.intensity=b.si*(1-.74*rg-.16*st-.55*fg-.2*wd-.62*sn)*(1-.12*WX.gc);hemi.intensity=b.hi*(1-.14*sn-.42*rg-.2*st-.05*fg)+lf*2.4;
     if(lf>0){tc3.setRGB(.8,.85,1);for(const u of [skyU.top,skyU.mid,skyU.hor])u.value.lerp(tc3,lf*.75);scene.fog.color.lerp(tc3,lf*.45)}}
   /* duman daha sıx və eksponensiala yaxın: yaxın məsafə tez bağlanır */
-  scene.fog.near=lerp(TOUCH?160:220,4,fg)*(1-.9*Math.max(rn,sn))*(1-.6*wd);scene.fog.far=lerp(TOUCH?950:1900,190,fg)*(1-(.68+.12*st)*rn*Math.min(1,WX.ri))*(1-.7*sn)*(1-.62*wd*(.7+.3*Math.min(1,WX.gs)));
+  scene.fog.near=lerp(TOUCH?160:220,4,fg)*(1-.9*Math.max(rg,sn))*(1-.6*wd);scene.fog.far=lerp(TOUCH?950:1900,190,fg)*(1-(.68+.12*st)*rn*Math.min(1,WX.ri))*(1-.7*sn)*(1-.62*wd*(.7+.3*Math.min(1,WX.gs)));
   /* görünməyən uzaq obyektlər çəkilmir: kameranın uzaq sərhədi dumana bağlıdır (FPS) */
   {const f=Math.min(5000,scene.fog.far*1.03+40);if(Math.abs(cam.far-f)>f*.02){cam.far=f;cam.updateProjectionMatrix();sky.scale.setScalar(Math.min(1,f*.9/3500))}}
   if(Math.abs(WX.wet-(WX.wl??-1))>.004){WX.wl=WX.wet;for(const [m,c] of WETF)if(!ROADM.includes(m))m.color.copy(c).multiplyScalar(1-.3*WX.wet);for(const m of ROADM){m.roughness=.9-.56*WX.wet;m.envMapIntensity=.22+.95*WX.wet;m.color.setScalar(1-.42*WX.wet)}}WRU.w.value=WX.wet;WRU.r.value=rn*WX.ri;
