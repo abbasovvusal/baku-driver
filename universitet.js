@@ -19,7 +19,12 @@ const wall=(g,P,H,col)=>{let A=0;for(let i=0;i<P.length;i++){const a=P[i],c=P[(i
 /* yamacda bina üfüqi qalır: yer hündürlüyünü şeyder əlavə edir, ona görə buradan çıxılır (relyef.js) */
 const lvl=(o,m,B)=>{for(const g of o.gs){const p=g.p;for(let i=m.get(g)||0;i<p.length;i+=3)p[i+1]=p[i+1]<.01?-.25:p[i+1]+B-YM.h(p[i],p[i+2])}},mark=o=>new Map([...o.gs].map(g=>[g,g.p.length])),
  own=o=>{const f=o.g;o.gs=new Set;o.g=k=>{const g=f(k);o.gs.add(g);return g};return o};
-const flag=(o,W,a,d,h)=>{const p=W(a,0,d),st=o.g('stone');st.cyl(p[0],0,p[2],.32,.4,0xb9b4a8,{n:8});o.g('steel').cyl(p[0],.4,p[2],.07,8.4,0xc9cfd3,{n:6,r2:.045});const w=2.5,n=5;/* Azərbaycan bayrağı: göy, qırmızı, yaşıl */[0x3f9c35,0xe4002b,0x0092bc].forEach((c,j)=>{for(let i=0;i<n;i++){const q=e=>{const v=W(a+.07+e/n*w,0,d+Math.sin(e*1.35)*.16*e/n);return(y)=>[v[0],y-e/n*.12,v[2]]},A=q(i),B=q(i+1),y=7.1+j*.52;st.q(A(y),B(y),B(y+.52),A(y+.52),c);st.q(A(y),A(y+.52),B(y+.52),B(y),c)}});cCir(p[0],p[2],.35);return p};
+const flag=(o,W,a,d,h)=>{const p=W(a,0,d),st=o.g('stone');st.cyl(p[0],0,p[2],.32,.4,0xb9b4a8,{n:8});o.g('steel').cyl(p[0],.4,p[2],.07,8.4,0xc9cfd3,{n:6,r2:.045});const w=2.5,n=5;/* Azərbaycan bayrağı: göy, qırmızı, yaşıl */[0x3f9c35,0xe4002b,0x0092bc].forEach((c,j)=>{for(let i=0;i<n;i++){const q=e=>{const v=W(a+.07+e/n*w,0,d+Math.sin(e*1.35)*.16*e/n);return(y)=>[v[0],y-e/n*.12,v[2]]},A=q(i),B=q(i+1),y=7.1+j*.52;st.q(A(y),B(y),B(y+.52),A(y+.52),c);st.q(A(y),A(y+.52),B(y+.52),B(y),c)}});
+  /* aypara və səkkizguşəli ulduz, bayrağın hər iki üzündə */
+  const P=(u,v,k)=>{const e=u/w*n,z=W(a+.07+u,0,d+Math.sin(e*1.35)*.16*e/n+k*.025);return[z[0],7.88+v-e/n*.12,z[2]]},Q=(a,b,c,d)=>{for(const k of[1,-1]){const f=t=>P(t[0],t[1],k);k>0?st.q(f(a),f(b),f(c),f(d),0xffffff):st.q(f(a),f(d),f(c),f(b),0xffffff)}};
+  const cu=1.14,N=8,O=i=>{const t=.62+i/N*(6.283-1.24);return[cu+Math.cos(t)*.2,Math.sin(t)*.2]},I=i=>{const t=.8+i/N*(6.283-1.6);return[cu+.045+Math.cos(t)*.165,Math.sin(t)*.165]};for(let i=0;i<N;i++)Q(O(i),O(i+1),I(i+1),I(i));
+  for(let i=0;i<8;i++){const S=(t,r)=>[cu+.27+Math.cos(t)*r,Math.sin(t)*r],t=i*.7854;Q([cu+.27,0],S(t-.3927,.062),S(t,.125),S(t+.3927,.062))}
+  cCir(p[0],p[2],.35);return p};
 const bench=(o,W,a,d,h)=>{const q=W(a,0,d),b=(x,y,z,w,H,e,c)=>{const p=[q[0]+x*Math.cos(h)+z*Math.sin(h),0,q[2]-x*Math.sin(h)+z*Math.cos(h)];o.g('stone').box(p[0],y,p[2],w,H,e,c,{r:h})};b(0,.42,0,2.2,.07,.5,0x9a6b3f);b(0,.62,-.27,2.2,.42,.06,0x9a6b3f);for(const s of[-.85,.85])b(s,0,0,.1,.44,.46,0x3a3f44);const p=W(a,0,d);cBox(p[0],p[2],2.2,.6,h)};
 
 for(const u of window.UNV||[]){const [cx,cz,nx,nz,L]=u.d,h=Math.atan2(nx,nz),W=(a,y,d)=>[cx+a*nz+d*nx,y,cz-a*nx+d*nz],[fm,c1,c2,c3]=TON[u.k],o=own(hero(cx,cz,1100)),kl=u.k=='kl',sov=u.k=='sov',dep=u.q;
