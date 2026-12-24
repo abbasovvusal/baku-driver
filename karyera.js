@@ -12,7 +12,7 @@ const Q=[],drain=()=>Q.splice(0).map(q=>q[0]+' '+q[1]);
 const add=n=>{const a=lvl();C().xp=xp()+Math.round(n);const b=lvl();for(let l=a+1;l<=b;l++){const g=l*50;kPay(g);const o=Object.keys(NEED).filter(k=>NEED[k]==l).map(k=>KJ[k][0]);Q.push([l+'-ci səviyyə: '+NAME[l-1]+'!','Hədiyyə +'+g+' ₼. '+(o.length?'Yeni iş açıldı: '+o.join(', ')+'.':'İşlərin qazancı indi +'+Math.round((l-1)*4)+'%.')])}save()};
 
 /* ---------- gündəlik tapşırıqlar: [qrup, say, ₼, mətn, lazım olan iş] ---------- */
-const DAY={kur:[0,3,60,'Kuryer: 3 bağlama çatdır'],tyd:[0,2,70,'Təcili yardım: 2 xəstə çatdır'],pol:[0,2,80,'Polis: 2 qayda pozanı saxla'],avt:[0,1,60,'Avtobus: 1 marşrutu başa vur'],
+const DAY={kur:[0,3,60,'Kuryer: 3 bağlama çatdır'],tak:[0,4,60,'Taksi: 4 sərnişin daşı'],tyd:[0,2,70,'Təcili yardım: 2 xəstə çatdır'],pol:[0,2,80,'Polis: 2 qayda pozanı saxla'],avt:[0,1,60,'Avtobus: 1 marşrutu başa vur'],
  evk:[1,2,90,'Evakuator: 2 maşını servisə apar','evk'],pay:[1,150,60,'İşlərdən 150 ₼ qazan'],clean:[1,2,70,'2 işi heç yerə vurmadan bitir'],any:[1,4,80,'İstənilən 4 işi gör'],
  km:[2,20,50,'Karyerada 20 km sür'],race:[2,1,90,'Küçə yarışında ilk üçlüyə düş'],seen:[2,2,60,'2 yeni məkan kəşf et']};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
