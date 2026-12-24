@@ -703,7 +703,7 @@ void main(){vP=position.xy/.235;vC=instanceColor;vec4 mvPosition=modelViewMatrix
 }`,
  fragmentShader:`varying vec2 vP;varying vec3 vC;
 #include <fog_pars_fragment>
-void main(){float r=length(vP),on=step(.5,max(vC.r,vC.g));vec2 g=vP*6.5,q=fract(g)-.5;float w=max(fwidth(g.x),fwidth(g.y)),d=mix(1.-smoothstep(.26,.26+max(.12,w),length(q)),.55,smoothstep(.3,.8,w));
+void main(){float r=min(length(vP),1.),on=step(.5,max(vC.r,vC.g));vec2 g=vP*6.5,q=fract(g)-.5;float w=max(fwidth(g.x),fwidth(g.y)),d=mix(1.-smoothstep(.26,.26+max(.12,w),length(q)),.55,smoothstep(.3,.8,w));
 vec3 c=mix(vC*(.7+.8*d),vC*(.5+.55*d)+vec3(.2)*d*(1.-r*r),on);c*=mix(1.,.3,smoothstep(.9,.97,r));gl_FragColor=vec4(c,1.);
 #include <encodings_fragment>
 #include <fog_fragment>
@@ -908,7 +908,7 @@ const RFC=28,RFN=RFC+110,rfP=new Float32Array(RFN*4),rfC=new Float32Array(RFN*3)
 const refM=new T.Mesh(rfG,new T.ShaderMaterial({uniforms:rfU,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:2,vertexShader:`attribute vec4 aP;attribute vec3 aC;varying vec2 vQ,vW;varying vec3 vC;
 void main(){vec2 c=cameraPosition.xz,d=aP.xz-c;float D=max(length(d),.1),h=max(cameraPosition.y,.6);d/=D;float m=D*h/(h+aP.y),hl=min(m*.42,1.2+aP.y*1.7+D*.05),w=aP.w*(.3+D*.011);
 vQ=position.xz;vec2 p=c+d*(m+position.z*hl)+vec2(d.y,-d.x)*position.x*w;vW=p;vC=aC*smoothstep(8.,17.,m)*(1.-smoothstep(130.,230.,D));gl_Position=projectionMatrix*viewMatrix*vec4(p.x,.075,p.y,1.);}`,fragmentShader:`uniform float uA,uT;varying vec2 vQ,vW;varying vec3 vC;
-void main(){float e=1.-vQ.y*vQ.y,n=.72+.28*sin(vW.x*3.1+uT*2.3+sin(vW.y*2.7))*sin(vW.y*4.3-uT*1.7);float x=vQ.x+.12*sin(vW.x*2.+vW.y*3.+uT*2.);gl_FragColor=vec4(vC*uA*e*e*n*exp(-x*x*7.)*(1.-vQ.x*vQ.x),1.);
+void main(){vec2 k=clamp(vQ,-1.,1.);float e=1.-k.y*k.y,n=.72+.28*sin(vW.x*3.1+uT*2.3+sin(vW.y*2.7))*sin(vW.y*4.3-uT*1.7);float x=vQ.x+.12*sin(vW.x*2.+vW.y*3.+uT*2.);gl_FragColor=vec4(vC*uA*e*e*n*exp(-x*x*7.)*(1.-k.x*k.x),1.);
 #include <tonemapping_fragment>
 #include <encodings_fragment>
 }`}));refM.frustumCulled=false;refM.renderOrder=-7;refM.visible=false;scene.add(refM);
@@ -2607,11 +2607,12 @@ let pr=1,drs=1,hotT=0;const size=()=>{hotT=performance.now()+400;/* ölçü dəy
 const hdr=ren.capabilities.isWebGL2&&(ren.extensions.has('EXT_color_buffer_float')||ren.extensions.has('EXT_color_buffer_half_float'));
 const RTo={type:T.HalfFloatType,depthBuffer:false},rtS=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4}),rtB=[0,1,2,3].map(()=>new T.WebGLRenderTarget(4,4,RTo)),qS=new T.Scene,qC=new T.OrthographicCamera(-1,1,1,-1,0,1),qM=new T.Mesh(new T.PlaneGeometry(2,2));qM.frustumCulled=false;qS.add(qM);
 const pass=(u,f)=>new T.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,toneMapped:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 v;'+f});
-const pB=pass({t:{value:null},p:{value:new T.Vector2}},'uniform sampler2D t;uniform vec2 p;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);c+=min(texture2D(t,v+o*p).rgb,vec3(6.));}c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.95,2.2,l),1.);}'),
+/* max(0,...): bir pozuq (mənfi və ya NaN) piksel parıltıda böyük rəngli topa çevrilməsin */
+const pB=pass({t:{value:null},p:{value:new T.Vector2}},'uniform sampler2D t;uniform vec2 p;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);c+=min(max(vec3(0.),texture2D(t,v+o*p).rgb),vec3(6.));}c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.95,2.2,l),1.);}'),
  pG=pass({t:{value:null},d:{value:new T.Vector2}},'uniform sampler2D t;uniform vec2 d;void main(){vec3 c=texture2D(t,v).rgb*.227;c+=(texture2D(t,v+d*1.385).rgb+texture2D(t,v-d*1.385).rgb)*.316;c+=(texture2D(t,v+d*3.231).rgb+texture2D(t,v-d*3.231).rgb)*.0703;gl_FragColor=vec4(c,1.);}'),
  pF=pass({t:{value:rtS.texture},b:{value:rtB[0].texture},b2:{value:rtB[2].texture},e:{value:1.18}},`uniform sampler2D t,b,b2;uniform float e;
 vec3 fit(vec3 x){vec3 a=x*(x+.0245786)-.000090537;return a/(x*(.983729*x+.432951)+.238081);}
-void main(){vec3 c=texture2D(t,v).rgb+texture2D(b,v).rgb*.3+texture2D(b2,v).rgb*.38;c*=e/.6;
+void main(){vec3 c=max(vec3(0.),texture2D(t,v).rgb)+texture2D(b,v).rgb*.3+texture2D(b2,v).rgb*.38;c*=e/.6;
 c=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*c;c=fit(c);c=clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*c,0.,1.);
 float l=dot(c,vec3(.21,.72,.07));c=max(mix(vec3(l),c,1.12),0.);c=mix(c,c*c*(3.-2.*c),.16);vec2 q=v-.5;c*=1.-dot(q,q)*.42;
 c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(c+(n-.5)/255.,1.);}`);
