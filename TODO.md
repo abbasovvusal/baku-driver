@@ -40,7 +40,7 @@ Size: S = small, M = medium, L = large.
 | 10 | New Year and Novruz decorations by calendar date (pause menu "Bəzək") | done |
 | 10b | New Year fairs: "Soyuq əllər, isti ürək" at Fountains Square, fair with an ice rink on the Boulevard (yarmarka.js) | done |
 | | **New gameplay** | |
-| 11 | Career 2 (karyera.js): 10 levels, three daily tasks, tow truck job, prize money and cups for street races (races are only in the race mode since 2026-12-25, the money still goes to the career wallet) | done |
+| 11 | Career 2 (karyera.js): 10 levels, three daily tasks, tow truck job, prize money and cups for street races (races are only in the race mode since 2026-12-25, the money still goes to the career wallet); since 2026-12-25 it starts on foot, every job ends on foot where it finished, the tow truck has a sliding tilting bed and a winch | done |
 | 11c | Taxi moved from its own menu mode into the career jobs list: passengers one after another, paid at each stop | done |
 | 11b | Intercity passenger trips (put on hold by Vusal 2026-12-24) | M |
 | 12 | Garage upgrades: engine, brakes, tyres, tank (performance only, car looks stay) | M |
