@@ -16,7 +16,7 @@ Planned features for Bakı sürücüsü, done in parts.
 | 10 | Radio: new songs, Azerbaijani DJ talk and traffic news | done (round 31; real CC BY songs since 2026-12-20) |
 | 11 | Real Baku buildings from OpenStreetMap (ODbL): real footprints and heights instead of generated blocks | part 1 done (city circuit area); next: whole city, then Absheron |
 | 12 | Motorcycles: 12 models in the garage (Maşınlar / Motosikllər tabs), leaning, falling after a hard crash, rider view, career prices | done |
-| 13 | Inside view for every car (camera button): cabin, live gauges, navigation screen, steering wheel with the driver's two hands turning with it; also taxi, police, buses and F1 | done |
+| 13 | Inside view for every car (camera button): cabin, live gauges, navigation screen, steering wheel with the driver's two hands turning with it; also taxi, police and buses | done |
 | 14 | Real Boulevard, metro pyramids and city landmarks (Heydər Əliyev Center, Flame Towers, stadiums, airport and others) as detailed models | done |
 | 15 | Realistic pedestrians, bridges and underpasses, calmer street and police lights | done |
 
@@ -46,16 +46,17 @@ Size: S = small, M = medium, L = large.
 | 13 | Traffic rules: fines for red lights and speed cameras; switch in the pause menu ("Yol cərimələri") | done |
 | 14 | Achievements, and rewards for discovering all 89 places | S |
 | 15 | Driving school (menu "Sürücülük məktəbi"): theory test, training ground and city exam with the official penalty points, game licence | done |
-| 16 | City circuit: qualifying, pit stop and tyres, ghost of the best lap | L |
+| 16 | City circuit race mode: taken out of the game on 2026-12-24 and stored separately; qualifying, pit stop and tyres, ghost of the best lap wait until it returns | on hold |
 | 17 | Photo mode (free camera, zoom, tilt, 6 filters, save picture) and replay of the last 20 seconds (6 cameras, slow motion); both in the pause menu | done |
 | 18 | Metro ride between stations as fast travel | M |
 | 19 | Gamepad support on the computer | S |
-| 20 | Driving with friends online (onlayn.js): room with a 6-digit code or link, up to 6 players, over the free public PeerJS server; works on GitHub Pages, not inside Claude | done, to be tried on real phones |
+| 20 | Driving with friends online (onlayn.js): room with a 6-digit code or link, up to 6 players, over the free public PeerJS server; works on GitHub Pages, not inside Claude; street races between the players in the room (shared start lights, live positions, result table) | done, to be tried on real phones |
 | | **Carried over, waiting** | |
 | 21 | Real map: whole Baku, then Absheron (starts when Vusal says). Done: centre, H. Əliyev avenue, Gənclik–Nərimanov, Ağ Şəhər–Xətai, Nərimanov–Koroğlu–Olimpiya stadionu | L |
 | 22 | Tilt steering: test in Chrome on a phone (does not work inside the Claude app) | S |
 | 23 | Remember the last position (free drive and career): place, direction, car, fuel, damage, on foot; menu button "Davam et" | done |
 | | **Added by Vusal 2026-12-22** | |
 | 24 | Police: follow the road instead of hitting walls, crash like other cars, no stars when nobody saw it, calm traffic police at accidents, chase after leaving the scene by 100 m, new traffic police sedan | done |
-| 25 | Seasons: year cycle (4 seasons, one 15-minute game day each, a year = 1 hour) or one fixed season, pause menu; trees, grass, fallen leaves, day length, sky and weather odds follow the season (fesil.js) | done, no snow yet |
+| 25 | Seasons: year cycle (4 seasons, one 15-minute game day each, a year = 1 hour) or one fixed season, pause menu; trees, grass, fallen leaves, day length, sky and weather odds follow the season (fesil.js); winter snow and slippery roads, snow ploughs spreading sand and salt, snow banks at the kerb, few scooters in snow (qar.js) | done |
 | 26 | Snow in winter: separate, bigger piece of work (starts when Vusal says) | L |
+| 27 | Two-stage loading (Vusal, 2026-12-24): garage with car and mode choice opens first, the city is built after "Sür" behind a 0-100% loading page (yukleme.js) | done |

@@ -2,7 +2,7 @@
 
 Bakı və Abşeron yollarında brauzerdə oynanan 3D maşın oyunu. Kompüterdə və telefonda (landşaft) işləyir.
 
-**Rejimlər:** sərbəst sürüş, taksi (beta), F1 yarışı (beta), küçə yarışı (beta), sürücülük məktəbi (beta), karyera (beta).  
+**Rejimlər:** sərbəst sürüş, taksi (beta), küçə yarışı (beta), sürücülük məktəbi (beta), karyera (beta).  
 **İdarə:** oxlar və ya WASD, Boşluq əl əyləci, H siqnal, F maşından və ya motosikldən düş/min, R radio, C kamera, M xəritə, Q/E/X yanlara və arxaya baxmaq, siçanı (telefonda barmağı) ekranda sürüşdürmək sağa-sola və yuxarı-aşağı baxmaq, T yola qayıt. Telefonda ekrandakı düymələr.
 
 ## Oynamaq
@@ -17,7 +17,9 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 | Fayl | Nədir |
 | --- | --- |
 | `index.html` | menyu, HUD, düymələr |
-| `game.js` | oyunun bütün məntiqi |
+| `game.js` | oyunun bütün məntiqi: 1-ci mərhələ qaraj, 2-ci mərhələ şəhər (`CITY` siyahısındakı fayllar "Sür"dən sonra yüklənir) |
+| `yukleme.js` | qaraj salonu və 0-100% yüklənmə səhifəsi |
+| `maket.js` | yüklənmə səhifəsindəki şəhər maketi və zolaq, ayrıca axında (Worker) çəkilir |
 | `three.min.js` | three.js r147 (MIT) |
 | `cars2/` | real minik maşınları (OpenX Assets, MPL-2.0 və CC BY 4.0) |
 | `cars/` | taksi, köhnə maşınlar və avtobuslar (Mint, CC0) |
@@ -30,4 +32,4 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 
 ## Müəlliflər və lisenziyalar
 
-Üçüncü tərəf modellərinin müəllifləri və lisenziyaları [CREDITS.md](CREDITS.md) faylında, lisenziya mətnləri isə [LICENSES/](LICENSES/) qovluğundadır. Bu oyun heç bir avtomobil istehsalçısı, Formula 1, FIA və ya komandalarla əlaqəli deyil.
+Üçüncü tərəf modellərinin müəllifləri və lisenziyaları [CREDITS.md](CREDITS.md) faylında, lisenziya mətnləri isə [LICENSES/](LICENSES/) qovluğundadır. Bu oyun heç bir avtomobil istehsalçısı ilə əlaqəli deyil.

@@ -5,7 +5,7 @@
 window.mkCockpit=({T,scene,XG,GM,SPEC,sun,hemi,sky,touch,noMir,wipSnd})=>{
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sm=(v,a,b)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)},V3=T.Vector3,PI=Math.PI;
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
-const S=new T.Scene,C=new T.PerspectiveCamera(60,1,.03,16),G=new T.Group,HG=new T.Group;S.add(G);HG.visible=false;scene.add(HG);
+const S=new T.Scene,C=new T.PerspectiveCamera(60,1,.03,16),G=new T.Group,HG=new T.Group;S.userData.yRel=1;S.add(G);HG.visible=false;scene.add(HG);
 const hs=new T.HemisphereLight(0xffffff,0x888888,.6),sn=new T.DirectionalLight(0xffffff,1),am=new T.AmbientLight(0x9fb4d8,.05);S.add(hs,sn,sn.target,am);
 /* xırda dəri/plastik dənəsi */
 const grain=(()=>{const c=cv(128,128),g=c.getContext('2d'),d=g.createImageData(128,128);let s=11;for(let i=0;i<16384;i++){s=s*16807%2147483647;const v=234+s%20;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}g.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=4;return t})();
@@ -118,7 +118,7 @@ const sideM=(X,W,yb,ez)=>{const T3=[];let z0=9;for(const [,ge] of X.body){const 
   return{x,y,z:(d-x*nx-y*ny)/nz,w:Math.max(.09,(x1-x0)*.9),h:Math.max(.07,(y1-y0)*.88),rx:Math.asin(clamp(ny,-.3,.3)),ry:Math.atan2(-nx,-nz)}};
 const v4=new T.Vector4,frs=new T.Frustum,sp3=new T.Sphere;
 /* oyunda instans torları kəsilmir (frustumCulled=false); güzgü üçün arxada heç bir nüsxəsi olmayanları gizlədirik — çəkiliş sayı xeyli azalır */
-let IL=[],iN=0;const IB=new WeakMap;const instCull=hid=>{if(iN--<=0){iN=90;IL=[];scene.traverse(o=>{if(o.isInstancedMesh&&!o.frustumCulled)IL.push(o)})}MC.updateMatrixWorld();frs.setFromProjectionMatrix(m4.multiplyMatrices(MC.projectionMatrix,MC.matrixWorldInverse));
+let IL=[],iN=0;const IB=new WeakMap;const instCull=hid=>{if(iN--<=0){iN=90;IL=[];scene.traverse(o=>{if(o.isInstancedMesh&&!o.frustumCulled)IL.push(o)})}MC.updateMatrixWorld();{const y=window.YM&&YM.push(MC);frs.setFromProjectionMatrix(m4.multiplyMatrices(MC.projectionMatrix,MC.matrixWorldInverse));if(y)YM.pop(MC)}
   for(const o of IL){if(!o.visible||!o.count||o.count>400)continue;const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();const A=o.instanceMatrix.array,r=g.boundingSphere.radius+g.boundingSphere.center.length();let hit=false;const dyn=o.instanceMatrix.usage==T.DynamicDrawUsage,at=j=>{const k=j*16,q=Math.max(A[k]*A[k]+A[k+1]*A[k+1]+A[k+2]*A[k+2],A[k+4]*A[k+4]+A[k+5]*A[k+5]+A[k+6]*A[k+6],A[k+8]*A[k+8]+A[k+9]*A[k+9]+A[k+10]*A[k+10]);sp3.center.set(A[k+12],A[k+13],A[k+14]);sp3.radius=r*Math.sqrt(q)};
     if(dyn){for(let j=0;j<o.count&&!hit;j++){at(j);sp3.applyMatrix4(o.matrixWorld);hit=frs.intersectsSphere(sp3)}}
     else{let e=IB.get(o);const key=o.count+'/'+o.instanceMatrix.version;if(!e||e.key!==key){e={key,s:new T.Sphere};const b=new T.Box3;for(let j=0;j<o.count;j++){at(j);b.expandByPoint(va.copy(sp3.center).addScalar(sp3.radius));b.expandByPoint(va.copy(sp3.center).addScalar(-sp3.radius))}b.getBoundingSphere(e.s);IB.set(o,e)}sp3.copy(e.s).applyMatrix4(o.matrixWorld);hit=frs.intersectsSphere(sp3);
