@@ -1938,7 +1938,7 @@ const VIO={red:['327.2','Qırmızı işıqda keçdin',100,3],bus:['327.1-1','Avt
 const spdVio=o=>o>60?'s4':o>40?'s3':o>20?'s2':o>=10?'s1':null;
 const bal=()=>Math.max(0,Math.round(+cfg.bal||0)),pay=n=>{fines++;cfg.fine=(cfg.fine||0)+n;if(mode=='kar')kPay(-n)};
 /* cəriməni və balı yazır, vəsiqə jurnalına əlavə edir; cəmi manatı qaytarır */
-const penal=ks=>{let s=0;const L=Array.isArray(cfg.vio)?cfg.vio:[];for(const k of ks){const v=VIO[k];s+=v[2];cfg.bal=bal()+v[3];L.unshift([v[0],v[1],v[2],v[3]])}cfg.vio=L.slice(0,8);pay(s);save();return s};
+/* balın qaydası (İXM 327, qeyd 4): birlikdə baxılan pozuntularda ən ağırın balı tam, qalan hər biri üçün 1 bal */const penal=ks=>{let s=0,f=1;const L=Array.isArray(cfg.vio)?cfg.vio:[];for(const v of[...ks].map(k=>VIO[k]).sort((a,b)=>b[3]-a[3])){const n=f?v[3]:Math.min(1,v[3]);f=0;s+=v[2];cfg.bal=bal()+n;L.unshift([v[0],v[1],v[2],n])}cfg.vio=L.slice(0,8);pay(s);save();return s};
 /* Wvio: təqibə səbəb olan pozuntular; Wfl: polis yaxında ikən qaçılan saniyələr; Wbal: polis bal üçün gəlib */let Wvio=new Set,Wfl=0,Wbal=false,balT=6;
 const balStep=dt=>{if(WL||foot||scn||kj||camExempt()||bal()<BALM){if(bal()<BALM)balT=6;return}if((balT-=dt)>0)return;balT=30;addStar(1,'Cərimə balın '+bal()+' oldu','',null,null);Wbal=true;say(bal()+' cərimə balı topladın','Polis gəlir, kənara çəkil və dayan',3.2)};
 const addStar=(n,t1,t2,w,v='gen')=>{if(!GZ()||foot&&n<2&&!WL)return;const was=WL;if(!was){Wvio.clear();Wfl=0;Wbal=false}if(v)Wvio.add(v);WL=Math.min(5,WL+n);WT=0;Wfar=0;Wun=0;scn=null;if(Wcd<=0||!was){say(t1,(was?'Axtarış səviyyəsi: ':'Polis səni axtarır: ')+'★'.repeat(WL),2.6);Wcd=4}
