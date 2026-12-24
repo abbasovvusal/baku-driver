@@ -26,6 +26,7 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 | `people/` | piyadalar (CC0) |
 | `trees/`, `trees.js` | ağaclar, kollar və ot (Poly Haven, CC0) |
 | `karyera.js` | karyera: səviyyələr, gündəlik tapşırıqlar, yarış mükafatları, evakuator |
+| `onlayn.js`, `peerjs.min.js` | dostlarla onlayn oyun: otaq kodu, dostların maşınları və adları (PeerJS 1.5.5, MIT) |
 
 ## Müəlliflər və lisenziyalar
 
