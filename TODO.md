@@ -61,4 +61,4 @@ Size: S = small, M = medium, L = large.
 | 25 | Seasons: year cycle (4 seasons, one 15-minute game day each, a year = 1 hour) or one fixed season, pause menu; trees, grass, fallen leaves, day length, sky and weather odds follow the season (fesil.js); winter snow and slippery roads, snow ploughs spreading sand and salt, snow banks at the kerb, few scooters in snow (qar.js) | done |
 | 26 | Snow in winter: separate, bigger piece of work (starts when Vusal says) | L |
 | 27 | Two-stage loading (Vusal, 2026-12-24): garage with car and mode choice opens first, the city is built after "Sür" behind a 0-100% loading page (yukleme.js) | done |
-| 26 | Water (su.js): sea, lakes, canal, pools and fountains with waves, shore foam, sky and city light reflections, falling drops, boat wakes | done |
+| 28 | Water (su.js): sea, lakes, canal, pools and fountains with waves, shore foam, sky and city light reflections, falling drops, boat wakes | done |
