@@ -19,15 +19,13 @@ const set=(s,n='')=>{st=s;note=n;ui()};
 const put=(c,m)=>{try{if(c&&c.open&&!(c.dataChannel&&c.dataChannel.bufferedAmount>65536))c.send(m)}catch(e){}};
 const drop=()=>{raceClr();uid.clear();clearTimeout(retT);clearTimeout(opT);const p=peer;peer=null;conn=null;for(const r of[...R.values()])gone(r,true);R.clear();cl.clear();if(p)try{p.destroy()}catch(e){}};
 const leave=(n='')=>{leaving=true;drop();host=false;code='';everIn=false;set('off',n);leaving=false};
-/* Birbaşa qoşula bilməyən telefonlar (çox vaxt mobil internet) üçün ötürücü server: metered.ca, pulsuz hesab, ayda 500 MB (bitəndə dayanır, pul tutulmur).
-   Bu açar brauzer üçündür, gizli deyil. Cavab gəlməsə oyun ötürücüsüz, yalnız birbaşa bağlantı ilə davam edir */
-const TURN=window.__TURN||{app:'',key:''},STUN={urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']};let ice=null,iceT=-1e9;
-const getIce=async()=>{if(!TURN.key||ice&&now()-iceT<36e5)return;const c=new AbortController,t=setTimeout(()=>c.abort(),6000);try{const r=await fetch((TURN.url||'https://'+TURN.app+'.metered.live/api/v1/turn/credentials')+'?apiKey='+encodeURIComponent(TURN.key),{signal:c.signal}),l=r.ok&&await r.json();if(Array.isArray(l)&&l.some(q=>q&&q.credential)){ice=l;iceT=now()}}catch(e){}finally{clearTimeout(t)}};
-const opt=()=>({debug:0,config:{iceServers:[STUN,...(ice||[])]},...window.__PEER});
+/* Yalnız birbaşa bağlantı: ötürücü server yoxdur. STUN hər telefona öz xarici ünvanını göstərir */
+const STUN=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
+const opt=()=>({debug:0,config:{iceServers:STUN},...window.__PEER});
 const newCode=()=>String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
 const reopen=p=>{if(p===peer&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}};
 const netErr='Bağlantı xidmətinə qoşulmaq olmadı. İnterneti yoxla və yenidən cəhd et.';
-const create=async(n=0)=>{drop();host=true;code=newCode();set('wait','Otaq yaradılır…');try{await Promise.all([lib(),getIce()])}catch(e){return leave(netErr)}if(st!='wait'||!host)return;
+const create=async(n=0)=>{drop();host=true;code=newCode();set('wait','Otaq yaradılır…');try{await lib()}catch(e){return leave(netErr)}if(st!='wait'||!host)return;
   const p=peer=new Peer(PRE+code,opt());myId=0;nid=1;
   p.on('open',()=>{if(p===peer&&st=='wait')set('in')});
   p.on('connection',c=>{if(p!==peer)return c.close();let q=null;c.on('data',m=>{if(p!==peer||!m||typeof m!='object'||typeof m.t!='string'||!m.t)return;
@@ -41,7 +39,7 @@ const kick=(q,quiet)=>{cl.delete(q.id);if(hr)raceGone(q.id);const r=R.get(q.id);
 const roster=()=>{const l=[[0,cleanN(cfg.nick)],...[...cl.values()].map(q=>[q.id,q.n])];for(const q of cl.values())put(q.c,{t:'l',l})};
 const env=()=>{const e={t:'e',d:cfg.tod=='real'?A.dayH:-1,w:A.wx};for(const q of cl.values())put(q.c,e)};
 const WHY={ver:'Dostunun oyunu başqa versiyadadır. Hər ikiniz səhifəni yeniləyin.',full:'Otaq doludur: ən çoxu '+MAX+' oyunçu.'};
-const join=async c=>{c=String(c).replace(/\D/g,'').slice(0,6);if(c.length!=6)return;drop();host=false;code=c;tries=fails=0;everIn=false;set('wait','Otağa qoşulur…');try{await Promise.all([lib(),getIce()])}catch(e){return leave(netErr)}if(st!='wait'||host||code!==c)return;dial()};
+const join=async c=>{c=String(c).replace(/\D/g,'').slice(0,6);if(c.length!=6)return;drop();host=false;code=c;tries=fails=0;everIn=false;set('wait','Otağa qoşulur…');try{await lib()}catch(e){return leave(netErr)}if(st!='wait'||host||code!==c)return;dial()};
 const again=(ms,n)=>{if(leaving||!code||host)return;clearTimeout(retT);clearTimeout(opT);if(++tries>40)return leave(everIn?'Otaq bağlandı.':'Otaq tapılmadı. Kodu yoxla, dostunun oyunu açıq olmalıdır.');for(const r of[...R.values()])gone(r,true);R.clear();const o=conn;conn=null;if(o)try{o.close()}catch(e){}set('wait',n);retT=setTimeout(dial,ms)};
 const dial=()=>{if(!code||host)return;const go=p=>{const c=conn=p.connect(PRE+code,{reliable:false,serialization:'json'});if(!c)return again(3000,'Yenidən qoşulur…');
     opT=setTimeout(()=>{if(c!==conn||st=='in')return;if(++fails>=3)return leave('Dostunla birbaşa bağlantı qurulmadı. Mobil internet bəzən buna imkan vermir: biriniz Wi-Fi-a keçib yenidən yoxlayın.');again(500,'Bağlantı qurulur, bir az çəkə bilər…')},14000);
@@ -175,7 +173,7 @@ const ui=()=>{const n=R.size+1,on=st=='in';for(const i of['mOnl','pOnl'])if($(i)
   else if(st=='off'){if(note)L.push(el('p',{className:'onN',textContent:note}));const nk=el('input',{id:'onNick',type:'text',maxLength:14,value:cfg.nick,autocomplete:'off',enterKeyHint:'done'});nk.oninput=()=>{const v=cleanN(nk.value);if(v){cfg.nick=v;A.save()}};nk.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')nk.blur()};
     const jn=el('button',{className:'go',id:'onJoin',textContent:'Kodla qoşul',disabled:typed.length!=6,onclick:()=>join(typed)}),cd=el('div',{id:'onCode',textContent:typed.padEnd(6,'·')}),pad=el('div',{id:'onPad'});
     for(const k of['1','2','3','4','5','⌫','6','7','8','9','0','C'])pad.append(el('button',{textContent:k,ariaLabel:k=='⌫'?'Sonuncu rəqəmi sil':k=='C'?'Hamısını sil':k,onclick:()=>{typed=k=='⌫'?typed.slice(0,-1):k=='C'?'':(typed+k).slice(0,6);ui()}}));
-    L.push(el('label',{className:'onL'},'Adın',nk),el('button',{className:'go',id:'onNew',textContent:'Otaq yarat',onclick:()=>create()}),el('div',{className:'onL'},'Dostunun kodu',cd),pad,jn,el('small',{textContent:'Qoşulma pulsuz PeerJS və Metered xidmətləri ilə gedir: onlar və otaqdakılar IP ünvanını görə bilər. Kodu yalnız tanıdıqlarına ver.'}))}
+    L.push(el('label',{className:'onL'},'Adın',nk),el('button',{className:'go',id:'onNew',textContent:'Otaq yarat',onclick:()=>create()}),el('div',{className:'onL'},'Dostunun kodu',cd),pad,jn,el('small',{textContent:'Qoşulma pulsuz PeerJS xidməti ilə gedir: həmin xidmət və otaqdakılar IP ünvanını görə bilər. Kodu yalnız tanıdıqlarına ver.'}))}
   else if(st=='wait')L.push(P(note),el('button',{id:'onOut',textContent:'Ləğv et',onclick:()=>leave()}));
   else if(raceUi(L,P));
   else{L.push(el('div',{className:'onL'},'Otaq kodu',el('div',{id:'onCode',textContent:code})),el('button',{id:'onShare',textContent:'Linki dostuna göndər',onclick:share}));if(tip)L.push(el('p',{className:'onN',textContent:tip}));const u=el('ul',{id:'onList'}),row=(c,t,s,...k)=>{const d=el('i');d.style.background=c;u.append(el('li',{},d,el('b',{textContent:t}),el('span',{textContent:s}),...k))};row(COL[myId%COL.length],cleanN(cfg.nick),'sən');
