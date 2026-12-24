@@ -17,7 +17,8 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 | Fayl | Nədir |
 | --- | --- |
 | `index.html` | menyu, HUD, düymələr |
-| `game.js` | oyunun bütün məntiqi |
+| `game.js` | oyunun bütün məntiqi: 1-ci mərhələ qaraj, 2-ci mərhələ şəhər (`CITY` siyahısındakı fayllar "Sür"dən sonra yüklənir) |
+| `yukleme.js` | qaraj salonu və 0-100% yüklənmə səhifəsi (şəhər maketi) |
 | `three.min.js` | three.js r147 (MIT) |
 | `cars2/` | real minik maşınları (OpenX Assets, MPL-2.0 və CC BY 4.0) |
 | `cars/` | taksi, köhnə maşınlar və avtobuslar (Mint, CC0) |

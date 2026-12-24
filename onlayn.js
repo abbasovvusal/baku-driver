@@ -63,7 +63,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&peer)reop
 const LIM=3e4,good=s=>{if(!Array.isArray(s)||s.length!=16||typeof s[1]!='string')return null;for(let i=0;i<16;i++)if(i!=1&&!Number.isFinite(s[i]))return null;if(s[1]&&!(Object.prototype.hasOwnProperty.call(SPEC,s[1])&&s[1]!='formula'))return null;
   for(const i of[3,4,11,12])if(Math.abs(s[i])>LIM)return null;s[2]=clamp(s[2]|0,0,0xffffff);for(const i of[6,14])s[i]=clamp(s[i],-60,200);for(const i of[7,15])s[i]=clamp(s[i],-130,130);s[8]=clamp(s[8],-1,1);s[9]=clamp(s[9],-8,8);return s};
 const r2=v=>Math.round((v||0)*100)/100,r3=v=>Math.round((v||0)*1e3)/1e3,wrap=h=>Math.atan2(Math.sin(h||0),Math.cos(h||0));
-const mine=()=>{const pl=A.pl,t=Math.round(now()),off=A.state=='menu'||A.state=='over'||!A.GZ()||!pl||!A.pv;if(off)return[t,'',0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const mine=()=>{const pl=A.pl,t=Math.round(now()),off=A.state=='menu'||A.state=='load'||A.state=='over'||!A.GZ()||!pl||!A.pv;if(off)return[t,'',0,0,0,0,0,0,0,0,0,0,0,0,0,0];
   const f=A.foot,q=f?f.car:null,b=f?q:pl,car=f?q&&q.car:A.pv,k=f?q&&q.k:A.curK||cfg.car,bs=!f&&A.pv.bl?A.pv.bl.st:0;
   return[t,b&&k||'',(car&&car.col)|0,r2(b&&b.x),r2(b&&b.z),r3(wrap(b&&b.h)),r2(b&&b.y),f?0:r2(pl.vf),f?0:r3(pl.st),f?0:r3(pl.w),1|(bs>1?2:0)|(bs==1?4:0)|(!f&&A.horn()?8:0)|(f?16:0)|(A.state!='play'?32:0)|(pl.fall>.6?64:0),f?r2(pl.x):0,f?r2(pl.z):0,f?r3(wrap(pl.h)):0,f?r2(pl.y):0,f?r2(pl.vf):0]};
 let envT=0;setInterval(()=>{if(st!='in')return;const t=now();
@@ -111,7 +111,7 @@ let ra=null,/* bu oyunçunun yarışı: {id,r,i,ph: inv|load|run|done,a,l:[[id,a
 const raceClr=()=>{if(hr)clearTimeout(hr.to);ra=hr=null;pickR=false};
 const tell=m=>{for(const q of cl.values())put(q.c,m);takeR(m)},up=m=>host?takeU(0,m):put(conn,m);
 const table=()=>tell({t:'rt',id:hr.id,l:hr.l});
-const raceAsk=r=>{if(!host||!cl.size)return;if(A.state=='menu')A.land();if(hr)clearTimeout(hr.to);pickR=false;hr={id:++rid,r,ph:'inv',a:new Map,rd:new Set,l:[],go:0,to:0};tell({t:'rv',id:hr.id,r})};
+const raceAsk=r=>{if(!host||!cl.size)return;if(A.state=='menu')A.land();A.need(()=>raceCall(r))},raceCall=r=>{if(!host||!cl.size)return ui();if(hr)clearTimeout(hr.to);pickR=false;hr={id:++rid,r,ph:'inv',a:new Map,rd:new Set,l:[],go:0,to:0};tell({t:'rv',id:hr.id,r})};
 const launch=()=>{const yes=[...cl.keys()].filter(k=>hr.a.get(k));if(hr.ph!='inv'||!yes.length)return;hr.ph='load';const ids=[0,...yes];for(let i=ids.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ids[i],ids[j]]=[ids[j],ids[i]]}
   hr.l=ids.map(k=>[k,k?cl.get(k).n:cleanN(cfg.nick),0]);hr.to=setTimeout(raceGo,20000);tell({t:'rg',id:hr.id,l:hr.l})};
 const raceGo=()=>{if(!hr||hr.go||hr.ph!='load')return;clearTimeout(hr.to);hr.go=now();hr.ph='run';tell({t:'rs',id:hr.id,e:0})};
@@ -158,7 +158,7 @@ const raceUi=(L,P)=>{const dot=id=>{const d=el('i');d.style.background=COL[id%CO
   if(pickR&&host&&(!ra||ra.ph=='done')){L.push(P('🏁 Küçə yarışı: marşrutu seç'));for(const r of A.routes)L.push(el('button',{className:'onR',textContent:r,onclick:()=>raceAsk(r)}));return true}
   if(!ra)return false;L.push(P('🏁 '+ra.r));const u=el('ul',{id:'onList'});
   if(ra.ph=='inv'){if(host&&hr){for(const q of cl.values())u.append(row(q.id,q.n,hr.a.has(q.id)?hr.a.get(q.id)?'hazırdır':'istəmir':'cavab gözlənilir'));L.push(u,btn('onRgo','Gözləmədən başla',launch,{className:'go',disabled:![...hr.a.values()].some(Boolean)}),btn('onRx','Ləğv et',()=>{const id=hr.id;hr=null;tell({t:'rx',id})}));return true}
-    const h=R.get(0);if(ra.a==1)L.push(P('Hazırsan. Digərlərini gözləyirik…'));else if(ra.a==2)L.push(P('Bu yarışa qatılmırsan.'));else L.push(P((h?h.n:'Otaq sahibi')+' səni küçə yarışına çağırır.'),btn('onRy',$('go').disabled&&A.state=='menu'?'Oyun yüklənir…':'Hazıram',()=>{if(A.state=='menu')A.land();ra.a=1;up({t:'ry',id:ra.id,y:1});ui()},{className:'go',disabled:$('go').disabled&&A.state=='menu'}));
+    const h=R.get(0);if(ra.a==1)L.push(P('Hazırsan. Digərlərini gözləyirik…'));else if(ra.a==2)L.push(P('Bu yarışa qatılmırsan.'));else L.push(P((h?h.n:'Otaq sahibi')+' səni küçə yarışına çağırır.'),btn('onRy',$('go').disabled&&A.state=='menu'?'Oyun yüklənir…':'Hazıram',()=>{if(A.state=='menu')A.land();const q=ra;/* şəhər hələ qurulmayıbsa əvvəl yüklənir: yarış hamıda eyni anda başlasın */A.need(()=>{if(ra!==q||q.ph!='inv')return ui();q.a=1;up({t:'ry',id:q.id,y:1});ui()})},{className:'go',disabled:$('go').disabled&&A.state=='menu'}));
     if(ra.a!=2)L.push(btn('onRn',ra.a==1?'Fikrimi dəyişdim':'İndi yox',()=>{ra.a=2;up({t:'ry',id:ra.id,y:0});ui()}));else L.push(btn('onRb','Bağla',()=>{ra=null;close()}));return true}
   if(ra.ph=='load'&&!ra.on){L.push(P('Yarış başlayır, maşın yüklənir…'));return true}
   const k=e=>e[2]>0?e[2]:e[2]<0?1e9:1e8;let i=0;for(const e of[...ra.l].sort((a,b)=>k(a)-k(b)))u.append(row(e[0],(e[2]>0?++i+'. ':'')+e[1]+(e[0]===myId?' (sən)':''),e[2]>0?A.fmt(e[2]):e[2]<0?'yarışdan çıxdı':'yarışır'));L.push(u);

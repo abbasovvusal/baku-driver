@@ -56,7 +56,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
   <div id="stats"></div>
   <div id="cols" role="group" aria-label="Rəng"></div>
   <button id="cBuy" hidden></button>
-  <button class="go" id="go" disabled>Şəhər qurulur…</button>
+  <button class="go" id="go" disabled>Yüklənir…</button>
   <button id="goNew" hidden>Başlanğıc yerdən başla</button>
   <details style="margin-top:8px;font-size:11px;opacity:.75;line-height:1.35"><summary>Müəlliflər və lisenziyalar</summary>Mərkəzin küçə şəbəkəsi, bina konturları, Bulvarın sahil xətti və parkı: © OpenStreetMap contributors və Microsoft Building Footprints, Overture Maps Foundation vasitəsilə, ODbL 1.0 (opendatacommons.org/licenses/odbl). Hündürlüklərin çoxu təxminidir. 3D maşın modelləri: OpenX Assets, Dogan Ulus (2025), MPL-2.0 və CC BY 4.0. İlkin modellər: razor24, mk2design, Ajay Gawde, Mehdi Lagzouli, myedsu, Lexyc16 (Sketchfab, CC BY 4.0). Dəyişikliklər: loqolar, nömrələr və salon silinib, poliqonlar azaldılıb, materiallar yenidən qurulub. Markalarla əlaqə yoxdur. Lisenziyalar: creativecommons.org/licenses/by/4.0, mozilla.org/MPL/2.0. Motosikllər və sürücü: "Motorcycles" və "Casual Man", vinish.dev (vinish.dev/free-3d-models), CC BY 4.0, trafikdəki yük maşınları da (Construction: Tipper Dump Truck, Concrete Mixer Truck); poliqonlar azaldılıb, rənglər və dəbilqə dəyişdirilib. İnsan modelləri və hərəkətləri: Microsoft Rocketbox Avatar Library, Copyright (c) 2020 Microsoft, MIT (people/LICENSE.txt); poliqonlar və teksturalar kiçildilib. Taksi və digər köhnə modellər: Mint (CC0). Avtobus modelləri: Mint, “City Transit Bus” və “Electric City Bus” (CC0); uzadılıb, təkərləri və bütün teksturaları bu oyun üçün hazırlanıb.</details>
 </section>
@@ -196,28 +196,22 @@ html.rot body{position:fixed;left:0;top:0;width:var(--gw);height:var(--gh);trans
 .rot #pause .vol label,.cmp #pause .vol label{font-size:13px;gap:0}
 .rot #pause .go,.cmp #pause .go{min-height:38px}
 </style>
+<!-- 2-ci mərhələ: şəhər qurulur -->
+<style>
+#ld{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:24px calc(32px + var(--sr)) calc(28px + var(--sb)) calc(32px + var(--sl));background:linear-gradient(180deg,#2b103899 0,#2b103800 30%,#2b103800 52%,#2b1038e6 88%);transition:opacity .4s;touch-action:none}
+#ld.out{opacity:0;pointer-events:none}
+#ld header{position:absolute;top:calc(20px + var(--st));left:calc(32px + var(--sl));right:calc(32px + var(--sr))}#ld h2{font-size:34px}#ldS{font-size:18px;margin-top:4px;opacity:.9}
+.ldR{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}#ldT{font-size:20px;font-weight:700}#ldN{font-size:56px;font-weight:800;line-height:.8;font-variant-numeric:tabular-nums}
+#ldP{height:12px;border-radius:6px;background:#ffffff2e;overflow:hidden}#ldB{height:100%;width:100%;border-radius:6px;background:var(--fire);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+#ldE .go{max-width:320px}.cmp #ld{padding-bottom:calc(20px + var(--sb))}.cmp #ld h2{font-size:26px}.cmp #ldS{font-size:15px}.cmp #ldT{font-size:17px}.cmp #ldN{font-size:42px}.cmp #ldP{height:10px}
+</style>
+<section id="ld" aria-label="Oyun yüklənir" hidden><header><h2>Bakı sürücüsü</h2><div id="ldS"></div></header>
+  <div class="ldR"><div id="ldT" role="status"></div><div id="ldN">0%</div></div><div id="ldP" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Yüklənmə"><div id="ldB"></div></div>
+  <div id="ldE" hidden><button class="go" onclick="location.reload()">Yenidən yoxla</button></div></section>
+<!-- 1-ci mərhələ (qaraj). Şəhərin faylları game.js-dəki CITY siyahısındadır və sonra yüklənir -->
 <script src="three.min.js"></script>
 <script src="osm/yamac.js"></script><script src="relyef.js"></script>
-<script src="osm/roads.js"></script><script src="osm/roads2.js"></script><script src="osm/zabrat.js"></script><script src="osm/mastaga.js"></script><script src="osm/mastaga-yolu.js"></script><script src="osm/bayil.js"></script>
-<script src="osm/abseron.js"></script><script src="osm/korpu.js"></script>
-<script src="osm/bulvar.js"></script>
-<script src="osm/binalar.js"></script>
-<script src="osm/avenue.js"></script>
-<script src="metro.js"></script>
-<script src="bulvar.js"></script>
-<script src="binalar.js"></script>
-<script src="prospekt.js"></script><script src="yollar.js"></script>
-<script src="cockpit.js"></script>
-<script src="fesil.js"></script>
-<script src="qar.js"></script>
-<script src="trees.js"></script>
-<script src="yarmarka.js"></script>
-<script src="bayram.js"></script>
-<script src="parking.js"></script>
-<script src="mekteb-suallar.js"></script>
-<script src="mekteb.js"></script>
-<script src="qeza.js"></script>
-<script src="foto.js"></script>
+<script src="yukleme.js"></script>
 <script src="onlayn.js"></script>
 <script src="karyera.js"></script>
 <script src="game.js"></script>

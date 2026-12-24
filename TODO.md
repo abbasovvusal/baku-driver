@@ -59,3 +59,4 @@ Size: S = small, M = medium, L = large.
 | 24 | Police: follow the road instead of hitting walls, crash like other cars, no stars when nobody saw it, calm traffic police at accidents, chase after leaving the scene by 100 m, new traffic police sedan | done |
 | 25 | Seasons: year cycle (4 seasons, one 15-minute game day each, a year = 1 hour) or one fixed season, pause menu; trees, grass, fallen leaves, day length, sky and weather odds follow the season (fesil.js); winter snow and slippery roads, snow ploughs spreading sand and salt, snow banks at the kerb, few scooters in snow (qar.js) | done |
 | 26 | Snow in winter: separate, bigger piece of work (starts when Vusal says) | L |
+| 27 | Two-stage loading (Vusal, 2026-12-24): garage with car and mode choice opens first, the city is built after "Sür" behind a 0-100% loading page (yukleme.js) | done |
