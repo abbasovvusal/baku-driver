@@ -198,15 +198,16 @@ html.rot body{position:fixed;left:0;top:0;width:var(--gw);height:var(--gh);trans
 </style>
 <!-- 2-ci mərhələ: şəhər qurulur -->
 <style>
-#ld{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:24px calc(32px + var(--sr)) calc(28px + var(--sb)) calc(32px + var(--sl));background:linear-gradient(180deg,#2b103899 0,#2b103800 30%,#2b103800 52%,#2b1038e6 88%);transition:opacity .4s;touch-action:none}
-#ld.out{opacity:0;pointer-events:none}
+#ld{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:24px calc(32px + var(--sr)) calc(28px + var(--sb)) calc(32px + var(--sl));background:#2b1038;transition:opacity .4s;touch-action:none}
+#ld[hidden]{display:none}#ld.out{opacity:0;pointer-events:none}
+#ldC,#ldU{position:absolute;left:0;width:100%;opacity:0;transition:opacity .5s}#ldC{top:0;height:100%}#ld.on #ldC,#ld.on #ldU{opacity:1}#ldU{bottom:calc(28px + var(--sb));height:84px}
+#ld::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#2b103899 0,#2b103800 30%,#2b103800 52%,#2b1038e6 88%)}#ld>*{z-index:2}#ld>#ldC{z-index:0}
 #ld header{position:absolute;top:calc(20px + var(--st));left:calc(32px + var(--sl));right:calc(32px + var(--sr))}#ld h2{font-size:34px}#ldS{font-size:18px;margin-top:4px;opacity:.9}
-.ldR{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}#ldT{font-size:20px;font-weight:700}#ldN{font-size:56px;font-weight:800;line-height:.8;font-variant-numeric:tabular-nums}
-#ldP{height:12px;border-radius:6px;background:#ffffff2e;overflow:hidden}#ldB{height:100%;width:100%;border-radius:6px;background:var(--fire);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
-#ldE .go{max-width:320px}.cmp #ld{padding-bottom:calc(20px + var(--sb))}.cmp #ld h2{font-size:26px}.cmp #ldS{font-size:15px}.cmp #ldT{font-size:17px}.cmp #ldN{font-size:42px}.cmp #ldP{height:10px}
+#ldT{font-size:20px;font-weight:700;position:relative}#ldP{height:12px;border-radius:6px;overflow:hidden}#ldB{height:100%;background:var(--fire);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s;display:none}#ld.dom #ldP{background:#ffffff2e}#ld.dom #ldB{display:block}
+#ldE{position:relative}#ldE .go{max-width:320px}.cmp #ld{padding-bottom:calc(20px + var(--sb))}.cmp #ldU{bottom:calc(20px + var(--sb))}.cmp #ld h2{font-size:26px}.cmp #ldS{font-size:15px}.cmp #ldT{font-size:17px}.cmp #ldP{height:10px}
 </style>
-<section id="ld" aria-label="Oyun yüklənir" hidden><header><h2>Bakı sürücüsü</h2><div id="ldS"></div></header>
-  <div class="ldR"><div id="ldT" role="status"></div><div id="ldN">0%</div></div><div id="ldP" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Yüklənmə"><div id="ldB"></div></div>
+<section id="ld" aria-label="Oyun yüklənir" hidden><canvas id="ldC" aria-hidden="true"></canvas><canvas id="ldU" aria-hidden="true"></canvas><header><h2>Bakı sürücüsü</h2><div id="ldS"></div></header>
+  <div id="ldT" role="status"></div><div id="ldP" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Yüklənmə"><div id="ldB"></div></div>
   <div id="ldE" hidden><button class="go" onclick="location.reload()">Yenidən yoxla</button></div></section>
 <!-- 1-ci mərhələ (qaraj). Şəhərin faylları game.js-dəki CITY siyahısındadır və sonra yüklənir -->
 <script src="three.min.js"></script>
