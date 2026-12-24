@@ -50,7 +50,7 @@ Size: S = small, M = medium, L = large.
 | 17 | Photo mode (free camera, zoom, tilt, 6 filters, save picture) and replay of the last 20 seconds (6 cameras, slow motion); both in the pause menu | done |
 | 18 | Metro ride between stations as fast travel | M |
 | 19 | Gamepad support on the computer | S |
-| 20 | Driving with friends online (onlayn.js): room with a 6-digit code or link, up to 6 players, over the free public PeerJS server; works on GitHub Pages, not inside Claude | done, to be tried on real phones |
+| 20 | Driving with friends online (onlayn.js): room with a 6-digit code or link, up to 6 players, over the free public PeerJS server; works on GitHub Pages, not inside Claude; street races between the players in the room (shared start lights, live positions, result table) | done, to be tried on real phones |
 | | **Carried over, waiting** | |
 | 21 | Real map: whole Baku, then Absheron (starts when Vusal says). Done: centre, H. Əliyev avenue, Gənclik–Nərimanov, Ağ Şəhər–Xətai, Nərimanov–Koroğlu–Olimpiya stadionu | L |
 | 22 | Tilt steering: test in Chrome on a phone (does not work inside the Claude app) | S |
