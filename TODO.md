@@ -16,7 +16,7 @@ Planned features for Bakı sürücüsü, done in parts.
 | 10 | Radio: new songs, Azerbaijani DJ talk and traffic news | done (round 31; real CC BY songs since 2026-12-20) |
 | 11 | Real Baku buildings from OpenStreetMap (ODbL): real footprints and heights instead of generated blocks | part 1 done (city circuit area); next: whole city, then Absheron |
 | 12 | Motorcycles: 12 models in the garage (Maşınlar / Motosikllər tabs), leaning, falling after a hard crash, rider view, career prices | done |
-| 13 | Inside view for every car (camera button): cabin, live gauges, navigation screen, steering wheel with the driver's two hands turning with it; also taxi, police, buses and F1 | done |
+| 13 | Inside view for every car (camera button): cabin, live gauges, navigation screen, steering wheel with the driver's two hands turning with it; also taxi, police and buses | done |
 | 14 | Real Boulevard, metro pyramids and city landmarks (Heydər Əliyev Center, Flame Towers, stadiums, airport and others) as detailed models | done |
 | 15 | Realistic pedestrians, bridges and underpasses, calmer street and police lights | done |
 
@@ -46,7 +46,7 @@ Size: S = small, M = medium, L = large.
 | 13 | Traffic rules: fines for red lights and speed cameras; switch in the pause menu ("Yol cərimələri") | done |
 | 14 | Achievements, and rewards for discovering all 89 places | S |
 | 15 | Driving school (menu "Sürücülük məktəbi"): theory test, training ground and city exam with the official penalty points, game licence | done |
-| 16 | City circuit: qualifying, pit stop and tyres, ghost of the best lap | L |
+| 16 | City circuit race mode: taken out of the game on 2026-12-24 and stored separately; qualifying, pit stop and tyres, ghost of the best lap wait until it returns | on hold |
 | 17 | Photo mode (free camera, zoom, tilt, 6 filters, save picture) and replay of the last 20 seconds (6 cameras, slow motion); both in the pause menu | done |
 | 18 | Metro ride between stations as fast travel | M |
 | 19 | Gamepad support on the computer | S |
