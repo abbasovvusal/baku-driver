@@ -94,6 +94,8 @@ Changes: polygon count reduced; textures baked to vertex colours; materials regr
 Source: **Microsoft Rocketbox Avatar Library**, https://github.com/microsoft/Microsoft-Rocketbox  
 License: **MIT**, Copyright (c) 2020 Microsoft (`people/LICENSE.txt`)
 
+Autumn and winter clothes (`people/p*.json`, `people/p*.webp`, `people/q*.json`, `people/q*.webp`): the coats, jackets, hats, scarves, gloves and tights were made for this game and fitted onto the bodies above. Their fabric patterns are drawn from photos by **Poly Haven**, https://polyhaven.com , license **CC0 1.0** (`LICENSES/CC0-1.0.txt`): brown_leather, caban, crepe_satin, denim_fabric_03, poly_wool_herringbone, ribbed_corduroy, scuba_suede, stretch_poplin, wool_boucle (used recoloured, as brightness patterns only, except the plaid of wool_boucle).
+
 The driver's arms and hands in the inside view (`cockpit/arms.json`, `cockpit/arms.webp`) are cut from the same library (Male_Adult_07, MIT). The cabins, dashboards and steering wheels are original geometry built in `cockpit.js`; roof and pillars reuse the car models credited above.
 
 Avatars used (`people/r0` to `people/r15`, in this order): Male_Adult_07, Female_Adult_05, Male_Adult_02, Female_Adult_07, Male_Adult_08, Female_Adult_08, Male_Adult_03, Female_Adult_14, Male_Adult_13, Female_Adult_15, Male_Adult_20, Business_Female_03, Business_Male_06, Female_Adult_11, Male_Adult_14, Female_Adult_06.

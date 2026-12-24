@@ -75,24 +75,25 @@ const NB=48,bagM=new T.InstancedMesh(bagG(),new T.MeshLambertMaterial({vertexCol
 const dm=new T.Object3D,bc=new T.Color;dm.rotation.order='YXZ';let bn=0;
 const dist=(S,pl)=>Math.min(hyp(S.x-pl.x,S.z-pl.z),S.g?hyp(S.g[0]-pl.x,S.g[1]-pl.z):1e9);
 const pick=pl=>{let b=null,bd=1e9;for(const S of SITES){const d=dist(S,pl);if(d<bd){bd=d;b=S}}return bd<200?b:null};
-const free_=p=>{if(p.us){if(p.us.p===p)p.us.p=null;p.us=null}p.up_=null;p.un=null;p.bag=0;if(p.h0!==undefined)p.hc=p.h0;/* yarmarkadakı yeri boşalt */if(p.sp&&p.sp.p===p)p.sp.p=null;p.sp=p.fa=p.ks=p.wp=null};
+const free_=p=>{if(p.us){if(p.us.p===p)p.us.p=null;p.us=null}WK.delete(p);p.up_=null;p.un=null;p.bag=0;if(p.h0!==undefined)p.hc=p.h0;/* yarmarkadakı yeri boşalt */if(p.sp&&p.sp.p===p)p.sp.p=null;p.sp=p.fa=p.ks=p.wp=null};
 const at=(w,s)=>{const c=w.c;let i=1;while(i<c.length-1&&s>c[i])i++;const l=c[i]-c[i-1]||1,t=(s-c[i-1])/l,a=w[i-1],b=w[i];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,(b[0]-a[0])/l,(b[1]-a[1])/l]};
 /* yolunda dirək, dibçək və s. olan cığırlar atılır (küçə əşyaları şəhərlə birgə sonradan düzülür, ona görə ilk dəfə lazım olanda yoxlanır) */
-const walks=S=>S.ok||(S.ok=S.paths.filter(w=>{const c=w.c.at(-1);for(let s=0;s<=c;s+=.5){const q=at(w,s);if(hitB(q[0],q[1],.65))return false}return true}));
+const walks=S=>S.ok||(S.ok=S.paths.filter(w=>{const c=w.c.at(-1);if(c<6)return false;for(let s=0;s<=c;s+=.5){const q=at(w,s);if(hitB(q[0],q[1],.65))return false}return true}));
 /* boş yer: oyunçuya ən yaxın; gözünün qabağında peyda olmasın */
 const seen=(x,z,pl)=>{const dx=x-pl.x,dz=z-pl.z,d=hyp(dx,dz);return d<55&&dx*Math.sin(pl.h)+dz*Math.cos(pl.h)>-4};
+/* cığırda yeriyənlər: sağ tərəflə gedir, qabaqdakına girmir */const WK=new Set,LN=.45;
 let lastS=null,lastT=-1e9,px=0,pz=0;
 return{sites:SITES,walks,
   near:pl=>{const S=pick(pl);return S?dist(S,pl):1e9},free:free_,
   join(p,pl){free_(p);p.on=false;const S=pick(pl);if(!S)return;const now=performance.now();if(S!==lastS||hyp(pl.x-px,pl.z-pz)>25){lastS=S;lastT=now}px=pl.x;pz=pl.z;const fresh=now-lastT<1500,i=p.fr%100;p.run=null;p.hit=0;p.y=p.rx=p.rz=0;p.ha=undefined;p.wait=0;p.ph=Math.random()*6;
     const put_=()=>{p.h0=p.hc;p.hc=SH[i%SH.length];p.bag=i%5!=2?1+i%LC.length:0;p.un=S;p.on=true};
-    if(i%4==1&&walks(S).length){const w=S.ok[(i>>2)%S.ok.length],s=Math.random()*w.c.at(-1),q=at(w,s);if(fresh||!seen(q[0],q[1],pl)){p.up_={w,s,d:Math.random()<.5?1:-1,v:1.05+Math.random()*.4,o:Math.random()*.9-.45};put_();p.wk=1;this.step(p,0,pl)}return}
+    /* hər cığırda uzunluğuna görə adam; yer yoxdursa, tələbə dayanıb söhbət edir */const w=i%4==1&&walks(S).length?S.ok[(i>>2)%S.ok.length]:null;if(w&&[...WK].filter(e=>e.up_.w==w).length<w.c.at(-1)/3.2){const d=Math.random()<.5?1:-1;let s=0;for(let k=0;k<8;k++){s=Math.random()*w.c.at(-1);if(![...WK].some(e=>e.up_.w==w&&Math.abs(e.up_.s-s)<1.6))break}const q=at(w,s);if(fresh||!seen(q[0],q[1],pl)){p.up_={w,s,d,v:1.05+Math.random()*.4,o:LN*d};WK.add(p);put_();p.wk=1;this.step(p,0,pl)}return}
     let b=null,bd=1e9;for(const s of S.spots){if(s.p||!fresh&&seen(s.x,s.z,pl))continue;const d=hyp(s.x-pl.x,s.z-pl.z);if(d<bd){bd=d;b=s}}if(b){b.p=p;p.us=b;p.x=b.x;p.z=b.z;p.h=b.h;p.wk=0;p.wait=1;put_()}},
   step(p,dt,pl){const S=p.un;if(!S){p.on=false;return}p.rx=p.rz=0;p.y=0;
-    if(p.up_){const q=p.up_,c=q.w.c.at(-1),a=at(q.w,q.s),fx=a[2]*q.d,fz=a[3]*q.d,dx=pl.x-p.x,dz=pl.z-p.z;if(dt&&hyp(dx,dz)<4.2&&dx*fx+dz*fz>-.5){p.wait=.5;return}if(p.wait>0)p.wait-=dt;else if(dt&&(q.s<=0&&q.d<0||q.s>=c&&q.d>0)){q.d*=-1;p.wait=1.5+Math.random()*3}else{q.s=clamp(q.s+q.d*q.v*dt,0,c);p.ph+=dt*q.v*4.2}
+    if(p.up_){const q=p.up_,c=q.w.c.at(-1),a=at(q.w,q.s),fx=a[2]*q.d,fz=a[3]*q.d,dx=pl.x-p.x,dz=pl.z-p.z;if(dt&&hyp(dx,dz)<4.2&&dx*fx+dz*fz>-.5){p.wait=.5;return}if(p.wait>0)p.wait-=dt;else if(dt&&(q.s<=0&&q.d<0||q.s>=c&&q.d>0)){q.d*=-1;p.wait=1.5+Math.random()*3}else{let v=q.v;for(const e of WK){const u=e.up_;if(e===p||!e.on||u.w!==q.w||u.d!=q.d)continue;const g=(u.s-q.s)*q.d;if(g>0&&g<1.5)v=e.wait>0||g<.9?0:Math.min(v,u.v)}if(dt&&!v){p.wait=.4;return}q.s=clamp(q.s+q.d*v*dt,0,c);q.o+=clamp(LN*q.d-q.o,-dt*.8,dt*.8);p.ph+=dt*v*4.2}
       const r=at(q.w,q.s);p.x=r[0]-r[3]*q.o;p.z=r[1]+r[2]*q.o;const H=Math.atan2(r[2]*q.d,r[3]*q.d);let e=H-(p.ha===undefined?H:p.h);e=Math.atan2(Math.sin(e),Math.cos(e));p.h=H-e*Math.exp(-5*dt);p.ha=1;return}
     const s=p.us;if(!s){p.on=false;return}p.x=s.x;p.z=s.z;p.h=s.h+Math.sin(performance.now()/2300+p.fr*1.7)*.16;p.wait=1;
     /* uzaqda qalan tələbə oyunçuya yaxın boş yerə keçir */const d=hyp(s.x-pl.x,s.z-pl.z);if(d>70&&Math.random()<dt*.5&&S.spots.some(q=>!q.p&&hyp(q.x-pl.x,q.z-pl.z)<d-25))this.join(p,pl)},
   bag0(){bn=0},
-  bag(p,cam){if(bn>=NB||p.hit||hyp(p.x-cam.x,p.z-cam.z)>60)return;dm.position.set(p.x,p.y||0,p.z);dm.rotation.set(p.rx||0,p.h,p.rz||0);dm.updateMatrix();bagM.setMatrixAt(bn,dm.matrix);bagM.setColorAt(bn++,bc.setHex(LC[p.bag-1]).convertSRGBToLinear())},
+  /* o: qalın paltarda çantanın kürəkdən məsafəsi */bag(p,cam,o){if(bn>=NB||p.hit||hyp(p.x-cam.x,p.z-cam.z)>60)return;dm.position.set(p.x,p.y||0,p.z);dm.rotation.set(p.rx||0,p.h,p.rz||0);if(o)dm.translateZ(-o);dm.updateMatrix();bagM.setMatrixAt(bn,dm.matrix);bagM.setColorAt(bn++,bc.setHex(LC[p.bag-1]).convertSRGBToLinear())},
   bag1(){bagM.count=bn;bagM.visible=bn>0;if(bn){bagM.instanceMatrix.needsUpdate=true;bagM.instanceColor.needsUpdate=true}}}};
