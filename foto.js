@@ -77,8 +77,10 @@ const mkSpot=n=>{const t=oldest()+n*SEG,q=[.2,SEG*.55,SEG].map(k=>peek(t+k)),p=q
   for(const off of[7,10,5])for(const d of n%2?[1,-1]:[-1,1]){const x=p.x+c*off*d+(mv<10?s*5:0),z=p.z-s*off*d+(mv<10?c*5:0),gy=A.surfY(x,z,p.y);if(Math.abs(gy-p.y)<1.5&&q.every(e=>sees(x,z,e)))return{x,z,y:gy+1.5}}return null};
 /* kamera ilə maşın arasına başqa maşın girsə, həmin hissə arxadan göstərilir */
 const clearView=()=>{const pl=A.pl,dx=pl.x-spot.x,dz=pl.z-spot.z,l=hyp(dx,dz)||1,hit=c=>{const k=((c.x-spot.x)*dx+(c.z-spot.z)*dz)/l;return k>-3&&k<l-4.5&&Math.abs((c.x-spot.x)*dz-(c.z-spot.z)*dx)/l<2.2};if(A.mode=='yaris')return true;return!tr.some(c=>c.on&&hit(c))&&!A.rivals.some(hit)&&!UN.some(u=>u.rv_&&hit(u))};
-const rpCam=dt=>{const pl=A.pl,y0=pl.y||0,F=pl.hl||2.3;sh=rp.cut?pl.h:sh+angd(sh,pl.h)*(1-Math.exp(-5*dt));let m=rp.cam;const n=Math.max(0,Math.min(Math.floor((rp.t-oldest())/SEG),Math.ceil((newest()-oldest())/SEG)-1));
-  if(m==0)m=[2,1,4,2,3][n%5];if(y0<-1&&(m==2||m==3))m=1;if(m==2){if(sN!==n){sN=n;spot=mkSpot(n)}if(spot&&!clearView())spot=null;if(!spot)m=1}rp.cut=0;
+/* yıxılma anında baxış kamerası da motosikli yox, sürücünün bədənini izləyir */
+const fo={x:0,z:0,k:0},focus=dt=>{const p=A.pl,b=A.qz&&A.qz.of(p),q=rp.cut?0:Math.exp(-9*dt);let x=0,z=0;if(b){x=(b.P[0]+b.P[3])/2-p.x;z=(b.P[2]+b.P[5])/2-p.z}fo.x=x+(fo.x-x)*q;fo.z=z+(fo.z-z)*q;if(!b&&hyp(fo.x,fo.z)<.01)fo.x=fo.z=0;fo.b=!!b;return fo.x||fo.z?{x:p.x+fo.x,z:p.z+fo.z,y:p.y,h:p.h,hl:p.hl,hw:p.hw}:p};
+const rpCam=dt=>{const pl=focus(dt),y0=pl.y||0,F=pl.hl||2.3;if(!fo.b||rp.cut)sh=rp.cut?pl.h:sh+angd(sh,pl.h)*(1-Math.exp(-5*dt));let m=rp.cam;if(m==4&&fo.b)m=1;const n=Math.max(0,Math.min(Math.floor((rp.t-oldest())/SEG),Math.ceil((newest()-oldest())/SEG)-1));
+  if(m==0)m=[2,1,4,2,3][n%5];if(y0<-1&&(m==2||m==3)||m==4&&fo.b)m=1;if(m==2){if(sN!==n){sN=n;spot=mkSpot(n)}if(spot&&!clearView())spot=null;if(!spot)m=1}rp.cut=0;
   if(m==5)return orbit(fr,sh+fr.yaw);
   if(m==2){cp.set(spot.x,spot.y,spot.z);cl.set(pl.x,y0+.8,pl.z);return put(cp,cl,clamp(2*Math.atan(F*2.1/Math.max(cp.distanceTo(cl),3))*57.3,13,62))}
   const s=Math.sin(sh),c=Math.cos(sh);
