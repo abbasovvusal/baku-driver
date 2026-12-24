@@ -266,6 +266,30 @@ let fire=null;
   for(const s of[-1,1]){const q=W(s*12,0,8),g=o.g('lime');g.cyl(q[0],0,q[2],1.7,5,s1,{n:8});g.cyl(q[0],5,q[2],1.25,17,s2,{n:14,r2:1.1});for(const y of[9,14,19])o.g('stone').cyl(q[0],y,q[2],1.35,.5,tq,{n:14});o.g('stone').cyl(q[0],22,q[2],1.2,1,s2,{n:14,r2:2});o.g('stone').cyl(q[0],23,q[2],2.1,.9,0xe2d2ab,{n:14,open:1});for(let i=0;i<6;i++){const t=i/6*TAU;g.cyl(q[0]+Math.cos(t)*.95,23,q[2]+Math.sin(t)*.95,.14,3.2,s2,{n:5})}o.g('stone').cyl(q[0],26.2,q[2],1.4,.4,tq,{n:14});dome(o,'white',q[0],26.6,q[2],1.15,2.6,tq,{onion:1});crescent(o,q[0],29.1,q[2],.45);cCir(q[0],q[2],1.7)}
   lampG(...W(0,4,13));cBox(x,z,19,21,h);RS(x,z,26,26,h,17);o.end()}
 
+/* ================= BİBİHEYBƏT MƏSCİDİ (1998-də real yerində bərpa olunub): əhəngdaşı gövdə, üç günbəz, iki minarə ================= */
+{const p=PL('bibi'),x=p.x,z=p.z,h=-.19,o=hero(x,z,1500),W=loc(x,z,h),b=bxr(o,W,h),s1=0xeedfba,s2=0xfaf0d8,tq=0x3f8f7c,gd=0xd9b45a;
+  b('stone',0,0,0,20,.6,56,0xc9c0ae);b('lime',0,.6,0,16,10,50,s1,{t:8});b('stone',0,10.6,0,17,.8,51,s2);b('stone',0,8.9,0,16.3,.35,50.3,s2);
+  for(const s of[-1,1]){const w=loc(x,z,h+s*Math.PI/2);for(const a of[-20,-12,-4,4,12,20]){arch(o,'stone',w,a,1.2,8.08,4.6,7,s2);arch(o,'glassD',w,a,1.4,8.16,3.4,6.1,0xffffff)}
+    /* uclarda naxışlı portal */const q=loc(x,z,s>0?h:h+Math.PI);arch(o,'stone',q,0,.6,25.1,7.2,9.4,tq);arch(o,'stone',q,0,.6,25.18,6,8.4,s2);arch(o,'stone',q,0,.6,25.26,3,4.8,0x4a2f1c)}
+  /* günbəzlər: ortadakı böyükdür */for(const [d,r] of[[0,6.4],[-16,4.7],[16,4.7]]){const q=W(0,0,d),y=11.4,H=r*.55;o.g('lime').cyl(q[0],y,q[2],r+.35,H,s2,{n:8});for(let i=0;i<8;i++){const t=(i+.5)/8*TAU;arch(o,'glassD',loc(q[0]+Math.cos(t)*(r+.02),q[2]+Math.sin(t)*(r+.02),-t+Math.PI/2),0,y+.5,.06,r*.26,H*.72,0xffffff)}
+    o.g('stone').cyl(q[0],y+H,q[2],r+.4,.5,tq,{n:24});dome(o,'white',q[0],y+H+.5,q[2],r,r*1.22,tq,{ribs:16,rc:gd,onion:1});crescent(o,q[0],y+H+.4+r*1.22,q[2],.9)}
+  for(const s of[-1,1]){const q=W(6.6,0,s*27.5),g=o.g('lime'),st=o.g('stone');g.cyl(q[0],0,q[2],2,11,s1,{n:8});g.cyl(q[0],11,q[2],1.45,16,s2,{n:14,r2:1.25});for(const y of[11,16,21,26])st.cyl(q[0],y,q[2],1.6,.45,tq,{n:14});st.cyl(q[0],27,q[2],1.3,1.1,s2,{n:14,r2:2.3});st.cyl(q[0],28.1,q[2],2.35,.9,0xe2d2ab,{n:14,open:1});for(let i=0;i<6;i++){const t=i/6*TAU;g.cyl(q[0]+Math.cos(t)*1.05,28.1,q[2]+Math.sin(t)*1.05,.15,3.6,s2,{n:5})}st.cyl(q[0],31.7,q[2],1.55,.4,tq,{n:14});dome(o,'white',q[0],32.1,q[2],1.3,3,tq,{onion:1});crescent(o,q[0],35,q[2],.5);cCir(q[0],q[2],2)}
+  for(const d of[-20,0,20])lampG(...W(-10,4,d));cBox(x,z,17,51,h);RS(x,z,24,62,h,32);o.end()}
+
+/* ================= SU İDMANI SARAYI (2015): real oval kontur, ağ lövhəli örtük, altında şüşə qurşaq ================= */
+{const p=PL('suid'),x=p.x,z=p.z,h=.1,A=31,B2=46,o=hero(x,z,2200),W=loc(x,z,h),E=(u,k)=>{const t=u*TAU;return[Math.cos(t)*A*k,Math.sin(t)*B2*k]};
+  o.srf('stone',48,1,(u,v)=>{const e=E(u,lerp(1.1,1.1,v));return W(e[0],v*.6,e[1])},0xc7c4bc);o.srf('stone',48,1,(u,v)=>{const e=E(u,lerp(1.1,.5,v));return W(e[0],.6,e[1])},0xd4d1c9);
+  o.srf('glassB',48,2,(u,v)=>{const e=E(u,lerp(.9,.97,v));return W(e[0],.6+v*8.4,e[1])},0xffffff,(u,v)=>[u*24,v*2]);
+  const N=26,roof=(u,v)=>{const q=Math.cos(v*Math.PI/2),e=E(u,q*1.04),y=9+Math.sin(v*Math.PI/2)*13+1.2*q*Math.sin(u*TAU*2+.6);return W(e[0],y,e[1])};o.srf('white',64,12,roof,0xf2f3f3);
+  /* örtüyün kənarı və qabırğalar */o.srf('white',64,1,(u,v)=>{const e=E(u,lerp(1.04,.95,v)),y=9+1.2*Math.sin(u*TAU*2+.6)-v*1.1;return W(e[0],y,e[1])},0xdfe2e4);
+  for(let i=0;i<N;i++){const u=i/N;let q=null;for(let k=0;k<=7;k++){const c=roof(u,k/7*.93);c[1]+=.12;if(q)beam(o.g('steel'),q,c,.34,0xb9c2c8);q=c}const e=E(u,.99);const a=W(e[0],.6,e[1]),c=W(e[0]*1.03,9+1.2*Math.sin(u*TAU*2+.6),e[1]*1.03);beam(o.g('white'),a,c,.6,0xf4f4f4)}
+  sign(o,'SU İDMANI SARAYI',...W(-A*1.02,6.2,0),h-Math.PI/2,24,2.4,'#ffffff','#1f6fa8');const L=[];for(let i=0;i<20;i++){const e=E(i/20,1),q=W(e[0],0,e[1]);L.push([q[0],q[2]])}solid(L);for(const s of[-1,1])lampG(...W(-A*1.2,5,s*20));RS(x,z,70,100,h,24);o.end()}
+
+/* ================= BAYIL QƏSRİ (Səbail qalası, XIII əsr): sudakı adada divar qalıqları, real yeri ================= */
+{const x=-586,z=1777,o=hero(x,z,1400),h=.35,W=loc(x,z,h),Q=ell(x,z,24,40,h,26),g=o.g('lime'),c=0xc2ab7c;slab(o.g('stone'),Q,-3,3.6,0x9b8f78,0xb5a98d);const S=[[-15,-31],[15,-31],[18,0],[15,31],[-15,31],[-18,0]];
+  for(let i=0;i<6;i++){const a=S[i],e=S[(i+1)%6],l=hyp(e[0]-a[0],e[1]-a[1]),n=Math.round(l/3),t=Math.atan2(e[0]-a[0],e[1]-a[1]);for(let k=0;k<n;k++){const u=(k+.5)/n,H=.7+rn()*1.9,q=W(lerp(a[0],e[0],u),0,lerp(a[1],e[1],u));if(rn()<.14)continue;g.box(q[0],.6,q[2],1.5,H,l/n+.05,c,{r:h+t})}const q=W(a[0],0,a[1]);g.cyl(q[0],.6,q[2],2.6,1.6+rn()*2,0xcdb789,{n:14,r2:2.4})}
+  {const q=W(0,0,3);g.box(q[0],.6,q[2],7,2.2,7,c,{r:h});g.box(q[0],2.8,q[2],5.6,1.4,5.6,0xcdb789,{r:h})}o.end()}
+
 /* ================= 20 YANVAR ABİDƏSİ və FƏVVARƏLƏR MEYDANI ================= */
 {const p=PL('m20'),x=p.x,z=p.z,o=hero(x,z,900),g=o.g('stone');for(let i=0;i<3;i++)g.cyl(x,i*.3,z,6-i*.8,.3,i%2?0xbdb4a4:0xcfc6b4,{n:24});/* üç "alov" ləçəyi: qırmızı qranit */for(let k=0;k<3;k++){const a=k/3*TAU;o.srf('white',6,14,(u,v)=>{const s=(u-.5)*2.6*(1-v*.86)*(1+.5*Math.sin(v*3)),q=2.5*(1-v)**1.4+.25,t=a+v*.9;return[x+Math.cos(t)*q-Math.sin(t)*s,.9+v*17,z+Math.sin(t)*q+Math.cos(t)*s]},k%2?0x8e2a28:0xa33330)}g.box(x,.9,z,2.1,17.5,2.1,0x5f1f1f,{w2:.5,d2:.5,r:.5});for(let i=0;i<8;i++){const a=i/8*TAU;g.cyl(x+Math.cos(a)*4.9,.6,z+Math.sin(a)*4.9,.3,.5,0xd8263b,{n:8})}lampG(x,3,z);cBox(x,z,9,9);o.end()}
 {const p=PL('fount'),x=p.x,z=p.z,o=hero(x,z,900),g=o.g('stone'),c=0xefe5d0;pool(o,ell(x,z,8.6,8.6,0,40));for(const [y,r,h] of[[0,2.4,1],[1,1.1,2.1]])g.cyl(x,y,z,r,h,c,{n:18,r2:r*.72});o.srf('stone',28,4,(u,v)=>{const a=u*TAU,r=lerp(.8,4,v);return[x+Math.cos(a)*r,2.9+Math.pow(v,2.2)*1.1,z+Math.sin(a)*r]},c);g.cyl(x,2.9,z,.6,2.6,c,{n:12,r2:.45});o.srf('stone',24,4,(u,v)=>{const a=u*TAU,r=lerp(.4,2.1,v);return[x+Math.cos(a)*r,5.2+Math.pow(v,2.2)*.8,z+Math.sin(a)*r]},c);g.cyl(x,5.2,z,.35,1.5,c,{n:10,r2:.2});g.blob(x,6.9,z,.45,0xd8b25a,2);
