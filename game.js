@@ -2352,7 +2352,7 @@ const drive=dt=>{const mk=mode=='mek'&&MKT?MKT.ctl(Math.max(inp.u,inp.tg),Math.m
   // birbaşa sükan: komanda dərhal maşının istiqamətinə keçir
   const sx=fall?0:clamp(inp.r+inp.tr-inp.l-inp.tl+inp.ax,-1,1);pl.ks=lerp(pl.ks||0,sx,1-Math.exp(-(inp.ax?13:Math.abs(sx)>Math.abs(pl.ks||0)?lerp(8,4,clamp(Math.abs(pl.vf||0)/40,0,1)):13)*dt));
   const n=near(pl.x,pl.z,2);pl.n=n;const offR=mode!='yaris'&&(!n||n.e>5.5)&&!MKG.inside(pl.x,pl.z),dz=pl.daze=Math.max(0,(pl.daze||0)-dt),ctl=1-clamp(dz*1.1,0,.4);
-  const fe=GZ()&&pl.fuel<=0;if(GZ()){pl.fuel=Math.max(0,pl.fuel-pl.fc*(.0006+gas*.0034*(.4+.6*Math.abs(vf)/pl.max))*dt)}
+  const fe=GZ()&&pl.fuel<=0;if(GZ()){pl.fuel=Math.max(0,pl.fuel-pl.fc*(.00024+gas*.00136*(.4+.6*Math.abs(vf)/pl.max))*dt)}
   if(mk)vf-=9.4*(pl.sl||0)*dt;/* yoxuşda maşın geri sürüşür */
   if(ok){const a0=Math.abs(vf);if(gas&&!(fe&&vf>6))vf+=(fe?.25:1)*dmgK()*(vf<0?30:ENG(xm||bo?{acc:pl.acc*(bo?1.14:1),max:pl.max*(xm?1.05:1)*(bo?1.02:1)}:pl,a0))*gas*dt*(hb?.5:1);if(mode!='yaris'&&pv&&pv.dmg>=100&&vf>9)vf-=6*dt;if(brk)vf+=vf>.6?-pl.brk*wxB()*brk*dt:-9*Math.max(0,1+vf/13)*brk*dt;
     // yuvarlanma + hava müqaviməti həmişə; qaz buraxılanda mühərrik əyləci
