@@ -48,8 +48,8 @@ const RUN={};const apply=()=>{const pl=A.pl,pv=A.pv;for(let i=0;i<nP;i++)pl[PLF[
   for(const p of peds){p.on=cur[q]>.5;for(let i=1;i<sP-1;i++)p[PDF[i-1]]=cur[q+i];p.run=cur[q+sP-1]>.5?RUN:null;q+=sP}for(const t of trams){t.s=cur[q];t.d=cur[q+1];t.v=0;q+=3}if(A.qz){A.qz.play(cur,oQ,who);A.qz.draw()}};
 const at=(c,x,z,y)=>{c.lx=x;c.ly=z;c.ey=y};
 const pose=(dt,x)=>{const pl=A.pl,pv=A.pv;at(pv,pl.x,pl.z,pl.y||0);A.poseCar(pv,pl.x,pl.z,pl.h,pl.vf,pl.st||0,0);A.blSet(pv,x[1]?2:x[0]?1:0);if(pv.sr)A.sirenF(pv,!!x[4],x[3]);
-  for(const u of UN){if(!u.c)continue;if(!u.rv_){u.c.gr.position.set(1e5,0,1e5);continue}u.c.gr.visible=true;at(u.c,u.x,u.z,u.ry_);A.sirenF(u.c,true,x[3]+(u.ix||0)*.3);A.poseCar(u.c,u.x,u.z,u.h,u.v,u.rs_,dt)}
-  const kh=rH(),ks=rS();for(const r of A.rivals){r.c.gr.visible=hyp(r.x-cam.position.x,r.z-cam.position.z)<300;A.poseCar(r.c,r.x,r.z,r[kh]||0,r.v||0,r[ks]||0,dt)}
+  for(const u of UN){if(!u.c)continue;if(!u.rv_){u.c.gr.position.set(1e5,0,1e5);continue}u.c.gr.visible=true;at(u.c,u.x,u.z,u.ry_);A.sirenF(u.c,true,x[3]+(u.ix||0)*.3);A.blAuto(u.c,u.v,dt,1.6);A.poseCar(u.c,u.x,u.z,u.h,u.v,u.rs_,dt)}
+  const kh=rH(),ks=rS();for(const r of A.rivals){r.c.gr.visible=hyp(r.x-cam.position.x,r.z-cam.position.z)<300;A.blAuto(r.c,r.v||0,dt,A.mode=='yaris'?4:1.6);A.poseCar(r.c,r.x,r.z,r[kh]||0,r.v||0,r[ks]||0,dt)}
   A.tramStep(0);A.headUp()};
 const setM=(e,m)=>{e.m.instanceMatrix.array.set(m,e.i*16);e.m.instanceMatrix.needsUpdate=true};
 const world=t=>{if(hits.length){let i=hits.findIndex(h=>h.t>t);if(i!==shown){shown=i;geoPut(i<0?live.geo:hits[i].g)}}

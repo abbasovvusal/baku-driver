@@ -1314,7 +1314,9 @@ const blISrc=k=>{if(XG[k]){blXc(XG[k],k);const L=XG[k].bl;return[blJoin([L[0],L[
 const blPut=(k,st)=>{let q=BLI[k];if(q===undefined){const L=blISrc(k);if(!L||!L[0])q=BLI[k]=null;else{const m=new T.InstancedMesh(L[0],L[2]||(L[1]?blIO:blIG),NT);m.setColorAt(0,blIC[0]);m.instanceMatrix.setUsage(T.DynamicDrawUsage);m.instanceColor.setUsage(T.DynamicDrawUsage);m.frustumCulled=false;m.count=0;m.renderOrder=2;scene.add(m);q=BLI[k]={m,k:0,o:L[1]}}}
   if(!q||!st&&!q.o||q.k>=NT)return;q.m.setMatrixAt(q.k,dm.matrix);q.m.setColorAt(q.k++,blIC[st])};
 /* sürücü əyləci: yavaşlayanda və dayananda yanır; qısa titrəmə olmasın deyə .8 s saxlanır */
-const trBrk=(c,v0,dt)=>{c.da=lerp(c.da||0,(v0-c.v)/Math.max(dt,1e-3),1-Math.exp(-5*dt));if(c.v<.4||c.da>(c.br?.5:1.5))c.bh=.8;else c.bh=Math.max(0,(c.bh||0)-dt);c.br=c.bh>0?1:0};
+const trBrk=(c,v0,dt,k=1)=>{c.da=lerp(c.da||0,(v0-c.v)/Math.max(dt,1e-3),1-Math.exp(-5*dt));if(c.v<.4||c.da>(c.br?.5:1.5)*k)c.bh=.8;else c.bh=Math.max(0,(c.bh||0)-dt);c.br=c.bh>0?1:0};
+/* polis və rəqiblər: əyləc sürətin düşməsindən bilinir (təkrar baxışda da), k: həddin əmsalı (F1 qaz buraxanda da çox yavaşlayır), off: qəzada sönür */
+const blAuto=(c,v,dt,k,off)=>{if(!c.bl)return;const o=c.bo||(c.bo={v:Math.abs(v)});if(dt>0){const v1=Math.abs(v),v0=Math.abs(o.v-v1)>3?v1:o.v;/* sıçrayış (görünməyən maşın, təkrar baxışın başı) əyləc deyil */o.v=v1;trBrk(o,v0,dt,k)}blSet(c,off?0:o.br?2:headI>1?1:0)};
 let xmR=null;const xMatR=()=>xmR||(xmR=new T.MeshStandardMaterial({color:0xc4c8cc,metalness:.9,roughness:.25}));
 const geoC={},wheelC={};
 const flapG=new T.BoxGeometry(.93,.024,.17).translate(0,0,-.08),flapM={};
@@ -2004,7 +2006,7 @@ const uFree=(u,dt)=>{freeBody(u,dt);u.v=Math.max(0,u.vx*Math.sin(u.h)+u.vz*Math.
 const uHits=(u,dt)=>{const near9=c=>Math.abs(c.x-u.x)<11&&Math.abs(c.z-u.z)<11,vv=()=>{if(!(u.free>0))u.v=Math.max(0,u.vx*Math.sin(u.h)+u.vz*Math.cos(u.h))};
   for(const c of tr)if(c.on&&near9(c)){pair(u,c);vv()}for(const o of UNP)if(o!==u&&(o===pat?o.on:o.act||o.lv)&&(o.ix||9)>(u.ix||9)&&near9(o)){pair(u,o);vv()}
   if(near9(pl)){if(foot){const c=dY(pl,u)?null:obb(pl,u);if(c){pl.x+=c.nx*c.d;pl.z+=c.nz*c.d}}else{pair(pl,u);vv()}}};
-const wrStep=(u,dt)=>{u.wt+=dt;u.ff+=dt;uFree(u,dt);uHits(u,dt);const d=hyp(u.x-pl.x,u.z-pl.z);if(d<140&&Math.random()<dt*7)smoke.add(u.x+Math.sin(u.h)*1.7+MR(-.3,.3),1+yOf(u),u.z+Math.cos(u.h)*1.7+MR(-.3,.3),0,1.5,0,1.1,0);sirenF(u.c,false,0);poseCar(u.c,u.x,u.z,u.h,0,0,dt);u.y=u.c.ey;return d>260||u.wt>40&&d>60&&!inView(u.x,1,u.z,3)};
+const wrStep=(u,dt)=>{u.wt+=dt;u.ff+=dt;uFree(u,dt);uHits(u,dt);const d=hyp(u.x-pl.x,u.z-pl.z);if(d<140&&Math.random()<dt*7)smoke.add(u.x+Math.sin(u.h)*1.7+MR(-.3,.3),1+yOf(u),u.z+Math.cos(u.h)*1.7+MR(-.3,.3),0,1.5,0,1.1,0);sirenF(u.c,false,0);blSet(u.c,0);poseCar(u.c,u.x,u.z,u.h,0,0,dt);u.y=u.c.ey;return d>260||u.wt>40&&d>60&&!inView(u.x,1,u.z,3)};
 
 /* ---------- AXTARIŞ SƏVİYYƏSİ (ulduzlar 1-5): pozuntular artırır, çox polis, yüksək səviyyədə yol bloku ---------- */
 let WL=0,WT=0,Wfar=0,Wcat=0,Wcd=0,Wrb=0,Wsp=0,PF=null,PFt=0;const CHN=[0,1,2,2,3,4];
@@ -2047,11 +2049,11 @@ const patStep=dt=>{if(!pat.on)return;if(mode=='yaris'){patEnd();return}if(pat.wr
     if(go){const D=P.end?P.len:99;uFollow(pat,dt,P,n.s.half,copOff(n.s.half),Math.min(17,Math.max(0,(D-10)*.7)));pat.wq=pat.v<.8&&d<60?(pat.wq||0)+dt:0;if(d<16&&pat.v<.6||P.end&&D<13&&pat.v<.6||pat.wq>5||pat.t>26&&d<60||pat.t>60){pat.st=1;pat.t=0}else uStuck(pat,dt,d>25)}
     else{uFollow(pat,dt,P,n.s.half,copOff(n.s.half),12);const q=hyp(pat.x-pl.x,pat.z-pl.z);if(q>320||pat.t>18&&q>110&&!inView(pat.x,1,pat.z,3)){patEnd();return}uStuck(pat,dt,1)}
     for(const c of tr)if(go&&c.on&&!c.park){const ex=c.x-pat.x,ez=c.z-pat.z;if(Math.abs(ex)<32&&Math.abs(ez)<32&&ex*Math.sin(pat.h)+ez*Math.cos(pat.h)>0)c.yl=2.5}}
-  uHits(pat,dt);if(!pat.on)return;sirenF(pat.c,pat.st<2,pat.ff);poseCar(pat.c,pat.x,pat.z,pat.h,pat.v,clamp(pat.w*-.25,-.45,.45),dt);pat.y=pat.c.ey};
+  uHits(pat,dt);if(!pat.on)return;sirenF(pat.c,pat.st<2,pat.ff);blAuto(pat.c,pat.v,dt,1.6,pat.free>0);poseCar(pat.c,pat.x,pat.z,pat.h,pat.v,clamp(pat.w*-.25,-.45,.45),dt);pat.y=pat.c.ey};
 /* yerində qalan maşın geri verir; bir neçə dəfə alınmasa və gözdən uzaqdırsa başqa yoldan gəlir */
 const uStuck=(u,dt,on)=>{u.mt+=dt;if(u.mt<2.5)return;if(on&&!(u.rv>0)&&hyp(u.x-u.mx,u.z-u.mz)<3){u.stk=(u.stk||0)+1;u.rv=1.5;u.rs=Math.random()<.5?-1:1}else if(hyp(u.x-u.mx,u.z-u.mz)>12)u.stk=0;u.mt=0;u.mx=u.x;u.mz=u.z};
 const unitStep=(u,dt)=>{u.t+=dt;u.ff+=dt;const d=hyp(pl.x-u.x,pl.z-u.z),ps=hyp(pl.vx,pl.vz),fx=Math.sin(pl.h),fz=Math.cos(pl.h),ahead=(u.x-pl.x)*fx+(u.z-pl.z)*fz,lat=-(u.x-pl.x)*fz+(u.z-pl.z)*fx;
-  if(u.blk){if(u.free>0)uFree(u,dt);else u.v=u.vx=u.vz=u.w=0;uHits(u,dt);if(ahead<-140||d>520){uOff(u);return d}sirenF(u.c,!u.wr,u.ff+u.ix*.3);poseCar(u.c,u.x,u.z,u.h,0,0,dt);u.y=u.c.ey;return d}
+  if(u.blk){if(u.free>0)uFree(u,dt);else u.v=u.vx=u.vz=u.w=0;uHits(u,dt);if(ahead<-140||d>520){uOff(u);return d}sirenF(u.c,!u.wr,u.ff+u.ix*.3);blSet(u.c,headI>1?1:0);poseCar(u.c,u.x,u.z,u.h,0,0,dt);u.y=u.c.ey;return d}
   if(u.free>0)uFree(u,dt);
   else{const n=near(u.x,u.z,3),m=near(pl.x,pl.z,3),top=Math.min(42+WL,(foot?40:pl.max||60)*(.8+WL*.03)),gap=8+u.ix*1.5,same=Math.cos(u.h-pl.h);u.sP=0;/* geridə qalan güclü qaz verir, amma döngələrdə yenə yavaşlayır */u.bo=d>75;
     if(!n||!m){copPlace(u,170,260);return d}
@@ -2067,8 +2069,8 @@ const unitStep=(u,dt)=>{u.t+=dt;u.ff+=dt;const d=hyp(pl.x-u.x,pl.z-u.z),ps=hyp(p
       uFollow(u,dt,P,n.s.half,want,vm,nr)}
     uStuck(u,dt,d>18||ps>4);if(u.stk>2&&d>70&&!inView(u.x,1,u.z,3)||d>700){copPlace(u,170,260);return d}}
   uHits(u,dt);for(const c of tr)if(c.on&&!c.park){const ex=c.x-u.x,ez=c.z-u.z;if(Math.abs(ex)<65&&Math.abs(ez)<65){const su=Math.sin(u.h),cu=Math.cos(u.h),f=ex*su+ez*cu,l=-ex*cu+ez*su,vl=-(c.vx||0)*cu+(c.vz||0)*su;if(f>0&&f<45)c.yl=2.5;/* kəsişən yoldan gələn maşın sirenaya yol verir */if(f>4&&f<12+u.v*1.6&&Math.abs(l)>c.hl+2&&Math.abs(l)<26&&vl*l<0&&Math.abs(vl)>Math.abs(c.v||0)*.6&&!(c.free>0))c.yc=.3}}
-  sirenF(u.c,!u.wr,u.ff+u.ix*.3);poseCar(u.c,u.x,u.z,u.h,u.v,clamp(u.w*-.25,-.45,.45),dt);u.y=u.c.ey;return d};
-const leaveStep=(u,dt)=>{u.lt-=dt;u.ff+=dt;if(u.free>0)uFree(u,dt);else{const n=near(u.x,u.z,3);if(!n){uOff(u);return}uFollow(u,dt,rPath(n,u.fld,40+u.v*u.v/11,Math.sin(u.h),Math.cos(u.h)),n.s.half,copOff(n.s.half),u.lt>27?8:15);uStuck(u,dt,1)}uHits(u,dt);if(!u.lv)return;sirenF(u.c,false,0);poseCar(u.c,u.x,u.z,u.h,u.v,clamp(u.w*-.25,-.45,.45),dt);u.y=u.c.ey;const d=hyp(u.x-pl.x,u.z-pl.z);if(d>170||u.lt<0&&d>60&&!inView(u.x,1,u.z,3))uOff(u)};
+  sirenF(u.c,!u.wr,u.ff+u.ix*.3);blAuto(u.c,u.v,dt,1.6,u.free>0);poseCar(u.c,u.x,u.z,u.h,u.v,clamp(u.w*-.25,-.45,.45),dt);u.y=u.c.ey;return d};
+const leaveStep=(u,dt)=>{u.lt-=dt;u.ff+=dt;if(u.free>0)uFree(u,dt);else{const n=near(u.x,u.z,3);if(!n){uOff(u);return}uFollow(u,dt,rPath(n,u.fld,40+u.v*u.v/11,Math.sin(u.h),Math.cos(u.h)),n.s.half,copOff(n.s.half),u.lt>27?8:15);uStuck(u,dt,1)}uHits(u,dt);if(!u.lv)return;sirenF(u.c,false,0);blAuto(u.c,u.v,dt,1.6,u.free>0);poseCar(u.c,u.x,u.z,u.h,u.v,clamp(u.w*-.25,-.45,.45),dt);u.y=u.c.ey;const d=hyp(u.x-pl.x,u.z-pl.z);if(d>170||u.lt<0&&d>60&&!inView(u.x,1,u.z,3))uOff(u)};
 const roadblock=()=>{const fx=Math.sin(pl.h),fz=Math.cos(pl.h),D=MR(230,300),n=near(pl.x+fx*D,pl.z+fz*D,4);if(!n||n.e>2||gsLen(n.x,n.z))return;const s_=n.s,dx=s_.bx-s_.ax,dz=s_.bz-s_.az,L=hyp(dx,dz)||1,ux=dx/L,uz=dz/L,h=Math.atan2(ux,uz)+Math.PI/2;
   const fr=CU.filter(u=>!u.act&&!u.lv&&u!==cop).slice(0,2);if(fr.length<2)return;const w=s_.half*.45;fr.forEach((u,i)=>{uOn(u,1);const o=(i?1:-1)*w;Object.assign(u,{x:n.x-uz*o,z:n.z+ux*o,h:h+(i?.35:-.35),v:0,vx:0,vz:0,w:0})});Wrb=0;say('Yol bloku!','Polis qabaqda yolu bağlayıb',2.2)};
 let spdT=0;const copStep=dt=>{CUA=UNP.filter(u=>u===pat?u.on:u.act||u.lv);if(!GZ()){if(WL||CU.some(u=>u.act||u.lv))copEnd(1);return}
@@ -2378,7 +2380,7 @@ const rivalStep=dt=>{if(mode=='kuce')return srStep(dt);if(mode!='yaris')return;c
     if(Math.abs(r.x-pl.x)<9&&Math.abs(r.z-pl.z)<9){const c=obb(pl,r);if(c){pl.x+=c.nx*c.d*.6;pl.z+=c.nz*c.d*.6;r.off-=(c.nx*o.rx+c.nz*o.rz)*c.d*.45;r.s-=(c.nx*o.fx+c.nz*o.fz)*c.d*.4;const v=impulse(pl,r,c,.22,.3);if(v>.3){r.v=Math.max(0,r.vx*o.fx+r.vz*o.fz);r.vo=r.vx*o.rx+r.vz*o.rz;if(v>5)r.daze=Math.min(1,v*.05);if(v>2.5)react(v,c,'car')}}}
     if(r.c.flap){const k=TR.p[Math.floor(((r.s%TR.len)+TR.len)%TR.len/TR.step)%TR.n];r.c.fa=lerp(r.c.fa,k.xm?0:.45,Math.min(1,dt*6));r.c.flap.rotation.x=r.c.fa}
     r.c.gr.visible=hyp(r.x-cam.position.x,r.z-cam.position.z)<(TOUCH?230:300);if(!r.c.gr.visible)continue;
-    r.sw=lerp(r.sw||0,clamp(-angd(ph,r.h)/Math.max(dt,.001)*2.8/Math.max(r.v,5),-.35,.35),1-Math.exp(-8*dt));poseCar(r.c,r.x,r.z,r.hs,r.v,r.sw,dt,clamp(o.k*r.v*r.v*.0016,-.05,.05))}};
+    r.sw=lerp(r.sw||0,clamp(-angd(ph,r.h)/Math.max(dt,.001)*2.8/Math.max(r.v,5),-.35,.35),1-Math.exp(-8*dt));blAuto(r.c,r.v,dt,4,r.free>0);poseCar(r.c,r.x,r.z,r.hs,r.v,r.sw,dt,clamp(o.k*r.v*r.v*.0016,-.05,.05))}};
 
 /* ---------- FİZİKA ---------- */
 const drive=dt=>{const mk=mode=='mek'&&MKT?MKT.ctl(Math.max(inp.u,inp.tg),Math.max(inp.d,inp.tb)):null,gas=mk?mk.gas:Math.max(inp.u,inp.tg),brk=mk?mk.brk:Math.max(inp.d,inp.tb),hb=inp.hb||inp.th||mk&&mk.hold,fall=pl.fall>0,ok=count<=0&&!fall;inp.gas=fall?0:gas;if(fall){pl.fall=Math.max(0,pl.fall-dt);const r=QZ&&QZ.of(pl);if(r&&r.ph<3)pl.fall=Math.max(pl.fall,1)}
@@ -2554,7 +2556,7 @@ const srStep=dt=>{if(!SRP)return;for(const r of rivals){const q=srAt(r.s),f=q.fx
     if(!m&&!r.lt&&(r.ot<0?!bl(srLane(q,r.ln)):Math.random()<dt*.2))r.ot=srLane(q,r.ln);if(r.lt>0)r.lt=Math.max(0,r.lt-dt);
     if(tv>r.v)r.v+=Math.min(tv-r.v,Math.max(.6,ENG({acc:r.acc,max:r.max},r.v))*dt);else r.v=Math.max(tv,r.v-10*dt);
     r.s=Math.min(SRP.L,r.s+r.v*dt);r.o+=(clamp(srClamp(q,r.ot),r.ot<0?1.4-q.half:1.4,q.half-1.4)-r.o)*Math.min(1,dt*1.3);const q2=srAt(r.s),x=q2.x-q2.fz*r.o,z=q2.z+q2.fx*r.o,mv=hyp(x-r.x,z-r.z),ht=mv>.02?Math.atan2(x-r.x,z-r.z):r.h,h0=r.h;r.h+=angd(r.h,ht)*Math.min(1,dt*7);r.x=x;r.z=z;r.st=lerp(r.st,clamp(angd(h0,r.h)/Math.max(dt,1e-3)*.12,-.5,.5),.2);
-    poseCar(r.c,r.x,r.z,r.h,r.v,-r.st,dt);if(!r.done&&r.s>=SRP.L-3){r.done=1;srFin.push(r)}
+    blAuto(r.c,r.v,dt,1.6);poseCar(r.c,r.x,r.z,r.h,r.v,-r.st,dt);if(!r.done&&r.s>=SRP.L-3){r.done=1;srFin.push(r)}
     const dx=pl.x-r.x,dz=pl.z-r.z,d=hyp(dx,dz);if(!foot&&d<4.1&&d>.01){const nx=dx/d,nz=dz/d,ov=4.1-d;pl.x+=nx*ov*.6;pl.z+=nz*ov*.6;r.ot-=(-nx*g+nz*f)*.8;const rvx=Math.sin(r.h)*r.v,rvz=Math.cos(r.h)*r.v,vn=(pl.vx-rvx)*nx+(pl.vz-rvz)*nz;if(vn<0){pl.vx-=nx*vn*.7;pl.vz-=nz*vn*.7;r.v=Math.max(0,r.v+vn*.3);if(-vn>1)react(-vn,{nx,nz,cx:r.x+nx*2,cz:r.z+nz*2},'car')}}}};
 const srProg=()=>{const P=SRP.p,n=SRP.n;let bi=pl.si||0,bd=1e18;for(let i=Math.max(0,bi-15),e=Math.min(n-1,bi+70);i<=e;i++){const d=(P[i].x-pl.x)**2+(P[i].z-pl.z)**2;if(d<bd){bd=d;bi=i}}if(bd>3600&&fr%15==0)for(let i=0;i<n;i+=2){const d=(P[i].x-pl.x)**2+(P[i].z-pl.z)**2;if(d<bd){bd=d;bi=i}}pl.si=bi;pl.srS=bi*SRP.ds;pl.srOff=Math.sqrt(bd)};
 const srRules=dt=>{if(count>0){if(!lt.T)lt.T=count;count-=dt;const n=count>0?Math.min(5,Math.floor((lt.T-count)/.7)+1):0;if(n!==lt.n){lights(n);if(n>0)ding(440);else{ding(880);say('Sür!','İşıqlar söndü',.8)}}}else{lt.T=0;if(!pl.srDone)srT+=dt;if(srT>1.5&&lt.n!==-1)lights(-1)}
@@ -2674,7 +2676,7 @@ const headUp=()=>{
 const bayC={hw0:1,blk:0,haz:0,free:0,park:1,on:true,v:0};QZ=window.mkQeza?window.mkQeza({T,scene,clamp,hyp,angd,get pl(){return pl},wet:()=>WX.wet>.3,surf:(x,z,y)=>surfY(x,z,y),
   cars:(x,z,o)=>{const L=[],y=surfY(x,z,o.y||0),ok=c=>c!==o&&Math.abs(c.x-x)<9&&Math.abs(c.z-z)<9&&Math.abs((c.y||0)-y)<2;if(!foot&&ok(pl))L.push(pl);for(const c of tr)if(c.on&&ok(c))L.push(c);for(const c of CUA)if(ok(c))L.push(c);for(const c of parked)if(ok(c))L.push(c);return L},
   solids:(x,z)=>(colH.get(Math.floor(x/CC)*4096+Math.floor(z/CC))||[]).filter(o=>!o.off&&!(o.y>1))}):null;FT=window.mkFoto?window.mkFoto({qz:QZ,T,$,scene,cam,ren,tr,azp:!!AZP,peds,CU,pat,trams,fly,TR,GS,clamp,lerp,hyp,angd,PX,PY,VW,VH,TOUCH,surfY,camGS,inBox:(x,z)=>{for(const o of colH.get(Math.floor(x/CC)*4096+Math.floor(z/CC))||[]){const b=o.b;if(!b||b.hw*b.hl<4)continue;const dx=x-b.x,dz=z-b.z,f=Math.sin(b.h),g=Math.cos(b.h);if(Math.abs(dx*g-dz*f)<b.hw+.4&&Math.abs(dx*f+dz*g)<b.hl+.4)return true}return false},
-  trNear,poseCar,sirenF,sirenHorn:()=>!!(inp.horn||inp.thn),drawCars:rp=>{trBeg();if(mode=='yaris')return;for(const c of tr)if(c.on)trOne(c,0);else if(c.kit)c.kit.gr.visible=false;if(AZP)AZP.show(cam,pl,rp,b=>{const S=SPEC[b.gk],q=bayC;Object.assign(q,{t:b.t,gk:b.gk,col:b.col,x:b.x,z:b.z,h:b.h,y:0,hw:S?S.hw:.9,hl:S?S.hl:2.3});trOne(q,0)});trEnd()},drawPeds:dt=>{if(mode=='yaris'||humPend)return;pedBeg();let i=0;for(const p of peds){i++;if(p.on)pedOne(p,i,dt)}pedEnd()},tramStep,tlUpd,headUp,yOf,blSet,
+  trNear,poseCar,sirenF,sirenHorn:()=>!!(inp.horn||inp.thn),drawCars:rp=>{trBeg();if(mode=='yaris')return;for(const c of tr)if(c.on)trOne(c,0);else if(c.kit)c.kit.gr.visible=false;if(AZP)AZP.show(cam,pl,rp,b=>{const S=SPEC[b.gk],q=bayC;Object.assign(q,{t:b.t,gk:b.gk,col:b.col,x:b.x,z:b.z,h:b.h,y:0,hw:S?S.hw:.9,hl:S?S.hl:2.3});trOne(q,0)});trEnd()},drawPeds:dt=>{if(mode=='yaris'||humPend)return;pedBeg();let i=0;for(const p of peds){i++;if(p.on)pedOne(p,i,dt)}pedEnd()},tramStep,tlUpd,headUp,yOf,blSet,blAuto,
   smoke:(x,y,z)=>smoke.add(x,y,z,0,1.4,0,.65,0),parts:dt=>{sparks.step(dt);smoke.step(dt);chips.step(dt)},flyOrig:e=>{const m=new T.Matrix4,q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),e[3]);return m.compose(new T.Vector3(e[0],e[1],e[2]),q,new T.Vector3(e[4],e[5],e[6])).elements.slice()},
   hide:[guide,beam],show,size,draw:()=>draw(),leave:()=>{if(CKP)CKP.leave()},get pr(){return pr},set pr(v){pr=v},get drs(){return drs},set drs(v){drs=v},get pl(){return pl},get pv(){return pv},get foot(){return foot},get mode(){return mode},get state(){return state},get clock(){return clock},get rivals(){return rivals},get camMode(){return camMode},set camMode(v){camMode=v;camInit=true}}):null;
 MKT=window.mkMekteb({T,$,G,FL,flat,cv,tex,near,along,roads,edges,nodeE,deg,JT,JX,RBN,inJ,inGS,BUS,clamp,lerp,hyp,angd,corners,place,say,ding,ring,goal,cBox,plainMat,cityAdd,scene,peds,pedHit,tlS,tlKey,REDL,roadLim,limHud,cfg,save,inp,tr,P,km,clear,show,toMenu,

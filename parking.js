@@ -105,6 +105,6 @@ const step=(pl,cam,yaris,clock)=>{if(!D)return;if(yaris){if(lx<1e8)reset();retur
 let rL=[],rx=1e9,rz=0;const show=(cam,pl,rp,one)=>{if(!D||lx>1e8)return;q0=1;if(!rp){rx=1e9;return draw(cam,act)}
  if(hyp(pl.x-rx,pl.z-rz)>12){rx=pl.x;rz=pl.z;rL=[];const RR=Rg()+12,h=D.hour(),n=Math.ceil(RR/CS),cx=Math.floor(rx/CS),cz=Math.floor(rz/CS),gen=Math.floor(lt/240);
   for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)for(const b0 of cell.get((cx+i)*4096+cz+j)||[]){if(b0.st<0||hyp(b0.x-rx,b0.z-rz)>RR)continue;if(b0.st){rL.push(b0);continue}
-   const b={...b0,slot:null,mv:0,gen,st:1};if(empty(b,h))continue;pick(b);rest(b);rL.push(b)}}
+   /* Bay sinfi saxlanır: f və r onun hesablanan sahələridir */const b=Object.assign(Object.create(Bay.prototype),b0,{slot:null,mv:0,gen,st:1});if(empty(b,h))continue;pick(b);rest(b);rL.push(b)}}
  draw(cam,rL,rp,one)};
 return{P,okRoad,layout,wall,run,step,show,reset,bays,get act(){return act},LODS,occ,zone}};
