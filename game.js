@@ -573,7 +573,8 @@ const draw=()=>{if(CKP&&CKP.on&&(state=='play'||!CKP.dbg.mU.on.value))CKP.mirror
 /* keyfiyyət səviyyəsi: 0 tam, 1 post-effektsiz, 2 kölgəsiz, 3 ən sürətli. Bir dəfə seçilir və yadda qalır ki, oyun ortasında donma olmasın */
 const warm=()=>{try{if(post)ren.setRenderTarget(rtS);ren.compile(scene,cam)}catch(e){}ren.setRenderTarget(null)};
 const TOUCH=matchMedia('(pointer:coarse)').matches;if(TOUCH){sun.shadow.mapSize.set(1536,1536);ren.shadowMap.type=T.PCFShadowMap;rtS.samples=2}
-/* menyuda maşın yaxından görünür: şəkil tam dəqiqliklə, qarajda həm də kölgə ilə çəkilir */const prN=()=>state=='menu'?Math.max(pr,Math.min(devicePixelRatio||1,LOWM?1.5:bld?2:3)):pr*drs;
+/* telefonda güclü yağışda şəkil 1.5 dəqiqliklə çəkilir: damcı və duman altında fərq görünmür, FPS isə artır */let wetR=false;const rCap=()=>wetR&&TOUCH&&pr>1.5?1.5/pr:1;
+/* menyuda maşın yaxından görünür: şəkil tam dəqiqliklə, qarajda həm də kölgə ilə çəkilir */const prN=()=>state=='menu'?Math.max(pr,Math.min(devicePixelRatio||1,LOWM?1.5:bld?2:3)):pr*rCap()*drs;
 /* q1: ölçünü və şeyderləri warmGo hazırlayır */const gfx=q1=>{const q=cfg.gfx?0:3;pr=Math.min(devicePixelRatio||1,(TOUCH?[2,1.3,1.15,.85]:[2,1.5,1.25,1])[q]);sun.castShadow=q<2||!bld;setPost(q<1&&!!bld);if(!q1){size();warm()}};
 /* pauzada keyfiyyəti dəyişmək: yeni şeyderlər hissə-hissə hazırlanır, o vaxta qədər ekranda son kadr qalır */let gfxB=0;const gfxSet=async()=>{if(gfxB)return;cfg.gfx=cfg.gfx?0:1;if(cfg.gfx){LSG('baki-lite',null);LSG('baki-lite2',null)}save();if(bld<2){picks();return}drs=1;drsMin=cfg.gfx?.6:.5;drsP=null;drsC=clock;drsB=0;const b=$('sGfx'),st=state;gfxB=1;b.disabled=true;gfx(1);
   const ok=await warmGo(k=>{b.textContent='Hazırlanır… '+Math.round(k*100)+'%'},()=>state!=st);gfxB=0;b.disabled=false;hotT=performance.now()+500;picks();return ok};addEventListener('resize',size);
@@ -1642,16 +1643,19 @@ const sprStep=dt=>{let any=false;for(let i=0;i<SPR;i++){let a=sprA[i];if(a<=0)co
   sprG.attributes.aP.needsUpdate=sprG.attributes.aA.needsUpdate=true;sprM.visible=any};
 /* ağac və palmalar küləkdə yırğalanır (bax glowMat) */
 /* şimşək + göy gurultusu */
-let lnT=6,lnF=0,lnQ=[];const thunder=(dl,big)=>{if(!ac||!audio.nb||!cfg.snd)return;try{const s=ac.createBufferSource();s.buffer=audio.nb;s.loop=true;const f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+dl;f.type='lowpass';f.frequency.setValueAtTime(big?900:420,t);f.frequency.exponentialRampToValueAtTime(90,t+2.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(big?.55:.32,t+.06);g.gain.setTargetAtTime(.12,t+.3,.25);g.gain.setTargetAtTime(0,t+1.2,.9);s.playbackRate.value=.6;s.connect(f);f.connect(g);g.connect(audio.sfx||ac.destination);s.start(t);s.stop(t+6)}catch(e){}};
+let lnT=6,lnF=0,lnQ=[];const thunder=(dl,big)=>{if(!ac||!audio.nb||!cfg.snd)return;try{const s=ac.createBufferSource();s.buffer=audio.nb;s.loop=true;const f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+dl;f.type='lowpass';const m=1-.5*WX.ins;f.frequency.setValueAtTime((big?900:420)*m,t);f.frequency.exponentialRampToValueAtTime(90,t+2.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((big?.55:.32)*m,t+.06);g.gain.setTargetAtTime(.12*m,t+.3,.25);g.gain.setTargetAtTime(0,t+1.2,.9);s.playbackRate.value=.6;s.connect(f);f.connect(g);g.connect(audio.sfx||ac.destination);s.start(t);s.stop(t+6)}catch(e){}};
 const cVel=new T.Vector3,cLast=new T.Vector3,wxV=new T.Vector3;
 let wxN=null;const wxSnd=(rn,wd)=>{if(!ac||!audio.nb||!cfg.snd){if(wxN)for(const k in wxN)wxN[k].g.gain.value=0;return}
   if(!wxN){try{const mk=(ty,fr,q)=>{const s=ac.createBufferSource();s.buffer=audio.nb;s.loop=true;const f=ac.createBiquadFilter(),g=ac.createGain();f.type=ty;f.frequency.value=fr;if(q)f.Q.value=q;g.gain.value=0;s.connect(f);f.connect(g);g.connect(audio.sfx||ac.destination);s.start(0,Math.random()*.5);return{s,f,g}};wxN={a:mk('lowpass',2400),b:mk('bandpass',600,3),c:mk('lowpass',240)}}catch(e){return}}
-  const t=ac.currentTime,on=state=='play'?1:0,gs=WX.gs;
-  wxN.a.g.gain.setTargetAtTime(on*(rn*.11*WX.ri+wd*.025),t,.3);wxN.a.f.frequency.setTargetAtTime(rn>=wd?3400:800,t,.3);
-  wxN.b.g.gain.setTargetAtTime(on*wd*(.015+.07*gs*gs),t,.25);wxN.b.f.frequency.setTargetAtTime(380+950*gs,t,.5);
-  wxN.c.g.gain.setTargetAtTime(on*(wd*(.05+.09*gs)+rn*.05*WX.ri),t,.4)};
-const on0=()=>state=='play'||state=='pause'||state=='menu',WXD=new T.Vector3(.25,0,1).normalize(),rainV=new T.Vector3,tc3=new T.Color;let lnS=-9,lnN=0;WX.cv=0;WX.st=0;
+  const t=ac.currentTime,on=state=='play'?1:0,gs=WX.gs,q=WX.ins,o=1-.68*q;
+  wxN.a.g.gain.setTargetAtTime(on*o*(rn*.11*WX.ri+wd*.025),t,.12);wxN.a.f.frequency.setTargetAtTime(lerp(rn>=wd?3400:800,520,q),t,.12);
+  wxN.b.g.gain.setTargetAtTime(on*o*wd*(.015+.07*gs*gs),t,.25);wxN.b.f.frequency.setTargetAtTime(380+950*gs,t,.5);
+  wxN.c.g.gain.setTargetAtTime(on*(1-.45*q)*(wd*(.05+.09*gs)+rn*.05*WX.ri),t,.2)};
+const on0=()=>state=='play'||state=='pause'||state=='menu',WXD=new T.Vector3(.25,0,1).normalize(),rainV=new T.Vector3,tc3=new T.Color;let lnS=-9,lnN=0;WX.cv=0;WX.st=0;/* 0 çöldə, 1 salonda: səs boğuqlaşır */WX.ins=0;
 const plwO={},plwP=()=>{plwO.x=pl.x;plwO.z=pl.z;plwO.h=pl.h;plwO.y=pl.y;plwO.v=Math.abs(pl.vf||0);return plwO};
+/* güclü yağışda günəş yoxdur: kölgə xəritəsi bir dəfə boşaldılır və daha çəkilmir (şeyder dəyişmir, donma olmur) */
+const shOff=off=>{const sh=sun.shadow;if(off==!sh.autoUpdate||off&&!sh.map)return;sh.autoUpdate=!off;if(off){const o=ren.getRenderTarget(),a=ren.getClearAlpha();ren.getClearColor(tc3);ren.setRenderTarget(sh.map);ren.setClearColor(0xffffff,1);ren.clear();ren.setRenderTarget(o);ren.setClearColor(tc3,a)}};
+const wxHeavy=()=>{const rn=state=='menu'?0:WX.rn;shOff(rn>(sun.shadow.autoUpdate?.9:.8));const w=rn>(wetR?.15:.4);if(w!=wetR&&state=='play'){wetR=w;/* hava dəyişdi: keyfiyyət həddini yenidən ölç */drsMin=cfg.gfx?.6:.5;drsP=null;drsB=0;drsK=2;drsC=clock;if(pr>1.5&&TOUCH)size()}};
 const wxStep=dt=>{const au=(cfg.wx||'auto')=='auto',want=au?WX.k:cfg.wx;/* fasilədə mənzərə yerində durur; yalnız yeni seçilən hava və ya fəsil görünsün deyə bir az irəliləyir */if(state=='pause'&&!(FT&&FT.on)&&WX.cur===want&&!(clock<WX.pv))dt=0;
   if(au&&state=='play'){WX.t-=dt;if(WX.t<=0){WX.t=MR(150,300);WX.k=wxPick()}}
   if(WX.cur!==want){WX.a=Math.max(0,WX.a-dt/5);if(WX.a<=0){WX.cur=want;WX.storm=Math.random()<.55;if(state=='play'&&want!='clear')say({snow:'❄️ Qar yağır',rain:WX.storm?'⛈ Tufan başlayır':'🌧 Yağış başlayır',wind:'🌬 Xəzri əsir',fog:'🌫 Duman çökür'}[want],{snow:'Yol çox sürüşkəndir: yavaş sür, əvvəlcədən tormoz ver',rain:'Yol yaş və sürüşkəndir, əyləc yolu uzanır',wind:'Güclü külək maşını yana itələyir',fog:'Görmə məsafəsi azdır, ehtiyatlı sür'}[want],2.6)}}else WX.a=Math.min(1,WX.a+dt/8);
@@ -1692,7 +1696,7 @@ const wxStep=dt=>{const au=(cfg.wx||'auto')=='auto',want=au?WX.k:cfg.wx;/* fasil
   const dw=on?wd:0;dustM.visible=debM.visible=gdM.visible=dw>.01;if(dustM.visible){const ws=6+15*WX.gs;tc3.setRGB(lum*1.45,lum*1.16,lum*.78);for(const [u,s,A] of [[dustU,1,.42],[debU,1.15,.9],[gdU,1.5,.5]]){if(run)u.uO.value.addScaledVector(WXD,ws*s*dt);u.uC.value.copy(cp);u.uT.value=clock;u.uCol.value.copy(tc3);u.uA.value=A*dw*(.45+.55*Math.min(1,WX.gs))}dustM.geometry.instanceCount=dustM.geometry.attributes.aR.count;gdM.geometry.instanceCount=gdM.geometry.attributes.aR.count;debM.geometry.instanceCount=Math.round(debM.geometry.attributes.aR.count*clamp(WX.gs,.3,1))}
   const bk=on?Math.max(fg*.6,dw*.36):0;bankM.visible=bk>.01;if(bankM.visible){if(run)bankU.uO.value.addScaledVector(WXD,(fg>wd?1.1:3+8*WX.gs)*dt);bankU.uC.value.copy(cp);bankU.uT.value=clock;bankU.uA.value=bk;if(dw>fg&&dw>rn)bankU.uCol.value.copy(tc3);else bankU.uCol.value.copy(fc).multiplyScalar(1.1);bankM.geometry.instanceCount=Math.round(bankM.geometry.attributes.aR.count*(WXT&&dw>fg?.55:1))}
   if(run&&!foot&&pl&&wd&&mode!='yaris'){const f=wd*WX.gs*1.5*clamp(Math.abs(pl.vf)/12,.25,1)*dt;pl.vz+=f}
-  WX.cv+=((!foot&&pl&&run&&(rn||sn||WX.rc>.05||WX.cv>.01)&&covAt(pl.x,pl.z,pl.y||0)?1:0)-WX.cv)*Math.min(1,dt*4);wxSnd(rn*(1-.8*WX.cv),Math.max(wd,st*.55)*(1-.6*WX.cv))};
+  WX.cv+=((!foot&&pl&&run&&(rn||sn||WX.rc>.05||WX.cv>.01)&&covAt(pl.x,pl.z,pl.y||0)?1:0)-WX.cv)*Math.min(1,dt*4);WX.ins+=((CKP&&camMode==2&&!foot&&pv&&!pv.mt&&!isF()?1:0)-WX.ins)*Math.min(1,dt*7);wxSnd(rn*(1-.8*WX.cv),Math.max(wd,st*.55)*(1-.6*WX.cv));wxHeavy()};
 /* yol tutumu: yan tutum, əyləc, mühərrikin yerə verdiyi güc (yavaş sürətdə təkər boşa fırlanır) */const wxG=()=>(1-.33*WX.wet)*(1-.9*WX.ice),wxB=()=>(1-.28*WX.wet)*(1-.85*WX.ice),wxA=v=>1-WX.ice*lerp(.68,.2,clamp(v/22,0,1));
 const isTk=k=>!!SPEC[k]?.tk;
 const mergeW=(c,w)=>{const add=(d,g,p)=>{for(let i=0;i<g.p.length;i+=3){d.p.push(g.p[i]+p[0],g.p[i+1]+p[1],g.p[i+2]+p[2])}d.n.push(...g.n);d.c.push(...g.c);d.u.push(...g.u)};for(const p of c.W){add(c.S,w.S,p);add(c.D,w.D,p)}return c.geos()};
