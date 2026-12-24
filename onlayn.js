@@ -19,7 +19,7 @@ const set=(s,n='')=>{st=s;note=n;ui()};
 const put=(c,m)=>{try{if(c&&c.open&&!(c.dataChannel&&c.dataChannel.bufferedAmount>65536))c.send(m)}catch(e){}};
 const drop=()=>{raceClr();uid.clear();clearTimeout(retT);clearTimeout(opT);const p=peer;peer=null;conn=null;for(const r of[...R.values()])gone(r,true);R.clear();cl.clear();if(p)try{p.destroy()}catch(e){}};
 const leave=(n='')=>{leaving=true;drop();host=false;code='';everIn=false;set('off',n);leaving=false};
-/* Birbaşa qoşula bilməyən telefonlar (çox vaxt mobil internet) üçün ötürücü server: metered.ca, pulsuz hesab, ayda 20 GB.
+/* Birbaşa qoşula bilməyən telefonlar (çox vaxt mobil internet) üçün ötürücü server: metered.ca, pulsuz hesab, ayda 500 MB (bitəndə dayanır, pul tutulmur).
    Bu açar brauzer üçündür, gizli deyil. Cavab gəlməsə oyun ötürücüsüz, yalnız birbaşa bağlantı ilə davam edir */
 const TURN=window.__TURN||{app:'',key:''},STUN={urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']};let ice=null,iceT=-1e9;
 const getIce=async()=>{if(!TURN.key||ice&&now()-iceT<36e5)return;const c=new AbortController,t=setTimeout(()=>c.abort(),6000);try{const r=await fetch((TURN.url||'https://'+TURN.app+'.metered.live/api/v1/turn/credentials')+'?apiKey='+encodeURIComponent(TURN.key),{signal:c.signal}),l=r.ok&&await r.json();if(Array.isArray(l)&&l.some(q=>q&&q.credential)){ice=l;iceT=now()}}catch(e){}finally{clearTimeout(t)}};
