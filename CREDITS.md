@@ -139,37 +139,6 @@ Changes: polygon count reduced to two detail levels, teeth and eyelash geometry 
 
 The city plan keeps a street circuit through central Baku free of trees and buildings; its centreline is based on the open f1-circuits dataset by Tomislav Bacinger (https://github.com/bacinger/f1-circuits, MIT). City roads and landmarks are drawn approximately by hand.
 
-## Musiqi / Music (`music/`)
-
-Radio songs are real recordings released under Creative Commons Attribution licenses. They were re-encoded (96 kbps MP3, loudness levelled); the music itself is unchanged.
-
-| Station | File | Song | Artist | License | Source |
-| --- | --- | --- | --- | --- | --- |
-| Bakı FM | music/morning-cruise.mp3 | Morning Cruise | Jens Kiilstofte (MachinimaSound) | CC BY 4.0 | https://machinimasound.com/music/morning-cruise/ (via https://github.com/antirek/moh-cc) |
-| Bakı FM | music/aduro.mp3 | Aduro | Jens Kiilstofte (MachinimaSound) | CC BY 4.0 | https://machinimasound.com/music/aduro/ (via https://github.com/antirek/moh-cc) |
-| Bakı FM | music/sunday.mp3 | Sunday | cdk | CC BY 3.0 | http://dig.ccmixter.org/files/cdk/53755 (via https://github.com/antirek/moh-cc) |
-| Bakı FM | music/syntheticity.mp3 | Syntheticity | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Bakı FM | music/thugs.mp3 | Thugs | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Xəzər FM | music/familiar-roads.mp3 | Familiar Roads | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Xəzər FM | music/crossroads.mp3 | Crossroads | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Xəzər FM | music/deserve-to-be-loved.mp3 | Deserve to be Loved | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Xəzər FM | music/daybreak.mp3 | Daybreak | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Xəzər FM | music/from-here.mp3 | From Here | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Bakı FM | music/defiance.mp3 | Defiance | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Bakı FM | music/king-of-the-desert.mp3 | King of the Desert | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Bakı FM | music/clowns.mp3 | Clowns | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Bakı FM | music/find-you.mp3 | Find You | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Bakı FM | music/deeper.mp3 | Deeper | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Xəzər FM | music/faith.mp3 | Faith | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Xəzər FM | music/leaving-millie.mp3 | Leaving Millie (live piano) | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Xəzər FM | music/destiny.mp3 | Destiny | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Xəzər FM | music/a-memory-away.mp3 | A Memory Away | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-| Xəzər FM | music/lost-islands.mp3 | Lost Islands | Tanner Helland | CC BY 4.0 | https://github.com/tannerhelland/free-music |
-
-License texts: CC BY 4.0 in `LICENSES/CC-BY-4.0.txt`; CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
-
-Radio DJ talk and traffic news are text written for this game, read aloud by the player's own browser/phone speech voice (Web Speech API), if one is available.
-
 ## Trees, shrubs and grass (`trees/`, `trees.js`)
 
 Source: **Poly Haven**, https://polyhaven.com
