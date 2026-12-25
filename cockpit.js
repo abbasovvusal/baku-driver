@@ -2,13 +2,13 @@
 /* İÇƏRİDƏN SÜRÜŞ: salon, sükan və sürücünün əlləri.
    Salon ayrıca səhnədir və dünyanın üstündə, öz yaxın kamerası ilə çəkilir (dərinlik təmizlənir), ona görə yol səthlərinə təsir etmir.
    Kapot isə maşının öz modelindən kəsilir və əsas səhnədə qalır. Maşının çöl görünüşü dəyişmir, yalnız bu baxışda gizlədilir. */
-window.mkCockpit=({T,scene,XG,GM,SPEC,sun,hemi,sky,touch,noMir,wipSnd})=>{
+window.mkCockpit=({T,scene,XG,GM,SPEC,sun,hemi,sky,touch,noMir,wipSnd,cvKeep})=>{
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sm=(v,a,b)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)},V3=T.Vector3,PI=Math.PI;
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const S=new T.Scene,C=new T.PerspectiveCamera(60,1,.03,16),G=new T.Group,HG=new T.Group;S.userData.yRel=1;S.add(G);HG.visible=false;scene.add(HG);
 const hs=new T.HemisphereLight(0xffffff,0x888888,.6),sn=new T.DirectionalLight(0xffffff,1),am=new T.AmbientLight(0x9fb4d8,.05);S.add(hs,sn,sn.target,am);
 /* xırda dəri/plastik dənəsi */
-const grain=(()=>{const c=cv(128,128),g=c.getContext('2d'),d=g.createImageData(128,128);let s=11;for(let i=0;i<16384;i++){s=s*16807%2147483647;const v=234+s%20;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}g.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=4;return t})();
+const grain=(()=>{const c=cv(128,128),g=c.getContext('2d');const f=()=>{const d=g.createImageData(128,128);let s=11;for(let i=0;i<16384;i++){s=s*16807%2147483647;const v=234+s%20;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}g.putImageData(d,0,0)};f();cvKeep(c,f);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=4;return t})();
 const soft=new T.MeshStandardMaterial({vertexColors:true,side:2,map:grain,roughness:.74,metalness:0,envMapIntensity:.4}),gloss=new T.MeshStandardMaterial({vertexColors:true,side:2,roughness:.3,metalness:.8,envMapIntensity:.85});
 
 /* ---------- həndəsə yığan ---------- */
