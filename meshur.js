@@ -93,7 +93,5 @@ if(B.katolik){const [L,o]=H0('katolik',1500),c=0xe5d3b0,rf=0xd9b48c,A=[[924.9,28
   /* zal: OSM konturunun şərq qanadı (şimal-cənub) */const h=face(L,0,1),W=loc(931,266,h),b=bxr(o,W,h),g=o.g('stone'),w=13,D=11,Hh=15;for(const s of[-1,1]){g.q(W(s*w/2,5,-D),W(s*w/2,5,D),W(0,Hh,D-3),W(0,Hh,-D+3),rf,W(0,5,0))}for(const s of[-1,1]){g.q(W(-w/2,5,s*D),W(w/2,5,s*D),W(0,Hh,s*(D-3)),W(0,Hh,s*(D-3)),c,W(0,5,0));for(let i=-3;i<=3;i++){const t=i/4;beam(o.g('glassB'),W(t*w*.42,5.2,s*(D+.02)),W(t*w*.1,Hh-2-Math.abs(i),s*(D-2.7)),.5,0xffffff,.2)}}
   const p=W(-10.5,0,8),n=near(p[0],p[2],2);let q=[p[0],p[2]];if(n&&n.e<4)q=pull(...q,931,266,4);const V=loc(q[0],q[1],h),v=bxr(o,V,h);v('lime',0,0,0,5.6,29,3.6,c,{t:8});v('stone',0,29,0,6,.6,4,0xf1e4c6);for(let i=0;i<14;i++)for(const s of[-1,1])v('stone',0,3+i*1.8,s*1.82,4.4,.16,.1,0xc7b18a);beam(o.g('steel'),V(0,29.6,0),V(0,34,0),.24,0x55504a);beam(o.g('steel'),V(-1.2,32.6,0),V(1.2,32.6,0),.22,0x55504a);cBox(q[0],q[1],5.8,3.8,h);solid(off(L,.3));o.end()}
 
-/* ================= MƏRKƏZİ BANK: şüşə qüllə (fasad təxmini, mərtəbə sayı real) ================= */
-if(B.mbank){const [L,o]=H0('mbank',3000),H=47;slab(o.g('stone'),off(L,1.2),0,1,0xc4beb2);walls(o.g('glassB'),L,1,H,0xffffff,25.6);for(let y=4.2;y<H;y+=3.3)band(o.g('stone'),L,y,.28,.18,0xdfe3e4);slab(o.g('stone'),off(L,.5),H,1.4,0xe9ebea,0x9aa0a3);slab(o.g('stone'),off(L,-3),H+1.4,3,0xd8dcdd,0x9aa0a3);{const f=frame(L,face(L,...road(...cen(L)))),q=loc(f.x,f.z,f.h)(0,5,f.d/2+.8);sign(o,'MƏRKƏZİ BANK',...q,f.h,9,1.3,'#fff','#23415a')}solid(off(L,.5));o.end()}
-
-return out};
+/* Mərkəzi Bankın keçmiş binası və qalan tanınmış binalar: tikililer.js */
+return{frame,face,road,sides,win,rowf,steps,pull,H0}};
