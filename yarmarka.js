@@ -82,7 +82,7 @@ const tunnel=(f,x,z,h,L,R)=>{const W=loc(x,z,h),o=f.o,n=Math.round(L/1.1),m=touc
 const table=(f,x,z,i)=>{if(!clr(x,z,.9))return;const g=f.o.s;if(i%3==2){g.cyl(x,0,z,.3,.5,0x3b3f46,{n:10});g.cyl(x,.5,z,.05,1.8,0x8d979d,{n:6});g.cyl(x,2.3,z,.55,.2,0xb9c0c5,{n:12,r2:.1});f.o.b.add(x,2.18,z,.16,0xff8a3a,-1);col(x,z,.35);return}g.cyl(x,0,z,.32,.06,0x3b3f46,{n:10});g.cyl(x,.06,z,.05,1.02,0x3b3f46,{n:6});g.cyl(x,1.08,z,.42,.05,0xc99a63,{n:12});g.cyl(x+.14,1.13,z,.05,.1,0xd8372f,{n:7});g.cyl(x-.12,1.13,z+.08,.05,.1,0xffffff,{n:7});col(x,z,.42);for(const a of[i,i+2.6])if(i%2)f.stand(x+Math.cos(a)*.85,z+Math.sin(a)*.85,Math.atan2(-Math.cos(a),-Math.sin(a)),0)};
 
 /* ================= FƏVVARƏLƏR MEYDANI ================= */
-const FM=mat=>{const F=K.PL('fount'),x=F.x,z=F.z,f=mkFair(x+4,z,48),P=(a,r)=>[x+Math.cos(a)*r,z+Math.sin(a)*r],D=Math.PI/180;
+const FM=mat=>{const F=K.PL('fount'),x=F.x,z=F.z,f=mkFair(x-10,z,48),P=(a,r)=>[x+Math.cos(a)*r,z+Math.sin(a)*r],D=Math.PI/180;
   /* əsas giriş yol tərəfdədir */{const q=P(150*D,15.2);gate(f,q[0],q[1],-56*D,8,BIG[0],0xc62f2b,0xfff4e2)}
   {const q=P(75*D,15.5);mittens(f,q[0],q[1],20*D)}
   carousel(f,...P(-12*D,43),4.2);tent(f,...P(29*D,43.5),-119*D,5.6);chalet(f,...P(-46*D,41),-44*D,'RESTORAN',0xc62f2b,0x7a1c1b);
