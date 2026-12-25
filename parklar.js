@@ -119,4 +119,4 @@ const wm=SU.calm,jm=SU.jetM(.55,1);for(const o of cells.values()){
   if(o.W.length){const g=new T.BufferGeometry,p=[],c=[];for(let i=0;i<o.W.length;i+=3){let [a,b,d]=[o.W[i],o.W[i+1],o.W[i+2]];if((b[0]-a[0])*(d[2]-a[2])-(b[2]-a[2])*(d[0]-a[0])>0)[b,d]=[d,b];for(const q of[a,b,d]){p.push(q[0],q[1],q[2]);c.push(...q[3])}}g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('aC',new T.Float32BufferAttribute(c,3));g.setAttribute('normal',new T.Float32BufferAttribute(p.map((v,i)=>i%3==1?1:0),3));g.computeBoundingSphere();o.mesh(g,wm)}
   if(o.J.length){const g=new T.BufferGeometry,p=[],u=[],a=[];for(const [v,s,t,ph,y] of o.J){p.push(...v);u.push(s,t);a.push(ph,y)}g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setAttribute('aA',new T.Float32BufferAttribute(a,2));g.setAttribute('normal',new T.Float32BufferAttribute(p.map((v,i)=>i%3==1?1:0),3));g.computeBoundingSphere();o.mesh(g,jm).renderOrder=3}
   o.W=o.J=null;o.end()}
-window.__prk=rep;return{rep,pools}};
+return{rep,pools}};
