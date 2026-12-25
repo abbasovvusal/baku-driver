@@ -194,3 +194,7 @@ Bay layout, zone signs and `parked/` (light far copies of the car models) were m
 ## Hündürlüklər (yamaclar)
 
 `osm/yamac.js` — Bayıl, Badamdar və Yasamal yerinin hündürlükləri: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen/Tilezen, AWS Open Data). Bu ərazi üçün mənbə SRTM məlumatıdır: "SRTM courtesy of the U.S. Geological Survey" (ictimai istifadə). Hündürlüklər hamarlanıb, yolların meyili oyun üçün məhdudlaşdırılıb.
+
+## Toqquşma səsləri / Collision sounds (`ses/`)
+
+The 18 crash, scrape, glass, wall, pole and tree sounds were mixed for this game from short CC0 1.0 (`LICENSES/CC0-1.0.txt`) recordings: metal plate, tin, punch, soft and glass impacts by **Kenney** (https://kenney.nl), and `car_crash`, `ground_slam`, `hammer`, `plastic`, `dishes`, `wood_chop` and `clang` clips by **OpenGameArt** authors (https://opengameart.org). They were taken from the npm package `game-sound-effects` 0.2.5, whose README states that the sounds are CC0 1.0.
