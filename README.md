@@ -21,8 +21,8 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 | `yukleme.js` | qaraj salonu və 0-100% yüklənmə səhifəsi |
 | `maket.js` | yüklənmə səhifəsindəki şəhər maketi və zolaq, ayrıca axında (Worker) çəkilir |
 | `three.min.js` | three.js r147 (MIT) |
-| `cars2/` | real minik maşınları (OpenX Assets, MPL-2.0 və CC BY 4.0) |
-| `cars/` | taksi, köhnə maşınlar və avtobuslar (Mint, CC0) |
+| `cars2/` | minik maşınları və taksilər (OpenX Assets, MPL-2.0 və CC BY 4.0; vinish.dev, CC BY 4.0) |
+| `cars/` | polis, köhnə maşınlar və avtobuslar (Mint, CC0) |
 | `moto/` | 12 motosikl və sürücü (vinish.dev, CC BY 4.0) |
 | `trafik/` | Trafikdəki yük maşınları və yüngül motosikllər (vinish.dev, CC BY 4.0) |
 | `people/` | piyadalar (CC0) |

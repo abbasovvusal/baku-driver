@@ -2480,7 +2480,7 @@ const kTaxi=()=>{const j=kj,a=kPlace(120,900)||kPlace(60,3000)||kPlace(60,9000),
     {p:b,stop:1,hold:1,hm:'Sərnişin düşür…',t:L/19+20,ti:'Ünvan',done:()=>{const pen=Math.min(.7,j.hit/60),p=Math.max(3,Math.round((8+L/S*.007+clamp(j.tm,0,60)*.1)*(1-pen)*KAR.mul()));j.n=(j.n||0)+1;j.sum=(j.sum||0)+p;kPay(p);cfg.jobs=(cfg.jobs||0)+1;save();ding(659,784,1047);KAR.job('tak',p,j.hit);
       j.tm=Math.min(j.tm,20);const ok=kTaxi();say('+'+p+'\u00a0₼',(pen>.05?'Sərnişin narazı qaldı (−'+Math.round(pen*100)+'%). ':'')+(ok?'Növbəti sərnişin: '+j.st[j.i+1].p.name:'Cəmi: '+cfg.cash+' ₼'),2.6)}});return true};
 const kStart=t=>{kInit();if(kj)kEnd(false,true);if(foot&&!near(pl.x,pl.z,14)){say('Yola yaxınlaş','Maşın yola gətiriləcək',2);return false}if(!foot&&Math.abs(pl.vf)>3){say('Əvvəlcə dayan','İşi dayanıb götür',2);return false}
-  const me={sx:pl.x,sz:pl.z,v:(()=>{const n=near(pl.x,pl.z,4);return n.t<.5?n.s.a:n.s.b})()};kj={t,i:-1,tm:0,hit:0,st:[],v:JV[t]||null,earn:0,pax:0,ok:0,t0:clock};
+  const me={sx:pl.x,sz:pl.z,v:(()=>{const n=near(pl.x,pl.z,4);return n.t<.5?n.s.a:n.s.b})()};kj={t,i:-1,tm:0,hit:0,st:[],v:t=='tak'&&kVeh()=='taksiE'?'taksiE':JV[t]||null,earn:0,pax:0,ok:0,t0:clock};
   if(t=='kur'){const a=kPlace(150,900)||kPlace(60,3000)||kPlace(60,9000),fa=a&&makeField(a.v),b=a&&(kPlace(500,2600,fa,a)||kPlace(300,5000,fa,a)||kPlace(300,12000,fa,a));if(!a||!b){kj=null;return false}const L=fa.d[b.v];kj.L=L;
     kj.st=[{p:a,stop:1,hold:1.2,t:fdist(me,a)/17+25,ti:'Bağlamanı götür',man:1,done:()=>{ding(523,659,784);say('Bağlama səndədir','Ünvan: '+b.name+', '+km(L),2.4)}},{p:b,stop:1,hold:1,t:L/19+20,ti:'Bağlamanı çatdır'}];kj.base=12+L/S*.008}
   else if(t=='tak'){if(!kTaxi()){kj=null;return false}}
