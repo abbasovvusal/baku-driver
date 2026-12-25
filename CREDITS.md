@@ -168,3 +168,7 @@ Bay layout, zone signs and `parked/` (light far copies of the car models) were m
 ## Toqquşma səsləri / Collision sounds (`ses/`)
 
 The 18 crash, scrape, glass, wall, pole and tree sounds were mixed for this game from short CC0 1.0 (`LICENSES/CC0-1.0.txt`) recordings: metal plate, tin, punch, soft and glass impacts by **Kenney** (https://kenney.nl), and `car_crash`, `ground_slam`, `hammer`, `plastic`, `dishes`, `wood_chop` and `clang` clips by **OpenGameArt** authors (https://opengameart.org). They were taken from the npm package `game-sound-effects` 0.2.5, whose README states that the sounds are CC0 1.0.
+
+## Engine, horn and traffic sounds (`motor.js`)
+
+Made for this game, no recordings are used. The sounds are computed on the device from each vehicle's engine layout (firing order, exhaust pipe length, muffler, intake, valve and diesel noise).
