@@ -17,35 +17,35 @@ const P={
  i6:{fa:ev(6),hd:[0,.12,.05,.15,.08,.1],L:1.9,mf:2000,tb:.5,dr:1.5,me:.03,jt:.03,fm:[[260,1.6,.9],[690,2,.7],[1700,2,.3]],lv:1.02},
  v6:{fa:ev(6),bk:[0,1,0,1,0,1],hd:[0,.5,.1,.7,.2,.6],L:2,mf:1900,dr:1.6,jt:.04,fm:[[210,1.6,1],[560,2,.7],[1500,2,.3]]},
  v6s:{fa:ev(6),bk:[0,1,0,1,0,1],hd:[0,.9,.2,1.1,.3,.8],L:1.5,r:.7,mf:3000,dr:2.5,bl:.35,tb:.5,pop:.6,fm:[[250,2,1.1],[830,2.4,.9],[2100,2,.45]],lv:1.14},
- v6d:{fa:ev(6),bk:[0,1,0,1,0,1],hd:[0,.5,.1,.7,.2,.6],L:2.6,mf:1100,ds:.45,me:.08,tb:.7,nk:[.35,340],fm:[[130,1.5,1.2],[380,2,.8],[1000,2,.3]]},
+ v6d:{fa:ev(6),bk:[0,1,0,1,0,1],hd:[0,.5,.1,.7,.2,.6],L:2.6,mf:1500,ds:.45,me:.08,tb:.7,nk:[.35,340],fm:[[130,1.5,1.2],[380,2,.8],[1000,2,.55]]},
  f6:{fa:ev(6),bk:[0,1,0,1,0,1],hd:[0,1.5,.4,1.9,.8,1.2],L:1.25,r:.74,mf:3600,dr:2.4,me:.12,bl:.38,pop:.35,nk:[.75,640],fm:[[320,2,1],[920,2.8,1.1],[2500,2.2,.6]],lv:1.14},
- v8:{fa:V8X,bk:V8B,hd:[0,.4,.9,.2,.6,1.1,.3,.8],L:2.4,mf:1500,dr:1.6,jt:.06,fm:[[125,1.6,1.3],[340,2,.8],[1000,2,.3]],lv:1.05},
+ v8:{fa:V8X,bk:V8B,hd:[0,.4,.9,.2,.6,1.1,.3,.8],L:2.4,mf:1900,dr:1.6,jt:.06,fm:[[125,1.6,1.3],[340,2,.8],[1000,2,.55]],lv:1.05},
  mus:{rd:260,fa:V8X,bk:V8B,hd:[0,.7,1.5,.3,1,1.9,.5,1.3],L:2.1,r:.72,mf:2700,dr:2.8,jt:.11,bl:.42,pop:.8,wb:.018,nk:[.6,380],fm:[[110,2,1.5],[290,2.2,1.1],[820,2,.6],[2000,2,.3]],lv:1.2,hn:'big'},
  v10:{fa:[0,54,144,198,288,342,432,486,576,630],bk:[0,1,0,1,0,1,0,1,0,1],hd:[0,.2,.1,.3,.05,.25,.1,.2,.15,.3],L:.95,r:.78,mf:5200,dr:3,me:.05,bl:.3,pop:.7,nk:[.8,780],fm:[[420,2,.8],[1150,2.6,1.1],[2700,2.4,.8]],lv:1.2,hn:'big'},
  v12:{fa:ev(12),bk:[0,1,0,1,0,1,0,1,0,1,0,1],hd:[0,.3,.1,.35,.05,.25,.1,.3,.15,.2,.05,.3],L:1.4,r:.66,mf:2900,dr:1.9,me:.02,jt:.03,fm:[[300,1.8,.9],[860,2.2,.9],[2000,2,.4]],lv:1.06,hn:'big'},
- v12q:{fa:ev(12),bk:[0,1,0,1,0,1,0,1,0,1,0,1],hd:[0,.1,.05,.1,.05,.1,0,.1,.05,.1,0,.1],L:2.8,r:.4,mf:900,dr:1.1,me:.015,jt:.02,bl:.15,fm:[[140,1.2,.9],[420,1.5,.5]],lv:.82,hn:'big'},
+ v12q:{fa:ev(12),bk:[0,1,0,1,0,1,0,1,0,1,0,1],hd:[0,.1,.05,.1,.05,.1,0,.1,.05,.1,0,.1],L:2.8,r:.4,mf:900,dr:1.1,me:.015,jt:.02,bl:.15,fm:[[140,1.2,.9],[420,1.5,.6],[1000,2,.3]],lv:.82,hn:'big'},
  old:{fa:ev(4),hd:[0,.9,.6,.2],L:2.5,r:.62,mf:2100,dr:2.2,jt:.13,me:.16,bl:.42,wb:.022,nk:[.55,300],fm:[[150,2,1],[410,2.6,.9],[1250,2.4,.6]],hn:'thin'},
  tw:{fa:ev(2),hd:[0,.4],L:1.5,r:.62,mf:1900,dr:1.9,jt:.1,me:.2,bl:.35,wb:.018,fm:[[190,2,1],[560,2.6,.9],[1600,2,.5]],lv:.95,hn:'thin'},
- d4:{fa:ev(4),hd:[0,.3,.2,.1],L:2.7,mf:1000,ds:.8,me:.12,tb:.45,jt:.07,nk:[.3,300],fm:[[120,1.6,1.2],[350,2,.9],[900,2,.4]],wb:.01},
- van:{fa:ev(4),hd:[0,.3,.2,.1],L:3.2,mf:850,ds:1,me:.14,tb:.8,jt:.08,nk:[.35,260],fm:[[95,1.6,1.3],[290,2,1],[780,2,.5]],wb:.012,lv:1.04,hn:'big'},
- trk:{rd:220,fa:ev(6),hd:[0,.4,.2,.5,.3,.1],L:3.8,r:.6,mf:900,ds:1.2,me:.16,tb:1.4,jt:.07,bl:.45,nk:[.45,210],fm:[[72,1.6,1.4],[190,2,1.2],[520,2,.8],[1300,2,.35]],wh:[[17.5,.05]],wb:.01,lv:1.15,hn:'air'},
- gas:{fa:ev(6),hd:[0,.3,.2,.4,.3,.1],L:3.6,r:.5,mf:750,ds:.12,me:.08,tb:.9,jt:.05,bl:.4,nk:[.5,230],fm:[[80,1.5,1.3],[230,2,1],[610,2,.6]],wh:[[21.5,.07]],lv:1.02,hn:'bus'},
+ d4:{fa:ev(4),hd:[0,.3,.2,.1],L:2.7,mf:1500,ds:.8,me:.12,tb:.45,jt:.07,nk:[.3,300],fm:[[120,1.6,1.2],[350,2,.9],[900,2,.7]],wb:.01},
+ van:{fa:ev(4),hd:[0,.3,.2,.1],L:3.2,mf:1400,ds:1,me:.14,tb:.8,jt:.08,nk:[.35,260],fm:[[95,1.6,1.3],[290,2,1],[780,2,.85]],wb:.012,lv:1.04,hn:'big'},
+ trk:{rd:220,fa:ev(6),hd:[0,.4,.2,.5,.3,.1],L:3.8,r:.6,mf:1400,ds:1.2,me:.16,tb:1.4,jt:.07,bl:.45,nk:[.45,210],fm:[[72,1.6,1.4],[190,2,1.2],[520,2,1],[1300,2,.6]],wh:[[17.5,.05]],wb:.01,lv:1.15,hn:'air'},
+ gas:{fa:ev(6),hd:[0,.3,.2,.4,.3,.1],L:3.6,r:.5,mf:1400,ds:.12,me:.08,tb:.9,jt:.05,bl:.4,nk:[.5,230],fm:[[80,1.5,1.3],[230,2,1],[610,2,1],[1250,2,.55]],wh:[[21.5,.07]],lv:1.02,hn:'bus'},
  f1:{fa:[0,90,240,330,480,570],hd:[0,.1,.05,.12,.03,.1],L:.8,r:.76,mf:6500,dr:3.2,bl:.3,tb:1,pop:.5,nk:[.5,900],fm:[[520,2,.8],[1400,2.6,1],[3200,2.4,.7]],lv:1.2},
  m270:{fa:[0,270],hd:[0,.3],L:1.1,r:.72,mf:3000,dr:2.4,jt:.08,me:.12,bl:.4,pop:.3,nk:[.6,620],fm:[[210,2,1.1],[620,2.4,1],[1900,2.2,.5]],wb:.014,hn:'moto'},
  mi4:{fa:ev(4),hd:[0,.12,.08,.03],L:.75,r:.78,mf:5600,dr:2.8,me:.1,bl:.3,pop:.5,nk:[.9,950],fm:[[480,2,.8],[1350,2.8,1.1],[3100,2.4,.8]],lv:1.35,hn:'moto'},
  m360:{fa:[0,360],hd:[0,.2],L:1.3,r:.72,mf:2700,dr:2.6,jt:.1,me:.16,bl:.45,nk:[.6,480],fm:[[170,2.2,1.2],[480,2.6,1],[1500,2.2,.5]],wb:.016,hn:'moto'},
- vtw:{rd:240,fa:[0,315],hd:[0,.6],L:1.7,r:.7,mf:1900,dr:2.4,jt:.12,me:.14,bl:.42,wb:.028,nk:[.5,300],fm:[[95,2.2,1.5],[260,2.4,1.2],[760,2,.6]],lv:1.1,hn:'moto'},
+ vtw:{rd:240,fa:[0,315],hd:[0,.6],L:1.7,r:.7,mf:2500,dr:2.4,jt:.12,me:.14,bl:.42,wb:.028,nk:[.5,300],fm:[[95,2.2,1.5],[260,2.4,1.2],[760,2,.95],[1500,2,.4]],lv:1.1,hn:'moto'},
  cho:{rd:240,fa:[0,315],hd:[0,.9],L:1.05,r:.8,mf:3200,dr:3.6,jt:.17,me:.12,bl:.6,pop:.7,wb:.04,nk:[.4,280],fm:[[88,2.4,1.6],[230,2.6,1.3],[640,2.2,.9],[2100,2,.45]],lv:1.2,hn:'moto'},
  mf6:{fa:ev(6),bk:[0,1,0,1,0,1],hd:[0,.6,.2,.8,.3,.5],L:1.8,mf:1500,dr:1.4,me:.06,jt:.03,fm:[[190,1.6,1],[520,2,.8],[1400,2,.3]],lv:.95,hn:'moto'},
- box:{fa:[0,360],bk:[0,1],hd:[0,1.4],L:1.6,r:.66,mf:2100,dr:2,jt:.09,me:.24,bl:.36,nk:[.6,360],fm:[[130,2,1.3],[370,2.4,1.1],[1150,2.2,.5]],wb:.018,hn:'moto'},
+ box:{fa:[0,360],bk:[0,1],hd:[0,1.4],L:1.6,r:.66,mf:2100,dr:2,jt:.09,me:.24,bl:.36,nk:[.6,360],fm:[[130,2,1.3],[370,2.4,1.1],[1150,2.2,.8]],wb:.018,hn:'moto'},
  m1:{fa:[0],L:1.15,r:.76,mf:3600,dr:3,jt:.12,me:.18,bl:.5,pop:.6,wb:.03,nk:[.7,520],fm:[[180,2.4,1.3],[520,2.8,1.1],[1700,2.4,.7]],lv:1.1,hn:'moto'},
  scu:{fa:[0],L:1,r:.55,mf:1700,dr:1.7,jt:.07,me:.2,bl:.3,nk:[.5,480],fm:[[230,2,1],[700,2.4,.8],[1800,2,.4]],wb:.02,lv:.9,wh:[[11.3,.05]],hn:'moped'},
  s2:{fa:[0],s2:1,L:.62,r:.8,mf:4200,dr:3,jt:.2,me:.16,bl:.65,nk:[.6,700],fm:[[430,3.2,1.3],[980,3.6,1.2],[2300,3,.8]],wb:.045,lv:.95,hn:'moped'},
- thu:{rd:240,fa:[0],L:1.7,r:.78,mf:1900,dr:3,jt:.16,me:.26,bl:.5,wb:.045,nk:[.5,260],fm:[[84,2.6,1.7],[240,2.8,1.3],[700,2.2,.7]],lv:1.12,hn:'moto'},
+ thu:{rd:240,fa:[0],L:1.7,r:.78,mf:2700,dr:3,jt:.16,me:.26,bl:.5,wb:.045,nk:[.5,260],fm:[[84,2.6,1.7],[240,2.8,1.3],[700,2.2,1.2],[1500,2,.6]],lv:1.12,hn:'moto'},
  mp4:{fa:ev(4),hd:[0,.4,.2,.1],L:1.3,r:.66,mf:2500,dr:1.9,me:.1,bl:.3,nk:[.6,620],fm:[[300,2,1],[840,2.4,.9],[2100,2,.4]],hn:'moto'},
  /* elektrik: [tərtib, güc]: motorun və reduktorun zümzüməsi */
- ev1:{el:[[8,1],[16,.35],[9.6,.5],[48,.1]],lv:.5},ev2:{el:[[6,1],[7.1,.7],[24,.22],[36,.12]],lv:.6,hn:'big'},ev3:{el:[[10,.7],[13,1],[40,.2]],lv:.55,hn:'big'},
- ev4:{el:[[12,1],[24,.4],[30,.25]],lv:.55},ev5:{el:[[14,1],[21,.6],[7,.3]],lv:.45,hn:'thin'},evb:{el:[[5,1],[10,.5],[11.7,.55],[35,.12]],lv:.75,hn:'bus'},evt:{el:[[7,1],[9,.6],[28,.2]],lv:.5}};
+ ev1:{el:[[8,1],[16,.35],[9.6,.5],[48,.1]],lv:.9},ev2:{el:[[6,1],[7.1,.7],[24,.22],[36,.12]],lv:1,hn:'big'},ev3:{el:[[10,.7],[13,1],[40,.2]],lv:1,hn:'big'},
+ ev4:{el:[[12,1],[24,.4],[30,.25]],lv:1},ev5:{el:[[14,1],[21,.6],[7,.3]],lv:.8,hn:'thin'},evb:{el:[[5,1],[10,.5],[11.7,.55],[35,.12]],lv:1.1,hn:'bus'},evt:{el:[[7,1],[9,.6],[28,.2]],lv:.9}};
 const KEY={x_rod:'v12',x_bsuv:'v6d',x_spr:'i5',x_ksuv:'i4t',x_dus:'d4',x_ail:'i4',x_seh:'i3',x_el:'ev1',x_uni:'i6',x_van:'van',x_pik:'ev2',x_cyb:'ev3',v_biz:'v6',v_sed:'v6s',v_lim:'v12q',v_off:'v8',v_arx:'f6',v_mus:'mus',v_hat:'hot',v_ret:'tw',v_elf:'ev4',v_sup:'v10',v_pik:'v8',v_70:'old',taksi:'d4',taksiE:'evt',
  sedan:'i6',bsed:'v6',lux:'v12q',kupe:'f6',jiquli:'old',suv:'v6d',hecbek:'i4',pikap:'d4',miniven:'i4',polis:'v6s',mini:'ev5',bus:'gas',busE:'evb',tyard:'van',f1:'f1',
  m_nak:'m270',m_spo:'mi4',m_caf:'m360',m_cru:'vtw',m_cho:'cho',m_tur:'mf6',m_adv:'box',m_end:'m1',m_sku:'scu',m_mop:'s2',m_vin:'thu',m_pol:'mp4'};
@@ -57,7 +57,7 @@ const bpf=(x,f,Q,sr,out,g)=>{const w=2*Math.PI*Math.min(f,sr*.45)/sr,a=Math.sin(
 const lpf=(x,f,sr)=>{const a=1-Math.exp(-2*Math.PI*f/sr),N=x.length;let y=0;for(let k=0;k<2;k++)for(let i=0;i<N;i++){y+=(x[i]-y)*a;if(k)x[i]=y}};
 const hpf=(x,f,sr)=>{const a=1-Math.exp(-2*Math.PI*f/sr),N=x.length;let y=0;for(let k=0;k<2;k++)for(let i=0;i<N;i++){y+=(x[i]-y)*a;if(k)x[i]-=y}};
 /* telefon dinamikinin eşitdirdiyi hissəyə görə bərabərləşdirmə */
-const norm=(x,sr,g)=>{let y=0,s=0;const a=1-Math.exp(-2*Math.PI*320/sr);for(const v of x){y+=(v-y)*a;const h=v-y;s+=h*h+.18*v*v}const k=g/Math.sqrt(s/x.length+1e-12);for(let i=0;i<x.length;i++)x[i]*=k;return x};
+const norm=(x,sr,g)=>{let y=0,s=0;const a=1-Math.exp(-2*Math.PI*450/sr);for(const v of x){y+=(v-y)*a;const h=v-y;s+=h*h*1.35+.1*v*v}const k=g/Math.sqrt(s/x.length+1e-12);for(let i=0;i<x.length;i++)x[i]*=k;return x};
 const loop=(p,rpm,ld,sr,dur,seed)=>{const R=rng(seed),rn=()=>R()+R()+R()-1.5;
   if(p.el){const rv=Math.max(4,Math.round(dur*rpm/60/10)*10),N=Math.round(rv*60/rpm*sr),x=new Float32Array(N);for(const [o,g] of p.el){const c=Math.round(o*rv),w=2*Math.PI*c/N,ph=R()*6,am=2*Math.PI*(1+(R()*3|0))/N;for(let i=0;i<N;i++)x[i]+=g*Math.sin(w*i+ph)*(1+.12*Math.sin(am*i))}
     const n=new Float32Array(N);for(let i=0;i<N;i++)n[i]=R()*2-1;bpf(n,rpm/60*p.el[0][0]*1.5,1.2,sr,x,.5);return{x:norm(x,sr,.2),rpm:rv*60*sr/N}}
@@ -87,10 +87,13 @@ const job=d=>d.h?{h:d.h,x:horn(d.h)}:{id:d.id,...make(d.k,d.i,d.r,d.n,d.lo)};
 if(typeof window=='undefined'){self.onmessage=e=>{const r=job(e.data);self.postMessage(r,r.h?[r.x.buffer]:r.L.flatMap(l=>l.of?[l.on.buffer,l.of.buffer]:[l.on.buffer]))};return}
 
 /* ---------- OYUN ---------- */
-window.mkMotor=A=>{const {clamp,lerp,hyp,EP}=A,C=new Map,H={};let wk=null,bad=false,wait=new Map;
-const got=r=>{if(r.h){H[r.h]={x:r.x};return}const c=C.get(r.id);if(c){c.sr=r.sr;c.L=r.L}wait.delete(r.id)};
-const send=d=>{wait.set(d.id||d.h,d);if(!wk&&!bad)try{wk=new Worker('motor.js');wk.onmessage=e=>got(e.data);wk.onerror=()=>{bad=true;wk=null;const w=[...wait.values()];wait.clear();w.forEach(send)}}catch(e){bad=true}
-  if(wk)wk.postMessage(d);else setTimeout(()=>got(job(d)),0)};
+window.mkMotor=A=>{const {clamp,lerp,hyp,EP}=A,C=new Map,H={};const Q=[];let wk=null,bad=false,cur=null,wait=new Map;
+/* növbə: hər dəfə bir hesablama, sürülən maşın trafikdən qabaq gedir. Worker cavab vermirsə, hesablama səhifədə aparılır */
+const got=r=>{if(r.h)H[r.h]={x:r.x};else{const c=C.get(r.id);if(c){c.sr=r.sr;c.L=r.L}}wait.delete(r.id||r.h);if(cur&&(cur.id||cur.h)==(r.id||r.h))cur=null;next()};
+const fail=()=>{bad=true;if(wk)wk.terminate();wk=null;const d=cur;cur=null;if(d)Q.unshift(d);next()};
+const next=()=>{if(cur||!Q.length)return;const d=cur=Q.shift();if(!wk&&!bad)try{wk=new Worker('motor.js');wk.onmessage=e=>got(e.data);wk.onerror=fail}catch(e){bad=true}
+  if(wk){wk.postMessage(d);setTimeout(()=>{if(cur===d&&wk)fail()},9000)}else setTimeout(()=>got(job(d)),0)};
+const send=d=>{wait.set(d.id||d.h,d);if(d.lo)Q.push(d);else Q.unshift(d);next()};
 const ep=k=>EP[k]||EP.sedan;
 /* səs dəstini istə; ən köhnələr yaddaşdan silinir */
 const want=(k,lo)=>{const id=(lo?'~':'')+k;let c=C.get(id);if(!c){const e=ep(k),el=!!prof(k).el;c={p:prof(k),at:0};C.set(id,c);send({id,k,i:e[1]||700,r:el?6000:e[2]||6e3,n:lo?3:el?4:7,lo})}c.at=performance.now();
