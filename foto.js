@@ -47,7 +47,7 @@ const RUN={};const apply=()=>{const pl=A.pl,pv=A.pv;for(let i=0;i<nP;i++)pl[PLF[
   const R=A.rivals,kh=rH(),ks=rS();for(let i=0;i<NR;i++){const r=R[i];if(r&&cur[q]){r.x=cur[q+1];r.z=cur[q+2];r[kh]=cur[q+3];r.v=cur[q+4];r[ks]=cur[q+5]}q+=sR}
   for(const p of peds){p.on=cur[q]>.5;for(let i=1;i<sP-1;i++)p[PDF[i-1]]=cur[q+i];p.run=cur[q+sP-1]>.5?RUN:null;q+=sP}for(const t of trams){t.s=cur[q];t.d=cur[q+1];t.v=0;q+=3}if(A.qz){A.qz.play(cur,oQ,who);A.qz.draw()}};
 const at=(c,x,z,y)=>{c.lx=x;c.ly=z;c.ey=y};
-const pose=(dt,x)=>{const pl=A.pl,pv=A.pv;at(pv,pl.x,pl.z,pl.y||0);A.poseCar(pv,pl.x,pl.z,pl.h,pl.vf,pl.st||0,0);A.blSet(pv,x[1]&1?2:x[0]?1:0);A.blRv(pv,x[1]&2);if(pv.sr)A.sirenF(pv,!!x[4],x[3]);
+const pose=(dt,x)=>{A.sgClk(live?x[3]:null);const pl=A.pl,pv=A.pv;at(pv,pl.x,pl.z,pl.y||0);A.poseCar(pv,pl.x,pl.z,pl.h,pl.vf,pl.st||0,0);A.blSet(pv,x[1]&1?2:x[0]?1:0);A.blRv(pv,x[1]&2);if(pv.sr)A.sirenF(pv,!!x[4],x[3]);
   for(const u of UN){if(!u.c)continue;if(!u.rv_){u.c.gr.position.set(1e5,0,1e5);continue}u.c.gr.visible=true;at(u.c,u.x,u.z,u.ry_);A.sirenF(u.c,true,x[3]+(u.ix||0)*.3);A.blAuto(u.c,u.v,dt,1.6);A.blRv(u.c,u.v<-.5);A.poseCar(u.c,u.x,u.z,u.h,u.v,u.rs_,dt)}
   const kh=rH(),ks=rS();for(const r of A.rivals){r.c.gr.visible=hyp(r.x-cam.position.x,r.z-cam.position.z)<300;A.blAuto(r.c,r.v||0,dt,A.mode=='yaris'?4:1.6);A.poseCar(r.c,r.x,r.z,r[kh]||0,r.v||0,r[ks]||0,dt)}
   A.tramStep(0);A.headUp()};
@@ -59,7 +59,7 @@ let tlN=0;const showAt=(t,dt)=>{mix(t);apply();world(t);pose(dt,cur.subarray(oX,
 /* oyunun əsl vəziyyəti: sahələr olduğu kimi saxlanır və qaytarılır */
 const grab=()=>{const s=[],k=(o,F)=>s.push([o,Object.fromEntries(F.map(f=>[f,o[f]]))]);k(A.pl,PLF);k(A.pv,[...PVF,'lx','ly','ey']);for(const c of tr)k(c,['on',...TRF.slice(0,-1)]);for(const u of UN)k(u,['x','z','h','v']);for(const r of A.rivals)k(r,['x','z',rH(),'v',rS()]);for(const p of peds)k(p,['on','run','wk',...PDF]);for(const t of trams)k(t,['s','d','v','wait']);
   const pv=A.pv;return{s,qz:A.qz&&A.qz.hold(),x:[pv.bl&&pv.bl.st>0,pv.bl?(pv.bl.st>1?1:0)+(pv.bl.rv?2:0):0,0,A.clock,0],u:UN.map(u=>[uVis(u),u.c&&u.c.ey||0]),geo:hits.length?geoCopy():null,kn:[...knocks.values()].map(k=>[k.e,k.e.m.instanceMatrix.array.slice(k.e.i*16,k.e.i*16+16)])}};
-const restore=()=>{if(A.qz)A.qz.back(live.qz);for(const [o,f] of live.s)Object.assign(o,f);UN.forEach((u,i)=>{u.rv_=live.u[i][0];u.ry_=live.u[i][1];u.rs_=0});if(live.geo)geoPut(live.geo);for(const [e,m] of live.kn)setM(e,m);pose(0,live.x);for(const [o,f] of live.s)Object.assign(o,f);A.tlUpd(A.clock);live=null;shown=-2};
+const restore=()=>{if(A.qz)A.qz.back(live.qz);for(const [o,f] of live.s)Object.assign(o,f);UN.forEach((u,i)=>{u.rv_=live.u[i][0];u.ry_=live.u[i][1];u.rs_=0});if(live.geo)geoPut(live.geo);for(const [e,m] of live.kn)setM(e,m);pose(0,live.x);for(const [o,f] of live.s)Object.assign(o,f);A.tlUpd(A.clock);live=null;shown=-2;A.sgClk(null)};
 
 /* ---------- KAMERA ---------- */
 const ph={yaw:0,pit:.16,d:7,ox:0,oy:0,oz:0,fov:42,roll:0,fl:0},fr={yaw:.7,pit:.2,d:8,fov:50},tg=new T.Vector3,cp=new T.Vector3,cl=new T.Vector3,vR=new T.Vector3,vU=new T.Vector3;
