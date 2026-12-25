@@ -172,7 +172,7 @@ if(B.vagzal){const A=axis(B.vagzal),o=hero(A.x,A.z,1400),L=A.L-3,D=A.W-4;let sd_
     const g=o.g('lime'),f=o.g('stone');g.cyl(p[0],18.8,p[2],3.2,8.4,s1,{n:8});for(let i=0;i<8;i++){const t=(i+.5)/8*TAU,w=loc(p[0]+Math.cos(t)*3,p[2]+Math.sin(t)*3,-t+Math.PI/2);arch(o,'stone',w,0,20,.08,1.7,5.6,s2);arch(o,'glassD',w,0,20.2,.16,1.2,4.9,0xffffff)}f.cyl(p[0],27.2,p[2],3.3,.8,s3,{n:16,r2:4.1});f.cyl(p[0],28,p[2],4.1,.5,s2,{n:16});dome(o,'stone',p[0],28.5,p[2],3.1,4.6,0x4f8f8a,{ribs:12,rc:0xd9c08a,onion:1});crescent(o,p[0],33,p[2],.7)}
   dome(o,'stone',...W(0,17.8,-2),4.4,4.4,0x4f8f8a,{ribs:14,rc:0xd9c08a});b('stone',0,12.7,-2,9.6,5.1,9.6,s1);
   {const p=W(0,0,D/2+2.5);sign(o,'BAKI DƏMİRYOL VAĞZALI',p[0],15.9,p[2],h,11.4,1.05,'#7a3b1e')}
-  if(B.vagzalp)pave(clip(B.vagzalp,1.5));/* arxada perron: şüşə çardaq */if(B.vagzal2){const Q=clip(B.vagzal2,4);slab(o.g('stone'),Q,0,.5,0xb9b2a5);walls(o.g('vitraj'),off(Q,-1),.5,7,0xffffff,18);slab(o.g('white'),off(Q,.6),7,.6,0xe9ecee);solid(Q)}
+  /* arxada perron: şüşə çardaq */if(B.vagzal2){const Q=clip(B.vagzal2,4);slab(o.g('stone'),Q,0,.5,0xb9b2a5);walls(o.g('vitraj'),off(Q,-1),.5,7,0xffffff,18);slab(o.g('white'),off(Q,.6),7,.6,0xe9ecee);solid(Q)}
   for(const a of[-20,-8,8,20]){const p=W(a,0,D/2+5);lampG(p[0],3,p[2])}solid(xz([W(-L/2-1,0,-D/2-1),W(L/2+1,0,-D/2-1),W(L/2+1,0,D/2+2.4),W(-L/2-1,0,D/2+2.4)]));o.end()}
 
 /* ================= GƏNCLİK MALL ================= */

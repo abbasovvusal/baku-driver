@@ -38,7 +38,21 @@ const pavilion=p=>{const h=p.mh,c=Math.cos(h),s=Math.sin(h),f=(p.mrx*c-p.mrz*s)>
   /* "M" dirəyi */
   {const q=w(f*3.0,4.5);SG.cyl(q[0],0,q[1],.09,4.1,0x59636a,{n:8,r2:.07});SG.cyl(q[0],0,q[1],.3,.18,0x9d978d,{n:10});for(const a of[0,Math.PI])icon(q[0]+Math.sin(h+a)*.04,4.6,q[1]+Math.cos(h+a)*.04,h+a,1.3);cCir(q[0],q[1],.2)}
   cBox(p.x,p.z,4.8,7.4,h);RS(p.x,p.z,9,11,h,6.5)};
+/* e: real çıxış {x,z,h (önün istiqaməti),kind,name}. stair: üstü açıq pilləkən, yasil: yaşıl şüşə çardaq, arx: tağlı şüşə tunel, qapi: bina divarındakı qapı, pav: pavilyon */
+const exit=e=>{if(e.kind=='pav')return pavilion({...e,name:e.name+' metrosu'});const {x,z,h,name}=e,c=Math.cos(h),s=Math.sin(h),b=LB(x,z,h,SG),w=(a,d)=>[x+a*c+d*s,z-a*s+d*c],STN=0xc9c0ae,DK=0x8a5548,tile=name=='Ulduz'?0x7a2f28:name=='Nəsimi'?0xb8a68c:STN;
+  const down=(W,D)=>{/* aşağı enən pillələr: arxaya doğru tündləşir */const n=9;for(let i=0;i<n;i++){const k=1-i/n*.86,v=Math.round(170*k)<<16|Math.round(163*k)<<8|Math.round(152*k);b(0,.03+.012*(n-i),D/2-(i+.5)*D/n,W,.02,D/n,v)}},
+   mast=(a,d,H=4.1)=>{const q=w(a,d);SG.cyl(q[0],0,q[1],.09,H,0x59636a,{n:8,r2:.07});SG.cyl(q[0],0,q[1],.3,.18,0x9d978d,{n:10});for(const t of[0,Math.PI])icon(q[0]+Math.sin(h+t)*.04,H+.5,q[1]+Math.cos(h+t)*.04,h+t,1.3);cCir(q[0],q[1],.2)},
+   nm=(y,d,l,q=.6)=>{const p=w(0,d);sign(name,p[0],y,p[1],h,l,q)};
+  if(e.kind=='stair'){down(3,7);for(const a of[-1.65,1.65]){b(a,0,0,.32,1.02,7.4,tile);b(a,1.02,0,.46,.1,7.5,0xe0d9ca);for(let i=-3;i<=3;i++)b(a,1.12,i*1.15,.07,.35,.07,0x6d5a3c);b(a,1.45,0,.09,.08,7.2,0x8a7248)}
+   b(0,0,-3.55,3.6,1.02,.34,tile);b(0,.62,-2.5,3,.4,2.1,0x4a443d);b(0,1.02,-2.55,3.7,.16,2.3,0xd6cfc0);b(0,1.18,-1.55,3.7,.78,.18,tile==STN?0x55504a:tile);nm(1.57,-1.44,3.5,.62);mast(2.2,3.5);cBox(x,z,3.7,7.5,h)}
+  else if(e.kind=='yasil'){down(3.3,7.4);const G1=0x3f8f6a,FR=0x2f4a3e;for(const a of[-1.9,1.9]){b(a,0,0,.4,1.1,8,DK);for(let i=-3;i<=3;i++){const H=2.7+i*.2;b(a,1.1,i*1.25,.11,H-1.1,.11,FR);if(i<3)b(a,1.1,i*1.25+.62,.05,H-1.02,1.12,G1)}}b(0,0,-3.9,4.1,1.1,.4,DK);b(0,1.1,-3.9,3.9,1.1,.06,G1);
+   for(let i=0;i<8;i++){const d=-3.6+i*1.08;b(0,2.1+i*.175,d,4.5,.09,1.12,i%2?0x4fa57c:0x46976f)}b(0,3.42,4.1,4.6,.16,.16,FR);b(0,3.55,4.1,3.6,.62,.14,0xf2f0ea);nm(3.86,4.19,3.4,.58);{const q=w(0,4.12);for(const a of[-1,1]){const p=w(a*.62,4.12);icon(p[0],4.75,p[1],h,.95)}}cBox(x,z,4.4,8.2,h)}
+  else if(e.kind=='arx'){down(3.6,8);const R=2.3;for(let k=0;k<=8;k+=2)for(let i=0;i<14;i++){const A=i/14*Math.PI,C=(i+1)/14*Math.PI,r=R+.05,f=(t,d)=>{const q=w(Math.cos(t)*r,-4+k+d);return[q[0],.7+Math.sin(t)*r,q[1]]};SG.q(f(A,-.09),f(A,.09),f(C,.09),f(C,-.09),0xdfe4e6,[x,.7,z])}
+   const n=7;/* tağın şüşəsi: ensiz lentlər */for(let i=0;i<n*2;i++){const t0=i/(n*2)*Math.PI,t1=(i+1)/(n*2)*Math.PI,P0=w(Math.cos(t0)*R,-4),P1=w(Math.cos(t1)*R,-4),Q0=w(Math.cos(t0)*R,4),Q1=w(Math.cos(t1)*R,4),y0=.7+Math.sin(t0)*R,y1=.7+Math.sin(t1)*R;SG.q([P0[0],y0,P0[1]],[Q0[0],y0,Q0[1]],[Q1[0],y1,Q1[1]],[P1[0],y1,P1[1]],i%2?0x7fa3ad:0x8fb3bc,[x,.7,z])}
+   for(const a of[-1,1])b(a*R,0,0,.3,.75,8.2,0xb5ada0);b(0,0,-4,4.6,2.6,.12,GLASS);b(0,2.72,4.05,3.9,.62,.14,BG);nm(3.03,4.14,3.7,.58);mast(3.1,4);cBox(x,z,4.9,8.2,h)}
+  else{/* bina divarındakı qapı */b(0,0,0,5,4.1,.7,0xd9cfb9);b(0,0,.2,4,3,.6,0x4b5359);{const q=w(0,.53);quad(q[0],1.55,q[1],h,3.7,2.7,400,IY+8,DW,DH)}b(0,3.05,.25,4.6,.8,.6,BG);nm(3.45,.58,4.2,.68);{const q=w(0,.4);icon(q[0],4.65,q[1],h,1)}cBox(x,z,5,1,h)}
+  RS(x,z,6,9,h,4.5)};
 const done=()=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);
   const m=new T.MeshLambertMaterial({map,alphaTest:.5,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.25,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),o=new T.Mesh(g,m);
   o.onBeforeRender=()=>{m.emissiveIntensity=.22+glow().value*.6};cityAdd(o);return o};
-return{sign,icon,pavilion,done,BG}};
+return{sign,icon,pavilion,exit,done,BG}};
