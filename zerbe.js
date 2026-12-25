@@ -9,8 +9,8 @@ const pick=k=>{const L=B[k];if(!L||!L.length)return null;let i=Math.random()*L.l
 /* k səsini çal; at = {pan, d (məsafə), in (salondan eşidilir)}. Yazı hələ yüklənməyibsə false */
 const play=(k,g,rate,at,dl=0)=>{const ac=A.ac,b=pick(k);if(!ac||!b)return false;const s=ac.createBufferSource(),v=ac.createGain(),t=ac.currentTime+dl+at.d/340;let n=s;s.buffer=b;s.playbackRate.value=rate*MR(.94,1.06);
   v.gain.value=g*MR(.9,1.05)/(1+at.d/16);const f=at.in?2600:16000*Math.exp(-at.d/55);if(f<12000){const q=ac.createBiquadFilter();q.type='lowpass';q.frequency.value=Math.max(500,f);q.Q.value=.4;n.connect(q);n=q}
-  if(ac.createStereoPanner&&Math.abs(at.pan)>.05){const p=ac.createStereoPanner();p.pan.value=at.pan;n.connect(p);n=p}n.connect(v);v.connect(A.out);s.start(t);return true};
-const place=(x,z,me)=>{const c=A.cam,dx=x-c.position.x,dz=z-c.position.z,e=c.matrixWorld.elements,d=hyp(dx,dz)||1,p=(dx*e[0]+dz*e[2])/d;return{pan:clamp(p*(me?.45:.8),-1,1),d:me?0:d,in:me&&A.inside}};
+  if(ac.createStereoPanner&&Math.abs(at.pan)>.05){const p=ac.createStereoPanner();p.pan.value=at.pan;n.connect(p);n=p}n.connect(v);v.connect(at.o?A.wld:A.out);s.start(t);return true};
+const place=(x,z,me)=>{const c=A.cam,dx=x-c.position.x,dz=z-c.position.z,e=c.matrixWorld.elements,d=hyp(dx,dz)||1,p=(dx*e[0]+dz*e[2])/d;return{pan:clamp(p*(me?.45:.8),-1,1),d:me?0:d,in:me&&A.inside,o:!me}};
 /* zərbə: kind = car | metal | stone | tree | soft | direk, v = zərbə sürəti (m/s). Yaxın vaxtda daha güclü zərbə olubsa, zəif olan eşidilmir */
 const hit=(kind,v,x,z,me)=>{if(!A.snd||!A.ac)return true;const at=place(x,z,me);if(!me&&at.d>150)return true;const e=v/(1+at.d/16),now=A.ac.currentTime;if(now-lt<.14&&e<lv*1.35)return true;lt=now;lv=e;let ok;
   const q=(a,b)=>clamp((v-a)/(b-a),0,1);
