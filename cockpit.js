@@ -41,7 +41,19 @@ const LG=0xa9a69e,BK=0x1b1c1f,ST={
   x_van:{w:'van',g:'a',s:[.16,.09,0],t:0x2b2d30,a:0x3a3c40,l:0x9b9a95,k:0x44474c,r:0,plain:1},
   x_pik:{w:'suv',g:'d',s:[.32,.18,1],t:0x202225,a:0x9a6a38,l:0x8b8a86,k:0x4b4f52,r:1},
   x_cyb:{w:'yoke',g:0,s:[.38,.23,1],t:0x4c4d4b,a:0xd6d5d0,l:0xa5a4a0,k:0xc4c3be,r:1},
-  taksi:{w:'van',g:'a',s:[.16,.09,0],t:0x232427,a:0x55247a,l:LG,k:0x2f2b33,r:1,meter:1},
+  v_biz:{w:'lux',g:'d',s:[.25,.13,1],t:0x17181b,a:0x5a3a22,l:LG,k:0x26272a,r:1},
+  v_sed:{w:'sport',g:'d',s:[.25,.13,1],t:0x17181b,a:0x3a3c40,l:0x46474b,k:0x8a2a22,r:1,red:1},
+  v_lim:{w:'lux',g:'a',s:[.2,.12,0],t:0x3a2a20,a:0x6b3c1c,l:0xb8b2a2,k:0xcdbf9f,r:1,wood:1},
+  v_off:{w:'suv',g:'a',s:[.2,.12,1],t:0x222326,a:0x4a4c4f,l:LG,k:0x8a5f3a,r:1,plain:1},
+  v_arx:{w:'sport',g:'a',s:[.19,.11,0],t:0x17181a,a:0x8d9095,l:0x46474b,k:0x8a5f3a,r:0},
+  v_mus:{w:'sport',g:'a',s:[.19,.11,0],t:0x18191b,a:0x85888d,l:0x46474b,k:0x222326,r:0,red:1},
+  v_hat:{w:'sport',g:'a',s:[.19,.11,1],t:0x1a1b1e,a:0x85888d,l:0x46474b,k:0x3a3c40,r:1,red:1},
+  v_ret:{w:'van',g:'a',s:[.15,.09,0],t:0x857c66,a:0x8fc3b3,l:0xc9c3b0,k:0xa8443a,r:1,plain:1},
+  v_elf:{w:'squ',g:0,s:[.34,.2,1],t:0x2b2f33,a:0x9a7a55,l:0x55565a,k:0xc9c2b0,r:1},
+  v_sup:{w:'sport',g:'d',s:0,t:0x141517,a:0x3a3c40,l:0x2a2b2e,k:0x1f2023,r:0,red:1},
+  v_pik:{w:'suv',g:'a',s:[.2,.12,0],t:0x222326,a:0x4a4c4f,l:LG,k:0x8a5f3a,r:1,plain:1},
+  v_70:{w:'van',g:'a',s:0,t:0x2a2622,a:0x6b4a2e,l:0x8f8a7c,k:0x8a5f3a,r:1,plain:1},
+  taksi:{w:'van',g:'a',s:[.16,.09,0],t:0x232427,a:0x55247a,l:LG,k:0x2f2b33,r:1,meter:1},taksiE:{w:'van',g:'d',s:[.2,.1,1],t:0x1d1e21,a:0xb0141a,l:LG,k:0x26272b,r:1,meter:1},
   bus:{w:'bus',g:'a',s:[.2,.12,0],t:0x2c2e31,a:0x4b4e52,l:0xb8b8b4,k:0x2a4a7a,r:0,plain:1},yuk:{w:'bus',g:'a',s:[.2,.12,0],t:0x2c2e31,a:0x4b4e52,l:0xa3a39f,k:0x26282c,r:0,plain:1},
   suv:{w:'suv',g:'a',s:[.18,.11,0],t:0x2a2622,a:0x6b4a2e,l:0x9d9b94,k:0x6b5138,r:1},
   kupe:{w:'sport',g:'d',s:[.22,.12,1],t:0x17181a,a:0x9a9da2,l:0x46474b,k:0x8a2a22,r:0,red:1},
@@ -49,7 +61,7 @@ const LG=0xa9a69e,BK=0x1b1c1f,ST={
   _:{w:'lux',g:'a',s:[.19,.11,0],t:0x1c1d20,a:0x6b4a2e,l:LG,k:0x4a3a2e,r:1}};
 ST.polis={...ST.x_ail,w:'sport',g:'d',a:0x9a9da2};ST.tyard={...ST.x_van};
 /* şüşənin xətti: [alt y, alt z, üst y, üst z, yarım en, damın sonu z] — modeldən ölçülür, bütöv teksturlu modellər üçün cədvəl */
-const FT={bsed:[1.15,1.06,1.5,.4,.8,-1.7],lux:[1.1,1.1,1.44,.45,.82,-1.8],kupe:[.95,.95,1.24,.35,.82,-1.2],mini:[1.04,.95,1.47,.6,.62,-1],sedan:[1.07,1.12,1.44,.42,.8,-1.7],suv:[1.42,1.12,2.14,.25,.86,-1.9],taksi:[1.2,1.12,1.7,.76,.76,-1.6],polis:[.99,1.12,1.38,.32,.80,-1.6],tyard:[1.52,2.08,2.17,1.4,.90,-2.1],bus:[1.62,5.42,2.66,5.26,1.17,-5.3],yuk:[1.98,3.62,2.86,3.5,1.1,1.95],_:[1.0,1.0,1.4,.4,.76,-1.5]};
+const FT={bsed:[1.15,1.06,1.5,.4,.8,-1.7],lux:[1.1,1.1,1.44,.45,.82,-1.8],kupe:[.95,.95,1.24,.35,.82,-1.2],mini:[1.04,.95,1.47,.6,.62,-1],sedan:[1.07,1.12,1.44,.42,.8,-1.7],suv:[1.42,1.12,2.14,.25,.86,-1.9],polis:[.99,1.12,1.38,.32,.80,-1.6],tyard:[1.52,2.08,2.17,1.4,.90,-2.1],bus:[1.62,5.42,2.66,5.26,1.17,-5.3],yuk:[1.98,3.62,2.86,3.5,1.1,1.95],_:[1.0,1.0,1.4,.4,.76,-1.5]};
 const KM={polis:'x_ail',tyard:'x_van',busE:'bus',jiquli:'_',hecbek:'_',pikap:'_',miniven:'_'},base=k=>(k=='polis'||k=='tyard')&&GM[k]?k:KM[k]||(k.startsWith('yuk')?'yuk':k);
 
 const tri=(P,I,t)=>{const a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3;return[(P[a]+P[b]+P[c])/3,(P[a+1]+P[b+1]+P[c+1])/3,(P[a+2]+P[b+2]+P[c+2])/3]};
@@ -214,10 +226,10 @@ const cabin=k0=>{const k=base(k0),X=XG[k]&&k!='bus'?XG[k]:null,ck=k+(X||GM[k]?1:
   /* 4. güzgü, günlüklər */{const mx=bus?.2:0,my=Math.min(yt-.035,ey+.155),mz=Math.max(zt+.06,ez+.38);s.box(mx,my,mz,.235,.066,.022,.011,0x121315,-.06,-.16);mq.push({p:[mx-.002,my,mz-.0128],w:.223,h:.056,rx:.06,ry:-.16,k:bus||k=='x_van'?2:0});s.bar([mx,my+.02,mz+.015],[mx,yt-.004,mz+(bus?.05:.05)],.014,.014,.006,0x121315);if(st.r||bus||k=='x_van')for(const x of bus?[dx]:[dx,-dx])s.box(x,yt-.004,zt-.1,.34,.016,.15,.007,st.l,-.12)}
   if(st.meter){s.box(-.0,yd+.035,zf+.06,.15,.055,.05,.01,0x0c0d0f)}if(k0=='polis'||k0=='tyard'){s.box(0,yd-.3,zf-.03,.19,.05,.05,.01,0x0c0d0f,.2);for(let i=0;i<4;i++)g.box(-.065+i*.043,yd-.298,zf-.057,.03,.022,.006,.002,[0xd02418,0x1f56d8,0xe8c21a,0xb4b7bb][i],.2);s.box(.13,yd-.31,zf-.03,.05,.09,.035,.012,0x15161a)}
   /* yan güzgülər: gövdənin öz güzgüsü varsa şüşəsi onun arxa üzünə oturur, yoxdursa özümüz düzəldirik */
-  {const q=X?sideM(X,W,yb,ez):null;for(const e of[1,-1]){if(q)mq.push({p:[e*q.x,q.y,q.z-.006],w:q.w,h:q.h,rx:q.rx,ry:e*q.ry,k:e});else{const w=bus?.2:.17,h=bus?.36:.115,x=W+(bus?.02:.16),y=bus?yb+.5:yb+.085,z=bus?zb+.38:zb-.42;s.box(e*x,y,z+.035,w+.022,h+.022,.075,bus?.03:.034,k=='taksi'?0x55247a:0x17181b);s.bar([e*(W+.01),bus?y+h*.4:yb-.01,z+.03],[e*(x-w*.3),bus?y+h*.4:y-h*.3,z+.035],.05,.03,.012,0x17181b);mq.push({p:[e*x,y,z-.0045],w,h,rx:0,ry:e*-.1,k:e})}}
+  {const q=X?sideM(X,W,yb,ez):null;for(const e of[1,-1]){if(q)mq.push({p:[e*q.x,q.y,q.z-.006],w:q.w,h:q.h,rx:q.rx,ry:e*q.ry,k:e});else{const w=bus?.2:.17,h=bus?.36:.115,x=W+(bus?.02:.16),y=bus?yb+.5:yb+.085,z=bus?zb+.38:zb-.42;s.box(e*x,y,z+.035,w+.022,h+.022,.075,bus?.03:.034,0x17181b);s.bar([e*(W+.01),bus?y+h*.4:yb-.01,z+.03],[e*(x-w*.3),bus?y+h*.4:y-h*.3,z+.035],.05,.03,.012,0x17181b);mq.push({p:[e*x,y,z-.0045],w,h,rx:0,ry:e*-.1,k:e})}}
     grp.add(mirMesh(mq))}
   const gls=glass({yb,zb,yt,zt,W,ey,ez,bus,own2:!!X,k,mp:mq[0].p});grp.add(gls.grp);
-  /* 5. sükan sütunu və qolları */const tilt=bus?.72:k=='x_van'||k=='taksi'?.55:.38,H=bus?[dx,ey-.44,ez+.52]:[dx,Math.min(ey-.35,yd-.045),ez+.55],D=new V3(0,-Math.sin(tilt),Math.cos(tilt));{const p=(d,x=0,y=0)=>[H[0]+x,H[1]+D.y*d+y*Math.cos(tilt),H[2]+D.z*d+y*Math.sin(tilt)];s.bar(p(.03),p(.28),.085,.085,.035,0x141517);if(!bus)for(const e of[1,-1]){s.bar(p(.055,e*.03,-.03),p(.05,e*.15,-.012),.013,.011,.005,0x101113);s.bar(p(.05,e*.135,-.014),p(.049,e*.172,-.009),.018,.014,.006,0x202226)}}
+  /* 5. sükan sütunu və qolları */const tilt=bus?.72:k=='x_van'||k=='taksi'||k=='taksiE'?.55:.38,H=bus?[dx,ey-.44,ez+.52]:[dx,Math.min(ey-.35,yd-.045),ez+.55],D=new V3(0,-Math.sin(tilt),Math.cos(tilt));{const p=(d,x=0,y=0)=>[H[0]+x,H[1]+D.y*d+y*Math.cos(tilt),H[2]+D.z*d+y*Math.sin(tilt)];s.bar(p(.03),p(.28),.085,.085,.035,0x141517);if(!bus)for(const e of[1,-1]){s.bar(p(.055,e*.03,-.03),p(.05,e*.15,-.012),.013,.011,.005,0x101113);s.bar(p(.05,e*.135,-.014),p(.049,e*.172,-.009),.018,.014,.006,0x202226)}}
   const sh=(x,y,z)=>clamp(.34+.66*sm(y,fl,yd+.02),0,1)*(z>zf+.02&&y<yd-.03?.8:1);for(const m of[s.mesh(soft,sh),g.mesh(gloss,sh)])if(m)grp.add(m);
   const w=wheel(st.w,st);return CB[ck]={k,st,grp,hood,E,H,tilt,w,yb,W,bus,gls,mq}};
 const cabF1=pv=>{const tm=pv.col??0xc8202a,ck='f1'+tm;if(CB[ck])return CB[ck];const s=new B,g=new B,grp=new T.Group;const H=[0,.69,.49],E=[0,.99,-.02];
