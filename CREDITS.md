@@ -7,6 +7,7 @@ This game uses third-party assets. Authors and licenses are listed below; full l
 ## Binalar / Buildings (`osm/center.json`)
 
 - Baku Boulevard (`osm/bulvar.js`): real coastline, lawns, piers, canals and landmark footprints, © OpenStreetMap contributors, distributed by the Overture Maps Foundation (release 2026-12-16.0, themes base and buildings), ODbL 1.0. The 3D models of the Boulevard landmarks, yachts, fountains and the glass metro pyramids (`bulvar.js`) are original work made for this game; no third-party model files are used.
+- Universities (`osm/universitet.js`): real footprints of 30 universities and academies in Baku, Khirdalan and Sumgait, © OpenStreetMap contributors, distributed by the Overture Maps Foundation (release 2026-12-16.0), ODbL 1.0. The facades are our own approximation
 - City landmarks (`osm/binalar.js`): real footprints of the Heydar Aliyev Center, Baku Congress Center, Flame Towers, SOCAR Tower, stadiums, railway station, Port Baku, Ganjlik Mall and the Academy of Sciences, © OpenStreetMap contributors, distributed by the Overture Maps Foundation (release 2026-12-16.0, theme buildings), ODbL 1.0. The 3D models (`binalar.js`) are original work made for this game; no third-party model files are used, and heights and facades are approximate.
 - Heydar Aliyev Avenue (`osm/avenue.json`, `osm/avenue.js`, avenue roads in `game.js`): real road line, service roads, railway and building footprints from Xətai to Koroğlu, © OpenStreetMap contributors and Microsoft Building Footprints, distributed by the Overture Maps Foundation (release 2026-12-16.0), ODbL 1.0. The bridge, towers and lamps in `prospekt.js` are built in this project's own code.
 - Mərkəzi Park (`osm/merkezi-park.js`): real park outlines, footpaths, fountains and the street links around it, © OpenStreetMap contributors, distributed by the Overture Maps Foundation (release 2026-12-16.0), ODbL 1.0.
@@ -92,6 +93,8 @@ Changes: polygon count reduced; textures baked to vertex colours; materials regr
 
 Source: **Microsoft Rocketbox Avatar Library**, https://github.com/microsoft/Microsoft-Rocketbox  
 License: **MIT**, Copyright (c) 2020 Microsoft (`people/LICENSE.txt`)
+
+Autumn and winter clothes (`people/p*.json`, `people/p*.webp`, `people/q*.json`, `people/q*.webp`): the coats, jackets, hats, scarves, gloves and tights were made for this game and fitted onto the bodies above. Their fabric patterns are drawn from photos by **Poly Haven**, https://polyhaven.com , license **CC0 1.0** (`LICENSES/CC0-1.0.txt`): brown_leather, caban, crepe_satin, denim_fabric_03, poly_wool_herringbone, ribbed_corduroy, scuba_suede, stretch_poplin, wool_boucle (used recoloured, as brightness patterns only, except the plaid of wool_boucle).
 
 The driver's arms and hands in the inside view (`cockpit/arms.json`, `cockpit/arms.webp`) are cut from the same library (Male_Adult_07, MIT). The cabins, dashboards and steering wheels are original geometry built in `cockpit.js`; roof and pillars reuse the car models credited above.
 
