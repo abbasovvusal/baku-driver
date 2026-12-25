@@ -127,9 +127,11 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 #mapv{position:fixed;inset:0;background:#2b1038;z-index:6}
 #mapv canvas{position:absolute;inset:0;width:100%;height:100%}
 #mapv header{position:absolute;left:calc(16px + var(--sl));right:calc(12px + var(--sr));top:calc(12px + var(--st));display:flex;justify-content:space-between;align-items:start;gap:12px;pointer-events:none}
-#mapv p{margin:0;background:#2b1038d9;padding:8px 12px;border-radius:8px}
+#mapv p{position:absolute;left:calc(16px + var(--sl));top:calc(66px + var(--st));max-width:300px;margin:0;background:#2b1038e6;padding:8px 12px;border-radius:8px;font-size:15px}
 #mapKad{position:absolute;left:calc(16px + var(--sl));bottom:calc(14px + var(--sb))}
 #mapv button{flex:none;pointer-events:auto;background:#fff;color:#2b1038;font-weight:700;padding:0 18px}
+#mapv #mapHlp{margin-right:auto;width:44px;padding:0;border-radius:50%}
+@media (max-width:480px){html:not(.rot) #mapv header{gap:6px}html:not(.rot) #mapv header button:not(#mapHlp){padding:0 9px;font-size:15px}}
 #pause label{display:grid;gap:4px;font-size:16px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row button{background:var(--deep);font-weight:700}
@@ -139,7 +141,7 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 #tower{position:absolute;left:calc(12px + var(--sl));top:calc(128px + var(--st));display:grid;gap:2px;font-size:16px;line-height:1.1;width:156px;text-shadow:none}#tower div{display:grid;grid-template-columns:24px 50px minmax(0,1fr);align-items:center;background:#2b1038d9;padding:4px 8px;border-radius:4px}#tower b{border-left:4px solid;padding-left:6px;font-weight:700}#tower span{text-align:right;font-variant-numeric:tabular-nums}#tower .me{background:#fff;color:#2b1038}
 @media (max-height:480px) and (orientation:landscape){#tower{top:calc(146px + var(--st));font-size:14px}#tower div{padding:2px 8px}}.rot #tower{top:calc(146px + var(--st));font-size:14px}.rot #tower div{padding:2px 8px}
 </style>
-<div id="mapv" hidden><canvas id="big"></canvas><header><p id="mapTip"></p><button id="mapYdm" hidden>⛽ Ən yaxın YDM</button><button id="mapSrv" hidden>🔧 Servis</button><button id="mapX">Bağla</button></header><button id="mapKad">Küçə adlarını gizlət</button></div>
+<div id="mapv" hidden><canvas id="big"></canvas><header><button id="mapHlp" aria-label="Kömək" aria-controls="mapTip" aria-expanded="false">?</button><button id="mapYdm" hidden>⛽ Ən yaxın YDM</button><button id="mapSrv" hidden>🔧 Servis</button><button id="mapX">Bağla</button></header><p id="mapTip" hidden></p><button id="mapKad">Küçə adlarını gizlət</button></div>
 <section class="sheet" id="jobs" hidden><h2>İşlər</h2><p id="jCash"></p><div id="kLv" class="kBox"></div><div id="kDy" class="kBox"></div><div class="pick" id="jobSel" role="group" aria-label="İş"></div><button id="jCar" hidden></button><button id="jStop" hidden>İşi dayandır</button><button class="go" id="jBack">Bağla</button></section>
 <style>.kBox{background:var(--deep);border-radius:10px;padding:8px 12px;display:grid;gap:5px;font-size:15px;line-height:1.25}.kBox ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.kBox li{display:flex;justify-content:space-between;gap:10px}.kBox li b{white-space:nowrap;font-variant-numeric:tabular-nums}.kBox li.ok{color:#7fe0a0}#jobSel button:disabled{opacity:.6;cursor:default}#go small{display:block;font-size:13px;font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#goNew{min-height:44px;font-weight:600}.cmp #goNew,.rot #goNew{min-height:38px}#cBuy,#kGar{background:var(--deep);font-weight:700;min-height:44px}#cBuy:disabled{opacity:.8;background:#3ccf6e33}#jobSel{grid-template-columns:repeat(2,minmax(0,1fr))}#jStop{background:#7a1620;font-weight:700;min-height:44px}#jCash{font-weight:700}</style>
 <section class="sheet" id="pause" hidden><div class="pHd"><h2>Fasilə</h2><button id="pFoto">📷 Foto rejimi</button><button id="pRpl">⏪ Təkrar baxış</button><button id="pOnl">👥 Onlayn</button></div>
