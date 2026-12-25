@@ -1177,7 +1177,7 @@ const SVL=[['Zabrat',4163,-5592],['Sabunçu',4088,-3016],['Balaxanı',2994,-4597
  for(const y of YDM){if(!y.srv)continue;const {x,z,h}=y,b=LB(x,z,h),{P_,bx,pic}=svcKit(x,z,h);
   b(-.7,0,-14.1,5.9,4.4,.3,W);for(const a of[-3.5,2.1])b(a,0,-10.1,.3,4.4,8.2,W);b(-.7,4.4,-10.1,6.3,.3,8.6,0x5b636b);b(-.7,0,-10.1,5.4,.04,8,0x6f747a);b(-.7,3.7,-6.05,5.9,1,.3,B);b(-.7,3.58,-6,5.9,.12,.34,0xffd21f);
   for(const a of[-2.8,1.4])b(a,0,-4.6,.12,.03,2.6,0xf2c230);
-  pic(-2,.6,3.78,4.6,-5.87,344,258,488,302);pic(-3.35,1.95,.05,4.3,-13.93,512,100,1024,256);
+  pic(-2.95,1.55,3.71,4.39,-5.87,0,258,276,302);pic(-3.35,1.95,.05,4.3,-13.93,512,100,1024,256);
   bx(-.7,-14.1,6,.4);for(const a of[-3.5,2.1])bx(a,-10.1,.35,8.2)}
  for(const [name,x0,z0] of SVL){const q=svcSpot(x0,z0);if(!q)continue;const {x,z,h,e,o,sd}=q,b=LB(x,z,h),c=Math.cos(h),n=Math.sin(h),{P_,bx,pic}=svcKit(x,z,h);
   /* divarlar, dam, iki açıq qapı (içinə girmək olur), ofis */
@@ -1191,14 +1191,14 @@ const SVL=[['Zabrat',4163,-5592],['Sabunçu',4088,-3016],['Balaxanı',2994,-4597
   for(const [a,k] of[[-10.3,0x2f6db3],[-11,0xc23b2e]]){const p=P_(a,0,-9.4);IG.cyl(p[0],0,p[2],.31,.92,k,{n:10,top:0x3b4046});cCir(p[0],p[2],.34)}
   for(const a of[-8.4,-3.6,-1.4,3.4])b(a,0,-1.8,.12,.03,6.4,0xf2c230);
   b(10.8,0,8,.28,6.2,.28,0x6b7177);b(10.8,4.5,8,1.9,1.9,.3,B);
-  pic(-6.6,6.6,4.42,5.6,-4.98,0,0,880,80);for(const k of[-1,1])pic(k<0?-9.8:6.6,k<0?-6.6:9.8,4.42,5.6,-4.98,4,4,12,12);pic(-6.9,-5.1,3.76,4.33,-5.48,8,258,152,302);pic(.1,1.9,3.76,4.33,-5.48,176,258,320,302);pic(9.95,11.65,4.6,6.3,8.17,928,0,1024,96);pic(-9.2,-2.65,.05,4.4,-13.83,0,100,512,256);pic(-2.35,4.5,.05,4.4,-13.83,512,100,1024,256);
+  pic(-6.6,6.6,4.42,5.6,-4.98,0,0,880,80);for(const k of[-1,1])pic(k<0?-9.8:6.6,k<0?-6.6:9.8,4.42,5.6,-4.98,4,4,12,12);pic(9.95,11.65,4.6,6.3,8.17,928,0,1024,96);pic(-9.2,-2.65,.05,4.4,-13.83,0,100,512,256);pic(-2.35,4.5,.05,4.4,-13.83,512,100,1024,256);
   bx(0,-14,19,.4);bx(-9.35,-9.75,.35,8.8);bx(-2.5,-9.75,.7,8.5);bx(7,-9.75,5.4,8.6);for(const a of[-7.9,-4.1]){const p=P_(a,0,-10);cCir(p[0],p[2],.24)}{const p=P_(10.8,0,8);cCir(p[0],p[2],.3)}
   {const p=P_(0,0,-3);RS(p[0],p[2],24,26,h,16);for(const a of[-8,8]){const p=P_(a,0,7);reserved.push({x:p[0],z:p[2],r:6})}}
   ydmPave.strip([{x:o.x-o.fx*13,z:o.z-o.fz*13},{x:o.x+o.fx*13,z:o.z+o.fz*13}],sd>0?e.half:-(e.half+25.5),sd>0?e.half+25.5:-e.half,1);
-  {const p=P_(0,0,-3.5),r=near(o.x,o.z,2);SVC.push({name:'Avto servis, '+name,x:p[0],z:p[2],sx:p[0],sz:p[2],cx:x,cz:z,h,v:r.t<.5?r.s.a:r.s.b,srv:1,bx:[-6,1]})}}
+  {const p=P_(0,0,-3.5),r=near(o.x,o.z,2);SVC.push({name:'Avtoservis, '+name,x:p[0],z:p[2],sx:p[0],sz:p[2],cx:x,cz:z,h,v:r.t<.5?r.s.a:r.s.b,srv:1,bx:[-6,1]})}}
  if(sg.p.length){const t=tex(cv(1024,SH,g=>{const key=(x,y,k)=>{g.save();g.translate(x,y);g.rotate(.785);g.scale(k,k);g.fillStyle='#fff';g.fillRect(-5,-22,10,48);g.beginPath();g.arc(0,-26,14,0,7);g.arc(0,28,9,0,7);g.fill();g.fillStyle='#1f5fbf';g.fillRect(-5,-44,10,19);g.beginPath();g.arc(0,28,4,0,7);g.fill();g.restore()};
-  g.fillStyle='#1f5fbf';g.fillRect(0,0,1024,98);g.fillStyle='#fff';g.font='900 68px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('AVTO SERVİS',400,43);key(110,40,.82);key(690,40,.82);key(976,48,1);
-  g.fillStyle='#1f5fbf';g.fillRect(0,256,1024,48);g.fillStyle='#fff';g.font='900 32px Arial,sans-serif';['BOKS 1','BOKS 2','BOKS'].forEach((t,i)=>g.fillText(t,80+i*168,281));for(const x of[0,512]){g.fillStyle='#c9ced3';g.fillRect(x,98,512,158);g.fillStyle='#8f979f';g.fillRect(x,196,512,60);g.fillStyle='#f7fbff';g.fillRect(x+60,102,390,7);
+  g.fillStyle='#1f5fbf';g.fillRect(0,0,1024,98);g.fillStyle='#fff';g.font='900 68px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('AVTOSERVİS',400,43);key(110,40,.82);key(690,40,.82);key(976,48,1);
+  g.fillStyle='#1f5fbf';g.fillRect(0,256,1024,48);g.fillStyle='#fff';g.font='900 32px Arial,sans-serif';g.fillText('AVTOSERVİS',138,281);for(const x of[0,512]){g.fillStyle='#c9ced3';g.fillRect(x,98,512,158);g.fillStyle='#8f979f';g.fillRect(x,196,512,60);g.fillStyle='#f7fbff';g.fillRect(x+60,102,390,7);
    if(!x){/* alət lövhəsi və dəzgah */g.fillStyle='#234f86';g.fillRect(70,122,230,62);g.fillStyle='#e6eaee';for(let i=0;i<13;i++){const l=20+i*7%26;g.fillRect(82+i*16.5,130,5,l);g.fillRect(79+i*16.5,128,11,6)}g.fillStyle='#8a5a32';g.fillRect(60,200,260,9);g.fillStyle='#b3261e';g.fillRect(80,209,70,47);g.fillRect(230,209,70,47);g.fillStyle='#dfe3e6';for(let i=0;i<3;i++){g.fillRect(100,216+i*13,30,3);g.fillRect(250,216+i*13,30,3)}}
    else{/* təkər və yağ rəfləri */g.fillStyle='#3a4047';for(const y of[158,206,252])g.fillRect(x+60,y,390,4);for(const y of[138,186])for(let i=0;i<9;i++){g.fillStyle='#17191b';g.beginPath();g.arc(x+84+i*42,y,19,0,7);g.fill();g.fillStyle='#a9b0b6';g.beginPath();g.arc(x+84+i*42,y,9,0,7);g.fill()}for(let i=0;i<18;i++){g.fillStyle=['#d8a21f','#2f6db3','#c23b2e','#2f8a55'][i%4];g.fillRect(x+70+i*21,226,14,26)}}}}));
   cityAdd(new T.Mesh(sg.geo(),glowMat(.75,{map:t})))}}
