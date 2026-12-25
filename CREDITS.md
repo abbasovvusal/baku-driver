@@ -49,7 +49,31 @@ Changes made for this game: logos, number plates, badges and interiors removed; 
 
 The names of real car makes and models are used only to identify the original models. This game is not affiliated with or endorsed by any car manufacturer.
 
-## Köhnə maşın modelləri, taksi / Older car models, taxi (`cars/`)
+### Yeni modellər və taksilər / New models and taxis (`cars2/v_*`)
+
+Source: **vinish.dev**, https://vinish.dev/free-3d-models/  
+License: **CC BY 4.0** (`LICENSES/CC-BY-4.0.txt`)
+
+| Oyun açarı / Game key | Fayl / File | Original model |
+| --- | --- | --- |
+| v_biz | cars2/v_executive_sedan.json | "Executive Sedan" by vinish.dev |
+| v_sed | cars2/v_sport_sedan.json | "Sport Sedan" by vinish.dev |
+| v_lim | cars2/v_luxury_limousine.json | "Luxury Limousine" by vinish.dev |
+| v_off | cars2/v_boxy_off_roader.json | "Boxy Off-Roader" by vinish.dev |
+| v_arx | cars2/v_rear_engine_sports_coupe.json | "Rear Engine Sports Coupe" by vinish.dev |
+| v_mus | cars2/v_muscle_coupe.json | "Muscle Coupe" by vinish.dev |
+| v_hat | cars2/v_hot_hatchback.json | "Hot Hatchback" by vinish.dev |
+| v_ret | cars2/v_retro_city_car.json | "Retro City Car" by vinish.dev |
+| v_elf | cars2/v_electric_fastback.json | "Electric Fastback" by vinish.dev |
+| v_sup | cars2/v_mid_engine_supercar.json | "Mid Engine Supercar" by vinish.dev |
+| v_pik | cars2/v_crew_cab_pickup.json | "Crew Cab Pickup" by vinish.dev |
+| v_70 | cars2/v_seventies_hatchback.json | "Seventies Hatchback" by vinish.dev |
+| taksi | cars2/v_cab.json | "Boxy Off-Roader" (body) and "Executive Sedan" (wheels) by vinish.dev, reshaped |
+| taksiE | cars2/v_cab_ev.json | "Boxy Off-Roader" (body) and "Electric Fastback" (wheels) by vinish.dev, reshaped |
+
+Changes: interiors and number plates removed; polygon count reduced; textures baked to vertex colours; materials regrouped; main paint recolourable; converted to the game's JSON format. The two taxis are a London-style design made for this game from the body above: proportions, nose, bonnet, roof and wheel arches reshaped, roof rack, spare wheel and off-road parts removed, new round headlamps, grille, bumpers, rear lamps and TAXI sign. They are not a copy of a real maker's car and carry no badges. The original models are original designs without real makes or logos.
+
+## Köhnə maşın modelləri / Older car models (`cars/`)
 
 Source: **Mint — Free CC0 3D models**, https://mint.gg/free-cc0-3d-models  
 License: **CC0 1.0** (`LICENSES/CC0-1.0.txt`)
@@ -61,7 +85,6 @@ License: **CC0 1.0** (`LICENSES/CC0-1.0.txt`)
 | lux | Champagne Luxury Sedan |
 | kupe | White Sports Car |
 | suv | Brown SUV |
-| taksi | Black City Taxi (recoloured purple) |
 | mini | Green City Car |
 | polis | Four-Door Fastback Sedan (https://mint.gg/free-3d-models/four-door-fastback-sedan) |
 | tyard | White Delivery Van (https://mint.gg/free-3d-models/white-delivery-van) |
