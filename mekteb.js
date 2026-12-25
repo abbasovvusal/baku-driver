@@ -115,14 +115,14 @@ cityAdd(grp);grp.updateMatrix();
 /* ---------- TƏLİM MAŞINI ---------- */
 const CAR='x_dus',tMat=()=>new T.MeshLambertMaterial({map:tMat.t||(tMat.t=tex(cv(256,224,g=>{g.clearRect(0,0,256,224);g.beginPath();g.moveTo(128,14);g.lineTo(244,212);g.lineTo(12,212);g.closePath();g.fillStyle='#fff';g.fill();g.lineWidth=20;g.lineJoin='round';g.strokeStyle='#d8262b';g.stroke();g.fillStyle='#111';g.font='800 60px "Arial Narrow",Arial,sans-serif';g.textAlign='center';g.fillText('təlim',128,190,130)}))),alphaTest:.5,side:2});
 let blk=null;/* dönmə işıqları */
-const dress=()=>{const c=K.pv;if(!c||c.mkd)return;c.mkd=1;let ry=1.6;const b=new T.Box3().setFromObject(c.body),o=c.gr.position.y;if(isFinite(b.max.y)&&b.max.y-o>1.1)ry=b.max.y-o;
+const dress=()=>{const c=K.pv;if(!c)return;if(c.mkd){blk=c.mkb;return}c.mkd=1;let ry=1.6;const b=new T.Box3().setFromObject(c.body),o=c.gr.position.y;if(isFinite(b.max.y)&&b.max.y-o>1.1)ry=b.max.y-o;
  const s=new T.Group;for(const z of[-.03,.03]){const m=new T.Mesh(new T.PlaneGeometry(.74,.65),tMat());m.position.set(0,.33,z);if(z<0)m.rotation.y=Math.PI;s.add(m)}s.position.set(0,ry,-.15);c.body.add(s);
- blk={'-1':[],1:[]};const bm=new T.MeshBasicMaterial({color:0xffa21a,toneMapped:false}),bg=new T.BoxGeometry(.16,.1,.1);for(const sd of[1,-1])for(const z of[K.pl.hl-.1,-K.pl.hl+.06]){const m=new T.Mesh(bg,bm);m.position.set(sd*(K.pl.hw-.12),z>0?.74:.86,z);m.visible=false;c.body.add(m);blk[sd].push(m)}};
+ /* dönmə işıqları maşının öz fənərlərindədir */blk=c.mkb=K.sgOne(c,c.k&&c.k!=CAR?c.k:CAR)};
 let sig=0,belt=0,sigT=0,sigD=0,sigOn=false;/* sig: 1 sol, -1 sağ */
 const hudB=()=>{$('mkK').className=belt?'on':'bad';$('mkK').textContent=belt?'Kəmər ✓':'Kəmər';const b=sig&&sigOn;$('mkL').className=sig==1?(b?'bl':'on'):'';$('mkR').className=sig==-1?(b?'bl':'on'):''};
 const setSig=s=>{sig=sig==s?0:s;sigT=0;sigOn=!!sig;sigD=0;ring(700,.08,.05);hudB()},setBelt=()=>{belt=belt?0:1;ring(belt?520:380,.12,.08);hudB()};
 $('mkL').onclick=()=>setSig(1);$('mkR').onclick=()=>setSig(-1);$('mkK').onclick=setBelt;
-const sigStep=dt=>{if(blk)for(const s of[1,-1])for(const m of blk[s])m.visible=sig==s&&sigOn;if(!sig)return;sigT+=dt;const o=sigT%.72<.38;if(o!=sigOn){sigOn=o;ring(o?1150:850,.035,.03);hudB()}};
+const sigStep=dt=>{if(blk)blk(sigOn?sig:0);if(!sig)return;sigT+=dt;const o=sigT%.72<.38;if(o!=sigOn){sigOn=o;ring(o?1150:850,.035,.03);hudB()}};
 
 /* imtahan götürənin səsi: telefonda azərbaycan və ya türk səsi varsa */
 const vo=t=>{try{K.voice(t)}catch(_){}};
