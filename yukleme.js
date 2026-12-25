@@ -3,7 +3,7 @@
    2) şəhər: "Sür"dən sonra 0-100% zolaq; arxada Bakının real küçə və bina konturları faiz artdıqca mərkəzdən kənara doğru qurulur (maket.js).
    Burada yalnız görünüş var, işin özünü game.js görür. */
 window.mkYukleme=A=>{
-const {T,$,ren,scene,cam,hemi,sun,pm,cv,SHOW,FLM,low}=A,clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const {T,$,ren,scene,cam,hemi,sun,pm,cv,SHOW,FLM,low,glBack}=A,clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const drop=g=>g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=o.material;if(m.map)m.map.dispose();m.dispose()}});
 
 /* ---------- 1. SALON ---------- */
@@ -32,9 +32,12 @@ const room=on=>{if(!on){if(!gr)return;if(mir){scene.remove(mir);mir=mirC=null}sc
   hemi.color.setHex(0xd9d2ff);hemi.groundColor.setHex(0x5a3a4a);hemi.intensity=.62;sun.color.setHex(0xfff1e0);sun.intensity=1.15;
   const c=sun.shadow.camera;c.left=c.bottom=-9;c.right=c.top=9;c.updateProjectionMatrix();sun.target.position.set(SHOW.x,0,SHOW.z);
   /* işıq kameranın sağ arxasından, yuxarıdan düşür */const a=dir+Math.PI-.75;sun.position.set(SHOW.x+Math.sin(a)*60,95,SHOW.z+Math.cos(a)*60);sun.target.updateMatrixWorld();
-  /* boyada və şüşədə görünən əks: qaranlıq salon, tavanda uzun lampalar */const s=new T.Scene,box=(x,y,z,w,h,d,k)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(k[0],k[1],k[2]),side:T.DoubleSide}));m.position.set(x,y,z);s.add(m)};
+  envMk()};
+/* boyada və şüşədə görünən əks: qaranlıq salon, tavanda uzun lampalar */
+const envMk=()=>{const s=new T.Scene,box=(x,y,z,w,h,d,k)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(k[0],k[1],k[2]),side:T.DoubleSide}));m.position.set(x,y,z);s.add(m)};
   box(0,8,0,60,30,60,[.1,.075,.13]);box(0,-2.4,0,60,.2,60,[.09,.07,.09]);for(const x of[-9,0,9])box(x,14,0,2.6,.3,34,[7,6.6,6.2]);box(-26,6,0,.4,9,30,[1.5,1.3,1.6]);box(26,5,0,.4,6,30,[2.2,1.1,.6]);
   env=pm.fromScene(s,.02,.1,200);drop(s);scene.environment=env.texture};
+glBack.push(()=>{if(gr)envMk()});
 
 /* ---------- 2. YÜKLƏNMƏ SƏHİFƏSİ ----------
    Şəhər maketi və faiz zolağı maket.js-dədir və ayrıca axında çəkilir: şəhər qurulanda ekran donmur */
