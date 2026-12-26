@@ -2235,8 +2235,13 @@ const humRow=([o,c],cy)=>o+Math.round((cy%1+1)%1*c)%c;
 const humIdle=s=>performance.now()/2730+s*.37;
 let humPend=ren.capabilities.isWebGL2;/* fəslin geyimi: yaz və yay r, payız p, qış q */
 const humS=()=>({payiz:'p',qis:'q'})[FS.key]||'r',humFarU=S=>'people/'+(S=='r'?'':S)+'far.webp';let humS0=null,humW=null,humWK=-1,humB=false,humT=0;
-const humGet=async(k,S)=>{const[b,c,map]=await Promise.all([binGet('people/r'+k+'.json'),S=='r'?null:binGet('people/'+S+k+'.json'),texGet('people/'+S+k+'.webp',1)]);if(!map)throw'tex';const H=await jobG(humMk(b,map,SCH.includes(k),c));H.w=S;return H};
-if(humPend){const far=()=>texGet(humFarU(HUM.find(Boolean).w),1);let n=0;for(let k=0;k<HN;k++)mReg('r'+k,()=>humGet(k,humS0||(humS0=humS())).catch(e=>{if(humS0=='r')throw e;return humGet(k,'r')}).then(H=>{HUM[k]=H;if(!humW){humW=H.me();humWK=k}}).catch(e=>console.warn('hum',k,e)).then(async()=>{if(++n<HN)return;try{if(HUM.some(Boolean)){const m=await far();if(m){HF=await jobG(humFar(m));HF.w=HUM.find(Boolean).w}humOK=true;setTimeout(humWear,50)}}finally{humPend=false}}))}
+/* şəkil bir dəfə yüklənməsə yenə yoxla */const humTx=async u=>await texGet(u,1)||(await new Promise(r=>setTimeout(r,1500)),texGet(u,1));
+const humGet=async(k,S)=>{const[b,c,map]=await Promise.all([binGet('people/r'+k+'.json'),S=='r'?null:binGet('people/'+S+k+'.json'),humTx('people/'+S+k+'.webp')]);if(!map)throw'tex';const H=await jobG(humMk(b,map,SCH.includes(k),c));H.w=S;return H};
+/* oyunçu həmişə r0-dır (yalnız onda sürətli qaçış kadrları var). O yüklənməsə, internet gələnə qədər arxada təkrar yoxlanır */
+if(humPend){let n=0,fb=false;const put=(k,H)=>{HUM[k]=H;if(!k){humW=H.me();humWK=0}},load=k=>{const S=humS0||(humS0=humS());return humGet(k,S).catch(e=>{if(S=='r')throw e;return humGet(k,'r')}).then(H=>put(k,H))},
+  fin=async()=>{if(fb||!HUM.some(Boolean))return;fb=true;const h0=!!HUM[0];try{const m=await humTx(humFarU(HUM.find(Boolean).w));if(m){const w=HUM.find(Boolean).w,F=await jobG(humFar(m));HF=F;HF.w=h0||!HUM[0]?w:''}}catch(e){console.warn('hum',e)}humOK=true;humPend=false;setTimeout(humWear,50)},
+  again=async()=>{for(let t=2;!HUM[0];t=Math.min(t*1.6,15)){await new Promise(r=>setTimeout(r,t*1000));try{await load(0)}catch(e){}}if(HF)HF.w='';/* uzaq atlas r0 ilə yenidən yığılsın */else if(n==HN&&humPend)await fin()};
+  for(let k=0;k<HN;k++)mReg('r'+k,()=>load(k).catch(e=>{console.warn('hum',k,e);if(!k)again()}).then(()=>{if(++n==HN)return fin()}))}
 /* fəsil dəyişəndə paltar dəyişir: adamlar bir-bir, imkan varsa görünməyəndə; köhnə model yaddaşdan silinir */
 const humOff=H=>{scene.remove(H.m);H.m.geometry.dispose();H.m.dispose();if(H.geo){H.geo.dispose();for(const t of H.tx)t.dispose();for(const m of[H.mat,H.dm,H.rgm])if(m)m.dispose()}};
 const humCopy=(a,b)=>{const n=a.m.count;b.m.instanceMatrix.array.set(a.m.instanceMatrix.array);b.an.array.set(a.an.array);if(a.ch)b.ch.array.set(a.ch.array);for(const q of[b.m.instanceMatrix,b.an,b.ch])if(q)q.needsUpdate=true;b.n=a.n;humCnt(b,n);b.m.visible=a.m.visible};
@@ -2742,11 +2747,12 @@ const footStep=dt=>{if(foot.lx!==undefined&&foot.ld>0){/* qabağı bağlıdırsa
   foot.tr=lerp(foot.tr||0,sx*(f?2.4:2.0),1-Math.exp(-7*dt));pl.h-=foot.tr*dt;const sp=foot.bk>0&&f?foot.bv:f?(run?8.4:2.7)*f:b?-1.4*b:0,v0_=pl.vf;pl.vf=lerp(pl.vf,sp,1-Math.exp(-(sp>Math.abs(pl.vf)?(run?2.6:3.2):run||pl.vf<3.5?5.5:3.4)*dt));foot.lh=pl.h;foot.ac=lerp(foot.ac||0,(pl.vf-v0_)/Math.max(dt,1e-3),1-Math.exp(-8*dt));
   pl.vx=Math.sin(pl.h)*pl.vf;pl.vz=Math.cos(pl.h)*pl.vf;pl.x+=pl.vx*dt;pl.z+=pl.vz*dt;statics(pl);pl.n=near(pl.x,pl.z,2);foot.ph+=Math.abs(pl.vf)*dt*3.1;
   if(foot.vh===undefined)foot.vh=pl.h;foot.vh+=angd(foot.vh,pl.h)*(1-Math.exp(-9*dt));
-  const av=Math.abs(pl.vf),tw=Math.abs(foot.tr),rk=clamp((av-2.9)/.8,0,1),stp=av<.05&&tw>.25,SM=humW&&HUM.find(Boolean).meta.sprint,sk=SM?clamp((av-5)/1.4,0,1):0;/* yeriş, yüngül qaçış, sürətli qaçış */
+  const av=Math.abs(pl.vf),tw=Math.abs(foot.tr),rk=clamp((av-2.9)/.8,0,1),stp=av<.05&&tw>.25,SM=humW&&HUM[0].meta.sprint,sk=SM?clamp((av-5)/1.4,0,1):0;/* yeriş, yüngül qaçış, sürətli qaçış */
   foot.cy=(foot.cy||0)+(av*dt/(humW?lerp(lerp(1.496,2.357,rk),3.504*clamp(av/7.6,1,1.12),sk):lerp(1.37,2.6,rk))+(stp?tw*dt*.45:0))*Math.sign(pl.vf||1);
   const lean=clamp(foot.tr*av*.012,-.13,.13),pt=clamp(foot.ac*.016,-.12,.14);foot.ln=lerp(foot.ln||0,lean,1-Math.exp(-6*dt));
   pl.y=surfY(pl.x,pl.z,pl.y||0);pl.sl=0;pdm.position.set(pl.x,pl.y,pl.z);pdm.rotation.set(pt,foot.vh,foot.ln,'YXZ');pdm.scale.set(1,1,1);pdm.updateMatrix();
-  if(humW){walkM.count=0;humCnt(humW,1);humW.m.setMatrixAt(0,pdm.matrix);humW.m.instanceMatrix.needsUpdate=true;humMix(HUM.find(Boolean),humW.an.array,av,rk,stp?.55:clamp(av/.9,0,1),foot.cy,sk);humW.an.needsUpdate=true;return}
+  if(humW){walkM.count=0;humCnt(humW,1);humW.m.setMatrixAt(0,pdm.matrix);humW.m.instanceMatrix.needsUpdate=true;humMix(HUM[0],humW.an.array,av,rk,stp?.55:clamp(av/.9,0,1),foot.cy,sk);humW.an.needsUpdate=true;return}
+  if(ren.capabilities.isWebGL2){/* real personaj hələ yoldadır: qutu adam göstərilmir */walkM.count=0;if(!foot.wm){foot.wm=1;say('Personaj yüklənir…','İnternet zəifdir, gələn kimi görünəcək',3)}return}
   walkM.geometry.attributes.aPh.array[0]=av>.2?foot.ph:0;walkM.geometry.attributes.aPh.needsUpdate=true;walkM.setMatrixAt(0,pdm.matrix);walkM.instanceMatrix.needsUpdate=true};
 /* oyunçu piyadası: dayanma/yeriş və yeriş/qaçış arasında hamar keçid (iki pozanın qarışığı) */
 const humMix=(H,arr,av,rk,wk,cy,sk=0)=>{const fr=([o,c])=>o+Math.round((cy%1+1)%1*c)%c;
@@ -3001,7 +3007,7 @@ const warmGo=async(step,stop)=>{warmD();warmD=()=>{};const L=new Map,Li=[];scene
     try{ren.setRenderTarget(post?wrt:wrtS);ren.render(sc,cam)}catch(e){console.warn(e)}finally{ren.setRenderTarget(null);for(const [o,v,c,f,ch] of S){o.visible=v;if(o.isInstancedMesh)o.count=c;o.frustumCulled=f;o.children=ch}}
     step(.55+.4*i/src.length);await rest(1)}
   ren.shadowMap.autoUpdate=sh;if(CKP)try{ren.setRenderTarget(post?wrt:wrtS);CKP.warm(ren,cam)}catch(e){}ren.setRenderTarget(null);await frameP();if(stop&&stop())return false;size();try{draw()}catch(e){}step(1);await rest(1);return true};
-/* 2-ci mərhələ: əvvəl trafik və insanlar, sonra qaraj */const ld2=()=>{nvLoad();osmZ();for(const k of['x_ksuv','x_uni','taksi',...Array.from({length:HN-1},(_,i)=>'r'+(i+1)),'bus','tyard','x_dus','x_el','x_rod','x_spr','x_pik','x_cyb','x_van','busE',.../* az yaddaş: qaraj maşınları yalnız seçiləndə yüklənir */(LOWM?[]:Object.keys(XM).filter(k=>!GO.has(k)))])mGo(MDL[k])};
+/* 2-ci mərhələ: əvvəl trafik və insanlar, sonra qaraj */const ld2=()=>{nvLoad();osmZ();/* qaraj maşınları menyuda növbəyə düşüb: insanlar onlardan qabağa keçir */for(let i=HN;i--;)mNeed('r'+i);for(const k of['x_ksuv','x_uni','taksi',...Array.from({length:HN-1},(_,i)=>'r'+(i+1)),'bus','tyard','x_dus','x_el','x_rod','x_spr','x_pik','x_cyb','x_van','busE',.../* az yaddaş: qaraj maşınları yalnız seçiləndə yüklənir */(LOWM?[]:Object.keys(XM).filter(k=>!GO.has(k)))])mGo(MDL[k])};
 const boot=d=>{if(d?.mode&&d.mode!='mek'&&MODES[d.mode]){start(d.mode);if(d.x!==undefined&&d.mode!='yaris')place(d.x,d.z,d.h);if(d.mode!='yaris')pause()}};
 cityUpOk();
 })().catch(e=>{console.error(e);window.__ldBad&&window.__ldBad(e)});
