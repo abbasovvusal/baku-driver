@@ -540,7 +540,7 @@ const cl=new T.Vector3,cp=new T.Vector3,SHOW=P(.3634,.83737);let spin=.5,drag=0;
     cam.position.set(SHOW.x+Math.sin(a)*d,MB?1.35:1.95,SHOW.z+Math.cos(a)*d);cam.lookAt(SHOW.x,MB?.72:w?1.25:1.3,SHOW.z);cam.fov=w?40:ls?40:46;const r=$('menu').getBoundingClientRect();if(w||ls)cam.setViewOffset(W,H,-r.right/2,0,W,H);else cam.setViewOffset(W,H,0,(H-r.top)/2,W,H);cam.updateProjectionMatrix()};
 
 /* ---------- XƏRİTƏ EKRANI ---------- */
-const MX0=X(.6),MX1=X(1.38),MZ0=Z(.65),MZ1=Z(.29),CX0=X(.782),CX1=X(.958),CZ0=Z(.4445),CZ1=Z(.333),MS=Math.min(.34,(LOWM?1800:3600)/(MX1-MX0));
+const MX0=X(.58),MX1=X(1.38),MZ0=Z(.65),MZ1=Z(.29),CX0=X(.782),CX1=X(.958),CZ0=Z(.4445),CZ1=Z(.333),MS=Math.min(.34,(LOWM?1800:3600)/(MX1-MX0));
 
 /* ---------- DÜYMƏLƏR ---------- */
 /* KÜÇƏ YARIŞI: şəhər yollarında nöqtədən nöqtəyə, 3 rəqib (rivals massivi, mode=='kuce') */
@@ -633,7 +633,7 @@ const TEST=location.hash.includes('test'),YK=window.mkYukleme({glBack,T,$,ren,sc
 /* yavaş hissələrin arasında ekran təzələnir: faiz təzələnir (maketi maket.js ayrı axında çəkir). due(): növbəti fasilənin vaxtıdır */
 const due=()=>performance.now()-yldT>150,frameP=()=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};requestAnimationFrame(()=>setTimeout(f,0));setTimeout(f,150)}),lap=async p=>{if(p)YK.set(p);if(!due())return;await frameP();yldT=performance.now()};
 /* şəhərin faylları: sıra vacibdir */
-const CITY=['osm/roads.js','osm/roads2.js','osm/zabrat.js','osm/mastaga.js','osm/mastaga-yolu.js','osm/bayil.js','osm/abseron.js','osm/merkezi-park.js','osm/parklar.js','osm/metrolar.js','osm/korpu.js','osm/bulvar.js','osm/binalar.js','osm/universitet.js','osm/meshur.js','osm/tikili.js','osm/avenue.js','su.js','metro.js','bulvar.js','binalar.js','meshur.js','tikililer.js','parklar2.js','parklar.js','universitet.js','prospekt.js','yollar.js','cockpit.js','fesil.js','qar.js','trees.js','yarmarka.js','bayram.js','parking.js','mekteb-suallar.js','mekteb.js','qeza.js','zerbe.js','motor.js','foto.js'];
+const CITY=['osm/roads.js','osm/roads2.js','osm/zabrat.js','osm/mastaga.js','osm/mastaga-yolu.js','osm/bayil.js','osm/abseron.js','osm/merkezi-park.js','osm/parklar.js','osm/metrolar.js','osm/korpu.js','osm/bulvar.js','osm/binalar.js','osm/universitet.js','osm/meshur.js','osm/tikili.js','osm/avenue.js','osm/elave.js','su.js','metro.js','bulvar.js','binalar.js','meshur.js','tikililer.js','parklar2.js','parklar.js','universitet.js','prospekt.js','yollar.js','cockpit.js','fesil.js','qar.js','trees.js','yarmarka.js','bayram.js','parking.js','mekteb-suallar.js','mekteb.js','qeza.js','zerbe.js','motor.js','foto.js'];
 const jsAdd=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.async=false;e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no(Error(u))};document.head.append(e)});
 let jsP=null,cenP=null,jsN=0;const cityJs=()=>jsP||(jsP=Promise.all(CITY.map(u=>jsAdd(u).catch(()=>new Promise(r=>setTimeout(r,1500)).then(()=>jsAdd(u))).then(()=>{jsN++;if(state=='load')YK.set(jsN/CITY.length*9)}))));
 /* mərkəzin binaları həm maketə, həm şəhərə lazımdır */const cenJ=()=>cenP||(cenP=binJ('osm/center.json').catch(()=>new Promise(r=>setTimeout(r,1500)).then(()=>binJ('osm/center.json'))));
