@@ -41,13 +41,13 @@ const bankPut=(x,z)=>{if(!pend&&hyp(x-bx,z-bz)<22)return;if(!pend){const S=new S
 
 /* ---------- arxada qalan iz: açılmış asfalt və üstünə səpilmiş dənələr ---------- */
 const NT=Math.round(260*Q),TL=75,tq=new T.PlaneGeometry(1,1).rotateX(-Math.PI/2);tq.setAttribute('aB',new T.InstancedBufferAttribute(new Float32Array(NT),1).setUsage(T.DynamicDrawUsage));
-const uT={value:0},tM=new T.MeshLambertMaterial({color:0xffffff,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3});
+const uT={value:0},tM=new T.MeshLambertMaterial({color:0xffffff,blending:T.CustomBlending,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3});
 tM.onBeforeCompile=q=>{q.uniforms.uT=uT;q.vertexShader='attribute float aB;uniform float uT;varying float vF;varying vec2 vP;varying vec2 vL;\n'+q.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
 vL=position.xz;vP=(instanceMatrix*vec4(position,1.)).xz;float ag=uT-aB;vF=smoothstep(0.,1.1,ag)*(1.-smoothstep(${(TL*.55).toFixed(1)},${TL.toFixed(1)},ag));`);
 q.fragmentShader='varying float vF;varying vec2 vP;varying vec2 vL;float qh(vec2 p){p=fract(p*vec2(.1031,.1197));p+=dot(p,p.yx+33.3);return fract(p.x*p.y*7.);}\n'+q.fragmentShader.replace('#include <color_fragment>',`
 vec2 g=vP*17.;float fw=max(fwidth(g.x),fwidth(g.y)),h=qh(floor(g)),ed=1.-smoothstep(.3,.5,abs(vL.x)),r=length(fract(g)-.5),sp=step(1.-.42*ed,h)*(1.-smoothstep(.3,.45,r));sp=mix(sp,.17*ed,smoothstep(.5,1.4,fw));
 float w=(1.-smoothstep(.2,.36,abs(vL.x)))*.32;float hs=qh(floor(g)+7.);vec3 gc=hs>.8?vec3(.5):vec3(.022,.019,.016);diffuseColor=vec4(mix(vec3(.05,.052,.056),gc,sp),max(w,sp)*vF);`)};
-const trl=new T.InstancedMesh(tq,tM,NT);trl.frustumCulled=false;trl.receiveShadow=true;trl.renderOrder=-11.5;trl.count=0;trl.visible=false;scene.add(trl);const tP=[];let tI=0;
+const trl=new T.InstancedMesh(tq,tM,NT);trl.frustumCulled=false;trl.receiveShadow=true;trl.renderOrder=-9.7;trl.count=0;trl.visible=false;scene.add(trl);const tP=[];let tI=0;
 const trail=(x,z,h,y,t)=>{const i=tI;tI=(tI+1)%NT;dm.position.set(x,y+.03,z);dm.rotation.set(0,h,0);dm.scale.set(5,1,2.3);dm.updateMatrix();trl.setMatrixAt(i,dm.matrix);tq.attributes.aB.array[i]=t;tq.attributes.aB.needsUpdate=true;trl.instanceMatrix.needsUpdate=true;trl.count=Math.max(trl.count,i+1);tP[i]=[x,z,t]};
 
 /* ---------- uçan dənələr (qara qum, duz) və bıçaqdan sovrulan qar ---------- */

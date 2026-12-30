@@ -13,7 +13,7 @@ const atlas=()=>{const c=cv(1024,1024,g=>{const cell=(t,x,y,w,h,bg,fg,ed)=>{g.fi
   const t=tex(c);return new T.MeshLambertMaterial({map:t,side:2,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.4})};
 const uvOf=n=>{const b=BIG.indexOf(n),r=b>=0?[0,b*128,1024,128]:(i=>[i%2*512,384+(i>>1)*80,512,80])(SM.indexOf(n)),u=r[0]/1024,U=(r[0]+r[2])/1024,v=1-(r[1]+r[3])/1024,V=1-r[1]/1024;return[u,v,U,v,U,V,u,V]};
 /* ---------- işıq ləkəsi və buz ---------- */
-const poolM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{g:glow},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float g;void main(){float d=max(0.,1.-dot(u,u));gl_FragColor=vec4(vec3(1.,.62,.28)*d*d*g*.34,1.);}'});
+const poolM=new T.ShaderMaterial({depthWrite:false,blending:T.AdditiveBlending,uniforms:{g:glow},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float g;void main(){float d=max(0.,1.-dot(u,u));gl_FragColor=vec4(vec3(1.,.62,.28)*d*d*g*.34,1.);}'});
 /* buz: mavi çalar, konki izləri; toxuma bir dəfə çəkilir */const iceT=()=>tex(cv(512,512,(g,w,h)=>{g.fillStyle='#a9cfe6';g.fillRect(0,0,w,h);for(let i=0;i<60;i++){const x=rn()*w,y=rn()*h,r=40+rn()*90,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,i%2?'#d8eefa55':'#86b8d644');q.addColorStop(1,'#ffffff00');g.fillStyle=q;g.fillRect(0,0,w,h)}for(let i=0;i<260;i++){g.strokeStyle=`rgba(255,255,255,${.15+rn()*.4})`;g.lineWidth=.6+rn()*1.3;g.beginPath();const x=rn()*w,y=rn()*h,r=30+rn()*160,a=rn()*6.3;g.arc(x,y,r,a,a+.3+rn()*.9);g.stroke()}}));
 /* ---------- yerli koordinat: a = sağa, d = irəli (üz h istiqamətində) ---------- */
 const loc=(x,z,h)=>{const c=Math.cos(h),s=Math.sin(h);return(a,y,d)=>[x+a*c+d*s,y,z-a*s+d*c]};
@@ -25,7 +25,7 @@ const mkFair=(x,z,R)=>{const o=site(x,z,touch?300:620),f={x,z,R,o,sg:new G,pl:ne
   f.sign=(n,W,a,y,d,w,h)=>f.sg.q(W(a-w/2,y,d),W(a+w/2,y,d),W(a+w/2,y+h,d),W(a-w/2,y+h,d),0xffffff,W(a,y,d-1),uvOf(n));
   f.pool=(x,z,r)=>f.pl.q([x-r,.07,z-r],[x+r,.07,z-r],[x+r,.07,z+r],[x-r,.07,z+r],0xffffff,[x,-1,z],[0,0,1,0,1,1,0,1]);
   f.stand=(x,z,h,v)=>/* fəvvarənin içində durmasın */!v&&FOU.some(q=>hyp(q[0]-x,q[1]-z)<3.8)||f.spots.push({x,z,h,v,p:null});
-  f.end=m=>{if(f.sg.p.length)o.mesh(f.sg.geo(),m);const q=o.mesh(f.pl.geo(),poolM);q.renderOrder=2;f.pm=q;f.sg=f.pl=null;o.end();fairs.push(f)};return f};
+  f.end=m=>{if(f.sg.p.length)o.mesh(f.sg.geo(),m);const q=o.mesh(f.pl.geo(),poolM);q.renderOrder=-9;f.pm=q;f.sg=f.pl=null;o.end();fairs.push(f)};return f};
 const wire=(f,A,B,n,sag,cs,r=.075)=>{const P=t=>[lerp(A[0],B[0],t),lerp(A[1],B[1],t)-sag*(1-(t*2-1)**2),lerp(A[2],B[2],t)];for(let i=0;i<5;i++)beam(f.o.s,P(i/5),P((i+1)/5),.03,0x2b2d33);for(let i=1;i<n;i++){const p=P(i/n);f.o.b.add(p[0],p[1]-.08,p[2],r,cs[i%cs.length])}};
 
 /* ---------- KÖŞK: taxta ev, qarlı dam, zolaqlı talvar ---------- */
