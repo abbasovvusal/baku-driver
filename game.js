@@ -1661,8 +1661,8 @@ const WXQ=cfg.gfx?1:.5,wxIG=(n,pos,idx)=>{const g=new T.InstancedBufferGeometry(
 const wxOut='\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n',wxHash='float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n';
 const wxMesh=(g,m,o)=>{const q=new T.Mesh(g,m);q.frustumCulled=false;q.renderOrder=o;scene.add(q);return q};
 const wxMat=(u,vs,fs,add)=>new T.ShaderMaterial({uniforms:u,vertexShader:vs,fragmentShader:fs+wxOut+'}',transparent:true,depthWrite:false,blending:add?T.AdditiveBlending:T.NormalBlending});
-/* yağış: dünyaya bağlı damcılar kameranın ətrafında 40x24x40 qutuda; zolaq kameraya nisbi sürət boyunca uzanır (maşın sürətlənəndə yağış üzə doğru əyilir) */
-const WXT=matchMedia('(pointer:coarse)').matches,RNN=Math.round((WXT?5500:9000)*WXQ),rainU={uO:{value:new T.Vector3},uC:{value:new T.Vector3},uD:{value:new T.Vector3(0,-.6,0)},uB:{value:40},uH:{value:26},uW:{value:.009},uA:{value:0},uCol:{value:new T.Color(.62,.68,.76)}};
+/* yağış: dünyaya bağlı damcılar kameranın ətrafında 30x20x30 qutuda; zolaq kameraya nisbi sürət boyunca uzanır (maşın sürətlənəndə yağış üzə doğru əyilir) */
+const WXT=matchMedia('(pointer:coarse)').matches,RNN=Math.round((WXT?5500:9000)*WXQ),rainU={uO:{value:new T.Vector3},uC:{value:new T.Vector3},uD:{value:new T.Vector3(0,-.6,0)},uB:{value:30},uH:{value:20},uW:{value:.009},uA:{value:0},uCol:{value:new T.Color(.62,.68,.76)}};
 /* ən yaxın iki örtülü yer: A=(mərkəz x,z, ox x,z), B=(yarım uzunluq, yarım en, tavan ortada, tavan kənarda). R: damın altı, T: açıq çuxur daxil bütün altkeçid */
 const cvU={uRA:{value:[0,1].map(()=>new T.Vector4)},uRB:{value:[0,1].map(()=>new T.Vector4)},uTA:{value:[0,1].map(()=>new T.Vector4)},uTB:{value:[0,1].map(()=>new T.Vector4)}};let cvK=0;
 const cvG=`uniform vec4 uRA[2],uRB[2],uTA[2],uTB[2];
@@ -1698,8 +1698,8 @@ const curT=(()=>{const t=tex(cv(256,512,(g,a,b)=>{g.clearRect(0,0,a,b);for(let i
 const curG=(()=>{const p=[],q=[],ix=[],N=28;for(const [r,tl] of WXT?[[26,13]]:[[32,14],[12,9]]){const b=p.length/3;for(let i=0;i<=N;i++){const a=i/N*Math.PI*2;for(const y of[-1,1]){p.push(Math.sin(a)*r,y*r*1.15,Math.cos(a)*r);q.push(i/N,tl,r)}}for(let i=0;i<N;i++){const o=b+i*2;ix.push(o,o+1,o+2,o+1,o+3,o+2)}}const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('aL',new T.Float32BufferAttribute(q,3));g.setIndex(ix);return g})();
 const curU={m:{value:curT},uC:{value:new T.Vector3},uS:{value:new T.Vector2},uF:{value:0},uT:{value:0},uA:{value:0},uG:{value:0},uCol:{value:new T.Color}},curM=wxMesh(curG,wxMat(curU,`attribute vec3 aL;uniform vec3 uC;uniform vec2 uS;uniform float uT;varying vec3 vL;varying float vY,vH,vG;
 void main(){vec3 p=position;float A=aL.x*6.2832;vG=.5+.5*sin(A*3.+uT*.9+sin(A*2.-uT*.5)*1.6);vY=p.y;vH=p.y/(aL.z*1.15);vL=aL;p.xz+=uS*p.y;gl_Position=projectionMatrix*viewMatrix*vec4(p+uC,1.);}`,`uniform sampler2D m;uniform vec3 uCol;uniform float uF,uA,uG;varying vec3 vL;varying float vY,vH,vG;
-void main(){float u=vL.x*vL.y,k=mix(1.,.35+1.1*vG,uG),a;if(vL.z>30.)a=(texture2D(m,vec2(u,(vY+uF)/13.)).a*1.5*k+.1*(1.+uG*vG))*.8;else if(vL.z>20.)/* telefon: iki qat bir keçiddə */a=(texture2D(m,vec2(u,(vY+uF)/12.)).a*1.3+texture2D(m,vec2(u*.5+.37,(vY+uF)/7.+.4)).a*.6)*k*.8+.08*(1.+uG*vG);else a=(texture2D(m,vec2(u,(vY+uF)/8.)).a+texture2D(m,vec2(u*2.+.37,(vY+uF*1.18)/12.8+.4)).a*.6)*k*.55;
-gl_FragColor=vec4(uCol,min(a*uA*(1.-smoothstep(.55,1.,abs(vH))),.85));`),6);curM.material.side=2;
+void main(){float u=vL.x*vL.y,k=mix(1.,.35+1.1*vG,uG),a,hz=smoothstep(-.32,.02,vH);if(vL.z>30.)a=(texture2D(m,vec2(u,(vY+uF)/13.)).a*1.5*k+.1*hz*(1.+uG*vG))*.8;else if(vL.z>20.)/* telefon: iki qat bir keçiddə */a=(texture2D(m,vec2(u,(vY+uF)/12.)).a*1.3+texture2D(m,vec2(u*.5+.37,(vY+uF)/7.+.4)).a*.6)*k*.8+.08*hz*(1.+uG*vG);else a=(texture2D(m,vec2(u,(vY+uF)/8.)).a+texture2D(m,vec2(u*2.+.37,(vY+uF*1.18)/12.8+.4)).a*.6)*k*.55;
+a*=vH<0.?mix(1.,.5,smoothstep(0.,.45,-vH))*(1.-smoothstep(.72,1.,-vH)):1.-smoothstep(.55,1.,vH);gl_FragColor=vec4(uCol,min(a*uA,.85));`),6);curM.material.side=2;/* dərinlik yoxlanmır: yoxsa silindri yer kəsir və oyunçunun ətrafında quru dairə görünür */curM.material.depthTest=false;
 /* ildırım: hər çaxmada yeni sınıq xətt və budaqları */
 const BLN=64,blP=new Float32Array(BLN*12),blQ=new Float32Array(BLN*4),blG=new T.BufferGeometry;blG.setAttribute('position',new T.BufferAttribute(blP,3).setUsage(T.DynamicDrawUsage));blG.setAttribute('aQ',new T.BufferAttribute(blQ,1).setUsage(T.DynamicDrawUsage));{const ix=[];for(let i=0;i<BLN;i++)ix.push(i*4,i*4+1,i*4+2,i*4+1,i*4+3,i*4+2);blG.setIndex(ix);for(let i=0;i<BLN*4;i++)blQ[i]=i%2?1:-1;blG.setDrawRange(0,0)}
 const boltU={uA:{value:0}},boltM=wxMesh(blG,wxMat(boltU,`attribute float aQ;varying float vX;void main(){vX=aQ;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,`uniform float uA;varying float vX;void main(){float x=vX*vX;gl_FragColor=vec4(vec3(.75,.85,1.)*uA*(7.*exp(-x*220.)+.35*exp(-x*9.)*(1.-x)),1.);`,1),-6);boltM.material.side=2;boltM.visible=false;
@@ -1994,7 +1994,7 @@ const hlBreak=sd=>{const d=pv.dg&&pv.dg.find(q=>q.mt===xMat.lamp),C=d&&d.g.attri
 const hurt=(v,c,kind)=>{if(!dmgOn()||kind=='soft'||v<2.5)return;const add=(v-2.5)*1.6*(kind=='car'?1:1.2),o=pv.dmg||0;pv.dmg=Math.min(100,o+add);const dx=c.cx-pl.x,dz=c.cz-pl.z,ch=Math.cos(pl.h),sh=Math.sin(pl.h),lx=dx*ch-dz*sh,lz=dx*sh+dz*ch;if(v>3.5)dent(lx,lz,v);
   if(v>7&&lz>(pl.hl||2)*.45&&(pv.hlb||0)<2){const sd=Math.sign(lx)||1,bk=pv.dg&&pv.dg.find(q=>q.mt===xMat.lamp)?.bk;pv.hlb=(pv.hlb||0)+1;{const s2=pv.hbk&&pv.hbk.has(sd)?-sd:sd;(pv.hbk=pv.hbk||new Set).add(s2);try{hlBreak(s2)}catch(e){}}if(!(ZB&&ZB.glass()))noise(.08,.2,6000);say('Fara sındı',pv.hlb>1?'Hər iki fara sınıb, gecə yolu az görəcəksən':'Bir fara sınıb',1.6)}
   if(o<50&&pv.dmg>=50)say('Maşın zədələndi','Mühərrik zəifləyir. Təmir üçün göy "Servis" lövhəli məntəqəyə sür',2.6);if(o<100&&pv.dmg>=100)say('Maşın sıradan çıxdı','Yavaş-yavaş servisə çat',2.6);
-  if(pv.dmg>=60&&!pl.sw&&GZ()&&!WL){pl.sw=1;if(!kj)goSrv(1)}};
+  /* aktiv təyinat varsa, ona toxunma; servisə yalnız təyinat olmayanda yönləndir */if(pv.dmg>=60&&!pl.sw&&GZ()&&!WL&&!kj&&!target){pl.sw=1;goSrv(1)}};
 const dmgK=()=>{const d=mode!='yaris'&&pv&&pv.dmg||0;return d>30?1-.45*clamp((d-30)/70,0,1):1};
 const SRV=()=>[...YDM.filter(y=>y.srv),...SVC];
 const SRV_=SRV();
@@ -2330,7 +2330,7 @@ const pedWalk=(p,dt)=>{const o=along(p.e,p.s,pq),ux=o.fx*p.d,uz=o.fz*p.d,wx=-o.f
       else{p.s=p.d>0?hi_:lo_;/* yerində dönür: yanında başqa skuter varsa gözləyir */if(scNear.some(q=>Math.abs((q.x-p.x)*ux+(q.z-p.z)*uz)<1.7))p.wait=Math.max(p.wait,.25);else{p.d=-p.d;p.wait=.9}}}}
   else if(p.s<2||p.s>p.e.len-2){p.d=-p.d;p.s=clamp(p.s,2,p.e.len-2)}
   const n=along(p.e,p.s,pq);p.lo=lerp(p.lo??off,off,1-Math.exp(-3*dt));const F=p.lo+dg;let x=n.x-n.fz*p.side*F,z=n.z+n.fx*p.side*F;const lv=clamp(mv/dt/Math.max(vm,1),-.7,.7),h=Math.atan2(n.fx*p.d-n.fz*p.side*lv,n.fz*p.d+n.fx*p.side*lv),jd=hyp(x-p.x,z-p.z),far=!p.gl&&jd>3||p.age<1,cap=Math.max(vm,1.2)*2*dt;if(!far&&jd>cap){x=p.x+(x-p.x)*cap/jd;z=p.z+(z-p.z)*cap/jd}
-  /* son qoruma: növbəti addım nəyinsə içinə düşürsə, yerində qalır */if(p.sc&&!far&&scBlock(p,x,z,p.h)){x=x0;z=z0;p.s=e0===p.e?s0:p.s;p.wait=Math.max(p.wait,.15)}
+  /* son qoruma: növbəti addım nəyinsə içinə düşürsə, yerində qalır */if(!far&&(p.sc&&scBlock(p,x,z,p.h)||inFoot(p,x,z))){x=x0;z=z0;p.s=e0===p.e?s0:p.s;p.wait=Math.max(p.wait,.15)}
   if(p.gl&&jd<.3)p.gl=0;p.x=x;p.z=z;p.h=far||p.ha===undefined?h:p.h+angd(p.h,h)*(1-Math.exp(-7*dt));p.ha=1;p.y=p.sc||p.wait>0?0:Math.abs(Math.cos(p.ph))*.035;p.rz=p.sc&&!(p.wait>0)?Math.sin(p.ph*.6)*.035:0;p.rx=0};
 const pedC=PVAR.map(()=>0),pedBeg=()=>{if(HF&&HF.w!=humS()&&!humB)humWear();for(const H of HUM)if(H)H.n=0;if(HF)HF.n=0;scoM.n=0;cam.getWorldDirection(humCd);pedC.fill(0);if(UNI)UNI.bag0()},pedOne=(p,pi_,dt)=>{
     if(humOK){humDraw(p,pi_,dt);if(p.bag&&UNI)UNI.bag(p,cam.position,HUM[p.hc]?{p:.015,q:.035}[HUM[p.hc].w]:0);return}
@@ -2346,7 +2346,10 @@ const pedStep=dt=>{if(mode=='yaris'){pedM.forEach(m=>m.count=0);humZero();return
     else if(p.mk)MKT.pedGo(p,dt);
     else{if(p.fr){(p.un?UNI:BYR.yrm).step(p,dt,pl);if(UNI&&Math.random()<dt*.4&&hyp(p.x-pl.x,p.z-pl.z)>60&&frUni()!=!!p.un)p.on=false}else{pedWalk(p,dt);/* polis və ya sürüşən maşın skuteri vurur */if(p.sc)for(const c of scCars)if((c.free>0||CUA.includes(c))&&Math.abs(c.x-p.x)<6&&Math.abs(c.z-p.z)<6&&hyp(c.vx||0,c.vz||0)>3.2&&obb(scSet(scA,p.x,p.z,p.h),c)){pedHit(p,c);break}}if(p.hit){pedOne(p,pi_,dt);continue}if(!p.on)continue;const dx=p.x-pl.x,dz=p.z-pl.z;if(Math.abs(dx)<12&&Math.abs(dz)<12&&state=='play'&&Math.abs(pl.y||0)<2.4&&sp>2){const l=dx*f+dz*g,s=-dx*g+dz*f;if(Math.abs(l)<pl.hl+.35&&Math.abs(s)<pl.hw+.35){if(sp>3.2&&!foot)pedHit(p)}
         // maşın yaxınlaşanda dayanır
-        else if(l>0&&l<pl.hl+7&&Math.abs(s)<pl.hw+1.2)p.wait=.6}}
+        else if(l>0&&l<pl.hl+7&&Math.abs(s)<pl.hw+1.2)p.wait=.6}
+      /* yavaş maşın adamın içindən keçmir: qabağında (geri gedəndə arxasında) dayanır, yanı dəyəndə kənara sürüşür */
+      if(!foot&&!p.hit&&sp>.05&&sp<=3.2&&state=='play'&&Math.abs(dx)<12&&Math.abs(dz)<12&&Math.abs((p.y||0)-(pl.y||0))<1.5){const l=dx*f+dz*g,s=-dx*g+dz*f,a=pl.hl+.25-Math.abs(l),b=pl.hw+.25-Math.abs(s);
+        if(a>0&&b>0){if(a<b||a<.5){if(l*pl.vf>0){const k=Math.sign(l)*Math.min(a,.15);pl.x-=f*k;pl.z-=g*k;pl.vx=pl.vz=pl.vf=0}}else{const k=Math.sign(s)*Math.min(b,.06);pl.x+=g*k;pl.z-=f*k}}}}
     pedOne(p,p.fr||pi_,dt)}
   if(ON)ON.peds(dt);pedEnd()};
 
@@ -2743,10 +2746,19 @@ const footToggle=q=>{if(state!='play'||!GZ()||kj&&kj.lock)return;
   else{const c=best.tr,k=c.amb?'tyard':c.gk||TT[c.t].k,K=SPEC[k]?k:'sedan',col=c.col.getHex();c.on=false;
     pv=mkCar(K,col);Object.assign(pl,plFor(K),{x:c.x,z:c.z,y:c.y||0,h:c.h,vx:0,vz:0,vf:0,w:0,fuel:MR(.45,.9)});curK=K;if(c.ht&&!pv.mt){/* vurulan maşın əziyi ilə qalır */const v=(c.ht[2]-.05)/.024+3.2;pv.dmg=clamp((v-2.5)*1.6,0,60);dent(c.ht[0],c.ht[1],v)}if(K=='tyard'||K=='polis')sirenOn(pv);if(c.pol)foot=null,addStar(2,'Polis maşınını götürdün','');if(c.park)say('Maşına mindin',(SPEC[K]?.n||'Maşın')+', park edilmişdi',1.6);else{pedFlee(c.x,c.z,c.h,pl.hw);say(pv.mt?'Motosikli götürdün':'Maşını götürdün',(SPEC[K]?.n||'Maşın')+'. Sürücü düşüb qaçdı',2)}}
   foot=null;walkM.count=0;if(humW)humCnt(humW,0);camInit=true;footBtn()};
+/* piyada oyunçu ilə adamın arasındakı məsafə (skuter uzunsovdur); BODY-dən azdırsa bədənlər bir-birinə girir */
+const BODY=.58,bodyD=(p,x,z,X,Z,o)=>{let dx=x-X,dz=z-Z;if(p.sc){const f=Math.sin(p.h),g=Math.cos(p.h),l=clamp(dx*f+dz*g,-.5,.5);dx-=f*l;dz-=g*l}if(o){o.x=dx;o.z=dz}return hyp(dx,dz)},bdO={x:0,z:0};
+/* adamın növbəti addımı piyada oyunçunun içinə düşürmü */const inFoot=(p,x,z)=>!!foot&&Math.abs((p.y||0)-(pl.y||0))<1.5&&bodyD(p,pl.x,pl.z,x,z)<Math.min(BODY,bodyD(p,pl.x,pl.z,p.x,p.z)-1e-4);
+/* oyunçu adamların içindən keçmir: addım hissə-hissə atılır, toxunanda kənarda qalır və yanından sürüşüb keçir */
+const footL=[],footDeep=(x,z)=>{let m=0;for(const p of footL)m=Math.max(m,BODY-bodyD(p,x,z,p.x,p.z));return m};
+const footBody=(x0,z0)=>{footL.length=0;for(const p of peds)if(p.on&&!p.hit&&Math.abs(p.x-pl.x)<3&&Math.abs(p.z-pl.z)<3&&Math.abs((p.y||0)-(pl.y||0))<1.5)footL.push(p);if(!footL.length)return;
+  const mx=pl.x-x0,mz=pl.z-z0,n=Math.max(1,Math.ceil(hyp(mx,mz)/.2));pl.x=x0;pl.z=z0;
+  for(let i=0;i<n;i++){pl.x+=mx/n;pl.z+=mz/n;for(let k=0;k<2;k++)for(const p of footL){let d=bodyD(p,pl.x,pl.z,p.x,p.z,bdO);if(d>=BODY)continue;if(d<.01){bdO.x=-Math.sin(pl.h);bdO.z=-Math.cos(pl.h);d=1}const a=bdO.x/d,b=bdO.z/d,e=BODY-(d==1?0:d),in_=-(mx*a+mz*b)/n;pl.x+=a*e;pl.z+=b*e;
+      if(!k&&in_>0){const q=mz*a-mx*b>=0?-1:1,t=Math.min(e,in_)*.6;pl.x+=b*t*q;pl.z-=a*t*q}}}};
 const footStep=dt=>{if(foot.lx!==undefined&&foot.ld>0){/* qabağı bağlıdırsa yerində qaçmır, dayanır */const go=((pl.x-foot.lx)*Math.sin(foot.lh)+(pl.z-foot.lz)*Math.cos(foot.lh))/foot.ld;if(pl.vf>.25&&go<pl.vf*.6){foot.bk=.3;foot.bv=Math.max(.2,go);pl.vf=Math.min(pl.vf,Math.max(foot.bv,pl.vf*.5))}}if(foot.bk>0)foot.bk-=dt;foot.lx=pl.x;foot.lz=pl.z;foot.ld=dt;const b=Math.max(inp.d,inp.tb),sx=clamp(inp.r+inp.tr-inp.l-inp.tl+inp.ax,-1,1),run=inp.hb||inp.th||inp.horn||inp.thn,f=b?0:Math.max(inp.u,inp.tg,run?1:0);
   /* insan kimi: dönmə sürəti yumşaq artıb azalır, bədən istiqaməti yavaş-yavaş çevrilir */
   foot.tr=lerp(foot.tr||0,sx*(f?2.4:2.0),1-Math.exp(-7*dt));pl.h-=foot.tr*dt;const sp=foot.bk>0&&f?foot.bv:f?(run?8.4:2.7)*f:b?-1.4*b:0,v0_=pl.vf;pl.vf=lerp(pl.vf,sp,1-Math.exp(-(sp>Math.abs(pl.vf)?(run?2.6:3.2):run||pl.vf<3.5?5.5:3.4)*dt));foot.lh=pl.h;foot.ac=lerp(foot.ac||0,(pl.vf-v0_)/Math.max(dt,1e-3),1-Math.exp(-8*dt));
-  pl.vx=Math.sin(pl.h)*pl.vf;pl.vz=Math.cos(pl.h)*pl.vf;pl.x+=pl.vx*dt;pl.z+=pl.vz*dt;statics(pl);pl.n=near(pl.x,pl.z,2);foot.ph+=Math.abs(pl.vf)*dt*3.1;
+  pl.vx=Math.sin(pl.h)*pl.vf;pl.vz=Math.cos(pl.h)*pl.vf;const x0_=pl.x,z0_=pl.z;pl.x+=pl.vx*dt;pl.z+=pl.vz*dt;footBody(x0_,z0_);statics(pl);/* divarla adamın arasına sığmır */if(footL.length){const d=footDeep(pl.x,pl.z);if(d>.03&&d>footDeep(x0_,z0_)){pl.x=x0_;pl.z=z0_}}pl.n=near(pl.x,pl.z,2);foot.ph+=Math.abs(pl.vf)*dt*3.1;
   if(foot.vh===undefined)foot.vh=pl.h;foot.vh+=angd(foot.vh,pl.h)*(1-Math.exp(-9*dt));
   const av=Math.abs(pl.vf),tw=Math.abs(foot.tr),rk=clamp((av-2.9)/.8,0,1),stp=av<.05&&tw>.25,SM=humW&&HUM[0].meta.sprint,sk=SM?clamp((av-5)/1.4,0,1):0;/* yeriş, yüngül qaçış, sürətli qaçış */
   foot.cy=(foot.cy||0)+(av*dt/(humW?lerp(lerp(1.496,2.357,rk),3.504*clamp(av/7.6,1,1.12),sk):lerp(1.37,2.6,rk))+(stp?tw*dt*.45:0))*Math.sign(pl.vf||1);
