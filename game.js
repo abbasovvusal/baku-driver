@@ -1993,7 +1993,7 @@ const hlBreak=sd=>{const d=pv.dg&&pv.dg.find(q=>q.mt===xMat.lamp),C=d&&d.g.attri
 const hurt=(v,c,kind)=>{if(!dmgOn()||kind=='soft'||v<2.5)return;const add=(v-2.5)*1.6*(kind=='car'?1:1.2),o=pv.dmg||0;pv.dmg=Math.min(100,o+add);const dx=c.cx-pl.x,dz=c.cz-pl.z,ch=Math.cos(pl.h),sh=Math.sin(pl.h),lx=dx*ch-dz*sh,lz=dx*sh+dz*ch;if(v>3.5)dent(lx,lz,v);
   if(v>7&&lz>(pl.hl||2)*.45&&(pv.hlb||0)<2){const sd=Math.sign(lx)||1,bk=pv.dg&&pv.dg.find(q=>q.mt===xMat.lamp)?.bk;pv.hlb=(pv.hlb||0)+1;{const s2=pv.hbk&&pv.hbk.has(sd)?-sd:sd;(pv.hbk=pv.hbk||new Set).add(s2);try{hlBreak(s2)}catch(e){}}if(!(ZB&&ZB.glass()))noise(.08,.2,6000);say('Fara sındı',pv.hlb>1?'Hər iki fara sınıb, gecə yolu az görəcəksən':'Bir fara sınıb',1.6)}
   if(o<50&&pv.dmg>=50)say('Maşın zədələndi','Mühərrik zəifləyir. Təmir üçün göy "Servis" lövhəli məntəqəyə sür',2.6);if(o<100&&pv.dmg>=100)say('Maşın sıradan çıxdı','Yavaş-yavaş servisə çat',2.6);
-  if(pv.dmg>=60&&!pl.sw&&GZ()&&!WL){pl.sw=1;if(!kj)goSrv(1)}};
+  /* aktiv təyinat varsa, ona toxunma; servisə yalnız təyinat olmayanda yönləndir */if(pv.dmg>=60&&!pl.sw&&GZ()&&!WL&&!kj&&!target){pl.sw=1;goSrv(1)}};
 const dmgK=()=>{const d=mode!='yaris'&&pv&&pv.dmg||0;return d>30?1-.45*clamp((d-30)/70,0,1):1};
 const SRV=()=>[...YDM.filter(y=>y.srv),...SVC];
 const SRV_=SRV();
