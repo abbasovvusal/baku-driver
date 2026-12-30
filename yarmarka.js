@@ -13,7 +13,7 @@ const atlas=()=>{const c=cv(1024,1024,g=>{const cell=(t,x,y,w,h,bg,fg,ed)=>{g.fi
   const t=tex(c);return new T.MeshLambertMaterial({map:t,side:2,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.4})};
 const uvOf=n=>{const b=BIG.indexOf(n),r=b>=0?[0,b*128,1024,128]:(i=>[i%2*512,384+(i>>1)*80,512,80])(SM.indexOf(n)),u=r[0]/1024,U=(r[0]+r[2])/1024,v=1-(r[1]+r[3])/1024,V=1-r[1]/1024;return[u,v,U,v,U,V,u,V]};
 /* ---------- işıq ləkəsi və buz ---------- */
-const poolM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{g:glow},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float g;void main(){float d=max(0.,1.-dot(u,u));gl_FragColor=vec4(vec3(1.,.62,.28)*d*d*g*.34,1.);}'});
+const poolM=new T.ShaderMaterial({depthWrite:false,blending:T.AdditiveBlending,uniforms:{g:glow},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float g;void main(){float d=max(0.,1.-dot(u,u));gl_FragColor=vec4(vec3(1.,.62,.28)*d*d*g*.34,1.);}'});
 /* buz: mavi çalar, konki izləri; toxuma bir dəfə çəkilir */const iceT=()=>tex(cv(512,512,(g,w,h)=>{g.fillStyle='#a9cfe6';g.fillRect(0,0,w,h);for(let i=0;i<60;i++){const x=rn()*w,y=rn()*h,r=40+rn()*90,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,i%2?'#d8eefa55':'#86b8d644');q.addColorStop(1,'#ffffff00');g.fillStyle=q;g.fillRect(0,0,w,h)}for(let i=0;i<260;i++){g.strokeStyle=`rgba(255,255,255,${.15+rn()*.4})`;g.lineWidth=.6+rn()*1.3;g.beginPath();const x=rn()*w,y=rn()*h,r=30+rn()*160,a=rn()*6.3;g.arc(x,y,r,a,a+.3+rn()*.9);g.stroke()}}));
 /* ---------- yerli koordinat: a = sağa, d = irəli (üz h istiqamətində) ---------- */
 const loc=(x,z,h)=>{const c=Math.cos(h),s=Math.sin(h);return(a,y,d)=>[x+a*c+d*s,y,z-a*s+d*c]};
@@ -25,7 +25,7 @@ const mkFair=(x,z,R)=>{const o=site(x,z,touch?300:620),f={x,z,R,o,sg:new G,pl:ne
   f.sign=(n,W,a,y,d,w,h)=>f.sg.q(W(a-w/2,y,d),W(a+w/2,y,d),W(a+w/2,y+h,d),W(a-w/2,y+h,d),0xffffff,W(a,y,d-1),uvOf(n));
   f.pool=(x,z,r)=>f.pl.q([x-r,.07,z-r],[x+r,.07,z-r],[x+r,.07,z+r],[x-r,.07,z+r],0xffffff,[x,-1,z],[0,0,1,0,1,1,0,1]);
   f.stand=(x,z,h,v)=>/* fəvvarənin içində durmasın */!v&&FOU.some(q=>hyp(q[0]-x,q[1]-z)<3.8)||f.spots.push({x,z,h,v,p:null});
-  f.end=m=>{if(f.sg.p.length)o.mesh(f.sg.geo(),m);const q=o.mesh(f.pl.geo(),poolM);q.renderOrder=2;f.pm=q;f.sg=f.pl=null;o.end();fairs.push(f)};return f};
+  f.end=m=>{if(f.sg.p.length)o.mesh(f.sg.geo(),m);const q=o.mesh(f.pl.geo(),poolM);q.renderOrder=-9;f.pm=q;f.sg=f.pl=null;o.end();fairs.push(f)};return f};
 const wire=(f,A,B,n,sag,cs,r=.075)=>{const P=t=>[lerp(A[0],B[0],t),lerp(A[1],B[1],t)-sag*(1-(t*2-1)**2),lerp(A[2],B[2],t)];for(let i=0;i<5;i++)beam(f.o.s,P(i/5),P((i+1)/5),.03,0x2b2d33);for(let i=1;i<n;i++){const p=P(i/n);f.o.b.add(p[0],p[1]-.08,p[2],r,cs[i%cs.length])}};
 
 /* ---------- KÖŞK: taxta ev, qarlı dam, zolaqlı talvar ---------- */
@@ -119,7 +119,7 @@ const join=(p,pl)=>{free(p);p.on=false;const f=fairs.find(f=>hyp(f.x-pl.x,f.z-pl
   if(i%4==1){const L=f.paths.filter(L=>L.length>3);if(L.length){const w=L[(i>>2)%L.length],c=len(w);p.wp={L:w,s:rn()*c.at(-1),d:rn()<.5?1:-1,v:.8+rn()*.5,o:rn()*1.2-.6};p.on=true;step(p,0,pl);return}}
   let b=null,bd=1e9;for(const s of f.spots){if(s.p)continue;const d=hyp(s.x-pl.x,s.z-pl.z)+(s.v?0:4);if(d<bd){bd=d;b=s}}if(b){b.p=p;p.sp=b;p.x=b.x;p.z=b.z;p.h=b.h;p.wk=0;p.wait=1;p.on=true}};
 const step=(p,dt,pl)=>{const f=p.fa;if(!f||!fairs.includes(f)){free(p);p.on=false;return}p.rx=0;
-  if(p.ks){const q=p.ks,a=f.sk.W(q.t,q.q),b=f.sk.W(q.t+.02,q.q),l=hyp(b[0]-a[0],b[2]-a[2])/.02;q.t+=q.v*dt/l;p.x=a[0];p.z=a[2];vis(p,1,Math.atan2(b[0]-a[0],b[2]-a[2])+Math.sin(p.ph*.5)*.22);p.ph+=dt*2.3;p.rz=Math.sin(p.ph*.5)*.07;p.y=.12;p.wait=0;return}
+  if(p.ks){const q=p.ks,a=f.sk.W(q.t,q.q),b=f.sk.W(q.t+.02,q.q),l=hyp(b[0]-a[0],b[2]-a[2])/.02;const g=dt?f.sk.W(q.t+q.v*dt/l,q.q):0,R=pl.hl+.28;/* oyunçunun içinə sürüşmür, qabağında gözləyir */if(!g||hyp(g[0]-pl.x,g[2]-pl.z)>Math.min(R,hyp(a[0]-pl.x,a[2]-pl.z)-1e-4))q.t+=q.v*dt/l;p.x=a[0];p.z=a[2];vis(p,1,Math.atan2(b[0]-a[0],b[2]-a[2])+Math.sin(p.ph*.5)*.22);p.ph+=dt*2.3;p.rz=Math.sin(p.ph*.5)*.07;p.y=.12;p.wait=0;return}
   if(p.wp){const w=p.wp,c=len(w.L).at(-1),q=pt(w.L,w.s),nx=q[2]*w.d,nz=q[3]*w.d,dx=pl.x-p.x,dz=pl.z-p.z,near_=hyp(dx,dz)<4.2&&dx*nx+dz*nz>-.5;if(near_){p.wait=.5;return}if(p.wait>0)p.wait-=dt;else if(Math.random()<dt*.05)p.wait=2+Math.random()*5;else{w.s+=w.d*w.v*dt;p.ph+=dt*w.v*4.2}if(w.s<0||w.s>c){w.d*=-1;w.s=Math.max(0,Math.min(c,w.s))}
     const r=pt(w.L,w.s);p.x=r[0]-r[3]*w.o;p.z=r[1]+r[2]*w.o;p.y=0;p.rz=0;vis(p,p.ha===undefined?1:1-Math.exp(-5*dt),Math.atan2(r[2]*w.d,r[3]*w.d));return}
   const s=p.sp;if(!s){p.on=false;return}p.x=s.x;p.z=s.z;p.h=s.h+Math.sin(performance.now()/2600+p.fr)*.12;p.y=0;p.rz=0;p.wait=1;
