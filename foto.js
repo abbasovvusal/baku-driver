@@ -130,9 +130,9 @@ $('ftS').onclick=()=>{rp.sp=(rp.sp+1)%3;ui()};$('ftC').onclick=()=>{rp.cam=(rp.c
 $('ftH').onclick=()=>{bare=true;ui()};$('ftZ').oninput=e=>ph.fov=lerp(72,12,e.target.value/100);$('ftA').oninput=e=>ph.roll=(Math.abs(e.target.value)<2?0:e.target.value)*Math.PI/180;$('ftFl').onclick=e=>{const b=e.target.closest('button');if(b){ph.fl=+b.dataset.i;flt()}};
 addEventListener('keydown',e=>{if(!on||shot||e.target.tagName=='BUTTON'||e.target.tagName=='INPUT')return;if(on=='rpl'&&e.code=='Space'){e.preventDefault();play()}if(on=='foto'&&(e.code=='Enter'||e.code=='Space')){e.preventDefault();shoot()}});
 /* barmaq: bir barmaq fırladır, iki barmaq yaxınlaşdırır və sürüşdürür */
-{const P=new Map,pad=$('ftPad');let mvd=0;const o=()=>on=='foto'?ph:fr,mid=()=>{const [a,b]=[...P.values()];return[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.max(hyp(a[0]-b[0],a[1]-b[1]),20)]};
+let mvF=null;{const P=new Map,pad=$('ftPad');let mvd=0;const o=()=>on=='foto'?ph:fr,mid=()=>{const [a,b]=[...P.values()];return[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.max(hyp(a[0]-b[0],a[1]-b[1]),20)]};
  const pan=(dx,dy)=>{const k=ph.d*Math.tan(cam.fov*Math.PI/360)*2/VH();vR.setFromMatrixColumn(cam.matrixWorld,0);vU.setFromMatrixColumn(cam.matrixWorld,1);ph.ox-=(vR.x*dx-vU.x*dy)*k;ph.oz-=(vR.z*dx-vU.z*dy)*k;ph.oy=clamp(ph.oy-(vR.y*dx-vU.y*dy)*k,-.5,14);const l=hyp(ph.ox,ph.oz);if(l>30){ph.ox*=30/l;ph.oz*=30/l}},zoom=k=>{const q=o();q.d=clamp(q.d*k,1.8,on=='foto'?45:30)};
- const free=()=>{if(on=='rpl'&&rp.cam!=5){rp.cam=5;ui()}};
+ const free=()=>{if(on=='rpl'&&rp.cam!=5){rp.cam=5;ui()}};mvF={pan,zoom,free};
  pad.addEventListener('pointerdown',e=>{e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,[PX(e),PY(e)]);if(P.size==1)mvd=0});
  pad.addEventListener('pointermove',e=>{const q=P.get(e.pointerId);if(!q)return;const x=PX(e),y=PY(e),dx=x-q[0],dy=y-q[1];mvd+=Math.abs(dx)+Math.abs(dy);if(mvd<6)return;free();if(P.size>=2){const a=mid();P.set(e.pointerId,[x,y]);const b=mid();zoom(a[2]/b[2]);if(on=='foto')pan(b[0]-a[0],b[1]-a[1])}else{P.set(e.pointerId,[x,y]);if(e.buttons&2&&on=='foto')pan(dx,dy);else{const c=o(),s=.0065*Math.min(1,(c.fov||50)/42);c.yaw-=dx*s;c.pit=clamp(c.pit+dy*s,-.12,1.45)}}});
  for(const t of['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(t,e=>{if(P.delete(e.pointerId)&&t=='pointerup'&&mvd<6&&!P.size&&bare){bare=false;ui()}});
@@ -157,7 +157,13 @@ $('ftShot').onclick=shoot;$('ftVX').onclick=closeShot;$('ftSv').onclick=save;$('
 ft.querySelector('#ftV img').addEventListener('contextmenu',e=>e.stopPropagation());
 
 ui();
-return{rec,dent,back,sync,get on(){return on},get run(){return on=='rpl'&&rp.play},
+return{rec,dent,back,sync,get shotOn(){return!!shot},
+  /* geympad: çubuqlar kameranı, tətiklər yaxınlığı (təkrar baxışda vaxtı) dəyişir */
+  pad(g,dt){if(g.hit(1))return back();if(g.hit(9)){leave();return}
+    if(on=='foto'){ph.yaw-=g.rx*2.2*dt;ph.pit=clamp(ph.pit-g.ry*1.4*dt,-.12,1.45);if(g.lx||g.ly)mvF.pan(-g.lx*520*dt,-g.ly*520*dt);if(Math.abs(g.z)>.05)mvF.zoom(Math.exp(-g.z*1.5*dt));if(g.hit(0))shoot();else if(g.hit(2)){bare=!bare;ui()}else if(g.hit(5)&&canF){ph.fl=(ph.fl+1)%FL.length;flt()}return}
+    if(g.rx||g.ry){mvF.free();fr.yaw-=g.rx*2.2*dt;fr.pit=clamp(fr.pit-g.ry*1.4*dt,-.12,1.45)}if(g.ly){mvF.free();mvF.zoom(Math.exp(g.ly*1.5*dt))}
+    if(Math.abs(g.z)>.05){rp.play=false;rp.t=clamp(rp.t+g.z*5*dt,oldest(),newest());rp.cut=1;ui()}
+    if(g.hit(0))play();else if(g.hit(5))$('ftC').click();else if(g.hit(4))$('ftS').click();else if(g.hit(2))openFoto()},get on(){return on},get run(){return on=='rpl'&&rp.play},
   step(dt){if(!on){/* bağlanandan sonra fasilə görüntüsü oyunun kamerası ilə təzələnir */if(after>0){after--;A.drawCars(null);A.drawPeds(0)}return}if(on=='rpl'){const d=rp.play?dt*SP[rp.sp]:0;if(rp.play){rp.t+=d;if(rp.t>=newest()){rp.t=newest();rp.play=false;ui()}}showAt(rp.t,d);const t=$('ftT');if(rp.play||rp.cut)t.value=Math.round((rp.t-oldest())/(newest()-oldest())*1000);$('ftTm').textContent=(rp.t-newest()).toFixed(1)+' s'}A.drawCars(live?bayAt:null);A.drawPeds(on=='rpl'&&rp.play?dt*SP[rp.sp]:0)},
   cam(dt){A.leave();if(cam.view&&cam.view.enabled)cam.clearViewOffset();if(on=='rpl')rpCam(dt);else orbit(ph,ph.yaw)},
   /* sınaq üçün */t:{openFoto,openRpl,shoot,get rp(){return rp},get n(){return cnt},get shot(){return shot},ph,get knocks(){return knocks.size},get hits(){return hits.length},N}}};
