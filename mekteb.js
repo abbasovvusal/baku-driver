@@ -85,7 +85,7 @@ const grp=new T.Group;grp.position.set(M.cx,0,M.cz);grp.rotation.y=M.H;grp.matri
  rect(kb,PK-1.6,PK,-9,13);
  const fl=(f,m,o)=>flat(f.geo(),m,o);fl(as,new T.MeshStandardMaterial({map:at,side:2,roughness:.92,envMapIntensity:.2}),-14.45);fl(wh,new T.MeshLambertMaterial({color:0xf1eee6,side:2}),-14.3);fl(yl,new T.MeshLambertMaterial({color:0xffc526,side:2}),-14.25);
  /* yazılar */
- const NM=[['1',M.RX,-31],['2',TX,-31],['3',4.5,-31],['4',-16,-31],['5',SX,-33.500]];for(const [t,x,z] of NM){const m=new T.Mesh(new T.PlaneGeometry(2.6,2.6).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:tex(cv(128,128,g=>{g.fillStyle='#f1eee6';g.font='800 116px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,64,70)})),transparent:true,depthWrite:false}));m.position.set(x,.03,z);m.rotation.y=Math.PI;m.renderOrder=-14;grp.add(m)}}
+ const NM=[['1',M.RX,-31],['2',TX,-31],['3',4.5,-31],['4',-16,-31],['5',SX,-33.500]];for(const [t,x,z] of NM){const m=new T.Mesh(new T.PlaneGeometry(2.6,2.6).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:tex(cv(128,128,g=>{g.fillStyle='#f1eee6';g.font='800 116px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,64,70)})),blending:T.CustomBlending,depthWrite:false}));m.position.set(x,.03,z);m.rotation.y=Math.PI;m.renderOrder=-14;grp.add(m)}}
 {/* yoxuş, hasar, köşk */
  const g=new G,C=0xa9a59c,A=0x605e65,N=58,z0=M.Z[0],z1=M.Z[7],W=M.RW;
  for(let i=0;i<N;i++){const a=z0+(z1-z0)*i/N,b=z0+(z1-z0)*(i+1)/N,ya=M.hz(a)+.02,yb=M.hz(b)+.02,x=M.RX,R=[x,-9,(a+b)/2];g.q([x-W,ya,a],[x+W,ya,a],[x+W,yb,b],[x-W,yb,b],A,R);
@@ -258,4 +258,4 @@ const mini=g=>{if(!R||R.k=='city')return false;const e=EL[R.el],[lx,lz]=loc(),z=
  for(const c of cones){g.fillStyle=c.f?'#ff3b2f':'#ff9a3c';g.beginPath();g.arc(X(c.x),Y(c.z),4,0,TAU);g.fill()}
  const p=K.pl,a=p.h-M.H;g.save();g.translate(128,128);g.rotate(-a);g.fillStyle='#fff';g.fillRect(-p.hw*z,-p.hl*z,p.hw*2*z,p.hl*2*z);g.fillStyle='#2b1038';g.fillRect(-p.hw*z*.8,-p.hl*z*.45,p.hw*1.6*z,p.hl*z*.35);g.fillStyle='#d8262b';g.fillRect(-p.hw*z,p.hl*z-4,p.hw*2*z,4);g.restore();return true};
 addEventListener('keydown',e=>{if(K.mode!='mek'||K.state!='play'||e.repeat)return;if(e.code=='KeyZ'||e.code=='Comma')setSig(1);if(e.code=='KeyV'||e.code=='Period')setSig(-1);if(e.code=='KeyB')setBelt()});
-return{CAR,enter,leave,step,hit,ctl,route,reset,again,mini,pedGo,home,hud:()=>{$('mkb').hidden=!(K.mode=='mek'&&R)},dbg:{EL,cones,AREA,mkRoute,act,begin,put,loc,get R(){return R},get ex(){return ex},setSig,setBelt,get sig(){return sig},get belt(){return belt},crn,at,wk}}};
+return{pad:{sig:setSig,belt:setBelt},CAR,enter,leave,step,hit,ctl,route,reset,again,mini,pedGo,home,hud:()=>{$('mkb').hidden=!(K.mode=='mek'&&R)},dbg:{EL,cones,AREA,mkRoute,act,begin,put,loc,get R(){return R},get ex(){return ex},setSig,setBelt,get sig(){return sig},get belt(){return belt},crn,at,wk}}};
