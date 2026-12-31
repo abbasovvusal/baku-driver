@@ -101,7 +101,7 @@ const off=c=>{const d=c&&c.dr;if(!d)return;for(const m of d.ms)m.visible=true;fo
 /* a: 0 örtülü .. 1 tam açıq */
 const MAX=1.12,set=(c,a)=>{const d=c.dr;if(!d)return;d.a=a;d.M.L.forEach((l,i)=>{const g=d.gs[i],m=(l.e?1.45:MAX)*a;g.rotation.y=-l.s*(l.e||1)*m;g.position.x=l.h[0]+l.s*.045*Math.sin(Math.min(1,a*2)*PI/2)})};
 /* ---------- səslər: açılanda dil və həncə, örtüləndə tok zərbə; avtobusda hava ---------- */
-const snd=(on,bus)=>{const ac=A.ac;if(!ac||!A.snd)return;try{const t=ac.currentTime+.01,out=ac.createGain();out.gain.value=.75;out.connect(A.wld);const n=(a,d,type,f,v,q=.8)=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=A.nb;b.type=type;b.frequency.value=f;b.Q.value=q;g.gain.setValueAtTime(.0001,t+a);g.gain.linearRampToValueAtTime(v,t+a+.003);g.gain.exponentialRampToValueAtTime(.0008,t+a+d);s.connect(b);b.connect(g);g.connect(out);s.start(t+a,Math.random()*.4);s.stop(t+a+d+.02)},
+const snd=(on,bus)=>{const ac=A.ac;if(!ac||!A.snd)return;try{const t=ac.currentTime+.01,out=ac.createGain();out.gain.value=.6;out.connect(A.wld);const n=(a,d,type,f,v,q=.8)=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=A.nb;b.type=type;b.frequency.value=f;b.Q.value=q;g.gain.setValueAtTime(.0001,t+a);g.gain.linearRampToValueAtTime(v,t+a+.003);g.gain.exponentialRampToValueAtTime(.0008,t+a+d);s.connect(b);b.connect(g);g.connect(out);s.start(t+a,Math.random()*.4);s.stop(t+a+d+.02)},
   o=(a,d,f0,f1,v)=>{const s=ac.createOscillator(),g=ac.createGain();s.frequency.setValueAtTime(f0,t+a);s.frequency.exponentialRampToValueAtTime(f1,t+a+d);g.gain.setValueAtTime(.0001,t+a);g.gain.linearRampToValueAtTime(v,t+a+.004);g.gain.exponentialRampToValueAtTime(.0008,t+a+d);s.connect(g);g.connect(out);s.start(t+a);s.stop(t+a+d+.02)};
   if(bus){n(0,.55,'highpass',2600,.12);if(!on){o(.5,.12,95,55,.3);n(.5,.07,'lowpass',900,.25)}else n(.45,.1,'bandpass',500,.12)}
   else if(on){n(0,.03,'bandpass',2300,.32,2);n(.045,.035,'bandpass',1300,.3,1.5);o(.04,.08,150,90,.16);n(.1,.28,'bandpass',420,.035,3)}
@@ -110,8 +110,8 @@ const snd=(on,bus)=>{const ac=A.ac;if(!ac||!A.snd)return;try{const t=ac.currentT
 /* yerli koordinat: x sola, z qabağa (maşının özü kimi); s qapının tərəfi */
 let S=null;const E3=new V3,angd=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a)),hyp=Math.hypot;
 const geom=c=>{const M=make(c),bus=!!BUS[c.k],l=M.L[0],e=M.L[M.L.length-1],s=l.s,E=M.iq.E||[.36,1.15,.1],sx=Math.max(...M.L.map(q=>q.sx));
-  if(bus){const zm=(l.h[1]+e.h[1])/2;return{M,bus,s,A:[s*(sx+.75),zm],B:[s*(sx-.45),zm],in:[-s*.15,zm+.1],y:.34}}
-  const sz=E[2]-.17,sx1=Math.max(E[0]+.8,sx+.26);return{M,s,sx,A:[sx+.42,Math.min(e.zr-.22,sz-.05)],B:[sx1,sz+.04],in:[E[0],sz],y:E[1]-.74,hi:E[1]>1.6}};
+  if(bus){const zm=(l.h[1]+e.h[1])/2;return{M,bus,big:1,s,A:[s*(sx+.75),zm],B:[s*(sx-.45),zm],in:[-s*.15,zm+.1],y:.34}}
+  const sz=E[2]-.17,sx1=Math.max(E[0]+.8,sx+.26);return{M,s,sx,A:[sx+.42,Math.min(e.zr-.22,sz-.05)],B:[sx1,sz+.04],in:[E[0],sz],y:E[1]-.74,hi:E[1]>1.6,big:E[1]>1.6}};
 const w2l=(c,x,z)=>{const h=c.h,dx=x-c.x,dz=z-c.z,f=Math.sin(h),g=Math.cos(h);return[dx*g-dz*f,dx*f+dz*g]},l2w=(c,x,z)=>{const f=Math.sin(c.h),g=Math.cos(c.h);return[c.x+x*g+z*f,c.z-x*f+z*g]};
 /* qapının yanı boşdurmu */const free=(c,p)=>{const [x,z]=l2w(c,...p);return!A.block(x,z,c.y||0,c)};
 const T0=.42,T1=.4;
@@ -130,9 +130,10 @@ const pose=dt=>{const {c,g,mt}=S,[x,z]=l2w(c,S.p[0],S.p[1]),pl=A.pl;let y=A.surf
   if(!g.bus&&S.s>0){const n=mt.min[1],f=S.s*(n-1),i=Math.min(n-2,Math.floor(f));ra=mt.min[0]+i;rb=ra+1;t=f-i;const my=lerp(mt.miny[i],mt.miny[i+1],t);c.car.gr.updateWorldMatrix(true,false);E3.set(S.p[0],g.y-.5,S.p[1]).applyMatrix4(c.car.gr.matrixWorld);y=lerp(y,E3.y,my);/* hündür maşında ayaq əvvəlcə pilləyə qalxır */if(g.hi)y+=Math.sin(my*PI)*.08}
   else if(g.bus&&S.s>0)y+=(g.y)*sm(S.s*2.2);
   A.draw(x,y,z,c.h+S.h,ra,rb,t,S.v,S.cy);if(S.lock){pl.x=x;pl.z=z;pl.y=A.surf(x,z,c.y||0);pl.vx=pl.vz=pl.vf=0;const f=A.foot;if(f){f.vh=c.h+S.h;f.ph=0;f.lx=undefined;f.cy=S.cy;f.ln=0;f.tr=0}
-    /* kamera: qapı görünsün deyə maşına bir az yandan baxır */const w=c.h-g.s*(S.mode=='in'?.42:.42*(1-sm(S.e||0)));pl.h=dt?pl.h+angd(pl.h,w)*(1-Math.exp(-3.5*dt)):pl.h}};
+    /* kamera: qapı görünsün deyə maşına bir az yandan baxır */const p=S.p,sd=p[0]<0?-1:1;let w=c.h-g.s*(S.mode=='in'||g.big?.42:.42*(1-sm(S.e||0)));if(g.big&&S.mode=='in'&&sd!=g.s){w=c.h-sd*.42}if(g.big&&S.mode=='in'&&S.ph=='run'&&S.q.length>1&&p[1]>c.hl)w=c.h+g.s*PI/2;pl.h=dt?pl.h+angd(pl.h,w)*(1-Math.exp(-3.5*dt)):pl.h;
+    /* avtobus və yük maşınında kamera kuzovun içinə düşəcəksə, birbaşa boş tərəfə keçir */if(g.big&&S.mode=='in'&&S.ph!='bus'&&S.ph!='sit'&&Math.abs(angd(pl.h,w))>.03){const a=pl.h-c.h;if([1.5,3,4.3].some(k=>Math.abs(p[0]-Math.sin(a)*k)<c.hw+.25&&Math.abs(p[1]-Math.cos(a)*k)<c.hl+.25)){pl.h=w;A.cut()}}}};
 const finish=()=>{if(!S)return;const c=S.c.car;off(c);S=null};
-const stop=()=>{if(S){off(S.c.car);S=null}};
+const stop=()=>{if(S){if(S.mode=='in'&&S.ph=='shut')A.hide();off(S.c.car);S=null}};
 const step=dt=>{if(!S)return false;const {c,g}=S,car=c.car;if(S.lock&&A.foot!==S.foot||!car.gr.parent){const l=S.lock;stop();return false}S.t+=dt;
   if(S.mode=='in'){
     if(S.ph=='run'){const q=S.q[0],d=S.q.reduce((n,r,i)=>n+len(i?S.q[i-1]:S.p,r),0),v=lerp(S.v,d>1.5?5:2.4,1-Math.exp(-6*dt));if(go(q,v,dt)){S.q.shift()}
@@ -152,10 +153,10 @@ const step=dt=>{if(!S)return false;const {c,g}=S,car=c.car;if(S.lock&&A.foot!==S
   if(!S)return false;if(S.lock||S.mode=='in'&&S.ph=='shut'&&!A.inside)pose(dt);else if(S.mode=='in')A.hide();return S.lock};
 /* oturdu: idarə sürücüyə keçir, qapı arxasınca örtülür */
 const commit=()=>{S.s=1;S.lock=false;S.ph='shut';S.a=1;S.cb.done();pose(0)};
-const release=()=>{S.s=0;S.lock=false;S.ph='shut';S.a=1;const pl=A.pl;pl.h=S.c.h+(S.g.bus?S.h:.35);if(S.cb&&S.cb.done)S.cb.done()};
+const release=()=>{S.s=0;S.lock=false;S.ph='shut';S.a=1;const pl=A.pl;pl.h=S.c.h+(S.g.big?-S.g.s*.42:.35);if(S.cb&&S.cb.done)S.cb.done()};
 const shut=dt=>{const v=S.mode=='in'?hyp(A.pl.vx||0,A.pl.vz||0):0;S.a-=dt/T1*(v>2?1.8:1);const c=S.c.car;if(S.mode=='in'){/* maşın artıq gedə bilər: adam onunla gedir */const p=A.pl;Object.assign(S.c,{x:p.x,z:p.z,y:p.y,h:p.h})}
   if(S.a<=0){snd(0,S.g.bus);if(S.mode=='in')A.hide();finish();return true}/* qapı sonda sürətlənib çırpılır */const a=clamp(S.a,0,1);set(c,1-(1-a)*(1-a)*(.4+.6*(1-a)));return false};
 /* qabaqcadan hazırla: maşın dayananda kəsik hesablanır ki, düyməyə basanda kadr itməsin */
 const prep=c=>{if(S||!can(c)||c.dg||DC[c.k])return;try{make(c)}catch(e){console.warn('qapı',e)}};
-return{OUT,BUS,can,put,off,set,make,inner,DC,begin,step,stop,prep,snd,get S(){return S},get lock(){return!!S&&S.lock}};
+return{OUT,BUS,can,put,off,set,make,inner,DC,begin,step,stop,prep,snd,get S(){return S},get lock(){return!!S&&S.lock},get big(){return!!S&&!!S.g.big}};
 };
