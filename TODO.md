@@ -64,3 +64,4 @@ Size: S = small, M = medium, L = large.
 | 28 | Water (su.js): sea, lakes, canal, pools and fountains with waves, shore foam, sky and city light reflections, falling drops, boat wakes | done |
 | 29 | Engine sounds (motor.js, Vusal 2026-12-25): own engine model per vehicle type, horns by vehicle type, turbo, exhaust pops, sounds of passing traffic, police and rivals | done |
 | 30 | Trucks and buses (Vusal 2026-12-25): turning by wheelbase and weight for the player and traffic, side mirrors with their own rear view and a wide-angle glass, about 10% more top speed | done |
+| 42 | Driver door opens and closes when getting in and out (cars, police, ambulance, trucks, buses) | done |
