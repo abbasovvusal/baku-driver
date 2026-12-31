@@ -49,7 +49,7 @@ Size: S = small, M = medium, L = large.
 | 15 | Driving school (menu "Sürücülük məktəbi"): theory test, training ground and city exam with the official penalty points, game licence | done |
 | 16 | City circuit race mode: taken out of the game on 2026-12-24 and stored separately; qualifying, pit stop and tyres, ghost of the best lap wait until it returns | on hold |
 | 17 | Photo mode (free camera, zoom, tilt, 6 filters, save picture) and replay of the last 20 seconds (6 cameras, slow motion); both in the pause menu | done |
-| 18 | Metro ride between stations as fast travel | M |
+| 18 | Metro ride between stations as fast travel: scheme of all 26 stations, train ride, own car can wait at the exit | done |
 | 19 | Gamepad support (geympad.js): analog gas, brake and steering, walking, map, photo mode, replay, all menus, rumble; button list in the pause menu | done, to be tried with a real gamepad |
 | 20 | Driving with friends online (onlayn.js): room with a 6-digit code or link, up to 6 players, over the free public PeerJS server; works on GitHub Pages, not inside Claude; street races between the players in the room (shared start lights, live positions, result table) | done, to be tried on real phones |
 | | **Carried over, waiting** | |
