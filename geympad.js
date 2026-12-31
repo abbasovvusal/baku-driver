@@ -32,11 +32,11 @@ const put=(k,v)=>{if(v||own[k]){A.inp[k]=v;own[k]=!!v}};/* yalnız geympadın ve
 const lk=(k,v)=>{if(v||own['L'+k]){A.look[k]=v;if(!!v!==!!own['L'+k])A.look.idle=0;own['L'+k]=!!v}};
 const drop=()=>{for(const k of['tg','tb','th','thn','ax'])put(k,0);for(const k of['q','e','x'])lk(k,0);if(stick){stick=false;if(A.look.drag&&A.look.drag.id==='gp')A.look.drag=null}lbT=0};
 
-const HINT=()=>A.mode=='mek'?'RT qaz, LT əyləc, A əl əyləci, ◄ ► dönmə siqnalı, ▼ kəmər, X arxaya bax, RB kamera, LB (saxla) yenidən':A.foot?'Sol çubuq yeri, A qaç, Y min, sağ çubuq ətrafa bax, RB kamera, Back xəritə':'RT qaz, LT əyləc, A əl əyləci, B siqnal, Y düş, X arxaya bax, RB kamera, Back xəritə, Start fasilə'+(A.mode=='kar'?', ▲ işlər':'');
+const HINT=()=>A.mode=='mek'?'RT qaz, LT əyləc, A əl əyləci, ◄ ► dönmə siqnalı, ▼ kəmər, X arxaya bax, RB kamera, LB (saxla) yenidən':A.foot?'Sol çubuq yeri, A qaç, Y min, B metroya gir, sağ çubuq ətrafa bax, RB kamera, Back xəritə':'RT qaz, LT əyləc, A əl əyləci, B siqnal, Y düş, X arxaya bax, RB kamera, Back xəritə, Start fasilə'+(A.mode=='kar'?', ▲ işlər':'');
 const play=dt=>{const [lx,ly]=dz(ax[0],ax[1]),[rx,ry]=dz(ax[2],ax[3]),f=A.foot;
   put('ax',Math.sign(lx)*Math.abs(lx)**1.45);
   put('tg',Math.max(held.has(RT)?0:val(RT)>.04?val(RT):0,f?Math.max(0,-ly):0));put('tb',Math.max(held.has(LT)?0:val(LT)>.04?val(LT):0,f?Math.max(0,ly):0));
-  put('th',dn(X)?1:0);put('thn',dn(O)?1:0);lk('x',dn(SQ)?1:0);
+  put('th',dn(X)?1:0);if(f&&hit(O))A.metro();put('thn',dn(O)&&!f?1:0);lk('x',dn(SQ)?1:0);
   if(A.mode=='mek'){if(hit(LF))A.sig(1);if(hit(RG))A.sig(-1);if(hit(DN))A.belt()}else{lk('q',dn(LF)?1:0);lk('e',dn(RG)?1:0)}
   const L=A.look;if((rx||ry)&&(!L.drag||stick)){if(!stick){stick=true;L.drag={id:'gp'};L.dy=L.y;L.dp=L.p}const y=L.dy-rx*Math.abs(rx)*3*dt;L.dy=Math.atan2(Math.sin(y),Math.cos(y));L.dp=cl(L.dp-ry*Math.abs(ry)*1.6*dt,A.LPD,A.LPU)}else if(stick){stick=false;if(L.drag&&L.drag.id==='gp')L.drag=null;L.idle=0;L.st=1}
   if(hit(TR))A.foot_();if(hit(RB))A.cam();if(hit(UP)&&A.mode=='kar')A.jobs();
@@ -47,7 +47,7 @@ const map=dt=>{const [lx,ly]=dz(ax[0],ax[1]),[rx,ry]=dz(ax[2],ax[3]),x=cl(lx+rx+
   if(hit(X))A.mapPick();else if(hit(TR))A.ydm();else if(hit(SQ))A.srv();else if(hit(RB))$('mapKad').click();else if(hit(O)||hit(BACK)||hit(START))$('mapX').click()};
 
 /* ---------- MENYULAR: istiqamətə görə ən yaxın düyməyə keçir ---------- */
-const root=()=>{if(!$('ld').hidden)return $('ldE').hidden?null:$('ldE');const v=$('ftV');if(v&&!v.hidden)return v;for(const id of['menu','pause','jobs','mek','onl','over'])if($(id)&&!$(id).hidden)return $(id);return null};
+const root=()=>{if(!$('ld').hidden)return $('ldE').hidden?null:$('ldE');const v=$('ftV');if(v&&!v.hidden)return v;for(const id of['menu','pause','jobs','metro','mek','onl','over'])if($(id)&&!$(id).hidden)return $(id);return null};
 const list=r=>[...r.querySelectorAll('button,input,summary,a[href]')].filter(e=>!e.disabled&&e.type!='text'&&(e.checkVisibility?e.checkVisibility({visibilityProperty:true}):e.offsetParent)&&e.getBoundingClientRect().width>0);
 const box=e=>{const r=e.getBoundingClientRect();return A.ROT?{l:r.top,r:r.bottom,t:innerWidth-r.right,b:innerWidth-r.left}:{l:r.left,r:r.right,t:r.top,b:r.bottom}};
 /* picks() düymələri yenidən yaradır: yeri id və ya valideyn + sıra ilə yadda saxlanır */
@@ -62,7 +62,7 @@ const move=(r,d)=>{const c=ensure(r);if(!c)return;
   for(const e of list(r)){if(e===c)continue;const b=box(e),g=h?(sg>0?b.l-a.r:a.l-b.r):(sg>0?b.t-a.b:a.t-b.b),mid=h?((b.l+b.r)-(a.l+a.r))/2*sg:((b.t+b.b)-(a.t+a.b))/2*sg;if(mid<=2||g<-Math.min(h?b.r-b.l:b.b-b.t,h?a.r-a.l:a.b-a.t)*.5)continue;
     const o=h?Math.max(0,b.t-a.b,a.t-b.b):Math.max(0,b.l-a.r,a.l-b.r),q=h?Math.abs(b.t+b.b-a.t-a.b)/2:Math.abs(b.l+b.r-a.l-a.r)/2;if(h&&o>0)continue;const s=Math.max(0,g)+o*2+q*.15;if(s<bd){bd=s;best=e}}
   if(best)mark(best,true)};
-const back=r=>{const b={pause:'pGo',jobs:'jBack',onl:'onX',ftV:'ftVX'}[r.id];if(b)return $(b).click();/* imtahanı və nəticəni təsadüfən bağlamasın: yalnız geri düyməsini göstərir */const e=r.id=='mek'?r.querySelector('[data-a="hm"],[data-a="mn"]'):r.id=='over'?$('oMenu'):null;if(e)mark(e,true)};
+const back=r=>{const b={pause:'pGo',jobs:'jBack',metro:'mtX',onl:'onX',ftV:'ftVX'}[r.id];if(b)return $(b).click();/* imtahanı və nəticəni təsadüfən bağlamasın: yalnız geri düyməsini göstərir */const e=r.id=='mek'?r.querySelector('[data-a="hm"],[data-a="mn"]'):r.id=='over'?$('oMenu'):null;if(e)mark(e,true)};
 const menu=(dt,t)=>{const r=root();if(!r)return;ensure(r);const [lx,ly]=dz(ax[0],ax[1]),[,ry]=dz(ax[2],ax[3]);
   let d=dn(UP)||ly<-.55?0:dn(DN)||ly>.55?1:dn(LF)||lx<-.55?2:dn(RG)||lx>.55?3:-1;if(nav.w){if(d<0)nav.w=0;d=-1}
   if(d!==nav.d){nav.d=d;nav.t=t+380;if(d>=0)move(r,d)}else if(d>=0&&t>nav.t){nav.t=t+110;move(r,d)}
@@ -83,7 +83,7 @@ const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}
 
 /* ---------- FASİLƏ SƏHİFƏSİ: vəziyyət və düymələrin izahı ---------- */
 const info=()=>{const b=$('sGp'),h=$('gpH'),ok=!!pad;b.textContent='🎮 Geympad: '+(ok?'qoşulub':'yoxdur');b.setAttribute('aria-expanded',!h.hidden);if(h.hidden)return;
-  const li=[['RT / R2','qaz'],['LT / L2','əyləc və geri'],['Sol çubuq','sükan, piyada: yeri'],['Sağ çubuq','ətrafa bax'],['A / ✕','əl əyləci (drift), piyada: qaç'],['B / ○','siqnal'],['X / □','arxaya bax'],['Y / △','düş, min'],['RB / R1','kamera'],['LB / L1 (saxla)','yola qayıt'],['◄ ►','yana bax, məktəbdə: dönmə siqnalı'],['▼','məktəbdə: kəmər'],['▲','karyerada: işlər'],['Back / Share','xəritə'],['Start / Options','fasilə']];
+  const li=[['RT / R2','qaz'],['LT / L2','əyləc və geri'],['Sol çubuq','sükan, piyada: yeri'],['Sağ çubuq','ətrafa bax'],['A / ✕','əl əyləci (drift), piyada: qaç'],['B / ○','siqnal, piyada: metroya gir'],['X / □','arxaya bax'],['Y / △','düş, min'],['RB / R1','kamera'],['LB / L1 (saxla)','yola qayıt'],['◄ ►','yana bax, məktəbdə: dönmə siqnalı'],['▼','məktəbdə: kəmər'],['▲','karyerada: işlər'],['Back / Share','xəritə'],['Start / Options','fasilə']];
   h.innerHTML=(ok?pad.mapping=='standard'?'':'<span>Bu geympadın düzülüşü standart deyil, düymələr fərqli ola bilər.</span>':blocked?`<span>Bu pəncərədə geympad bağlıdır. Oyunu brauzerdə aç.</span><a href="${PAGES}" target="_blank" rel="noopener">Brauzerdə aç</a>`:'<span>Geympadı USB və ya Bluetooth ilə qoş, sonra onun istənilən düyməsini bas.</span>')+`<ul>${li.map(([a,c])=>`<li><b>${a}</b><span>${c}</span></li>`).join('')}</ul><button id="gpV">Titrəmə: ${A.cfg.gpv??1?'açıq':'bağlı'}</button>`;
   $('gpV').onclick=()=>{A.cfg.gpv=(A.cfg.gpv??1)?0:1;A.save();info();rum(9)}};
 $('sGp').onclick=()=>{$('gpH').hidden=!$('gpH').hidden;info()};
