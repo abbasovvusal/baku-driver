@@ -137,7 +137,7 @@ if(B.socar){const A=axis(B.socar),o=hero(A.x,A.z,9000),H=146,a0=A.L/2,b0=A.W/2,W
   for(const t of[Math.PI/4,3*Math.PI/4,5*Math.PI/4,7*Math.PI/4]){let p=null;for(let i=0;i<=30;i++){const q=pt(t,i/30,.35);if(p)beam(o.g('white'),p,q,1.1,0xf6f8f9,1);p=q}}
   o.srf('white',seg(48),2,(u,v)=>{const p=pt(u*TAU,1),c=W(1)(0,8+top(0,1)*(H-8)/H-3,0);return[lerp(p[0],c[0],v),lerp(p[1],c[1],v),lerp(p[2],c[2],v)]},0xc9d3d8);{const c=W(1)(-3,0,0);beam(o.g('steel'),[c[0],H-12,c[2]],[c[0],H+14,c[2]],.7,0xdfe5e8,.12)}
   const Q=clip(off(B.socar,8),5);slab(o.g('stone'),off(Q,2),0,.45,0xcfc9bd);walls(o.g('vitraj'),Q,.45,7.2,0xffffff,18);slab(o.g('white'),off(Q,1.4),7.2,.8,0xf4f5f4,0xb9bdbd);solid(off(Q,.6));
-  {const n=near(A.x,A.z,3);if(n){const l=hyp(n.x-A.x,n.z-A.z)||1,nx=(n.x-A.x)/l,nz=(n.z-A.z)/l,q=radial(Q,[A.x,A.z])(Math.atan2(nz,nx));sign(o,'SOCAR',A.x+nx*(q+1.7),9.6,A.z+nz*(q+1.7),Math.atan2(nx,nz),13,2.9,'#ffffff','#1b63ac')}}
+  {const n=near(A.x,A.z,3);if(n){const l=hyp(n.x-A.x,n.z-A.z)||1,nx=(n.x-A.x)/l,nz=(n.z-A.z)/l,q=radial(Q,[A.x,A.z])(Math.atan2(nz,nx));sign(o,window.APP?'NEFT':'SOCAR',A.x+nx*(q+1.7),9.6,A.z+nz*(q+1.7),Math.atan2(nx,nz),13,2.9,'#ffffff','#1b63ac')}}
   RS(A.x,A.z,46,42,A.h,26);o.end()}
 
 /* ================= TELEQÜLLƏ (310 m) ================= */
