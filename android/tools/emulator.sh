@@ -24,6 +24,11 @@ for i in $(seq 150); do
 done
 echo "booted after $SECONDS s"
 adb shell settings put global window_animation_scale 0
+# Android's one-time "Viewing full screen" notice covers the app and takes the first back presses
+adb shell settings put secure immersive_mode_confirmations confirmed
+# no graphics card on GitHub's machines: a smaller screen keeps the game fast enough to test
+adb shell wm size 720x1600
+adb shell wm density 320
 adb shell cmd connectivity airplane-mode enable
 adb shell dumpsys webviewupdate | grep -i current | tee "$out/webview.txt" || true
 adb install "$apk"
