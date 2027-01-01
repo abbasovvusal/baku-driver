@@ -47,3 +47,32 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: emulator, path: shots, retention-days: 14 }
+  # Keeps the newest files in one draft release. Drafts are visible only to people who can write to the repository.
+  deliver:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { contents: write }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: android }
+      - name: Replace the draft release
+        run: |
+          zip -qr0 android.zip android
+          gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.draft and .name == "Android build") | .id' | while read -r id; do gh api -X DELETE "repos/$GH_REPO/releases/$id"; done
+          gh release create android-build android.zip --draft --title "Android build" --notes "Unsigned build of $GITHUB_SHA. Made by the Android workflow, replaced on every run."
+  deliver-test:
+    needs: [deliver, emulator]
+    if: ${{ !cancelled() && needs.deliver.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { contents: write }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: emulator, path: emulator }
+      - name: Add the emulator screenshots and logs
+        run: |
+          zip -qr0 emulator.zip emulator
+          gh release upload android-build emulator.zip --clobber
