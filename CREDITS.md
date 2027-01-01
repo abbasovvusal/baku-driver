@@ -172,3 +172,7 @@ The 18 crash, scrape, glass, wall, pole and tree sounds were mixed for this game
 ## Engine, horn and traffic sounds (`motor.js`)
 
 Made for this game, no recordings are used. The sounds are computed on the device from each vehicle's engine layout (firing order, exhaust pipe length, muffler, intake, valve and diesel noise).
+
+## Getting up, walking and running of fallen riders (`moto/hereket.json`)
+
+"The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." CMU places no restrictions on the use of the data. BVH conversion by Bruce Hahne (cgspeed.com). Clips used: 139_16 and 140_09 (getting up), 16_15 (walk), 16_35 (jog), 09_01 (run); reduced here to limb directions at 30 frames per second.
