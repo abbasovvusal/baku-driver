@@ -12,7 +12,7 @@ sdkmanager --install emulator platform-tools "$img" >/dev/null
 # avdmanager and the emulator look for devices in different folders on GitHub's machines unless told where
 export ANDROID_AVD_HOME="$HOME/.android/avd"
 mkdir -p "$ANDROID_AVD_HOME"
-sudo apt-get install -y -qq libpulse0 >/dev/null
+sudo apt-get update -qq && sudo apt-get install -y -qq libpulse0 >/dev/null
 echo no | avdmanager create avd -n t -k "$img" -d pixel_6 --force
 emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 6144 -cores 4 >"$out/emulator.log" 2>&1 &
 emu=$!
