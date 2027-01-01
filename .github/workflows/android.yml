@@ -14,9 +14,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      # by name: checkout does not know this repository's SHA-256 commit ids
-      - uses: actions/checkout@v4
-        with: { ref: '${{ github.ref }}' }
+      # git clone instead of actions/checkout: this repository uses SHA-256 commit ids, which checkout does not support
+      - name: Get the code
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
@@ -38,8 +38,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-        with: { ref: '${{ github.ref }}', sparse-checkout: android/tools }
+      - name: Get the code
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
       - uses: actions/download-artifact@v4
         with: { name: android, path: out }
       - name: Play the debug build offline in an emulator
