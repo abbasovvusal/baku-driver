@@ -1,5 +1,6 @@
 package io.github.abbasovvusal.bakusurucusu;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
@@ -174,10 +175,12 @@ public class MainActivity extends Activity {
         });
     }
 
+    /** Only Android 12 and older call this; newer versions use the callback registered in onCreate. */
     @Override
     @SuppressWarnings("deprecation")
+    @SuppressLint("GestureBackNavigation")
     public void onBackPressed() {
-        back(); // Android 12 and older
+        back();
     }
 
     private boolean webViewOk() {
