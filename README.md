@@ -1,6 +1,6 @@
 # Bakı sürücüsü
 
-Bakı və Abşeron yollarında brauzerdə oynanan 3D maşın oyunu. Kompüterdə və telefonda (landşaft) işləyir.
+Bakı və Abşeron yollarında brauzerdə oynanan 3D maşın oyunu. Xəritə 1:1 ölçüdədir (1 vahid = 1 metr). Kompüterdə və telefonda (landşaft) işləyir.
 
 **Rejimlər:** sərbəst sürüş, küçə yarışı (beta), sürücülük məktəbi (beta), yeni sürücü (beta), karyera (beta).  
 **İdarə:** oxlar və ya WASD, Boşluq əl əyləci, H siqnal, F maşından və ya motosikldən düş/min, G (piyada, metro girişində) metro, C kamera, M xəritə, Q/E/X yanlara və arxaya baxmaq, siçanı (telefonda barmağı) ekranda sürüşdürmək sağa-sola və yuxarı-aşağı baxmaq, T yola qayıt. Telefonda ekrandakı düymələr; fasilə menyusunda "İdarə" ilə ekran sükanına və ya telefonu əyməyə keçmək olur.  
@@ -31,7 +31,8 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 | `trees/`, `trees.js` | ağaclar, kollar və ot (Poly Haven, CC0) |
 | `karyera.js` | karyera: səviyyələr, gündəlik tapşırıqlar, evakuator; küçə yarışının pul mükafatları |
 | `metro-yol.js` | metro ilə sürətli keçid: stansiya sxemi, qatar, çıxışda yerə qoymaq |
-| `osm/merkez11.js` | Mərkəzin 1:1 ölçülü sınaq sahəsi (dənizdə ayrıca ada, x 10000, z 12000) |
+| `osm/merkez.js` | Mərkəz küçələrinin eni, zolaqları, sürət hədləri, avtobus zolaqları və işıqforları (OpenStreetMap) |
+| `osm/t/` | bütün Abşeronun evləri, 2400 m-lik xanalarda |
 | `yenisurucu.js` | "Yeni sürücü" rejimi: PNDR qutusu, pedal gücü, kəmər və siqnal, sıxlıq səviyyələri, səhvin izahı |
 | `qapi.js` | sürücü qapısı: modeldən kəsilməsi, açılıb-örtülməsi, personajın minib-düşməsi |
 | `geympad.js` | geympad: sürüş, xəritə, foto rejimi və menyular, zərbədə titrəmə |

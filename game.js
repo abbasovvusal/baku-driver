@@ -772,7 +772,7 @@ const easeR=(P_,R0)=>{const rad=(L,i)=>{const a=L[i-1],b=L[i],c=L[i+1],d=(b.x-a.
   let Q=even(P_);for(let it=0;it<600;it++){const b=bad(Q);if(!b.length)break;const m=new Set;for(const i of b)for(let j=i-1;j<=i+1;j++)if(j>0&&j<Q.length-1)m.add(j);const N_=Q.map(p=>({x:p.x,z:p.z}));for(const i of m){N_[i].x=lerp(Q[i].x,(Q[i-1].x+Q[i+1].x)/2,.6);N_[i].z=lerp(Q[i].z,(Q[i-1].z+Q[i+1].z)/2,.6)}Q=N_;if(it%25==24)Q=even(Q,Q.length-1)}return Q};
 /* düz hissədə artıq nöqtələr: 40 m-dən seyrək olmadan və oxdan 12 sm-dən az sapmaqla */const thin=L=>{const o=[L[0]];let a=0;for(let i=1;i<L.length-1;i++){const k=L[a],b=L[i+1],u=b.x-k.x,w=b.z-k.z,l=hyp(u,w)||1;let ok=l<40;for(let j=a+1;ok&&j<=i;j++)ok=Math.abs((L[j].x-k.x)*w-(L[j].z-k.z)*u)/l<.12;if(!ok){o.push(L[i]);a=i}}o.push(L.at(-1));return o};
 /* real birtərəfli küçələr (osm/birteref.js): 1 = hərəkət yolun nöqtələrinin sırası ilə, -1 = əksinə. Kənar həmişə hərəkət istiqamətinə çevrilir (e.a -> e.b), e.bt = eni boyu birtərəfli küçə */const BTR=window.BTR||new Set,btD=(a,b)=>!a||!b?0:BTR.has(a+'|'+b)?1:BTR.has(b+'|'+a)?-1:0;
-/* ext (osm/merkez11.js, 1:1 sahə): ln birtərəfli küçənin zolaq sayı, lim sürət həddi, bs avtobus zolağı */const roads=ROADS.map(([name,w,ctl,ru,ring,lt,ext],ri)=>{
+/* ext (osm/merkez.js): ln birtərəfli küçənin zolaq sayı, lim sürət həddi, bs avtobus zolağı */const roads=ROADS.map(([name,w,ctl,ru,ring,lt,ext],ri)=>{
   const cp=ctl.map(c=>typeof c=='string'?P(...N[c]):P(...c));
   const cur=new T.CatmullRomCurve3(cp.map(p=>new T.Vector3(p.x,0,p.z)),false,'centripetal');
   const pts=[],nk=[];let prev=-1,ed=null,dr=0,ki=0;const n=cp.length-1,ks=ctl.filter(c=>typeof c=='string');
@@ -2929,7 +2929,7 @@ const bigMap=()=>{const c=$('big'),d=Math.min(devicePixelRatio||1,2),w=VW(),h=VH
   if(GZ()&&finesOn()&&k>.12)for(const c of RAD){const [x,y]=f({x:c.x-c.gz*c.half,z:c.z+c.gx*c.half});if(x<-20||y<-20||x>w+20||y>h+20)continue;const s=clamp(k*8,5,9);g.fillStyle='#fff';g.strokeStyle='#d8262b';g.lineWidth=s*.4;g.beginPath();g.arc(x,y,s,0,7);g.fill();g.stroke();if(s>7){g.fillStyle='#111';g.font='800 '+Math.round(s*(c.lim>99?.8:1))+'px Arial,sans-serif';g.fillText(c.lim,x,y+.5)}}
   for(const p of PLACES){const [x,y]=f(p);boxes.push([x,y,12,12]);g.fillStyle=cfg.seen.includes(p.name)?'#ffd24a':'#fff';g.strokeStyle='#2b1038';g.lineWidth=2.5;g.beginPath();g.arc(x,y,6,0,7);g.fill();g.stroke()}
   const lab=(t,x,y,s,col,bg)=>{g.font='700 '+s+'px "Fira Sans Extra Condensed","Arial Narrow",sans-serif';const m=g.measureText(t).width+8;for(const [ax,ay] of[[0,-15],[m/2+9,0],[-m/2-9,0],[0,16]])if(fits(x+ax,y+ay,m,s+4)){g.strokeStyle=bg;g.lineWidth=4;g.strokeText(t,x+ax,y+ay);g.fillStyle=col;g.fillText(t,x+ax,y+ay);return}};
-  for(const p of PLQ){const [x,y]=f(p);lab(p.name,x,y,15,'#fff','#2b1038')}
+  for(const p of PLACES){const [x,y]=f(p);lab(p.name,x,y,15,'#fff','#2b1038')}
   if(cfg.kad!==0)streetNames(g,f,k,w,h,fits);
   g.font='700 20px "Fira Sans Extra Condensed",sans-serif';g.fillStyle='#e6f5f9';g.fillText('Xəzər dənizi',...f(P(.356,.885)));
   if(ON)ON.big(g,f);const [x,y]=f(pl);g.translate(x,y);g.rotate(Math.PI-pl.h);g.fillStyle='#ff6b2c';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(0,-14);g.lineTo(10,11);g.lineTo(0,6);g.lineTo(-10,11);g.closePath();g.stroke();g.fill()};
