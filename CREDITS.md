@@ -27,6 +27,11 @@ This game uses third-party assets. Authors and licenses are listed below; full l
 - Interior props: **Poly Haven**, https://polyhaven.com/models , license **CC0 1.0** (`LICENSES/CC0-1.0.txt`): BarberShopChair_01, CashRegister_01, Chandelier_01, Sofa_01, WoodenChair_01, WoodenTable_01, bananas, bar_chair_round_01, book_encyclopedia_set_01, boombox, brass_pot_01, brass_vase_01, brass_vase_02, brass_vase_03, brass_vase_04, cardboard_box_01, ceramic_vase_01, ceramic_vase_02, ceramic_vase_03, ceramic_vase_04, classic_laptop, croissant, dining_chair_02, exterior_aircon_unit, food_apple_01, food_avocado_01, food_kiwi_01, food_lime_01, food_pears_asian_01, food_pomegranate_01, lemon, mid_century_lounge_chair, modern_arm_chair_01, pachira_aquatica_01, plastic_crate_01, potted_plant_01, potted_plant_02, potted_plant_04, power_box_01, sofa_02, sweet_potato, tea_set_01, television_02, vintage_grandfather_clock_01, watering_can_metal_01, wicker_basket_01, wine_bottles_01, wooden_crate_01, yellow_onion.
 - Sign lettering (rendered into the picture, no font files included), SIL Open Font License 1.1: Lobster, Pacifico, Kaushan Script, Playfair Display SC, Poppins, Sansita, Fira Sans Extra Condensed, Alegreya Sans (Google Fonts).
 
+## Mətbuat köşkləri / Press kiosks (`kosk/`, `kosk.js`)
+
+- `kosk.webp`: modelled and rendered for this game with Blender Cycles. Magazine covers, newspapers and posters are invented and use pictures of this game itself; no photo is used.
+- Lettering (rendered into the picture, no font files included), SIL Open Font License 1.1: Lobster, Playfair Display SC, Fira Sans Extra Condensed (Google Fonts).
+
 ## Minik maşınları / Passenger cars (`cars2/`)
 
 Source: **OpenX Assets** release 2025-08-21, https://github.com/vevalabs/openx-assets  
