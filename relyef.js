@@ -31,7 +31,16 @@ const setU=u=>{u.yT={value:tx};u.yP={value:P}};
 let hooked=false;const hook=ren=>{if(hooked)return;if(!ren.capabilities.isWebGL2){P[3]=0;return}hooked=true;
   /* yalnız relyef sahəsinin yanında kamera və kəsmə dəyişir */const r0=ren.render;ren.render=function(s,c){const p=c.isPerspectiveCamera&&s.userData.yRel&&push(c);try{return r0.call(this,s,c)}finally{if(p)pop(c)}}};
 /* shader hissələri: bütün hazır materiallar bunları işlədir */{K.logdepthbuf_pars_vertex+='\n#define YREL\n'+FN;
-K.project_vertex=K.project_vertex.replace('mvPosition = modelViewMatrix * mvPosition;','highp vec4 yW=modelMatrix*mvPosition;\nmvPosition = modelViewMatrix * mvPosition;\nmvPosition.xyz+=viewMatrix[1].xyz*yH(yW.xz);');
+/* three.js sprite, nöqtə və xətt materiallarına viewMatrix göndərmir (sıfır qalır), yuxarı istiqamət modelin matrisindən tapılır */
+K.logdepthbuf_pars_vertex+=`
+#if defined(YINV)&&__VERSION__>=300
+#define YUP (mat3(modelViewMatrix)*(inverse(mat3(modelMatrix))*vec3(0.,1.,0.)))
+#else
+#define YUP viewMatrix[1].xyz
+#endif
+`;for(const c of['SpriteMaterial','PointsMaterial','LineBasicMaterial'])T[c].prototype.defines={YINV:1};
+
+K.project_vertex=K.project_vertex.replace('mvPosition = modelViewMatrix * mvPosition;','highp vec4 yW=modelMatrix*mvPosition;\nmvPosition = modelViewMatrix * mvPosition;\nmvPosition.xyz+=YUP*yH(yW.xz);');
 K.worldpos_vertex=K.worldpos_vertex.replace('worldPosition = modelMatrix * worldPosition;','worldPosition = modelMatrix * worldPosition;\n\tworldPosition.y+=yH(worldPosition.xz);');
 K.defaultnormal_vertex=K.defaultnormal_vertex.replace('transformedNormal = normalMatrix * transformedNormal;',`transformedNormal = normalMatrix * transformedNormal;
 /* divarların normalı yamacdan asılı deyil: yalnız üzü yuxarı olanlar hesablanır */{highp float yA=dot(transformedNormal,viewMatrix[1].xyz);if(yA>.6){highp vec4 yQ=vec4(position,1.);
@@ -39,7 +48,7 @@ K.defaultnormal_vertex=K.defaultnormal_vertex.replace('transformedNormal = norma
 yQ=instanceMatrix*yQ;
 #endif
 highp vec2 yN=yD((modelMatrix*yQ).xz);transformedNormal-=yA*(yN.x*viewMatrix[0].xyz+yN.y*viewMatrix[2].xyz);}}`);
-for(const k in T.ShaderLib){const s=T.ShaderLib[k];if(k=='sprite')s.vertexShader=s.vertexShader.replace(/vec4 mvPosition = modelViewMatrix \* vec4\( 0.0, 0.0, 0.0, 1.0 \);/,m=>m+'\nmvPosition.xyz+=viewMatrix[1].xyz*yH(modelMatrix[3].xz);');if(/logdepthbuf_pars_vertex/.test(s.vertexShader))setU(s.uniforms)}}
+for(const k in T.ShaderLib){const s=T.ShaderLib[k];if(k=='sprite')s.vertexShader=s.vertexShader.replace(/vec4 mvPosition = modelViewMatrix \* vec4\( 0.0, 0.0, 0.0, 1.0 \);/,m=>m+'\nmvPosition.xyz+=YUP*yH(modelMatrix[3].xz);');if(/logdepthbuf_pars_vertex/.test(s.vertexShader))setU(s.uniforms)}}
 /* oyunun öz ShaderMaterial-ları: "modelViewMatrix*…vec4(p,1.)" və "viewMatrix*vec4(p,1.)" ifadələri relyefli variantla əvəz olunur */
 const wrap=(s,key,fn)=>{let o='',i=0;for(;;){const k=s.indexOf(key,i);if(k<0)return o+s.slice(i);let q=k+key.length;const inst=s.startsWith('instanceMatrix*',q)?15:0,a=q;q+=inst;if(/\w/.test(s[k-1]||'')||!s.startsWith('vec4(',q)){o+=s.slice(i,k+key.length);i=k+key.length;continue}let d=0,e=q+4;do{if(s[e]=='(')d++;if(s[e]==')')d--;e++}while(d);const arg=s.slice(a,e);if(!/,1\.\)$/.test(arg)){o+=s.slice(i,e);i=e;continue}o+=s.slice(i,k)+fn+'('+arg+')';i=e}};
 T.Material.prototype.onBeforeCompile=function(s){if(!this.isShaderMaterial||this.userData.yOff||/\bYREL\b|logdepthbuf_pars_vertex|main\(\)\{v=uv;gl_Position=vec4/.test(s.vertexShader))return;let v=wrap(wrap(s.vertexShader,'modelViewMatrix*','yMV'),'viewMatrix*','yV');if(v===s.vertexShader)return;v=v.replace(/\bcameraPosition\b/g,'yE()');
