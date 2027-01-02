@@ -394,7 +394,7 @@ for(const o of CK.values()){const g=o.g.geo();g.computeBoundingSphere();const m=
 let fr=0,clkM=-1;
 return{get wheelG(){return wheelG},heroes,kit:{M,night,nightM,mkGlass,hero,heroR:(x,z,far)=>hero(x,z,far,1),solidR:mkS(K.raw),beam,cen,scl,off,walls,cap,slab,solid,axis,sign,clear},
  update(dt,cam,hour,race,fogFar,touch){fr++;const t=time.value;
-  if(fr%15==1){for(const h of heroes){const s=h.rl||2,d=hyp(h.x*s-cam.x,h.z*s-cam.z)-(h.r||60)*s,lim=Math.min(h.far*(s>1?1.4:1)*(K.touch?.6:1)*(race?1.42:1),fogFar+80),on=race?true:d<lim;for(const m of h.ms)m.visible=on}
+  if(fr%15==1){for(const h of heroes){const s=h.rl||2,d=hyp(h.x*s-cam.x,h.z*s-cam.z)-(h.r||60)*s,lim=Math.min(h.far*(s>1?2:1.5)*(K.touch?.5:1)*(race?1.42:1),fogFar+80),on=race?true:d<lim;for(const m of h.ms)m.visible=on}
     for(const m of night)m.emissiveIntensity=glow.value*(m.userData.k||1);mSignM.emissiveIntensity=.35+glow.value*.6;const mm=Math.floor(hour*60/5);if(mm!=clkM&&clkO.ms[0]?.visible){clkM=mm;clkDraw(hour)}}
   if(wheelG)wheelG.rotation.z=t*.05;if(carG)carG.rotation.y=t*.5;
   if(!race){for(const q of boats){const a=q.ph+t*q.v;q.m.position.set(q.cx+Math.cos(a)*q.a,Math.sin(t*1.1+q.ph)*.08,q.cz+Math.sin(a)*q.c);q.m.rotation.set(Math.sin(t*.9+q.ph)*.02,Math.atan2(-Math.sin(a)*q.a,Math.cos(a)*q.c),Math.sin(t*.7+q.ph)*.035)}for(const q of boats)q.m.visible=true}else for(const q of boats)q.m.visible=false;
