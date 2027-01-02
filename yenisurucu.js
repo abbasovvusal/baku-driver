@@ -1,0 +1,99 @@
+'use strict';
+/* "Yeni sürücü" rejimi: Bakı yollarını öyrənmək üçün sakit sürüş. Cərimə, polis, zədə və yanacaq yoxdur.
+   PNDR qutusu, yüngül basılan pedallar, kəmər və dönmə siqnalı, sıxlıq səviyyələri, səhvin izahı.
+   mkYeniSurucu(K): K oyunun köməkçiləridir (game.js). Sürət həddi oyunun ümumi həddidir, küçənin real nişanı deyil. */
+document.body.insertAdjacentHTML('beforeend',`<style>
+#ysb{position:absolute;left:calc(12px + var(--sl));bottom:calc(56px + var(--sb));display:flex;gap:6px;align-items:stretch}#ysb[hidden]{display:none}
+#ysb button{background:#2b1038cc;border:2px solid #ffffff60;min-width:48px;min-height:46px;font-weight:700;font-size:15px;padding:0 9px}#ysb svg{width:22px;height:22px;fill:#fff;display:block;margin:auto}
+#ysb .on{background:#1f7a45;border-color:#fff}#ysb .bl{background:#ffa21a}#ysb .bad{background:#a3202c}
+#ysG{display:flex;background:#150a1ce0;border:2px solid #ffffff80;border-radius:12px;overflow:hidden}#ysG button{background:none;border:0;border-radius:0;min-width:42px;min-height:42px;font-size:22px;font-weight:800;padding:0;color:#ffffffa0}#ysG button[aria-pressed=true]{background:#fff;color:#2b1038}#ysG.no{animation:ysno .3s 2}@keyframes ysno{50%{border-color:#ff5a4a;background:#5a1420}}
+#ysQ,#ysE{display:none;position:absolute;background:#2b1038b3;border:2px solid #ffffff60;width:72px;height:44px;padding:0;font-size:14px;font-weight:700;touch-action:none}
+.touch #ysQ,.touch #ysE{display:block}#ysQ[hidden],#ysE[hidden]{display:none!important}
+.touch #ysb{bottom:calc(172px + var(--sb))}.rot .touch #ysb,.rot #ysb{bottom:calc(120px + var(--sb))}.rot .btns #ysb{bottom:calc(138px + var(--sb))}.tilt #ysb{bottom:calc(80px + var(--sb))!important}
+#ysQ{left:calc(12px + var(--sl));bottom:calc(228px + var(--sb))}.rot #ysQ{bottom:calc(174px + var(--sb))}.rot .btns #ysQ{bottom:calc(192px + var(--sb))}.tilt #ysQ{bottom:calc(134px + var(--sb))!important}
+#ysE{right:calc(10px + 72px + 8px + var(--sr));bottom:calc(58px + 150px*var(--k,1) + 22px + var(--sb))}.rot #ysE{bottom:calc(8px + 150px*var(--k,1) + 16px + var(--sb))}.big #ysE{--k:1.18}.rot .big #ysE{--k:1.1}
+@media (max-height:480px) and (orientation:landscape){.touch #ysb{bottom:calc(120px + var(--sb))}.touch.btns #ysb{bottom:calc(138px + var(--sb))}#ysQ{bottom:calc(174px + var(--sb))}.btns #ysQ{bottom:calc(192px + var(--sb))}#ysE{bottom:calc(8px + 150px*var(--k,1) + 16px + var(--sb))}.big #ysE{--k:1.1}}
+.cmp #ysb button{font-size:13px;min-height:42px;min-width:44px;padding:0 7px}.cmp #ysG button{font-size:20px;min-width:39px;padding:0}
+@media (max-width:430px){html:not(.rot) #ysE{--k:.9}html:not(.rot) .big #ysE{--k:1.03}html:not(.rot) #ysb{gap:4px}html:not(.rot) #ysb button{min-width:38px}html:not(.rot) #ysG button{min-width:34px}/* dik ekran: kəmər sükan tərəfdə, əl əyləcini örtməsin */html:not(.rot) .touch #ysK{position:absolute;left:80px;bottom:calc(100% + 10px)}}
+/* pedal nə qədər basılıb */.ysm #gas,.ysm #brk{position:relative;overflow:hidden}.ysm #gas.on,.ysm #brk.on{transform:none}
+.ysm #gas{background:linear-gradient(0deg,#ffb27a calc(var(--f,0)*100%),#e0642a calc(var(--f,0)*100%));color:#250a02}.ysm #brk{background:linear-gradient(0deg,#fff calc(var(--f,0)*100%),#cbbdd8 calc(var(--f,0)*100%))}
+#ysR{margin:0;background:var(--deep);border-radius:10px;padding:7px 12px;font-size:15px;line-height:1.25}.cmp #ysR{font-size:12px;padding:4px 9px}
+</style>`);
+document.getElementById('hud').insertAdjacentHTML('beforeend',`<div id="ysb" hidden><button id="ysL" aria-label="Sol siqnal"><svg viewBox="0 0 24 24"><path d="M11 3v5h11v8H11v5L1 12z"/></svg></button><div id="ysG" role="group" aria-label="Sürət qutusu">${[...'PRND'].map(g=>`<button data-g="${g}" aria-pressed="false">${g}</button>`).join('')}</div><button id="ysW" aria-label="Sağ siqnal"><svg viewBox="0 0 24 24"><path d="M13 3v5H2v8h11v5l10-9z"/></svg></button><button id="ysK">Kəmər</button></div><button id="ysQ" hidden>‹ Bax</button><button id="ysE" hidden>Bax ›</button>`);
+{const p=document.createElement('p');p.id='ysR';p.hidden=true;let h=document.querySelector('#pause h2');while(h.parentElement.id!='pause')h=h.parentElement;h.insertAdjacentElement('afterend',p)}
+
+window.mkYeniSurucu=K=>{
+const {$,clamp,hyp,angd,near,along,roads,nodeE,inJ,tlS,REDL,roadLim,limHud,place,say,ding,ring,goal,km,inp,cfg,save}=K;
+const GR='PRND',LV=[['Boş yol','maşın çox azdır'],['Sakit','maşın azdır'],['Real','saata görə']];
+const lv=()=>LV[cfg.ysd]?cfg.ysd:0;
+const vo=t=>{try{K.voice(t)}catch(_){}},tell=(a,b,t=3)=>{say(a,b||'',t);vo(a+'. '+(b||''))};
+let on=false,g='P',sig=0,belt=0,sigT=0,sigOn=false,blk=null,bkT=9,hT={},M={},J=null,G=0,x0=0,z0=0,mv=0,T=0,beep=0,pr=null,prK=null,sigAt=0;
+const hint=(k,a,b,t=2)=>{if(T-(hT[k]??-99)<4)return;hT[k]=T;say(a,b,t)};
+
+/* ---------- DÜYMƏLƏR: qutu, siqnal, kəmər, yana baxış ---------- */
+const hud=()=>{for(const b of $('ysG').children)b.setAttribute('aria-pressed',b.dataset.g==g);$('ysK').className=belt?'on':'bad';$('ysK').textContent=belt?'Kəmər ✓':'Kəmər';const c=s=>sig==s?(sigOn?'bl':'on'):'';$('ysL').className=c(1);$('ysW').className=c(-1)};
+const no=(a,b)=>{const e=$('ysG');e.classList.remove('no');void e.offsetWidth;e.classList.add('no');ring(240,.12,.12);say(a,b,2.2)};
+/* real qutuda olduğu kimi: P-dən çıxmaq üçün əyləc basılı olmalıdır, D və R arasında və P-yə dayanandan sonra keçilir */
+const setG=k=>{if(!on||k==g||!GR.includes(k))return;const v=Math.abs(K.pl.vf||0),br=bkT<.9;
+  if(g=='P'&&!br)return no('Əvvəl əyləci bas','Əyləc basılı olmasa qutu P-dən çıxmır');
+  if(k=='P'&&v>.6)return no('Əvvəl tam dayan','P yalnız dayanmış maşın üçündür');
+  if((k=='R'&&K.pl.vf>.9)||(k=='D'&&K.pl.vf<-.9))return no('Əvvəl dayan',k=='R'?'Geri ötürücüyə dayanandan sonra keç':'İrəli getmək üçün əvvəl dayan');
+  if((k=='R'||k=='D')&&!br&&v<.6&&g=='N')return no('Əvvəl əyləci bas','N-dən '+k+'-yə keçəndə maşın özü tərpənə bilər');
+  g=k;ring(520,.035,.07);hud();if(k=='R'&&!hT.r){hT.r=1;say('R: geri','Əyləci yavaş burax, maşın özü geri gedəcək. Arxaya bax (X)',2.6)}else if(k=='N'&&!hT.n){hT.n=1;say('N: neytral','Mühərrik təkərlərə güc vermir',2)}};
+const shift=d=>setG(GR[clamp(GR.indexOf(g)+d,0,3)]);
+const setSig=s=>{sig=sig==s?0:s;sigT=0;sigOn=!!sig;sigAt=T;ring(700,.08,.05);hud()},setBelt=()=>{belt=belt?0:1;ring(belt?520:380,.12,.08);hud()};
+$('ysL').onclick=()=>setSig(1);$('ysW').onclick=()=>setSig(-1);$('ysK').onclick=setBelt;
+/* başqa barmaq əyləcdə olanda da işləsin deyə click yox, pointerdown */$('ysG').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();setG(b.dataset.g)}});$('ysG').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0)setG(b.dataset.g)});
+for(const [id,k] of[['ysQ','q'],['ysE','e']]){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();K.look[k]=1;K.look.idle=0});for(const t of['pointerup','pointercancel','pointerleave'])b.addEventListener(t,()=>{K.look[k]=0;K.look.idle=0})}
+addEventListener('keydown',e=>{if(!on||K.state!='play'||e.repeat||e.target.type=='text')return;const c=e.code,i=/^(Digit|Numpad)[1-4]$/.test(c)?+c.at(-1)-1:-1;if(i>=0)setG(GR[i]);if(c=='KeyZ'||c=='Comma')setSig(1);if(c=='KeyV'||c=='Period')setSig(-1);if(c=='KeyB')setBelt()});
+
+/* ---------- PEDAL VƏ QUTU ---------- */
+/* ct.lon: uzununa hərəkət. eng: bu sürətdə mühərrikin təkanı, sl: mailliyin tangensi (yoxuşa müsbət) */
+const ct={gas:0,brk:0,hold:0,g:'P',cst:0,lon:null},P={g:0,b:0};
+const ease=(a,b,up,dn,dt)=>a<b?Math.min(b,a+up*dt):Math.max(b,a-dn*dt);
+const ctl=(gas,brk,dt)=>{/* klaviaturada pedal tədricən basılır, barmaq və geympadda gücü əl verir */const an=gas>0&&gas<1||brk>0&&brk<1;P.g=ease(P.g,gas,an?5:1.3,6,dt);P.b=ease(P.b,brk,an?8:3.2,8,dt);if(brk>.05)bkT=0;else bkT+=dt;
+  const v=Math.abs(K.pl.vf||0);if(gas>.1&&v<1&&(g=='P'||g=='N'))hint('gp',g+'-dədir',g=='P'?'Əyləci bas və D-yə keç':'Hərəkət üçün əyləci bas və D-yə keç');
+  ct.g=g;ct.gas=P.g;ct.brk=P.b;ct.cst=g=='N'||v<2.3?1:0;return ct};
+ct.lon=(vf,dt,eng,wet,sl)=>{const d=g=='D'?1:g=='R'?-1:0;let a=-9.4*sl;if(g=='P')return vf-Math.sign(vf)*Math.min(Math.abs(vf),9*dt);
+  if(d){const q=P.g**1.15,u=vf*d;a+=d*(d>0?Math.min(eng*.55,4.4)*q:2.4*q*Math.max(0,1-u/6));/* əyləc buraxılanda maşın yavaş tərpənir */a+=d*clamp((1.8-u)*1.4,0,1.5)}
+  vf+=a*dt;return vf-Math.sign(vf)*Math.min(Math.abs(vf),9.5*P.b**1.25*wet*dt)};
+
+/* ---------- SƏHVLƏR: nə səhv oldu və necə edilməlidir ---------- */
+const NM={sig:'dönmə siqnalı',red:'qırmızı işıq',spd:'sürət',ow:'əks istiqamət',lane:'qarşı zolaq',belt:'kəmər',go:'tərpənmə siqnalı',hit:'toxunma',ped:'piyada'};
+const sum=()=>Object.values(M).reduce((a,b)=>a+b,0),rep=()=>{const L=Object.entries(M).sort((a,b)=>b[1]-a[1]);return L.length?'Səhv: '+sum()+' ('+L.map(([k,n])=>NM[k]+' '+n).join(', ')+')':'Bu sürüşdə səhv yoxdur'};
+const mist=(k,a,b)=>{M[k]=(M[k]||0)+1;ring(300,.2,.18);tell(a,b,3.4);$('ysR').hidden=false;$('ysR').textContent=rep()};
+const hit=(v,kind)=>{if(!on||v<.8&&kind!='ped'||T-(hT.hit??-9)<3)return;hT.hit=T;if(kind=='ped')mist('ped','Piyadanı vurdun','Keçidə yaxınlaşanda ayağını əyləcin üstündə saxla');else mist('hit',kind=='car'?'Maşına toxundun':'Maneəyə toxundun','Qabaqdakı maşınla ara saxla, dar yerdə yavaş get')};
+
+/* ---------- MARŞRUT: növbəti dönmə ---------- */
+/* marşrut xətti üzrə qabaqdakı ilk dönmə: {d məsafə, s 1 sol / -1 sağ} */
+const nextTurn=()=>{const R=K.route;if(!R||R.length<2)return null;const S=[];let s=0,n=0;for(let i=0;i<R.length-1&&s<210;i++){const a=R[i],b=R[i+1],l=hyp(b.x-a.x,b.z-a.z);for(;n<=s+l&&l>0;n+=4)S.push([a.x+(b.x-a.x)*(n-s)/l,a.z+(b.z-a.z)*(n-s)/l]);s+=l}
+  const h=(i,j)=>Math.atan2(S[j][0]-S[i][0],S[j][1]-S[i][1]);for(let i=3;i<S.length-3;i++){const a=angd(h(i-3,i),h(i,i+3));if(Math.abs(a)<.6||!inJ(S[i][0],S[i][1]))continue;let m=i,w=Math.abs(a);for(let j=i+1;j<Math.min(i+5,S.length-3);j++){const q=Math.abs(angd(h(j-3,j),h(j,j+3)));if(q>w){w=q;m=j}}const t=angd(h(m-3,m),h(m,m+3));return{d:m*4,s:Math.sign(t),x:S[m][0],z:S[m][1],u:Math.abs(t)>2.4}}return null};
+const guide=()=>{pr=K.target?nextTurn():null;if(!pr||pr.u)return;if(!prK||hyp(prK.x-pr.x,prK.z-pr.z)>18)prK={x:pr.x,z:pr.z,f:0};const d=pr.d;if(d<Math.max(26,K.pl.vf*2.6)){if(prK.f<2){prK.f=2;if(sig!=pr.s)tell(pr.s>0?'Sola dön':'Sağa dön',(pr.s>0?'Sol':'Sağ')+' siqnalı ver, güzgüyə bax',2.2);else vo(pr.s>0?'Sola dön':'Sağa dön')}}else if(d<Math.max(70,K.pl.vf*7)&&!prK.f){prK.f=1;tell(km(d)+' sonra '+(pr.s>0?'sola':'sağa'),(pr.s>0?'Sol':'Sağ')+' zolağa keç və siqnalı hazırla',2.8)}};
+
+/* ---------- HƏR KADR ---------- */
+const checks=dt=>{const p=K.pl,v=Math.abs(p.vf),kmh=v*3.6,n=p.n,fx=Math.sin(p.h),fz=Math.cos(p.h);
+  /* kəmər */if(!belt&&kmh>4){if((beep-=dt)<=0){beep=1.6;ring(1250,.09,.06)}if(!hT.b){hT.b=1;mist('belt','Kəməri bağla','Kəmər maşın tərpənməzdən əvvəl bağlanır')}}
+  const jn=inJ(p.x,p.z),s=n&&n.e<0?n.s:null,r=s&&roads[s.road];
+  /* sürət */if(n&&n.e<5.5){const lim=roadLim(roads[n.s.road]);limHud(lim,null,0,kmh>lim+2);if(kmh>lim+3){if((hT.st=(hT.st||0)+dt)>1.5&&!hT.sf){hT.sf=1;mist('spd','Sürəti azalt','Burada hədd '+lim+', sən '+Math.round(kmh)+' km/saat gedirsən')}}else{hT.st=0;if(kmh<lim-2)hT.sf=0}}else limHud(0);
+  /* istiqamət və zolaq */if(s&&!jn&&!r.ring&&g!='R'){const lx=s.bx-s.ax,lz=s.bz-s.az,l=hyp(lx,lz)||1,ux=lx/l,uz=lz/l,al=fx*ux+fz*uz,t=Math.sign(al),lat=(-(p.x-n.x)*uz+(p.z-n.z)*ux)*t;
+    if((s.bt||s.ow)&&al<-.6&&kmh>5){if((hT.o=(hT.o||0)+dt)>1.2&&!hT.of){hT.of=1;mist('ow','Əks istiqamətdəsən','Bu küçə birtərəflidir. Dayan, təhlükəsiz yerdə geri dön')}}else{hT.o=0;if(al>0)hT.of=0}
+    if(!s.bt&&!s.ow&&Math.abs(al)>.85&&kmh>8&&lat<-.8){if((hT.l=(hT.l||0)+dt)>2.2&&!hT.lf){hT.lf=1;mist('lane','Qarşı zolaqdasan','Yolun sağ tərəfinə qayıt')}}else{hT.l=0;if(lat>.3)hT.lf=0}}
+  /* qırmızı işıq */for(const c of REDL){const dx=p.x-c.x,dz=p.z-c.z;if(Math.abs(dx)>40||Math.abs(dz)>40){c.ya=99;c.yr=0;continue}const a=dx*c.gx+dz*c.gz+p.hl,l=-dx*c.gz+dz*c.gx,b=c.ya??99;c.ya=a;const red=tlS(c.t,K.clock)==2;if(b<0&&a>=0&&a-b<8)c.yr=l>-1&&l<c.half+2&&fx*c.gx+fz*c.gz>.5&&p.vf>.5&&red&&tlS(c.t,K.clock-.3)==2?1:0;if(c.yr){if(!red||a<0)c.yr=0;else if(a>p.hl+3){c.yr=0;mist('red','Qırmızı işıqda keçdin','Qırmızıda dayanma xəttindən əvvəl dayan')}}}
+  /* dönmə siqnalı: yolayrıcına girəndə və çıxanda istiqamət müqayisə olunur */if(jn){if(!J)J={h:p.h,s:sig,t:0};J.t+=dt;J.o=0;if(sig&&J.t<.8)J.s=sig}else if(J&&(J.o+=dt)>.35){const d=angd(J.h,p.h),D=Math.sign(d);if(Math.abs(d)>.8&&Math.abs(d)<2.5&&g=='D'&&J.t<40){if(J.s!=D)mist('sig','Siqnal vermədin',(D>0?'Sola':'Sağa')+' dönəndə yolayrıcından əvvəl '+(D>0?'sol':'sağ')+' siqnalı ver');if(sig==D)setSig(D)}J=null}
+  if(sig&&!jn&&!J&&v>3&&T-sigAt>22){setSig(sig);hint('so','Siqnal açıq qalmışdı','Dönmədən sonra siqnalı söndür')}};
+const STEP=['Kəməri bağla','Əyləci bas, D-yə keç','Sol siqnalı ver, arxaya bax','Əyləci yavaş burax'];
+const first=()=>{const p=K.pl;if(G<4){const q=!belt?0:g!='D'?1:sig!=1?2:3;if(hyp(p.x-x0,p.z-z0)>1.2&&!mv){mv=1;if(sig!=1)mist('go','Tərpənəndə siqnal ver','Kənardan yola çıxanda sol siqnalı ver və arxaya bax')}if(hyp(p.x-x0,p.z-z0)>16){G=4;if(sig==1)setSig(1);if(!K.target)say('İndi yola çıxdın','Xəritəyə toxun və getmək istədiyin yeri seç',3.4);return}goal('Tərpənmə '+(q+1)+' / 4',STEP[q]);return}
+  const t=K.target;goal(t?pr&&!pr.u?(pr.s>0?'Sola, ':'Sağa, ')+km(pr.d):'Düz get':sum()?'Səhv: '+sum():'Səhvsiz',t?t.name+', '+km(K.vd(t)):'Xəritədən yer seç')};
+let gt=0;const step=dt=>{if(!on)return;T+=dt;if(blk)blk(sigOn?sig:0);if(sig){sigT+=dt;const o=sigT%.72<.38;if(o!=sigOn){sigOn=o;ring(o?1150:850,.035,.03);hud()}}
+  checks(dt);if((gt-=dt)<0){gt=.3;guide()}first();
+  const t=K.target;if(t&&hyp(t.sx-K.pl.x,t.sz-K.pl.z)<17){ding(523,659,784);tell('Çatdın: '+t.name,sum()?rep():'Səhvsiz sürdün',3.6);K.setTarget(null)}};
+/* digər maşınlar həddi keçmir, ara saxlayır və yeni sürücünü gözləyir: f oyunçuya qədər boş məsafə (yoxdursa 99) */
+const npc=(c,want,f)=>{const q=lv();want=Math.min(want,roadLim(roads[c.e.road])/3.6*(q<2?.8:.95));if(f<30){want=Math.min(want,Math.max(0,(f-(q<2?7:5.5))*.6));/* arxadakı gözləyir; üzbəüz gələn isə ilişib qalmasın */if(Math.cos(c.h-K.pl.h)>.3)c.wait=0}return want};
+const dens=q=>[.05,Math.min(.4,q*.45),q][lv()];
+
+/* başlanğıc: sakit küçənin sağ kənarı */
+const spot=()=>{const [e,d]=nodeE.hae.find(q=>roads[q[0].road].name=='Həsənoğlu küçəsi'),D=e.bt||e.ow?1:d,q=along(e,e.len*(D>0?.42:.58),{}),f=[q.fx*D,q.fz*D],l=e.half-K.pl.hw-.5;place(q.x-f[1]*l,q.z+f[0]*l,Math.atan2(f[0],f[1]))};
+const enter=()=>{on=true;g='P';sig=0;belt=0;hT={};M={};J=null;G=0;mv=0;T=0;P.g=P.b=0;bkT=9;pr=null;prK=null;for(const c of REDL){c.ya=99;c.yr=0}spot();x0=K.pl.x;z0=K.pl.z;const c=K.pv;blk=c.mkb||(c.mkb=K.sgOne(c,c.k||cfg.car));
+  for(const id of['ysb','ysQ','ysE'])$(id).hidden=false;document.body.classList.add('ysm');hud();tell('Yeni sürücü','Oyun öyrənməyə kömək edir, yolda real nişanlara əməl et',4.5)};
+const leave=()=>{if(!on)return;on=false;if(blk)blk(0);blk=null;for(const id of['ysb','ysQ','ysE','ysR'])$(id).hidden=true;document.body.classList.remove('ysm');limHud(0)};
+return{pad:{sig:setSig,belt:setBelt,shift},LV,lv,enter,leave,step,ctl,hit,npc,dens,hud,get g(){return g},get bl(){return sig},get parked(){return g=='P'},dbg:{setG,setSig,setBelt,mist,nextTurn,rep,get M(){return M},get J(){return J},get belt(){return belt},P}}};

@@ -2,8 +2,9 @@
 
 Bakı və Abşeron yollarında brauzerdə oynanan 3D maşın oyunu. Kompüterdə və telefonda (landşaft) işləyir.
 
-**Rejimlər:** sərbəst sürüş, küçə yarışı (beta), sürücülük məktəbi (beta), karyera (beta).  
+**Rejimlər:** sərbəst sürüş, küçə yarışı (beta), sürücülük məktəbi (beta), yeni sürücü (beta), karyera (beta).  
 **İdarə:** oxlar və ya WASD, Boşluq əl əyləci, H siqnal, F maşından və ya motosikldən düş/min, G (piyada, metro girişində) metro, C kamera, M xəritə, Q/E/X yanlara və arxaya baxmaq, siçanı (telefonda barmağı) ekranda sürüşdürmək sağa-sola və yuxarı-aşağı baxmaq, T yola qayıt. Telefonda ekrandakı düymələr.  
+**Yeni sürücü:** 1 2 3 4 = P R N D (qutu əyləc basılı olanda dəyişir), Z və V sol və sağ siqnal, B kəmər. Telefonda qaz və əyləcin gücü barmağın düymədəki hündürlüyündən asılıdır. Geympadda ▲ ▼ qutu, ◄ ► siqnal, L3 kəmər.  
 **Geympad:** RT qaz, LT əyləc və geri, sol çubuq sükan, sağ çubuq ətrafa baxmaq, A əl əyləci, B siqnal, X arxaya baxmaq, Y düş/min (piyada, metro girişində B metro), RB kamera, LB (saxla) yola qayıt, Back xəritə, Start fasilə; menyular da geympadla idarə olunur.
 
 ## Oynamaq

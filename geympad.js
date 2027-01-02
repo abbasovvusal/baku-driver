@@ -32,12 +32,12 @@ const put=(k,v)=>{if(v||own[k]){A.inp[k]=v;own[k]=!!v}};/* yalnız geympadın ve
 const lk=(k,v)=>{if(v||own['L'+k]){A.look[k]=v;if(!!v!==!!own['L'+k])A.look.idle=0;own['L'+k]=!!v}};
 const drop=()=>{for(const k of['tg','tb','th','thn','ax'])put(k,0);for(const k of['q','e','x'])lk(k,0);if(stick){stick=false;if(A.look.drag&&A.look.drag.id==='gp')A.look.drag=null}lbT=0};
 
-const HINT=()=>A.mode=='mek'?'RT qaz, LT əyləc, A əl əyləci, ◄ ► dönmə siqnalı, ▼ kəmər, X arxaya bax, RB kamera, LB (saxla) yenidən':A.foot?'Sol çubuq yeri, A qaç, Y min, B metroya gir, sağ çubuq ətrafa bax, RB kamera, Back xəritə':'RT qaz, LT əyləc, A əl əyləci, B siqnal, Y düş, X arxaya bax, RB kamera, Back xəritə, Start fasilə'+(A.mode=='kar'?', ▲ işlər':'');
+const HINT=()=>A.mode=='ys'?'RT qaz, LT əyləc, ▲ ▼ qutu (P R N D), ◄ ► dönmə siqnalı, L3 kəmər, A əl əyləci, sağ çubuq ətrafa bax, X arxaya bax, Back xəritə':A.mode=='mek'?'RT qaz, LT əyləc, A əl əyləci, ◄ ► dönmə siqnalı, ▼ kəmər, X arxaya bax, RB kamera, LB (saxla) yenidən':A.foot?'Sol çubuq yeri, A qaç, Y min, B metroya gir, sağ çubuq ətrafa bax, RB kamera, Back xəritə':'RT qaz, LT əyləc, A əl əyləci, B siqnal, Y düş, X arxaya bax, RB kamera, Back xəritə, Start fasilə'+(A.mode=='kar'?', ▲ işlər':'');
 const play=dt=>{const [lx,ly]=dz(ax[0],ax[1]),[rx,ry]=dz(ax[2],ax[3]),f=A.foot;
   put('ax',Math.sign(lx)*Math.abs(lx)**1.45);
   put('tg',Math.max(held.has(RT)?0:val(RT)>.04?val(RT):0,f?Math.max(0,-ly):0));put('tb',Math.max(held.has(LT)?0:val(LT)>.04?val(LT):0,f?Math.max(0,ly):0));
   put('th',dn(X)?1:0);if(f&&hit(O))A.metro();put('thn',dn(O)&&!f?1:0);lk('x',dn(SQ)?1:0);
-  if(A.mode=='mek'){if(hit(LF))A.sig(1);if(hit(RG))A.sig(-1);if(hit(DN))A.belt()}else{lk('q',dn(LF)?1:0);lk('e',dn(RG)?1:0)}
+  if(A.mode=='mek'){if(hit(LF))A.sig(1);if(hit(RG))A.sig(-1);if(hit(DN))A.belt()}else if(A.mode=='ys'){if(hit(LF))A.sig(1);if(hit(RG))A.sig(-1);if(hit(UP))A.shift(-1);if(hit(DN))A.shift(1);if(hit(10))A.belt()}else{lk('q',dn(LF)?1:0);lk('e',dn(RG)?1:0)}
   const L=A.look;if((rx||ry)&&(!L.drag||stick)){if(!stick){stick=true;L.drag={id:'gp'};L.dy=L.y;L.dp=L.p}const y=L.dy-rx*Math.abs(rx)*3*dt;L.dy=Math.atan2(Math.sin(y),Math.cos(y));L.dp=cl(L.dp-ry*Math.abs(ry)*1.6*dt,A.LPD,A.LPU)}else if(stick){stick=false;if(L.drag&&L.drag.id==='gp')L.drag=null;L.idle=0;L.st=1}
   if(hit(TR))A.foot_();if(hit(RB))A.cam();if(hit(UP)&&A.mode=='kar')A.jobs();
   if(dn(LB)){if(lbT>=0&&(lbT+=dt)>.5){lbT=-1;A.reset()}}else lbT=0;
@@ -83,7 +83,7 @@ const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}
 
 /* ---------- FASİLƏ SƏHİFƏSİ: vəziyyət və düymələrin izahı ---------- */
 const info=()=>{const b=$('sGp'),h=$('gpH'),ok=!!pad;b.textContent='🎮 Geympad: '+(ok?'qoşulub':'yoxdur');b.setAttribute('aria-expanded',!h.hidden);if(h.hidden)return;
-  const li=[['RT / R2','qaz'],['LT / L2','əyləc və geri'],['Sol çubuq','sükan, piyada: yeri'],['Sağ çubuq','ətrafa bax'],['A / ✕','əl əyləci (drift), piyada: qaç'],['B / ○','siqnal, piyada: metroya gir'],['X / □','arxaya bax'],['Y / △','düş, min'],['RB / R1','kamera'],['LB / L1 (saxla)','yola qayıt'],['◄ ►','yana bax, məktəbdə: dönmə siqnalı'],['▼','məktəbdə: kəmər'],['▲','karyerada: işlər'],['Back / Share','xəritə'],['Start / Options','fasilə']];
+  const li=[['RT / R2','qaz'],['LT / L2','əyləc və geri'],['Sol çubuq','sükan, piyada: yeri'],['Sağ çubuq','ətrafa bax'],['A / ✕','əl əyləci (drift), piyada: qaç'],['B / ○','siqnal, piyada: metroya gir'],['X / □','arxaya bax'],['Y / △','düş, min'],['RB / R1','kamera'],['LB / L1 (saxla)','yola qayıt'],['◄ ►','yana bax, məktəbdə və «Yeni sürücü»də: dönmə siqnalı'],['▼','məktəbdə: kəmər'],['▲','karyerada: işlər'],['▲ ▼','«Yeni sürücü»də: P R N D'],['L3 (sol çubuğu bas)','«Yeni sürücü»də: kəmər'],['Back / Share','xəritə'],['Start / Options','fasilə']];
   h.innerHTML=(ok?pad.mapping=='standard'?'':'<span>Bu geympadın düzülüşü standart deyil, düymələr fərqli ola bilər.</span>':blocked?`<span>Bu pəncərədə geympad bağlıdır. Oyunu brauzerdə aç.</span><a href="${PAGES}" target="_blank" rel="noopener">Brauzerdə aç</a>`:'<span>Geympadı USB və ya Bluetooth ilə qoş, sonra onun istənilən düyməsini bas.</span>')+`<ul>${li.map(([a,c])=>`<li><b>${a}</b><span>${c}</span></li>`).join('')}</ul><button id="gpV">Titrəmə: ${A.cfg.gpv??1?'açıq':'bağlı'}</button>`;
   $('gpV').onclick=()=>{A.cfg.gpv=(A.cfg.gpv??1)?0:1;A.save();info();rum(9)}};
 $('sGp').onclick=()=>{$('gpH').hidden=!$('gpH').hidden;info()};
