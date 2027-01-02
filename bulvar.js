@@ -137,18 +137,57 @@ for(const k in b)if(k!='flagsq')b[k]=b[k].map(q=>{let [x,z]=q;for(let i=0;i<14;i
   const zs=P.map(q=>q[1]),z0=Math.min(...zs),z1=Math.max(...zs),xm=c[0];for(const [t,rx,rz,h] of[[.24,7.4,7.2,5.2],[.68,9,9.6,7]]){const zc=lerp(z0,z1,t);o.srf('steel',28,8,(u,v)=>{const a=u*TAU,r=Math.cos(v*Math.PI/2);return[xm+Math.cos(a)*rx*r,H+.4+Math.sin(v*Math.PI/2)*h,zc+Math.sin(a)*rz*r]},0x9a6430);
     for(let k=0;k<12;k++){const a=k/12*TAU;let p=null;for(let i=0;i<=6;i++){const v=i/6,r=Math.cos(v*Math.PI/2)*1.02,q=[xm+Math.cos(a)*rx*r,H+.45+Math.sin(v*Math.PI/2)*h,zc+Math.sin(a)*rz*r];if(p)beam(o.g('steel'),p,q,.16,0xe0b45e);p=q}}}
   solid(off(P,1));o.end()}
-/* Dəniz Mall: Azərbaycan emblemindən ilhamlanan 8 guşəli ulduz qanadlar, ortada "alov" qülləsi */
-{const P=b.mall,c=cen(P),o=hero(c[0],c[1],1300),gl=o.g('glassB'),W=o.g('white');slab(o.g('stone'),off(P,1),0,.4,0xcfc6b4);walls(gl,off(P,-2.5),.4,7.6,0xffffff);cap(o.g('stone'),off(P,-2.5),7.6,0xd9d5cb);
-  /* uclar: konturda mərkəzdən ən uzaq 8 nöqtə */
-  const tips=[];const n=P.length;for(let i=0;i<n;i++){const d=q=>hyp(P[(q+n)%n][0]-c[0],P[(q+n)%n][1]-c[1]);if(d(i)>=d(i-1)&&d(i)>d(i+1)&&d(i)>33)tips.push([Math.atan2(P[i][1]-c[1],P[i][0]-c[0]),d(i)])}
-  for(const [a,R] of tips){const ca=Math.cos(a),sa=Math.sin(a),w=(r,y,s)=>[c[0]+ca*r-sa*s,y,c[1]+sa*r+ca*s],hw=v=>13*Math.pow(1-v,.62)*(.62+.9*v)+.25,ridge=v=>9.5+3*v+9*v*v*v,low=v=>7.6+1.2*v+7*v*v*v;
-    /* qanad: iki əyri ağ üz, beldə birləşir, uca doğru qalxır */
-    o.srf('white',14,16,(u,v)=>{const s=u*2-1,r=lerp(8,R+1.5,v),k=1-Math.pow(Math.abs(s),1.35);return w(r,low(v)+(ridge(v)-low(v))*k,s*hw(v))},0xf4f3ee);
-    /* qanadın altındakı şüşə */for(const q of[-1,1]){const m=10;for(let i=0;i<m;i++){const v=i/m*.93,e=(i+1)/m*.93,A=w(lerp(8,R+1.5,v),0,q*hw(v)*.86),B=w(lerp(8,R+1.5,e),0,q*hw(e)*.86);gl.q([A[0],7.4,A[2]],[B[0],7.4,B[2]],[B[0],low(e)+.4,B[2]],[A[0],low(v)+.4,A[2]],0xffffff,[c[0]+ca*20,8,c[1]+sa*20],[v*3,0,e*3,0,e*3,.3,v*3,.3])}}
-    /* bel üzrə işıq zolağı */let p=null;for(let i=0;i<=10;i++){const v=i/10,q=w(lerp(8,R+1.5,v),ridge(v)+.12,0);if(p)beam(o.g('lit'),p,q,.28,0x9fd8ff);p=q}
-    const t=w(R-1.5,0,0);beam(o.g('steel'),[t[0],.4,t[2]],w(R+.2,ridge(.96),0),.7,0xe9ecee,.35)}
-  /* alov qülləsi */o.srf('glassB',20,18,(u,v)=>{const a=u*TAU+v*1.5,r=(6.6*(1-Math.pow(v,2.4))+.1)*(1+.16*Math.cos(3*u*TAU));return[c[0]+Math.cos(a)*r+v*v*2.2,8+v*24,c[1]+Math.sin(a)*r]},0xffffff,(u,v)=>[u*3,v*1.1]);
-  sign(o,'DƏNİZ MALL',c[0]-35.5,5.2,c[1]+3,-Math.PI/2-.12,15,2.2,'#ffffff');solid(off(P,-1));o.end()}
+/* Dəniz Mall, real şəkillər üzrə (Wikimedia Commons): tünd boz postament ("ayaqlar" ləçəklərin arasına uzanır, aralarında basıq tağlı vitrinlər), 8 ağ ləçək dam,
+   altında çölə əyilmiş üfüqi zolaqlı şüşə, ləçəklərin arasında ağ dayaqlar, ortada qırmızı lövhəli şüşə qüllə. Kontur OSM-dəndir, hündürlüklər şəkillərdən ölçülüb (təxmini) */
+{const P=b.mall,c=cen(P),o=hero(c[0],c[1],1500),n=P.length,TC=K.touch;
+  {/* şüşə: uzun üfüqi lövhələr, gecə içəridən isti işıq */const row=(g,w,h,f)=>{for(let y=0;y<8;y++)for(let x=0;x<2;x++)f(x*128,y*32,y+x*2)},c1=cv(256,256,(g,w,h)=>{g.fillStyle='#c3cdca';g.fillRect(0,0,w,h);row(g,w,h,(x,y,k)=>{const q=g.createLinearGradient(0,y,0,y+32);q.addColorStop(0,['#7d9a95','#8aa69f','#718d8a'][k%3]);q.addColorStop(1,['#56726f','#617c78','#4d6767'][k%3]);g.fillStyle=q;g.fillRect(x+1,y+3,126,29)})}),
+    c2=cv(256,256,(g,w,h)=>{g.fillStyle='#6b4519';g.fillRect(0,0,w,h);for(let k=0;k<150;k++){const y=rn()*8|0,x=rn()*w,a=rn();g.fillStyle=a<.85?`rgba(255,${165+rn()*60|0},${80+rn()*60|0},${.12+rn()*.4})`:'rgba(220,235,255,.6)';g.fillRect(x,y*32+4,8+rn()*34,26)}g.fillStyle='#1a120a';for(let y=0;y<8;y++)g.fillRect(0,y*32,w,3)});
+    M.mallG=nightM({map:tex(c1),roughness:.2,metalness:.25,envMapIntensity:1},tex(c2),.72)}
+  /* ləçəklərin istiqaməti: konturda mərkəzdən ən uzaq 8 uc */
+  let sx=0,sy=0;for(let i=0;i<n;i++){const d=hyp(P[i][0]-c[0],P[i][1]-c[1]);if(d>41){const a=Math.atan2(P[i][1]-c[1],P[i][0]-c[0])*8;sx+=Math.cos(a);sy+=Math.sin(a)}}
+  const A0=Math.atan2(sy,sx)/8,HF=TAU/16,RT=45,RV=32,w=(a,r,y)=>[c[0]+Math.cos(a)*r,y,c[1]+Math.sin(a)*r],ctr=y=>[c[0],y,c[1]],
+    rim=s=>RV+(RT-RV)*(1-Math.pow(Math.abs(s),1.12)),/* ləçəyin plan konturu */
+    ridge=v=>17+11*Math.sin(v*Math.PI*.6),val=v=>17-1.6*v,
+    top=(a,s,v)=>{const r=lerp(6.5,rim(s),v);return w(a+s*HF,r,lerp(val(v),ridge(v),1-s*s))};
+  slab(o.g('stone'),off(P,1),0,.4,0xa39d91);
+  const DK=0x3c3e41,DK2=0x3f4348,WH=0xf3f2ee,nS=TC?14:18,st=o.g('stone'),wh=o.g('white'),li=o.g('lit');
+  for(let k=0;k<8;k++){const a=A0+k*TAU/8,an=(s)=>a+s*HF;
+    /* ---- dam ləçəyi: üst üz, qalın kənar, alt üz */
+    o.srf('white',nS,10,(u,v)=>top(a,u*2-1,v),WH);
+    o.srf('white',nS,1,(u,v)=>{const q=top(a,u*2-1,1);return v?[q[0],q[1]-1,q[2]]:q},0xe2e1dc);
+    o.srf('stone',nS,3,(u,v)=>{const s=u*2-1,q=top(a,s,lerp(.72,1,v));return[q[0],q[1]-1,q[2]]},0xb9bab8);
+    /* ---- çölə əyilmiş əyri şüşə divar */
+    const gb=s=>w(an(s),31.5-1.5*s*s,7),gt=s=>{const q=top(a,s,.87);return[q[0],q[1]-.7,q[2]]};
+    o.srf('mallG',12,6,(u,v)=>{const s=(u*2-1)*.97,A=gb(s),B=gt(s),m=Math.sin(v*Math.PI)*.5;return[lerp(A[0],B[0],v)+Math.cos(an(s))*m,lerp(A[1],B[1],v),lerp(A[2],B[2],v)+Math.sin(an(s))*m]},0xffffff,(u,v)=>[u*3,v*2]);
+    /* şüşənin iki maili dirəyi */for(const s of[-.42,.42]){const A=gb(s),B=gt(s),x=Math.cos(an(s))*.35,z=Math.sin(an(s))*.35;beam(wh,[A[0]+x,A[1],A[2]+z],[B[0]+x,B[1],B[2]+z],.34,0xc9cdcd)}
+    /* ---- ləçəklərin arasındakı ağ dayaq: yuxarıda ensiz, beldə enli, altı haçalı */
+    {const b_=a+HF,t=(d,y,r)=>{const q=w(b_,r,y);return[q[0]-Math.sin(b_)*d,y,q[2]+Math.cos(b_)*d]},rf=ctr(9),R=y=>lerp(31.6,32.6,(y-7)/9),hw=[[7,3.5],[11.2,2.9],[13,3.3],[15.6,.9]];
+      for(let i=0;i<3;i++){const [y0,h0]=hw[i],[y1,h1]=hw[i+1],r0=R(y0),r1=R(y1);wh.q(t(-h0,y0,r0),t(h0,y0,r0),t(h1,y1,r1),t(-h1,y1,r1),i==1?0xe9e7e1:0xdedcd5,rf);
+        for(const e of[-1,1])wh.q(t(e*h0,y0,r0),t(e*h0,y0,r0-5),t(e*h1,y1,r1-5),t(e*h1,y1,r1),0xc7c5bf,t(0,y0,r0-2))}
+      const e=.06;/* tünd altıbucaqlı göz */st.q(t(-1.1,10.9,R(10.9)+e),t(1.1,10.9,R(10.9)+e),t(1.8,12.2,R(12.2)+e),t(-1.8,12.2,R(12.2)+e),DK2,rf);st.q(t(-1.8,12.2,R(12.2)+e),t(1.8,12.2,R(12.2)+e),t(.9,13.6,R(13.6)+e),t(-.9,13.6,R(13.6)+e),DK2,rf);
+      st.q(t(-1.9,7,R(7)+e),t(1.9,7,R(7)+e),t(1.3,9.2,R(9.2)+e),t(-1.3,9.2,R(9.2)+e),DK,rf);
+      for(const d of[-1,1])beam(li,t(d*2.3,7.5,R(7.5)+.2),t(d*1.7,9.8,R(9.8)+.2),.24,0xffdca6)}
+    /* ---- postament: tünd maili üzlük, ləçəyin altında basıq tağ, arxasında vitrin */
+    const yb=s=>Math.max(.35,5.3*(1-(s/.74)**2)),rb=s=>36+7.5*Math.pow(Math.abs(s),3);
+    o.srf('stone',20,2,(u,v)=>{const s=u*2-1;return w(an(s),lerp(33,rb(s),v),lerp(7.4+.5*s*s,yb(s),v))},k%2?DK:0x424448);
+    o.srf('mallG',12,1,(u,v)=>{const s=(u*2-1)*.76;return w(an(s),34.2,.3+v*5.6)},0xffffff,(u,v)=>[u*3,v*.5]);
+    {let p=null;for(let i=0;i<=12;i++){const s=(i/6-1)*.74,q=w(an(s),rb(s)+.05,yb(s)+.1);if(p)beam(li,p,q,.3,0xffe3b8);p=q}}
+    /* postamentin üstü: dar terras və məhəccər */
+    o.srf('stone',8,1,(u,v)=>{const s=u*2-1;return w(an(s),lerp(28,33,v),7+v*(.4+.5*s*s))},0x6a6e72);
+    /* ayağın üstündəki pilləkən yarığı */{const q=(s,d)=>{const m=w(a+HF,lerp(33,43.5,s),lerp(7.9,.35,s)+.12);return[m[0]-Math.sin(a+HF)*d,m[1],m[2]+Math.cos(a+HF)*d]};st.q(q(.3,-.7),q(.3,.7),q(.92,1.1),q(.92,-1.1),0x2a2e33,ctr(0))}}
+  /* ---- ortadakı qüllə: şüşə öz, spiral qırmızı lövhələr, ağ qabırğalar, kəsik konus tac */
+  const fr=t=>{const L=[[0,7.4],[.25,8.5],[.45,8.3],[.65,7.3],[.8,5.8],[.9,3.9],[1,2.7]];let i=0;while(i<5&&t>L[i+1][0])i++;const k=(t-L[i][0])/(L[i+1][0]-L[i][0]);return lerp(L[i][1],L[i+1][1],k)},Y0=15.5,YH=27,fy=t=>Y0+t*YH;
+  o.srf('glassB',TC?20:28,14,(u,v)=>w(u*TAU+.3,fr(v)-.75,fy(v)),0xffffff,(u,v)=>[u*3,v*1.5]);cap(st,Array.from({length:12},(_,i)=>{const q=w(i/12*TAU,1.6,0);return[q[0],q[2]]}),fy(1),0x59636a);
+  /* döşəmə halqaları: lövhələrin arasından görünür */for(const t of[.14,.27,.4,.53]){let p=null;for(let i=0;i<=20;i++){const q=w(i/20*TAU,fr(t)-.5,fy(t));if(p)beam(wh,p,q,.4,0xe8e9e6);p=q}}
+  for(let j=0;j<4;j++){const aR=j*TAU/4+.55,TP=.76,nC=10,
+      /* sağ kənar sıldırım, sol kənar spiral: zirvə sağ tərəfdə */ang=(p,t)=>{const q=t/TP;return lerp(aR-1.42+1.27*Math.pow(q,3.4)+q*.5,aR+.5*q,p)},pt=(p,t,d)=>w(ang(p,t),fr(t)+.15+d,fy(t));
+    for(let i=0;i<nC;i++)o.srf('stone',1,7,(u,v)=>pt((i+u)/nC,v*TP,0),i%2?0x7e4137:0x6c362e);
+    for(const p of[0,1]){let q=null;for(let i=0;i<=7;i++){const m=pt(p,i/7*TP,.1);if(q)beam(wh,q,m,.34,0x94584c);q=m}}
+    /* zirvədən taca qalxan ağ şəbəkəli qabırğa */let q=null,q2=null;for(let i=0;i<=7;i++){const t=lerp(.3,.9,i/7),g=aR+lerp(.14,.95,i/7),m=w(g,fr(t)+.5,fy(t)),m2=w(g+.16,fr(t)+.25,fy(t));if(q){beam(wh,q,m,.3,0xe6e8e6);beam(wh,q2,m2,.3,0xe6e8e6);beam(wh,q,m2,.2,0xd5d9d8)}q=m;q2=m2}}
+  for(let i=0;i<12;i++){const g=i/12*TAU;beam(wh,w(g,fr(.86)-.5,fy(.86)),w(g,2.35,fy(1)+.5),.22,0xdfe5e6)}
+  /* dəniz tərəfdəki qırmızı çətirli terras */{const a=A0+Math.round((Math.PI/4-A0)/(TAU/8))*TAU/8;for(const [r,d] of[[39,0],[43,0],[39,-5.4],[39,5.4],[43,-5.4],[43,5.4]]){const q=w(a,r,0),x=q[0]-Math.sin(a)*d,z=q[2]+Math.cos(a)*d;st.box(x,.4,z,.14,2.5,.14,0xdedad0,{r:-a});o.srf('stone',4,2,(u,v)=>{const X=(v-.5)*3.6,Z=(u-.5)*5,y=2.9+.55*Math.sin(v*Math.PI);return[x+Math.cos(a)*X-Math.sin(a)*Z,y,z+Math.sin(a)*X+Math.cos(a)*Z]},0xc62a2c)}}
+  /* lövhə: şəhər tərəfdəki ləçəyin şüşəsində */{const a=A0+Math.round((Math.PI-A0)/(TAU/8))*TAU/8,q=w(a,36.3,0);sign(o,window.APP?'MALL':'DƏNİZ MALL',q[0],9.6,q[2],Math.PI/2-a,11,2,'#ffffff')}
+  /* toqquşma: postamentin ayaqları da daxil olmaqla 16 uclu kontur *//* şəkillərdəki en/hündürlük nisbəti */solid(Array.from({length:16},(_,i)=>{const a=A0+i*HF,q=w(a,i%2?42:36,0);return[q[0],q[2]]}));const SG=new Set(o.ms);o.end();for(const m of o.ms)if(!SG.has(m))m.geometry.scale(1,.85,1)}
 /* Kristal zal: üçbucaqlı "kristal" üzlər, gecə işıqlanan fasad */
 {const P=b.crystal,c=cen(P),o=hero(c[0],c[1],1500),g=o.g('white'),l=o.g('lit'),n=40,H=19;const ring=(t)=>{/* konturla şüanın kəsişməsi */const dx=Math.cos(t),dz=Math.sin(t);let m=0;for(let i=0;i<P.length;i++){const a=P[i],d=P[(i+1)%P.length],ex=d[0]-a[0],ez=d[1]-a[1],k=dx*ez-dz*ex;if(Math.abs(k)<1e-6)continue;const s=((a[0]-c[0])*ez-(a[1]-c[1])*ex)/k,u=((a[0]-c[0])*dz-(a[1]-c[1])*dx)/k;if(s>0&&u>=0&&u<=1)m=Math.max(m,s)}return m};
   slab(o.g('stone'),off(P,5),0,.5,0xd3ccbf);const pt=(i,k,y)=>{const t=i/n*TAU,r=ring(t)*k;return[c[0]+Math.cos(t)*r,y,c[1]+Math.sin(t)*r]},rf=[c[0],0,c[1]];
