@@ -39,8 +39,11 @@ sh('input','keyevent','3');await sleep(3000);sh('am','start','-n',`${ID}/io.gith
 ok('paused after leaving the app',await until('!document.getElementById("pause").hidden',20));shot('return');
 await ev('document.getElementById("sLand").click()');await sleep(5000);ok('screen button turns upright',await ev('innerWidth<innerHeight'));shot('upright');
 await ev('document.getElementById("sLand").click()');await sleep(4000);ok('and back',await ev('innerWidth>innerHeight'));
-await ev('document.getElementById("pMenu").click()');await sleep(4000);await back();await sleep(1000);
-ok('back in the garage leaves the app',!sh('dumpsys','activity','activities').split('\n').some(l=>/ResumedActivity/.test(l)&&l.includes(ID)));
+await ev('document.getElementById("pMenu").click()');await sleep(4000);const garage=await until('!document.getElementById("menu").hidden',20);await back();
+// one press only; a slow emulator may need more than a moment to hand the screen back to the launcher
+const front=()=>sh('dumpsys','activity','activities').split('\n').some(l=>/ResumedActivity/.test(l)&&l.includes(ID));
+let left=false;for(let i=0;i<20&&!(left=!front());i++)await sleep(1000);
+ok('back in the garage leaves the app',garage&&left,'garage '+garage);if(!left)shot('not-left');
 ok('same process',sh('pidof',ID).trim()==pid);
 writeFileSync(`${out}/page.log`,log.join('\n'));console.log('page log lines:',log.length);console.log([...new Set(log)].slice(0,25).join('\n'));
 ok('no exceptions',!log.some(l=>l.startsWith('EXC')));
