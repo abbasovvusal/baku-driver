@@ -6,6 +6,8 @@ const adb=(...a)=>run('adb',a,{maxBuffer:1e8}),sh=(...a)=>adb('shell',...a).toSt
 let n=0,bad=0;const shot=name=>{writeFileSync(`${out}/${String(++n).padStart(2,'0')}-${name}.png`,adb('exec-out','screencap','-p'))};
 const ok=(name,v,info='')=>{console.log(Math.round(performance.now()/1000)+'s',v?'PASS':'FAIL',name,info);if(!v)bad++};
 sh('am','start','-W','-n',`${ID}/io.github.abbasovvusal.bakusurucusu.MainActivity`);
+const opening=()=>sh('dumpsys','activity','top').includes('.OpeningView{');
+ok('opening picture',opening());await sleep(700);shot('opening');
 let pid='',page;for(let i=0;i<60&&!page;i++){await sleep(2000);try{pid=sh('pidof',ID).trim();adb('forward','tcp:9333',`localabstract:webview_devtools_remote_${pid}`);page=(await(await fetch('http://127.0.0.1:9333/json')).json()).find(p=>p.type=='page')}catch{}}
 if(!page)throw Error('no page');
 const ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise((r,x)=>{ws.onopen=r;ws.onerror=x});
@@ -16,7 +18,7 @@ const until=async(x,s)=>{for(let i=0;i<s;i++){if(await ev(x))return true;await s
 await cdp('Runtime.enable');await cdp('Log.enable');
 console.log(await ev('navigator.userAgent'));
 ok('garage opens',await until('!document.getElementById("go").disabled&&!document.getElementById("menu").hidden',180));
-await sleep(6000);shot('garage');
+await sleep(6000);shot('garage');ok('opening picture leaves',!opening());
 ok('landscape',await ev('innerWidth>innerHeight'),await ev('innerWidth+"x"+innerHeight+" dpr "+devicePixelRatio'));
 ok('offline',await ev('fetch("https://abbasovvusal.github.io/baku-driver/",{mode:"no-cors"}).then(()=>false,()=>true)'));
 ok('bundled font',await ev('document.fonts.load("800 20px \'Fira Sans Extra Condensed\'","ə").then(f=>f.length>0)'));
@@ -33,6 +35,8 @@ await ev('document.getElementById("go").click()');await sleep(4000);shot('loadin
 const t=Date.now(),say=setInterval(()=>ev('document.getElementById("ld").innerText.replace(/\\s+/g," ").slice(-60)').then(x=>console.log(Math.round((Date.now()-t)/1000)+'s',x),()=>{}),2e4);ok('city loads',await until('!document.getElementById("hud").hidden&&document.getElementById("ld").hidden',600),Math.round((Date.now()-t)/1000)+' s');
 clearInterval(say);await sleep(8000);shot('play');
 console.log(sh('dumpsys','meminfo',ID).split('\n').filter(l=>/TOTAL/.test(l)).join('\n'));
+// the full map strokes every road at once
+await ev('document.getElementById("mini").click()');await sleep(6000);ok('map opens',await ev('!document.getElementById("mapv").hidden'));shot('map');await back();ok('back closes the map',await until('document.getElementById("mapv").hidden',20));
 await back();ok('back pauses',await until('!document.getElementById("pause").hidden',20));shot('pause');
 await back();ok('back resumes',await until('document.getElementById("pause").hidden&&!document.getElementById("hud").hidden',20));
 sh('input','keyevent','3');await sleep(3000);sh('am','start','-n',`${ID}/io.github.abbasovvusal.bakusurucusu.MainActivity`);await sleep(4000);

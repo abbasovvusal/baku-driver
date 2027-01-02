@@ -33,8 +33,17 @@ adb shell cmd connectivity airplane-mode enable
 adb shell dumpsys webviewupdate | grep -i current | tee "$out/webview.txt" || true
 adb install "$apk"
 adb logcat -c
+# logcat and the machine's memory are written as they come: after a crash of the emulator nothing can be asked from it
+adb logcat >"$out/logcat.txt" 2>/dev/null &
+(while kill -0 $emu 2>/dev/null; do echo "$SECONDS s, emulator $(ps -o rss= -p $emu | awk '{print int($1/1024)}') MB, free $(free -m | awk '/Mem:/{print $7}') MB"; sleep 5; done) >"$out/memory.txt" &
 status=0
 timeout 1200 node "$(dirname "$0")/play.mjs" "$out" || status=$?
-adb logcat -d >"$out/logcat.txt" || true
-adb emu kill || true
+tail -3 "$out/memory.txt"
+if ! kill -0 $emu 2>/dev/null; then
+  echo "The emulator itself stopped during the test:"
+  tail -20 "$out/emulator.log"
+  sudo dmesg | grep -iE 'segfault|out of memory|killed process' | tail -5 || true
+  exit 1
+fi
+timeout 20 adb emu kill || true
 exit $status
