@@ -17,7 +17,7 @@ const tri=L=>{for(const t of T.ShapeUtils.triangulateShape(L.map(q=>new T.Vector
 /* divar: xana ölçüsü saxlanır ki, pəncərələr dartılmasın */
 const wall=(g,P,H,col)=>{let A=0;for(let i=0;i<P.length;i++){const a=P[i],c=P[(i+1)%P.length];A+=a[0]*c[1]-c[0]*a[1]}const s=A>0?1:-1;for(let i=0;i<P.length;i++){const a=P[i],c=P[(i+1)%P.length],l=hyp(c[0]-a[0],c[1]-a[1]);if(l<.05)continue;const n=Math.max(1,Math.round(l/3.2)),u=l<1.8?.03:n/8,nx=(c[1]-a[1])/l*s,nz=-(c[0]-a[0])/l*s;g.q([a[0],0,a[1]],[c[0],0,c[1]],[c[0],H,c[1]],[a[0],H,a[1]],col,[(a[0]+c[0])/2-nx,H/2,(a[1]+c[1])/2-nz],[0,0,u,0,u,H/25.6,0,H/25.6])}};
 /* yamacda bina üfüqi qalır: yer hündürlüyünü şeyder əlavə edir, ona görə buradan çıxılır (relyef.js) */
-const lvl=(o,m,B)=>{for(const g of o.gs){const p=g.p;for(let i=m.get(g)||0;i<p.length;i+=3)p[i+1]=p[i+1]<.01?-3:p[i+1]+B-YM.h(p[i],p[i+2])}},mark=o=>new Map([...o.gs].map(g=>[g,g.p.length])),
+const lvl=(o,m,B)=>{/* yamacda divar yerin altına qədər uzanır */let l=1e9,u=-1e9;for(const g of o.gs)for(let p=g.p,i=m.get(g)||0;i<p.length;i+=3){const y=YM.h(p[i],p[i+2]);if(y<l)l=y;if(y>u)u=y}const bt=u-l>.1?-3:-.25;for(const g of o.gs){const p=g.p;for(let i=m.get(g)||0;i<p.length;i+=3)p[i+1]=p[i+1]<.01?bt:p[i+1]+B-YM.h(p[i],p[i+2])}},mark=o=>new Map([...o.gs].map(g=>[g,g.p.length])),
  own=o=>{const f=o.g;o.gs=new Set;o.g=k=>{const g=f(k);o.gs.add(g);return g};return o};
 const flag=(o,W,a,d,h)=>{const p=W(a,0,d),st=o.g('stone');st.cyl(p[0],0,p[2],.32,.4,0xb9b4a8,{n:8});o.g('steel').cyl(p[0],.4,p[2],.07,8.4,0xc9cfd3,{n:6,r2:.045});const w=2.5,n=5;/* Azərbaycan bayrağı: göy, qırmızı, yaşıl */[0x3f9c35,0xe4002b,0x0092bc].forEach((c,j)=>{for(let i=0;i<n;i++){const q=e=>{const v=W(a+.07+e/n*w,0,d+Math.sin(e*1.35)*.16*e/n);return(y)=>[v[0],y-e/n*.12,v[2]]},A=q(i),B=q(i+1),y=7.1+j*.52;st.q(A(y),B(y),B(y+.52),A(y+.52),c);st.q(A(y),A(y+.52),B(y+.52),B(y),c)}});
   /* aypara və səkkizguşəli ulduz, bayrağın hər iki üzündə */
@@ -30,7 +30,7 @@ const bench=(o,W,a,d,h)=>{const q=W(a,0,d),b=(x,y,z,w,H,e,c)=>{const p=[q[0]+x*M
 /* məlumat yarı ölçüdədir, binalar real ölçüdə qurulur */const U2=L=>L.map(q=>[q[0]*2,q[1]*2]),UNR=(window.UNV||[]).map(u=>{const r={...u,d:[u.d[0]*2,u.d[1]*2,u.d[2],u.d[3],u.d[4]*2],q:u.q*2,f:U2(u.f),b:u.b.map(b=>{const c=[b[0]];c.P=U2(b.P);return c})};if(u.g){const [x,z,a,c]=u.g,q=(s,d)=>[x*2+c*s+a*d,z*2-a*s+c*d];r.g=[x*2,z*2,a,c];r.gf=[q(-13,-4),q(13,-4),q(13,4.4),q(-13,4.4)]}return r});
 for(const u of UNR){const [cx,cz,nx,nz,L]=u.d,h=Math.atan2(nx,nz),W=(a,y,d)=>[cx+a*nz+d*nx,y,cz-a*nx+d*nz],[fm,c1,c2,c3]=TON[u.k],o=own(hero(cx,cz,1100)),kl=u.k=='kl',sov=u.k=='sov',dep=u.q;
   /* korpuslar */
-  if(!u.h)u.b.forEach((b,ix)=>{const P=b.P,H=b[0]*3.2+.6,B=YM.base(P),f=mark(o),st=o.g('stone');wall(o.g(fm),P,H,0xffffff);slab(st,kit.off(P,.14),0,1,c2);slab(st,kit.off(P,.5),H,.55,c3,0xa39c8e);
+  if(!u.h)u.b.forEach((b,ix)=>{const P=b.P,H=b[0]*3.2+.6,bs=YM.base(P),B=bs?bs[0]:0,f=mark(o),st=o.g('stone');wall(o.g(fm),P,H,0xffffff);slab(st,kit.off(P,.14),0,1,c2);slab(st,kit.off(P,.5),H,.55,c3,0xa39c8e);
     if(kl)slab(st,kit.off(P,.22),3.75,.28,c3);
     /* damın kənarı və üstündəki otaq */{const c=kit.cen(P),q=[c[0],c[1]];if(inPoly(xz(P),q[0],q[1])){st.box(q[0],H+.5,q[1],5,2.4,4,c1,{r:h});for(const s of[-1,1])st.box(q[0]+s*4.4*nz,H+.5,q[1]-s*4.4*nx,1.5,.9,1.1,0xd4d7d8,{r:h})}}
     lvl(o,f,B);solid(P)});
