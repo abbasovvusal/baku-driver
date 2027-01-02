@@ -116,7 +116,7 @@ const npc=(c,want,f)=>{const q=lv();want=Math.min(want,roadLim(roads[c.e.road])/
 const dens=q=>[.05,Math.min(.4,q*.45),q][lv()];
 
 /* başlanğıc: sakit küçənin sağ kənarı */
-const spot=()=>{const [e,d]=(cfg.ysy&&K.start11())||nodeE.hae.find(q=>roads[q[0].road].name=='Həsənoğlu küçəsi'),D=e.bt||e.ow?1:d,q=along(e,e.len*(D>0?.42:.58),{}),f=[q.fx*D,q.fz*D],l=e.half-K.pl.hw-.5;place(q.x-f[1]*l,q.z+f[0]*l,Math.atan2(f[0],f[1]))};
+const spot=()=>{const [e,d]=nodeE.hae.find(q=>roads[q[0].road].name=='Həsənoğlu küçəsi'),D=e.bt||e.ow?1:d,q=along(e,e.len*(D>0?.42:.58),{}),f=[q.fx*D,q.fz*D],l=e.half-K.pl.hw-.5;place(q.x-f[1]*l,q.z+f[0]*l,Math.atan2(f[0],f[1]))};
 const enter=()=>{on=true;g='P';sig=0;belt=0;hT={};M={};LW=[];lawT=0;v0=0;busT=0;mx=0;cr=0;ig=0;limN=0;limQ=0;J=null;G=0;mv=0;T=0;P.g=P.b=0;bkT=9;pr=null;prK=null;for(const c of REDL){c.ya=99;c.yr=0}spot();x0=K.pl.x;z0=K.pl.z;const c=K.pv;blk=c.mkb||(c.mkb=K.sgOne(c,c.k||cfg.car));
   for(const id of['ysb','ysQ','ysE'])$(id).hidden=false;document.body.classList.add('ysm');hud();tell('Yeni sürücü','Oyun öyrənməyə kömək edir, yolda real nişanlara əməl et',4.5)};
 const leave=()=>{if(!on)return;on=false;if(blk)blk(0);blk=null;for(const id of['ysb','ysQ','ysE','ysR'])$(id).hidden=true;document.body.classList.remove('ysm');limHud(0)};
