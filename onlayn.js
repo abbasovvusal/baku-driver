@@ -3,7 +3,7 @@
    Tanışlıq PeerJS-in pulsuz serverindən keçir (peerjs.min.js, yalnız lazım olanda yüklənir), oyun məlumatı WebRTC ilə gedir.
    Hər oyunçunun trafiki, piyadaları və polisi özünündür; ortaq olan yalnız oyunçuların maşınları, saat və havadır. */
 window.mkOnlayn=A=>{
-const {T,$,scene,cam,cfg,SPEC,clamp,lerp,hyp,angd}=A,VER=2,MAX=6,PRE='baki-surucusu-',PAGES='https://abbasovvusal.github.io/baku-driver/';
+const {T,$,scene,cam,cfg,SPEC,clamp,lerp,hyp,angd}=A,VER=3,MAX=6,PRE='baki-surucusu-',PAGES='https://abbasovvusal.github.io/baku-driver/';
 const COL=['#ff6b2c','#2fa8ff','#3ccf6e','#ffd23a','#e45cff','#ff5c7a'],now=()=>performance.now();
 /* Claude daxilində oyunçuların birbaşa bağlantısı bağlıdır */
 const inClaude=(()=>{try{return!!window.claude||window.top!==window||typeof RTCPeerConnection=='undefined'}catch(e){return true}})();

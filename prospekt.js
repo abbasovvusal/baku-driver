@@ -44,10 +44,10 @@ for(const sg of[-1,1])for(let s=8;s<L-6;s+=touch?9:6.5){roadAt(road,s,q);if(q.x>
 
 /* ---------- Koroğlu: 98 metrlik pilonlu asma körpü (52 kanat) ---------- */
 {const g=GS.find(g=>g.k=='kor');if(g){const P=g.p,i0=P.findIndex(p=>p.s>=0),sg=hyp(P[i0+12].x-5490,P[i0+12].z+3970)<hyp(P[i0-12].x-5490,P[i0-12].z+3970)?1:-1;
- const at=s=>{const i=clamp((s-P[0].s)/3,0,P.length-1.001),k=i|0,t=i-k,a=P[k],b=P[k+1];return{x:lerp(a.x,b.x,t),z:lerp(a.z,b.z,t),rx:a.rx,rz:a.rz,fx:a.fx,fz:a.fz}},S=sg*37,c=at(S),H=70,W=0xf4f5f5,o=hero(c.x,c.z,3200),w=o.g('white'),pt=(l,y)=>[c.x+c.rx*l,y,c.z+c.rz*l],h=Math.atan2(c.fx,c.fz);
- for(const s of[-1,1]){const f=pt(s*17,0);o.g('stone').box(f[0],0,f[2],4.6,1.1,5,0xc9c4b8,{r:h});cCir(f[0],f[2],2.7);beam(w,pt(s*17,.6),pt(s*8.9,24),3,W,2.5);beam(w,pt(s*8.9,24),pt(s*1.1,44),2.5,W,2.1);reserved.push({x:f[0],z:f[2],r:5})}
- beam(w,pt(0,42.5),pt(0,H),3.3,W,1.7);beam(w,pt(-14.6,4.4),pt(14.6,4.4),1.6,W);beam(w,pt(-5.6,33),pt(5.6,33),1.5,W);o.g('lit').box(pt(0,0)[0],H,pt(0,0)[2],1.1,.8,1.1,0xff5a4a,{r:h});
- for(let i=0;i<13;i++)for(const e of[-1,1])for(const s of[-1,1]){const u=S+e*(9+i*6.6);if(Math.abs(u)>g.D-3)continue;const a=at(u),y=gsHs(g,u)+.9,l=s*(g.dw+.05);beam(w,[a.x+a.rx*l,y,a.z+a.rz*l],pt(s*.7,46+i*1.75),.17,0xffffff)}
+ const at=s=>{const i=clamp((s-P[0].s)/3,0,P.length-1.001),k=i|0,t=i-k,a=P[k],b=P[k+1];return{x:lerp(a.x,b.x,t),z:lerp(a.z,b.z,t),rx:a.rx,rz:a.rz,fx:a.fx,fz:a.fz}},S=sg*74,c=at(S),H=98,W=0xf4f5f5,o=hero(c.x,c.z,3200),w=o.g('white'),pt=(l,y)=>[c.x+c.rx*l,y,c.z+c.rz*l],h=Math.atan2(c.fx,c.fz);
+ for(const s of[-1,1]){const f=pt(s*17,0);o.g('stone').box(f[0],0,f[2],4.6,1.1,5,0xc9c4b8,{r:h});cCir(f[0],f[2],2.7);beam(w,pt(s*17,.6),pt(s*9.6,33),3.4,W,2.9);beam(w,pt(s*9.6,33),pt(s*1.2,62),2.9,W,2.4);reserved.push({x:f[0],z:f[2],r:5})}
+ beam(w,pt(0,59.5),pt(0,H),3.7,W,1.9);beam(w,pt(-14.6,4.4),pt(14.6,4.4),1.6,W);beam(w,pt(-6.1,46),pt(6.1,46),1.7,W);o.g('lit').box(pt(0,0)[0],H,pt(0,0)[2],1.1,.8,1.1,0xff5a4a,{r:h});
+ for(let i=0;i<13;i++)for(const e of[-1,1])for(const s of[-1,1]){const u=S+e*(14+i*12);if(Math.abs(u)>g.D-3)continue;const a=at(u),y=gsHs(g,u)+.9,l=s*(g.dw+.05);beam(w,[a.x+a.rx*l,y,a.z+a.rz*l],pt(s*.7,64+i*2.5),.17,0xffffff)}
  o.end()}}
 
 /* qüllələr yarı ölçülü koordinatlardadır: K.H çevirir */{const {near,cBox,cCir,reserved,lampP,scene}=K.H,{hero,solid}=K.kitH;
