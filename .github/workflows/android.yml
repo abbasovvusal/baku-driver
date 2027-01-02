@@ -1,0 +1,78 @@
+name: Android
+# Builds the Android app from the current game. Output is unsigned: the upload key is never stored on GitHub.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['android/**', '.github/workflows/android.yml']
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      # git clone instead of actions/checkout: this repository uses SHA-256 commit ids, which checkout does not support
+      - name: Get the code
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Build
+        working-directory: android
+        run: gradle --no-daemon :app:bundleRelease :app:assembleSinaq :app:assembleDebug :app:lintRelease
+      - name: Collect
+        run: |
+          mkdir out
+          cp android/app/build/outputs/bundle/release/*.aab out/
+          cp android/app/build/outputs/apk/sinaq/*.apk android/app/build/outputs/apk/debug/*.apk out/
+          cp android/app/build/reports/lint-results-release.txt out/ 2>/dev/null || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: out, retention-days: 14, compression-level: 0 }
+  emulator:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Get the code
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: out }
+      - name: Play the debug build offline in an emulator
+        run: bash android/tools/emulator.sh out/*debug*.apk shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: emulator, path: shots, retention-days: 14 }
+  # Keeps the newest files in one draft release. Drafts are visible only to people who can write to the repository.
+  deliver:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { contents: write }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: android }
+      - name: Replace the draft release
+        run: |
+          zip -qr0 android.zip android
+          gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.draft and .name == "Android build") | .id' | while read -r id; do gh api -X DELETE "repos/$GH_REPO/releases/$id"; done
+          gh release create android-build android.zip --draft --title "Android build" --notes "Unsigned build of $GITHUB_SHA. Made by the Android workflow, replaced on every run."
+  deliver-test:
+    needs: [deliver, emulator]
+    if: ${{ !cancelled() && needs.deliver.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { contents: write }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: emulator, path: emulator }
+      - name: Add the emulator screenshots and logs
+        run: |
+          zip -qr0 emulator.zip emulator
+          gh release upload android-build emulator.zip --clobber

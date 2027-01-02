@@ -1,6 +1,15 @@
 /* Ağaclar və kollar. Modellər Poly Haven skanlarından (CC0) hazırlanıb: yaxında gövdə + yarpaq kartları (növ başına 1 çağırış),
    uzaqda bütün növlər üçün bir çağırışla çəkilən 4 baxışlı şəkil-lövhələr. K: game.js-dən köməkçilər. */
-window.AGAC=K=>{const {T,scene,sway,touch,FS}=K,SP=['street','acacia','olive','pine','bush','palm'],C=40;
+window.AGAC=K=>{const {T,scene,sway,touch,FS}=K,SP=['street','acacia','olive','pine','bush','palm','cypress'],C=40;
+/* iynəyarpaqlı ağac: atlasın şam budağı şəkilləri konus boyunca düzülür (sərv və yolka). pf(t) = t hündürlüyündə radius payı, dr = kartların aşağı sallanması */
+const fir=window.AGAC.fir=({H,R,n,sz,pf,y0=0,dr=0,tint=[1,1,1],trunk=.07})=>{const p=[],nr=[],uv=[],c=[],I=[],v=(x,y,z,a,b,d,u,w,k)=>{p.push(x,y,z);nr.push(a,b,d);uv.push(u,w);c.push(k[0],k[1],k[2])};
+  /* gövdə və içəridəki tünd nüvə (arası görünməsin) */const S=7,ly=[[0,trunk*R*1.6,1],[y0+.02*H,trunk*R*1.3,1]],lv=[.02,.14,.35,.6,.82,1];for(const t of lv)ly.push([y0+t*(H-y0)*.96,pf(t)*R*.66+.01,0]);ly.forEach(([y,r,b],j)=>{for(let i=0;i<=S;i++){const a=i/S*6.2832;v(Math.cos(a)*r,y,Math.sin(a)*r,Math.cos(a),.3,Math.sin(a),b?.4+.05*i/S:.45,b?.8+.1*j:.9,b?[.8,.75,.7]:[.13*tint[0],.24*tint[1],.1*tint[2]])}if(j&&j!=2)for(let i=0;i<S;i++){const q=(j-1)*(S+1)+i;I.push(q,q+S+1,q+1,q+1,q+S+1,q+S+2)}});
+  const CE=[[0,2],[1,2],[2,2],[3,2],[2,2],[3,2]];for(let i=0;i<n;i++){const h1=(i*.7548777)%1,h2=(i*.5698403)%1,t=1-Math.sqrt(1-(i+.5)/n*.985),a=i*2.39996,r=pf(t)*R*(.8+.16*h1),y=y0+(H-y0)*(.03+.95*t),s=sz*(.62+.5*(1-t))*(.85+.3*h2),ro=(h1-.5)*1.5,ca=Math.cos(a),sa=Math.sin(a),sl=dr+.28;
+    /* T üfüqi toxunan, U kart boyunca yuxarı (içəri və ya çölə əyilir) */const ux=-ca*Math.sin(-dr+.2),uy=Math.cos(-dr+.2),uz=-sa*Math.sin(-dr+.2),tx=-sa,tz=ca,co=Math.cos(ro),si=Math.sin(ro),[cx,cy]=CE[i%6],k=(.62+.5*h2)*(.72+.35*t),q=p.length/3;
+    for(const [e,f] of[[-1,-1],[1,-1],[1,1],[-1,1]]){const A=(e*co-f*si)*s/2,B=(e*si+f*co)*s/2;v(ca*r+tx*A+ux*B,Math.max(.05,y+uy*B),sa*r+tz*A+uz*B,ca*.85+tx*e*.25,.42+f*.2,sa*.85+tz*e*.25,(cx+.5+e*.46)/8,(cy+.5-f*.46)/4,[k*tint[0],k*tint[1],k*tint[2]])}I.push(q,q+1,q+2,q,q+2,q+3)}
+  return{p,nr,uv,c,I}};
+const firG=o=>{const q=fir(o),g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(q.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(q.nr,3));g.setAttribute('uv',new T.Float32BufferAttribute(q.uv,2));g.setAttribute('color',new T.Float32BufferAttribute(q.c,3));g.setIndex(q.I);return g};window.AGAC.firG=firG;
+const CYP=window.__cyp={H:5.6,R:.98,n:150,sz:1.15,y0:.35,pf:t=>t<.3?.72+.28*Math.sin(t/.3*1.5708):Math.pow(1-Math.pow((t-.3)/.72,1.9),.9),tint:[.82,.95,.85]};
 const cells=new Map;let near_=null,far=null,ready=false,on=false,scl=null,last='',lt=-9,back=false;
 /* ağaclar yığcam massivlərdə: W = [x,y,z,dönmə,sx,sy,sz], RC = rəng 0..255, KD = növ, OFF = gizli. add() yalnız gizlətmək üçün kiçik tutacaq qaytarır */
 let n_=0,cap=16384,W=new Float32Array(cap*7),CL=new Uint8Array(cap*3),KD=new Uint8Array(cap),OFF=new Uint8Array(cap);const grow=(a,m)=>{const b=new a.constructor(cap*m);b.set(a);return b};
@@ -24,10 +33,10 @@ const build=(gs,at,im,meta)=>{const mat=nearMat(at),dep=FS.near(new T.MeshDepthM
 float vw=floor(mod((atan(fd.x,fd.y)-aQ.y)/1.5707963+.5,4.));vUv=vec2((float(kd)+.5+(uv.x-.5)*.97)/${n}.,(vw+.5+(uv.y-.5)*.985)/4.);`)
      .replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(rt*position.x*.75+vec3(fd.x,0.,fd.y)*.45+vec3(0.,.35+.5*position.y,0.));')
      .replace('#include <begin_vertex>','vec3 transformed=aP.xyz+rt*position.x*wh.x*aP.w+vec3(0.,(position.y*wh.y-.12)*aQ.x,0.);');
-    s.fragmentShader='varying vec3 vC;\n'+s.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=vC;')};fm.customProgramCacheKey=()=>'agf';mipFix(fm,768,1024);FS.snowM(FS.fade(FS.far(fm),true),2);
+    s.fragmentShader='varying vec3 vC;\n'+s.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=vC;')};fm.customProgramCacheKey=()=>'agf';mipFix(fm,896,1024);FS.snowM(FS.fade(FS.far(fm),true),2);
   far=new T.Mesh(g,fm);far.frustumCulled=false;far.visible=false;far.userData={A,B,D};/* DynamicDraw kimi: yarış miqyası burada özümüz hesablanır */const gp=new T.Group;gp.add(far);scene.add(gp);ready=true;last=''};
 const J=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
-const load=n=>Promise.all([J('trees/trees.json'),tx('trees/atlas.webp'),tx('trees/far.webp'),J('trees/far.json')]).then(([j,a,f,m])=>build(parse(j),a,f,m)).catch(e=>{setTimeout(()=>load(n+1),Math.min(20000,1500*(n+1)))});
+const load=n=>Promise.all([J('trees/trees.json'),tx('trees/atlas.webp'),tx('trees/far.webp'),J('trees/far.json')]).then(([j,a,f,m])=>{build([...parse(j),{k:'cypress',g:firG(CYP)}],a,f,m);const L=window.AGAC.wait;window.AGAC.tex=a;window.AGAC.wait=null;for(const q of L||[])q(a)}).catch(e=>{setTimeout(()=>load(n+1),Math.min(20000,1500*(n+1)))});
 const fr=new T.Frustum,pm=new T.Matrix4,sph=new T.Sphere;
 /* hər bir neçə kadrda: kameranın qarşısındakı xanaları seç, yaxın/uzaq siyahıları doldur */
 const update=(cam,f,gfx,maxD)=>{if(!ready||f-lt<(touch?4:2)&&f>=lt)return;lt=f;const S=scl,sc=S?S.k:1,cx=S?S.x+(cam.position.x-S.x)/sc:cam.position.x,cz=S?S.z+(cam.position.z-S.z)/sc:cam.position.z,cy=cam.position.y/sc;

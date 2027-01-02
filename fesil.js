@@ -62,8 +62,8 @@ const near=m=>wrap(m,'fs',s=>{Object.assign(s.uniforms,{uFa:U.uFa,uFd:U.uFd,uFe:
 if(id<24.5)diffuseColor=fsLeaf(diffuseColor,k,vUv*vec2(150.,75.)+vFh.xy*90.,tw);}`)});
 const far=m=>wrap(m,'fs',s=>{Object.assign(s.uniforms,{uFa:U.uFa,uFd:U.uFd,uFe:U.uFe,uTw:farW});s.vertexShader='varying vec3 vFh;\n'+s.vertexShader.replace('#include <fog_vertex>',VH('aP.xz')+'\n#include <fog_vertex>')/* begin_vertex trees.js-də artıq əvəz olunub */;
  s.fragmentShader=HD+FN+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-{float id=floor(vUv.x*6.),k=id<1.5?1.:id<2.5?2.:id<3.5?0.:3.;vec4 tw=vec4(0.);if(id<2.5&&uFa.x<.995)tw=texture2D(uTw,vec2(vUv.x*2.,vUv.y));
-if(id<4.5)diffuseColor=fsLeaf(diffuseColor,k,vUv*vec2(66.,44.)+vFh.xy*90.,tw);}`)});
+{float id=floor(vUv.x*7.),k=id<1.5?1.:id<2.5?2.:id<3.5||id>5.5?0.:3.;vec4 tw=vec4(0.);if(id<2.5&&uFa.x<.995)tw=texture2D(uTw,vec2(vUv.x*7./3.,vUv.y));
+if(id<4.5||id>5.5)diffuseColor=fsLeaf(diffuseColor,k,vUv*vec2(66.,44.)+vFh.xy*90.,tw);}`)});
 /* ---- yaxın model ilə uzaq lövhənin keçidi: zolaqda ikisi də çəkilir, biri nöqtə-nöqtə itir, o biri görünür. uFz = (sərhəd, zolağın eni) ---- */
 const FZ={value:new T.Vector2(42,14)},IGN='fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))',
  fzV=(p,b)=>`{/* three Lambert materialına cameraPosition vermir (0 qalır), ona görə viewMatrix-dən */vec3 cp_=(-(transpose(mat3(viewMatrix))*viewMatrix[3].xyz));\n#ifdef YREL\ncp_.y-=yH(cp_.xz);\n#endif\nfloat d=distance(${p}.xz,cp_.xz)+max(0.,cp_.y-${p}.y-14.*uFs),s=(${b})?.6:1.;vFz=clamp((uFz.x*s-1.-d)/(uFz.y*s),0.,1.);}`,
@@ -84,7 +84,7 @@ ${kind=='g'?`if(uLi.y>.015){vec4 l=fsS(${uv}+.37,uLi.y*pt*.7,1.);diffuseColor.rg
 /* rənglər fəslə görə prosessorda hesablanır (apply): torpaq, həyət, ot */const YC={value:[new T.Vector3(),new T.Vector3(),new T.Vector3()]},ycUp=()=>{const q=(v,c,t,a)=>{const L=c[0]*.25+c[1]*.65+c[2]*.1;v.set(...[t.x,t.y,t.z].map((k,i)=>c[i]+(L*k-c[i])*a))},s=U.uSo.value,g=U.uGr.value,l=U.uLi.value.x*.18,[a,b,c]=YC.value;q(a,[.27,.198,.122],s,s.w);q(b,[.2,.182,.155],s,s.w*.35);q(c,[.092,.12,.032],g,g.w);/* payız xəzəli */c.lerp(new T.Vector3(.2,.1,.03),l)};
 const yer=(m,o)=>wrap(m,'fy',s=>{Object.assign(s.uniforms,{uC:YC,tD:o.tD,tM:o.tM});
  s.vertexShader='varying vec2 vW;varying vec2 vM;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xz;vM=(vW-vec2(${o.b[0].toFixed(1)},${o.b[1].toFixed(1)}))/vec2(${o.b[2].toFixed(1)},${o.b[3].toFixed(1)});`);
- s.fragmentShader='varying vec2 vW;varying vec2 vM;uniform sampler2D tD,tM;uniform vec3 uC[3];\n'+s.fragmentShader.replace('#include <map_fragment>',`{vec2 d=texture2D(tD,vW*.09).rg,n=texture2D(tD,vW*.0071+vec2(.37,.11)).ba,k=texture2D(tM,vM).rg;
+ s.fragmentShader='varying vec2 vW;varying vec2 vM;uniform sampler2D tD,tM;uniform vec3 uC[3];\n'+s.fragmentShader.replace('#include <map_fragment>',`{vec2 d=texture2D(tD,vW*.09).rg,n=texture2D(tD,vW*.0071+vec2(.37,.11)).ba,k=vM.y>1.?vec2(.12,1.):texture2D(tM,vM).rg;/* xəritədən kənardakı 1:1 mərkəz adası: həyət döşəməsi */
 float w=mix(.1,.55,clamp(.0012/gl_FragCoord.w,0.,1.)),g=smoothstep(-w,w,k.r-n.x+(d.g-.5)*.35),y=smoothstep(-w,w,k.g*.5-n.y);
 diffuseColor.rgb*=mix(mix(uC[0],uC[1],y)*(.62+.76*d.r),uC[2]*(.35+1.3*d.g),g)*(.82+.36*n.y);}`)});
 /* yol teksturasındakı yaşıl orta zolaq (mikromobillik zolağı başqa çalardadır, dəyişmir) */
