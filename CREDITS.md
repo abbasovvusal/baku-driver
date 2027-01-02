@@ -179,3 +179,7 @@ Made for this game, no recordings are used. The sounds are computed on the devic
 ## Getting up, walking and running of fallen riders (`moto/hereket.json`)
 
 "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." CMU places no restrictions on the use of the data. BVH conversion by Bruce Hahne (cgspeed.com). Clips used: 139_16 and 140_09 (getting up), 16_15 (walk), 16_35 (jog), 09_01 (run); reduced here to limb directions at 30 frames per second.
+
+## Sürücülük imtahanı sualları / Driving theory questions (`mekteb-suallar.js`)
+
+Written and drawn for this game from the text and the annexes of the Azerbaijani law "Yol hərəkəti haqqında" (517-IQ, https://frameworks.e-qanun.az/3/f_3423.html). They are not the official exam tickets and nothing was copied from other question banks.
