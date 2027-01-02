@@ -4,7 +4,7 @@ Bakı və Abşeron yollarında brauzerdə oynanan 3D maşın oyunu. Kompüterdə
 
 **Rejimlər:** sərbəst sürüş, küçə yarışı (beta), sürücülük məktəbi (beta), yeni sürücü (beta), karyera (beta).  
 **İdarə:** oxlar və ya WASD, Boşluq əl əyləci, H siqnal, F maşından və ya motosikldən düş/min, G (piyada, metro girişində) metro, C kamera, M xəritə, Q/E/X yanlara və arxaya baxmaq, siçanı (telefonda barmağı) ekranda sürüşdürmək sağa-sola və yuxarı-aşağı baxmaq, T yola qayıt. Telefonda ekrandakı düymələr.  
-**Yeni sürücü:** 1 2 3 4 = P R N D (qutu əyləc basılı olanda dəyişir), Z və V sol və sağ siqnal, B kəmər. Telefonda qaz və əyləcin gücü barmağın düymədəki hündürlüyündən asılıdır. Geympadda ▲ ▼ qutu, ◄ ► siqnal, L3 kəmər.  
+**Yeni sürücü:** 1 2 3 4 = P R N D (qutu əyləc basılı olanda dəyişir), Z və V sol və sağ siqnal, B kəmər. Telefonda qaz və əyləcin gücü barmağın düymədəki hündürlüyündən asılıdır. Geympadda ▲ ▼ qutu, ◄ ► siqnal, L3 kəmər. Menyuda "Mərkəz, real ölçü (sınaq)" 28 May ilə Fəvvarələr meydanı arasını 1:1 ölçüdə açır: küçələr, zolaqlar, birtərəfli yollar və binalar OpenStreetMap-dandır. OSM-də yazılmayan zolaq sayı və sürət həddi təxminidir, yerində yoxlanmayıb.  
 **Geympad:** RT qaz, LT əyləc və geri, sol çubuq sükan, sağ çubuq ətrafa baxmaq, A əl əyləci, B siqnal, X arxaya baxmaq, Y düş/min (piyada, metro girişində B metro), RB kamera, LB (saxla) yola qayıt, Back xəritə, Start fasilə; menyular da geympadla idarə olunur.
 
 ## Oynamaq
@@ -31,6 +31,7 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 | `trees/`, `trees.js` | ağaclar, kollar və ot (Poly Haven, CC0) |
 | `karyera.js` | karyera: səviyyələr, gündəlik tapşırıqlar, evakuator; küçə yarışının pul mükafatları |
 | `metro-yol.js` | metro ilə sürətli keçid: stansiya sxemi, qatar, çıxışda yerə qoymaq |
+| `osm/merkez11.js` | Mərkəzin 1:1 ölçülü sınaq sahəsi (dənizdə ayrıca ada, x 10000, z 12000) |
 | `yenisurucu.js` | "Yeni sürücü" rejimi: PNDR qutusu, pedal gücü, kəmər və siqnal, sıxlıq səviyyələri, səhvin izahı |
 | `qapi.js` | sürücü qapısı: modeldən kəsilməsi, açılıb-örtülməsi, personajın minib-düşməsi |
 | `geympad.js` | geympad: sürüş, xəritə, foto rejimi və menyular, zərbədə titrəmə |

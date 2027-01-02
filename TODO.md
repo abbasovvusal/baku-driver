@@ -66,4 +66,4 @@ Size: S = small, M = medium, L = large.
 | 30 | Trucks and buses (Vusal 2026-12-25): turning by wheelbase and weight for the player and traffic, side mirrors with their own rear view and a wide-angle glass, about 10% more top speed | done |
 | 42 | Driver door opens and closes when getting in and out (cars, police, ambulance, trucks, buses) | done |
 | 36 | Phone heating (Vusal 2026-12-31): hidden load removed, objects that are off screen are no longer checked every frame (gorunme.js); the picture stays the same | done |
-| 43 | New Driver mode (Vusal 2027-01-02): menu mode, PRND gearbox, analog pedals, belt, signals, look buttons, 3 traffic levels, explained mistakes, turn prompts (yenisurucu.js); next: full size centre pilot, real limits, lessons | part 1 done |
+| 43 | New Driver mode (Vusal 2027-01-02): menu mode, PRND gearbox, analog pedals, belt, signals, look buttons, 3 traffic levels, explained mistakes, turn prompts (yenisurucu.js); full size (1:1) centre pilot, 28 May to Fountains Square (osm/merkez11.js, 0.21); next: turn bans, missing limits, signs, lessons | parts 1, 2 done |

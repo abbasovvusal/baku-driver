@@ -64,13 +64,13 @@ h1,h2{margin:0;font-weight:800;line-height:1;font-size:clamp(34px,8vw,50px)}
 #menu .pick{gap:6px}#menu #modes,#menu #srSel{grid-template-columns:repeat(2,minmax(0,1fr))}#menu .pick button{padding:5px 10px;font-size:13px;justify-content:center}#menu .pick b{font-size:16px;line-height:1.15}
 /* 3 + 2 rejim: hündürlük iki sətirdir */#menu #modes{grid-template-columns:repeat(6,minmax(0,1fr))}#menu #modes button{grid-column:span 3;white-space:nowrap}#menu #modes button:nth-child(-n+3){grid-column:span 2;padding-left:8px;padding-right:4px}#menu #garage button{min-height:52px}#menu #garage b{font-size:22px}#menu #garage span{font-size:14px}#menu #stats{font-size:13px}#menu #stats i{height:5px}
 #menu .go{position:sticky;bottom:0;z-index:2;min-height:48px;font-size:22px}
-#menu #srSel button{min-height:40px}#menu #srSel b{font-size:14px}#menu #vTab button,#menu #diffSel button{min-height:38px}#menu #goNew{min-height:38px;font-size:16px}
+#menu #srSel button{min-height:39px;padding:4px 10px}#menu #srSel b{font-size:14px}#menu #vTab button,#menu #diffSel button{min-height:38px}#menu #goNew{min-height:38px;font-size:16px}
 @media (min-width:760px){#menu{padding:16px 20px;bottom:16px;max-height:calc(100% - 32px)}#menu .go{bottom:-16px}}
 @media (max-height:640px){#menu #stats{display:none}#menu #mOnl{min-height:38px}}
-.cmp #menu,.rot #menu{gap:4px;bottom:0;max-height:100%;padding-top:4px;padding-bottom:calc(4px + var(--sb))}.cmp #menu #srSel button{min-height:34px}.cmp #menu #srSel b{font-size:13px}.cmp #menu #diffSel button{min-height:34px}.cmp #menu #goNew{min-height:34px;font-size:14px}.cmp #menu #mOnl,.rot #menu #mOnl{min-height:32px;margin:0}.cmp #menu h1{font-size:24px}.cmp #menu .pick{gap:5px}.cmp #menu .pick button{padding:3px 8px;font-size:12px;min-height:36px}.cmp #menu .pick b{font-size:14px}.cmp #menu #vTab button{min-height:30px}.cmp #menu #garage button{min-height:44px}.cmp #menu #garage b{font-size:18px}.cmp #menu .go{font-size:19px;min-height:44px;bottom:0}.cmp #menu details{margin-top:2px!important}
+.cmp #menu,.rot #menu{gap:4px;bottom:0;max-height:100%;padding-top:4px;padding-bottom:calc(4px + var(--sb))}.cmp #menu #srSel button{min-height:30px;padding:2px 10px}.cmp #menu #srSel small{line-height:1.05}.cmp #menu #srSel b{font-size:13px;line-height:1}.cmp #menu #diffSel button{min-height:31px}.cmp #menu #goNew{min-height:34px;font-size:14px}.cmp #menu #mOnl,.rot #menu #mOnl{min-height:32px;margin:0}.cmp #menu h1{font-size:24px}.cmp #menu .pick{gap:5px}.cmp #menu .pick button{padding:3px 8px;font-size:12px;min-height:36px}.cmp #menu .pick b{font-size:14px}.cmp #menu #vTab button{min-height:30px}.cmp #menu #garage button{min-height:44px}.cmp #menu #garage b{font-size:18px}.cmp #menu .go{font-size:19px;min-height:44px;bottom:0}.cmp #menu details{margin-top:2px!important}
 </style>
 <!-- Oyunun versiyası: hər yeni buraxılışda yalnız bu nömrə dəyişir -->
-<div id="ver">Versiya 0.20</div>
+<div id="ver">Versiya 0.21</div>
 <style>
 #ver{position:fixed;right:calc(12px + var(--sr));bottom:calc(8px + var(--sb));z-index:4;font-size:13px;line-height:1;color:#fff;opacity:.65;text-shadow:0 1px 2px #000;pointer-events:none}#menu[hidden]~#ver{display:none}
 @media (max-width:759px) and (orientation:portrait){html:not(.rot) #ver{bottom:auto;top:calc(10px + var(--st))}}
