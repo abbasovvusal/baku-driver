@@ -57,7 +57,7 @@ const garland=ny=>{let id=0;for(const r of X.roads){const st=STREETS[r.name];if(
   if(o)o.end()}};
 /* Yeni il yarmarkaları (yarmarka.js) */const YRM=window.YARMARKA?window.YARMARKA(K,{site,col,cbox,tree,snowman,gift,beam:kit.beam,Bulbs,solidM,bulbM}):null;
 /* meydanlar: [x, z, yolkanın hündürlüyü, yazı] */
-const SQ=[[598,-613,20,1],[-683,737,17,1],[-117,589,22,1],[-701,1089,20,1],[-281,257,13],[-100,-835,13],[-2382,-2093,13],[309,521,13],[-1830,516,12]];
+const SQ=[[598,-613,20,1],[-683,737,17,1],[-117,589,22,1],[-701,1089,20,1],[-281,257,13],[-100,-835,13],[-2382,-2093,13],[309,521,13],[-1830,516,12]].map(q=>[q[0]*2,q[1]*2,...q.slice(2)]);
 const build=kind=>{for(const [x,z,H,tx] of SQ){const n=near(x,z,3);let h=0,fx=0,fz=1;if(n){const l=hyp(n.x-x,n.z-z)||1;fx=(n.x-x)/l;fz=(n.z-z)/l;h=Math.atan2(fx,fz)}const rx=fz,rz=-fx,o=site(x,z,touch?600:1200),ok=(a,b,r)=>{const q=near(a,b,2);return onLand(a,b)&&!hitCol(a,b,r)&&(!q||q.e>r+1)};
     const side=(d,r,f)=>{for(const s of[1,-1])for(const u of[0,3,-3,6]){const a=x+rx*s*d+fx*u,b=z+rz*s*d+fz*u;if(ok(a,b,r)){f(a,b);return}}};
     if(kind=='yeni'){tree(o,x,z,H);side(H*.34+3,1.1,(a,b)=>snowman(o,a,b,h));if(tx)side(H*.34+11,5.2,(a,b)=>board(o,'YENİ İLİNİZ MÜBARƏK '+X.year(),a,b,h,11,1.7,'#ffffff','#b3231f'))}
@@ -66,7 +66,7 @@ const build=kind=>{for(const [x,z,H,tx] of SQ){const n=near(x,z,3);let h=0,fx=0,
 /* atəşfəşanlıq (Yeni il gecəsi): bütün hesab videokartda gedir */
 const FW=[];{const N=touch?70:120,B=6,D=[],S=[];for(let b=0;b<B;b++)for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996,k=.85+.3*rn();D.push(Math.cos(a)*r*k,y*k,Math.sin(a)*r*k);S.push(b)}const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(D,3));g.setAttribute('b',new T.Float32BufferAttribute(S,1));
   const m=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{t:time,px:{value:1}},vertexShader:'attribute float b;uniform float t,px;varying vec4 c;float h(float x){return fract(sin(x*127.1)*43758.5);}void main(){float q=t*.3+b*.1667,k=floor(q)+b*17.,u=fract(q);vec3 o=vec3(h(k)*110.-55.,55.+h(k+3.)*45.,h(k+7.)*110.-55.);float e=1.-exp(-3.4*u);vec3 p=o+position*(20.+14.*h(k+9.))*e-vec3(0.,16.*u*u,0.);float z=h(k+5.);vec3 w=.5+.5*cos(6.283*(z+vec3(0.,.33,.67)));c=vec4(mix(w,vec3(1.),.25),pow(1.-u,1.3)*smoothstep(0.,.03,u));vec4 v=modelViewMatrix*vec4(p,1.);gl_PointSize=px*clamp(900./-v.z,1.6,7.);gl_Position=projectionMatrix*v;}',fragmentShader:'varying vec4 c;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(c.rgb*1.6,c.a*smoothstep(1.,.1,d));}'});
-  for(const [x,z] of[[-560,1190],[-60,650],[500,-690]]){const q=new T.Points(g,m);q.position.set(x,0,z);q.frustumCulled=false;q.visible=false;scene.add(q);FW.push(q)}}
+  for(const [x,z] of[[-1120,2380],[-120,1300],[1000,-1380]]){const q=new T.Points(g,m);q.position.set(x,0,z);q.frustumCulled=false;q.visible=false;scene.add(q);FW.push(q)}}
 const wipe=()=>{if(YRM)YRM.clear();for(const o of sites)for(const q of o.ms){scene.remove(q);q.geometry.dispose();if(q.material.map){q.material.map.dispose();q.material.dispose()}}sites=[];for(const c of cols)X.del(c);cols=[]};
 const auto=()=>{const d=new Date,m=d.getMonth()+1,n=d.getDate();return m==12&&n>=15||m==1&&n<=10?'yeni':m==3&&n>=10?'novruz':''};
 const set=v=>{const k=v=='yeni'||v=='novruz'?v:v=='off'?'':auto();if(k==cur)return;wipe();cur=k;sd=1231;if(k)build(k)};

@@ -27,7 +27,8 @@ const flag=(o,W,a,d,h)=>{const p=W(a,0,d),st=o.g('stone');st.cyl(p[0],0,p[2],.32
   cCir(p[0],p[2],.35);return p};
 const bench=(o,W,a,d,h)=>{const q=W(a,0,d),b=(x,y,z,w,H,e,c)=>{const p=[q[0]+x*Math.cos(h)+z*Math.sin(h),0,q[2]-x*Math.sin(h)+z*Math.cos(h)];o.g('stone').box(p[0],y,p[2],w,H,e,c,{r:h})};b(0,.42,0,2.2,.07,.5,0x9a6b3f);b(0,.62,-.27,2.2,.42,.06,0x9a6b3f);for(const s of[-.85,.85])b(s,0,0,.1,.44,.46,0x3a3f44);const p=W(a,0,d);cBox(p[0],p[2],2.2,.6,h)};
 
-for(const u of window.UNV||[]){const [cx,cz,nx,nz,L]=u.d,h=Math.atan2(nx,nz),W=(a,y,d)=>[cx+a*nz+d*nx,y,cz-a*nx+d*nz],[fm,c1,c2,c3]=TON[u.k],o=own(hero(cx,cz,1100)),kl=u.k=='kl',sov=u.k=='sov',dep=u.q;
+/* məlumat yarı ölçüdədir, binalar real ölçüdə qurulur */const U2=L=>L.map(q=>[q[0]*2,q[1]*2]),UNR=(window.UNV||[]).map(u=>{const r={...u,d:[u.d[0]*2,u.d[1]*2,u.d[2],u.d[3],u.d[4]*2],q:u.q*2,f:U2(u.f),b:u.b.map(b=>{const c=[b[0]];c.P=U2(b.P);return c})};if(u.g){const [x,z,a,c]=u.g,q=(s,d)=>[x*2+c*s+a*d,z*2-a*s+c*d];r.g=[x*2,z*2,a,c];r.gf=[q(-13,-4),q(13,-4),q(13,4.4),q(-13,4.4)]}return r});
+for(const u of UNR){const [cx,cz,nx,nz,L]=u.d,h=Math.atan2(nx,nz),W=(a,y,d)=>[cx+a*nz+d*nx,y,cz-a*nx+d*nz],[fm,c1,c2,c3]=TON[u.k],o=own(hero(cx,cz,1100)),kl=u.k=='kl',sov=u.k=='sov',dep=u.q;
   /* korpuslar */
   if(!u.h)u.b.forEach((b,ix)=>{const P=b.P,H=b[0]*3.2+.6,B=YM.base(P),f=mark(o),st=o.g('stone');wall(o.g(fm),P,H,0xffffff);slab(st,kit.off(P,.14),0,1,c2);slab(st,kit.off(P,.5),H,.55,c3,0xa39c8e);
     if(kl)slab(st,kit.off(P,.22),3.75,.28,c3);

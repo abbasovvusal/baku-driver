@@ -38,13 +38,17 @@ M.carpet=new T.MeshStandardMaterial({map:carpetT,vertexColors:true,side:2,roughn
 /* hər abidə öz qrupudur: material üzrə bir mesh; uzaqda və ya kadrdan kənarda çəkilmir */
 /* telefonda az çəkiliş çağırışı: teksturasız materiallar bir meshdə birləşir */const mk=k=>K.touch&&(k=='steel'||k=='white'||k=='lit')?'stone':k;
 const heroes=[];
-const hero=(x,z,far)=>{const m={},S=[],o={x,z,far:far||900,ms:[],
+/* rl = 1: real ölçülü koordinatlar (metro piramidaları, prospekt); yoxsa yarı ölçülü, HG qrupu böyüdür */
+const PV=(g,x,z,k,ky)=>{const p=g.attributes.position.array;for(let i=0;i<p.length;i+=3){p[i]=x+(p[i]-x)*k;p[i+1]*=ky;p[i+2]=z+(p[i+2]-z)*k}return g};
+const hero=(x,z,far,rl)=>{const m={},S=[],o={x,z,rl:rl?1:2,far:far||900,ms:[],
+  /* f-in qurduğu hissələr (x,z) ətrafında kiçildilir: heykəl və skamya bina kimi iki dəfə böyüməsin. k=HY/2, ky=1: 1.43 dəfə böyük; k=.5, ky=1/HY: olduğu ölçüdə */
+  pv(x,z,k,ky,f){const m0={...m},s0=S.splice(0);for(const q in m)delete m[q];const r=f(),add=[...Object.keys(m).map(q=>[q,m[q].geo()]),...S].map(([q,g])=>[q,PV(g,x,z,k,ky)]);for(const q in m)delete m[q];Object.assign(m,m0);S.length=0;S.push(...s0,...add);return r},
   g:k=>{k=mk(k);return m[k]||(m[k]=new G)},
   /* hamar səth: f(u,v)->[x,y,z] */
   srf(k,nu,nv,f,col,uv){k=mk(k);const P=[],U=[],C=[],I=[],c=new T.Color(col);for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu,v=j/nv;P.push(...f(u,v));const q=uv?uv(u,v):[0,0];U.push(q[0],q[1]);C.push(c.r,c.g,c.b)}
     for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,d=a+nu+1;I.push(a,a+1,d+1,a,d+1,d)}
     const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();S.push([k,g.toNonIndexed()])},
-  mesh(geo,mat,shadow,ins){/* oyunun fasad materialları (MAT) yalnız InstancedMesh ilə işləyir */const q=ins?new T.InstancedMesh(geo,mat,1):new T.Mesh(geo,mat);if(ins){q.setMatrixAt(0,new T.Matrix4);q.setColorAt(0,new T.Color(1,1,1));q.frustumCulled=false}q.castShadow=!!shadow;q.receiveShadow=!!shadow;scene.add(q);o.ms.push(q);return q},
+  mesh(geo,mat,shadow,ins){/* oyunun fasad materialları (MAT) yalnız InstancedMesh ilə işləyir */const q=ins?new T.InstancedMesh(geo,mat,1):new T.Mesh(geo,mat);if(ins){q.setMatrixAt(0,new T.Matrix4);q.setColorAt(0,new T.Color(1,1,1));q.frustumCulled=false}q.castShadow=!!shadow;q.receiveShadow=!!shadow;(rl?K.raw:K).scene.add(q);o.ms.push(q);return q},
   end(){const by={};for(const k in m)by[k]=[m[k].geo()];for(const [k,g] of S)(by[k]=by[k]||[]).push(g);
     for(const k in by){const L=by[k],geo=new T.BufferGeometry;for(const a of['position','normal','color','uv']){let n=0;for(const g of L)n+=g.attributes[a].array.length;const A=new Float32Array(n);let i=0;for(const g of L){A.set(g.attributes[a].array,i);i+=g.attributes[a].array.length}geo.setAttribute(a,new T.BufferAttribute(A,a=='uv'?2:3))}
       geo.computeBoundingSphere();const q=o.mesh(geo,k=='clear'?clear:M[k]||MAT[k],k!='clear'&&k!='lit',k!='clear'&&!M[k]);if(k=='clear')q.renderOrder=2}
@@ -61,17 +65,17 @@ const walls=(g,P,y0,y1,col,t)=>{let U=0;let A=0;for(let i=0;i<P.length;i++){cons
 const cap=(g,P,y,col,dn)=>{for(const [i,j,k] of T.ShapeUtils.triangulateShape(P.map(q=>new T.Vector2(q[0],q[1])),[])){const A=P[i],B=P[j],C=P[k];g.q([A[0],y,A[1]],[B[0],y,B[1]],[C[0],y,C[1]],[C[0],y,C[1]],col,[(A[0]+B[0]+C[0])/3,y+(dn?5:-5),(A[1]+B[1]+C[1])/3])}};
 const slab=(g,P,y,h,col,top)=>{walls(g,P,y,y+h,col);cap(g,P,y+h,top||col);if(y>.3)cap(g,P,y,col,1)};
 /* binanın divarları maşın üçün real maneədir: konturun hər tərəfi nazik qutu */
-const solid=P=>{for(let i=0;i<P.length;i++){const a=P[i],c=P[(i+1)%P.length],l=hyp(c[0]-a[0],c[1]-a[1]);if(l<.3)continue;const n=Math.ceil(l/24);for(let k=0;k<n;k++){const t=(k+.5)/n,sx=lerp(a[0],c[0],t),sz=lerp(a[1],c[1],t),nr=near(sx,sz,1);if(nr&&nr.e<1)continue;cBox(sx,sz,l/n+.6,1.4,-Math.atan2(c[1]-a[1],c[0]-a[0]))}}const m=cen(P);let R=0;for(const q of P)R=Math.max(R,hyp(q[0]-m[0],q[1]-m[1]));reserved.push({x:m[0],z:m[1],r:R*.92})};
+const mkS=({near,cBox,reserved})=>P=>{for(let i=0;i<P.length;i++){const a=P[i],c=P[(i+1)%P.length],l=hyp(c[0]-a[0],c[1]-a[1]);if(l<.3)continue;const n=Math.ceil(l/24);for(let k=0;k<n;k++){const t=(k+.5)/n,sx=lerp(a[0],c[0],t),sz=lerp(a[1],c[1],t),nr=near(sx,sz,1);if(nr&&nr.e<1)continue;cBox(sx,sz,l/n+.6,1.4,-Math.atan2(c[1]-a[1],c[0]-a[0]))}}const m=cen(P);let R=0;for(const q of P)R=Math.max(R,hyp(q[0]-m[0],q[1]-m[1]));reserved.push({x:m[0],z:m[1],r:R*.92})},solid=mkS(K);
 /* ən uzun tərəfin istiqaməti və ox boyunca ölçülər */
 const axis=P=>{let bl=0,ux=1,uz=0;for(let i=0;i<P.length;i++){const a=P[i],c=P[(i+1)%P.length],l=hyp(c[0]-a[0],c[1]-a[1]);if(l>bl){bl=l;ux=(c[0]-a[0])/l;uz=(c[1]-a[1])/l}}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const q of P){const a=q[0]*ux+q[1]*uz,d=-q[0]*uz+q[1]*ux;a0=Math.min(a0,a);a1=Math.max(a1,a);b0=Math.min(b0,d);b1=Math.max(b1,d)}const m=(a0+a1)/2,n=(b0+b1)/2;return{ux,uz,L:a1-a0,W:b1-b0,x:m*ux-n*uz,z:m*uz+n*ux,at:(a,y,d)=>[m*ux-n*uz+a*ux-d*uz,y,m*uz+n*ux+a*uz+d*ux],h:-Math.atan2(uz,ux)}};
 /* L: bütün lövhələrin yeri (game.js qabaqlarını tutan ağacları silir) */const sign=(o,txt,x,y,z,h,W,H,fg,bg)=>{const c=cv(1024,Math.round(1024*H/W),(g,w,q)=>{if(bg){g.fillStyle=bg;g.fillRect(0,0,w,q)}else g.clearRect(0,0,w,q);g.fillStyle=fg||'#fff';let s=q*.78;const F='800 ';g.font=F+s+'px "Arial Narrow",Arial,sans-serif';const m=g.measureText(txt).width;if(m>w*.94){s*=w*.94/m;g.font=F+s+'px "Arial Narrow",Arial,sans-serif'}g.textAlign='center';g.textBaseline='middle';g.fillText(txt,w/2,q/2+s*.04)}),t=tex(c),
-  m=new T.MeshLambertMaterial({map:t,transparent:!bg,alphaTest:bg?0:.35,side:2,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.35}),q=o.mesh(new T.PlaneGeometry(W,H),m);q.position.set(x,y,z);q.rotation.y=h;sign.L.push([x,y,z,h,W,H]);return q};sign.L=[];
+  m=new T.MeshLambertMaterial({map:t,transparent:!bg,alphaTest:bg?0:.35,side:2,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.35}),q=o.mesh(new T.PlaneGeometry(W,H),m);q.position.set(x,y,z);q.rotation.y=h;{const s=o.rl||1,v=s>1?K.HY:1;sign.L.push([x*s,y*v,z*s,h,W*s,H*v])}return q};sign.L=[];
 
 /* ---------- METRO: şüşə piramida girişlər ---------- */
 const mSign=tex(cv(256,256,g=>{g.fillStyle='#fff';g.beginPath();g.arc(128,128,124,0,TAU);g.fill();g.strokeStyle='#d8262b';g.lineWidth=16;g.beginPath();g.arc(128,128,110,0,TAU);g.stroke();g.fillStyle='#d8262b';g.font='900 168px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('M',128,136)}));
 const mSignM=new T.MeshLambertMaterial({map:mSign,transparent:true,alphaTest:.5,emissive:0xffffff,emissiveMap:mSign,emissiveIntensity:.4});
 /* (x,z) mərkəz, h yol istiqaməti, f=±1 giriş tərəfi (lokal x), W oturacaq, H hündürlük */
-const pyramid=(name,x,z,h,f,W,H)=>{const o=hero(x,z,1100),c=Math.cos(h),s=Math.sin(h),w=(lx,y,lz)=>[x+lx*f*c+lz*s,y,z-lx*f*s+lz*c],st=o.g('stone'),fe=o.g('steel'),li=o.g('lit'),
+/* piramidalar real ölçüdədir */{const {near,onLand,cBox,cCir,RS,reserved,lampP,inJ,free2,hitCol}=K.raw;const pyramid=(name,x,z,h,f,W,H)=>{const o=hero(x,z,1100,1),c=Math.cos(h),s=Math.sin(h),w=(lx,y,lz)=>[x+lx*f*c+lz*s,y,z-lx*f*s+lz*c],st=o.g('stone'),fe=o.g('steel'),li=o.g('lit'),
     bx=(g,lx,y,lz,a,hh,d,col,q={})=>{const p=w(lx,y,lz);g.box(p[0],y,p[2],a,hh,d,col,{...q,r:h})},Y=.62,R=W/2,N=W>12?8:6;
   /* qranit pilləli kürsü */
   bx(st,0,0,0,W+3.4,.21,W+3.4,0x9d978d);bx(st,0,.21,0,W+2.4,.21,W+2.4,0xaea89d);bx(st,0,.42,0,W+1.4,.2,W+1.4,0xc2bcb0,{top:0xcfc9bd});
@@ -110,7 +114,7 @@ for(const p of PLACES)if(p.pyr&&!p.nomt){const c=Math.cos(p.mh),s=Math.sin(p.mh)
   if(p.pyr[2]){const W=p.pyr[0],n=near(p.x,p.z,3),fx=s,fz=c,name=p.name.replace(' metrosu','');
     const ok=(x,z)=>{const q=near(x,z,2);return q&&q.e>W*.72+3.4&&onLand(x,z)&&!inJ(x,z)&&free2(x,z,W*.7)&&!hitCol(x,z,W*.72)&&RBS.every(r=>hyp(r.x-x,r.z-z)>r.R+W)};
     const L=n?[[2*n.x-p.x,2*n.z-p.z,-f]]:[];for(let d=22;d<=70;d+=4)for(const g of[1,-1]){L.push([p.x+fx*d*g,p.z+fz*d*g,f]);if(n)L.push([2*n.x-p.x+fx*d*g,2*n.z-p.z+fz*d*g,-f])}
-    const e=L.find(q=>ok(q[0],q[1]));if(e)pyramid(name,e[0],e[1],p.mh,e[2],W,p.pyr[1]);p.pyr2=e||null}}
+    const e=L.find(q=>ok(q[0],q[1]));if(e)pyramid(name,e[0],e[1],p.mh,e[2],W,p.pyr[1]);p.pyr2=e||null}}}
 
 /* ---------- BULVAR BİNALARI ---------- */
 /* oyunda yollar realdan enlidir: konturun yola düşən nöqtələri yolun kənarından 4.5 vahid içəri çəkilir */
@@ -304,7 +308,7 @@ const PR=D.prom.map(q=>({x:q[0],z:q[1]})),pr={pts:PR,cum:[0]};for(let i=1;i<PR.l
  const f=new FL;f.strip(smooth,-10.6,-2.2,8.4);flat(f.geo(),new T.MeshLambertMaterial({map:t,side:2}),-16.4);
  const k=new FL;k.strip(smooth,-14.2,-11.6,6);const t2=tex(cv(64,256,(g,w,h)=>{g.fillStyle='#8f3f36';g.fillRect(0,0,w,h);for(let i=0;i<500;i++){g.fillStyle='#ffffff0e';g.fillRect(rn()*w,rn()*h,2,2)}g.fillStyle='#f1ece2';g.fillRect(2,0,4,h);g.fillRect(w-6,0,4,h);g.fillRect(w/2-2,0,4,h*.5)}));flat(k.geo(),new T.MeshLambertMaterial({map:t2,side:2}),-16.4)}
 /* xırda hissələr hissə-hissə (200 vahidlik kvadrat) birləşdirilir */
-const CK=new Map,ck=(x,z)=>{const k=Math.floor(x/220)+'|'+Math.floor(z/220);let g=CK.get(k);if(!g){g={g:new G,x:(Math.floor(x/220)+.5)*220,z:(Math.floor(z/220)+.5)*220};CK.set(k,g)}return g.g};
+const CK=new Map,ck=(x,z)=>{const k=Math.floor(x/220)+'|'+Math.floor(z/220);let g=CK.get(k);if(!g){g={g:new G,x:(Math.floor(x/220)+.5)*220,z:(Math.floor(z/220)+.5)*220};CK.set(k,g);/* xırda hissələr (bordür, məhəccər, skamya) real ölçüdə qalır, yalnız uzunluq iki dəfə artır */const b=g.g.box.bind(g.g),c=g.g.cyl.bind(g.g),l=g.g.blob.bind(g.g),Y=K.HY;g.g.box=(x,y,z,w,h,d,col,q)=>b(x,y/Y,z,w>2.4?w:w/2,h/Y,d>2.4?d:d/2,col,q&&{...q,...(q.w2?{w2:w>2.4?q.w2:q.w2/2}:0),...(q.d2?{d2:d>2.4?q.d2:q.d2/2}:0)});g.g.cyl=(x,y,z,r,h,col,q)=>r>1?c(x,y,z,r,h,col,q):c(x,y/Y,z,r/2,h/Y,col,q&&q.r2!==undefined?{...q,r2:q.r2/2}:q);g.g.blob=(x,y,z,r,...a)=>l(x,y/Y,z,r/1.7,...a)}return g.g};
 const PIER=D.pier.map(p=>p.e.map(q=>({x:q[0],z:q[1]}))),pierAt=(x,z)=>PIER.some(P=>inPoly(P,x,z)),
   pierGate=(x,z)=>{for(const r of[5,11])for(let i=0;i<10;i++){const a=i*TAU/10;if(pierAt(x+Math.cos(a)*r,z+Math.sin(a)*r))return true}return false};/* körpü ağzı: maşın keçsin deyə boş qalır */
 const clearOf=(x,z,m)=>{const n=near(x,z,1);return(!n||n.e>m)&&trackD(x,z)>4&&!inJ(x,z)&&!pierGate(x,z)};
@@ -313,7 +317,7 @@ const lawns=D.grass.map(q=>({P:q.e.map(p=>({x:p[0],z:p[1]})),e:q.e,A:Math.abs(q.
 for(const l of lawns)for(let i=0;i<l.e.length;i++){const a=l.e[i],c=l.e[(i+1)%l.e.length],L=hyp(c[0]-a[0],c[1]-a[1]);if(L<.4)continue;const n=Math.ceil(L/12),h=-Math.atan2(c[1]-a[1],c[0]-a[0]);for(let k=0;k<n;k++){const x=lerp(a[0],c[0],(k+.5)/n),z=lerp(a[1],c[1],(k+.5)/n);if(!clearOf(x,z,5.3)||coastD(x,z)<1)continue;ck(x,z).box(x,0,z,L/n+.1,.16,.24,0xcfc7b6,{r:h});
   /* böyük çəmənlərin bəzi tərəflərində kolluq çəpər */if(l.A>420&&L>9&&(i*7+l.e.length)%3==0&&!inHero(x,z)){const nx=Math.sin(h),nz=Math.cos(h);let X=x+nx*1.1,Z=z+nz*1.1;if(!inPoly(l.P,X,Z)){X=x-nx*1.1;Z=z-nz*1.1}if(inPoly(l.P,X,Z)){const W=L/n-.8,m=Math.ceil(W/.85);for(let u=0;u<m;u++){const o=((u+.5)/m-.5)*W,q=.78+((u*7+k*3)%5)*.05;put('bush',X+Math.cos(h)*o,0,Z-Math.sin(h)*o,u*2.4+k,q,q*.85,q,new T.Color().setHSL(.25,.2,.82+(u%3)*.05))}}}}}
 /* ağaclar: çəmən sahəsinə görə, zeytun/şam/enliyarpaq qarışıq; sahil boyu palmalar */
-for(const l of lawns){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const q of l.P){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);z0=Math.min(z0,q.z);z1=Math.max(z1,q.z)}const n=Math.min(40,l.A/125),got=[];for(let i=0,t=0;i<n&&t<n*8+6;t++){const x=rr(x0,x1),z=rr(z0,z1);if(!inPoly(l.P,x,z)||!clearOf(x,z,6)||inHero(x,z)||got.some(q=>hyp(q[0]-x,q[1]-z)<5.5))continue;got.push([x,z]);i++;const r=rn(),c=coastD(x,z);seatTree(x,z,c<24&&r<.6||r<.12?'palm':r<.5?'pine':'tree')}
+for(const l of lawns){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const q of l.P){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);z0=Math.min(z0,q.z);z1=Math.max(z1,q.z)}const n=Math.min(touch?60:90,l.A/48),got=[];for(let i=0,t=0;i<n&&t<n*8+6;t++){const x=rr(x0,x1),z=rr(z0,z1);if(!inPoly(l.P,x,z)||!clearOf(x,z,6)||inHero(x,z)||got.some(q=>hyp(q[0]-x,q[1]-z)<3.4))continue;got.push([x,z]);i++;const r=rn(),c=coastD(x,z);seatTree(x,z,c<24&&r<.6||r<.12?'palm':r<.5?'pine':'tree')}
   /* kollar */{let bs=Math.floor(l.A*7)%9973+3;const br=()=>(bs=(bs*16807)%2147483647)/2147483647;for(let i=0;i<Math.min(70,l.A/45);i++){const x=x0+br()*(x1-x0),z=z0+br()*(z1-z0);if(!inPoly(l.P,x,z)||!clearOf(x,z,4)||inHero(x,z)||!free2(x,z,1)||menuClear(x,z)||trackD(x,z)<6)continue;const n=1+(br()*3|0);for(let k=0;k<n;k++){const q=.75+br()*.5;put('bush',x+k*.9*Math.cos(i),0,z+k*.9*Math.sin(i),br()*6.28,q,q*(.85+br()*.3),q,new T.Color().setHSL(.22+br()*.08,.22,.8+br()*.16))}}}
   /* gül ləkləri */if(l.A>90&&got.length){const m=cen(l.e);if(inPoly(l.P,m[0],m[1])&&clearOf(m[0],m[1],6)&&!inHero(m[0],m[1])&&free2(m[0],m[1],2)&&got.every(q=>hyp(q[0]-m[0],q[1]-m[1])>3)){const R=Math.min(3.2,Math.sqrt(l.A)*.13),g=ck(m[0],m[1]),cs=[[0xd8263b,0xf4f4f2],[0xf2b632,0xe85d9c],[0x8e5bb5,0xf4f4f2],[0xe8622c,0xf2b632]][rn()*4|0];g.cyl(m[0],0,m[1],R,.14,0x5a3d22,{n:18});for(let i=0;i<R*R*5;i++){const a=i*2.4,q=Math.sqrt(i/(R*R*5))*R*.93;g.blob(m[0]+Math.cos(a)*q,.28,m[1]+Math.sin(a)*q,.24,cs[q>R*.55?1:0],0,.8)}}}}
 /* sahil bəndi: daş sütunlar və metal məhəccər; ikili şar fənərlər, skamyalar */
@@ -324,7 +328,7 @@ const q={},alongP=K.along;
 for(let i=1;i<CO.length;i++){const A=CO[i-1],B=CO[i],L=hyp(B.x-A.x,B.z-A.z);if(L<.6||A.z>2420)continue;const n=Math.max(1,Math.round(L/4.4)),h=-Math.atan2(B.z-A.z,B.x-A.x),fx=(B.x-A.x)/L,fz=(B.z-A.z)/L;for(let k=0;k<n;k++){const t=(k+.5)/n,x=lerp(A.x,B.x,t),z=lerp(A.z,B.z,t),g=ck(x,z),l=L/n;
     const gate=[.8,2.5,4.5,6.5].some(d=>pierAt(x-fz*d,z+fx*d));g.box(x+fz*.1,gate?-1.1:-.9,z-fx*.1,l+.15,1.16,1.1,0xb7ad9a,{r:h,top:0xd2c9b7});const X=x+fz*.45,Z=z-fx*.45;if(gate)continue;
     g.box(X-fx*l/2,.26,Z-fz*l/2,.42,.95,.42,0xd9d0be,{r:h});g.box(X-fx*l/2,1.21,Z-fz*l/2,.54,.12,.54,0xe6decd,{r:h});for(const y of[.5,.78,1.04])g.box(X,y,Z,l-.3,.05,.05,0x2c3438,{r:h})}}
-for(let s=10,i=0;s<coL;s+=13,i++){alongP(co,s,q);if(q.z>2420)continue;const x=q.x+q.fz*11,z=q.z-q.fx*11,h=Math.atan2(q.fx,q.fz);if(!onLand(x,z)||!clearOf(x,z,5.5))continue;if(i%2==0)lampB(x,z,h);else if(!menuClear(x,z)&&free2(x,z,1.2)&&!inHero(x,z))prop('bench',x,z,Math.atan2(q.fz,-q.fx)+Math.PI/2,{r:.6,m:.12,brk:2,kind:'soft'});
+for(let s=10,i=0;s<coL;s+=8,i++){alongP(co,s,q);if(q.z>2420)continue;const x=q.x+q.fz*11,z=q.z-q.fx*11,h=Math.atan2(q.fx,q.fz);if(!onLand(x,z)||!clearOf(x,z,5.5))continue;if(i%2==0)lampB(x,z,h);else if(!menuClear(x,z)&&free2(x,z,1.2)&&!inHero(x,z))prop('bench',x,z,Math.atan2(q.fz,-q.fx)+Math.PI/2,{r:.6,m:.12,brk:2,kind:'soft'});
   if(i%4==1){const X=q.x+q.fz*16,Z=q.z-q.fx*16;if(!inHero(X,Z)&&clearOf(X,Z,6))seatTree(X,Z,'palm')}}
 /* parkın içində fənərlər: hər böyük çəmənin kənarında */
 for(const l of lawns)if(l.A>260){const a=l.e[0],c=l.e[l.e.length>>1];for(const p of[a,c]){const m=cen(l.e),d=hyp(p[0]-m[0],p[1]-m[1])||1,x=p[0]+(p[0]-m[0])/d*1.1,z=p[1]+(p[1]-m[1])/d*1.1;if(clearOf(x,z,5.8)&&coastD(x,z)>13&&onLand(x,z)&&!lawns.some(o=>inPoly(o.P,x,z)))lampB(x,z,rn()*6)}}
@@ -388,9 +392,9 @@ for(const o of CK.values()){const g=o.g.geo();g.computeBoundingSphere();const m=
 
 /* ---------- hər kadr ---------- */
 let fr=0,clkM=-1;
-return{get wheelG(){return wheelG},heroes,kit:{M,night,nightM,mkGlass,hero,beam,cen,scl,off,walls,cap,slab,solid,axis,sign,clear},
+return{get wheelG(){return wheelG},heroes,kit:{M,night,nightM,mkGlass,hero,heroR:(x,z,far)=>hero(x,z,far,1),solidR:mkS(K.raw),beam,cen,scl,off,walls,cap,slab,solid,axis,sign,clear},
  update(dt,cam,hour,race,fogFar,touch){fr++;const t=time.value;
-  if(fr%15==1){for(const h of heroes){const d=hyp(h.x-cam.x,h.z-cam.z)-(h.r||60),lim=Math.min(h.far*(touch?.6:1)*(race?1.42:1),fogFar+80),on=race?true:d<lim;for(const m of h.ms)m.visible=on}
+  if(fr%15==1){for(const h of heroes){const s=h.rl||2,d=hyp(h.x*s-cam.x,h.z*s-cam.z)-(h.r||60)*s,lim=Math.min(h.far*(s>1?1.4:1)*(touch?.6:1)*(race?1.42:1),fogFar+80),on=race?true:d<lim;for(const m of h.ms)m.visible=on}
     for(const m of night)m.emissiveIntensity=glow.value*(m.userData.k||1);mSignM.emissiveIntensity=.35+glow.value*.6;const mm=Math.floor(hour*60/5);if(mm!=clkM&&clkO.ms[0]?.visible){clkM=mm;clkDraw(hour)}}
   if(wheelG)wheelG.rotation.z=t*.05;if(carG)carG.rotation.y=t*.5;
   if(!race){for(const q of boats){const a=q.ph+t*q.v;q.m.position.set(q.cx+Math.cos(a)*q.a,Math.sin(t*1.1+q.ph)*.08,q.cz+Math.sin(a)*q.c);q.m.rotation.set(Math.sin(t*.9+q.ph)*.02,Math.atan2(-Math.sin(a)*q.a,Math.cos(a)*q.c),Math.sin(t*.7+q.ph)*.035)}for(const q of boats)q.m.visible=true}else for(const q of boats)q.m.visible=false;
