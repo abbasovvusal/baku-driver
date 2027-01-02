@@ -14,34 +14,36 @@ const Qa=mk(M.q),Fi=mk(M.f),P=new Float32Array([0,0,1,1]),inF=(x,z)=>x>=Fi.x&&z>
 const X0=Qa.x,Z0=Qa.z,X1=Qa.X1,Z1=Qa.Z1,NX0=Qa.x+(Qa.NX-Fi.NZ-1)*Qa.D,NZ1=Qa.z+Fi.NX*Qa.D,h=(x,z)=>inF(x,z)?Fi.h(x,z):inQ(x,z)&&!(x>=NX0&&z<NZ1)?Qa.h(x,z):0;
 /* dünya koordinatı: yarış rejimində şəhər miqyaslanır */const hw=(x,z)=>P[3]<.5?0:h((x-P[0])/P[2]+P[0],(z-P[1])/P[2]+P[1])*P[2];
 /* istiqamət üzrə meyil */const sl=(x,z,a)=>{const s=Math.sin(a)*1.5,c=Math.cos(a)*1.5;return(h(x+s,z+c)-h(x-s,z-c))/3};
-/* tekstura: qaba tor, şimal-şərq küncündə (orada dəniz var) isə dəqiq tor yan çevrilmiş halda yerləşir; 16 bitlik tam ədəd, üstündə süzgəc yoxdur */
+/* tekstura: qaba tor, şimal-şərq küncündə (orada dəniz var) isə dəqiq tor yan çevrilmiş halda yerləşir. R tam, G kəsr hissə: yarım dəqiqlikli ədəddə hündürlük itmir, videokart özü hamarlayır və bir oxunuş bəs edir */
 const TX0=Qa.NX-Fi.NZ;
-const tx=new T.DataTexture(Qa.A,Qa.NX,Qa.NZ,T.RedIntegerFormat,T.UnsignedShortType);tx.internalFormat='R16UI';tx.unpackAlignment=2;tx.minFilter=tx.magFilter=T.NearestFilter;tx.needsUpdate=true;/* uniformlar klonlananda tekstura köçürülməsin, hamı eyni obyektə baxsın */tx.isTexture=false;
+const tx=new T.DataTexture(null,Qa.NX,Qa.NZ,T.RGFormat,T.HalfFloatType);tx.internalFormat='RG16F';tx.unpackAlignment=4;tx.minFilter=tx.magFilter=T.LinearFilter;/* uniformlar klonlananda tekstura köçürülməsin, hamı eyni obyektə baxsın */tx.isTexture=false;
 const n=v=>{const s=String(v);return/[.e]/.test(s)?s:s+'.'};
 const FN=`
-uniform highp usampler2D yT;uniform highp vec4 yP;
-highp vec3 yG(highp vec2 w){if(yP.w<.5)return vec3(0.);highp vec2 p=(w-yP.xy)/yP.z+yP.xy,q=(p-vec2(${n(Fi.x)},${n(Fi.z)}))/${n(Fi.D)};highp float d=${n(Fi.D)};bool o=true;
-if(q.x<0.||q.y<0.||q.x>=${n(Fi.NX-1)}||q.y>=${n(Fi.NZ-1)}){q=(p-vec2(${n(Qa.x)},${n(Qa.z)}))/${n(Qa.D)};d=${n(Qa.D)};o=false;if(q.x<0.||q.y<0.||q.x>=${n(Qa.NX-1)}||q.y>=${n(Qa.NZ-1)}||q.x>=${n(TX0-1)}&&q.y<${n(Fi.NX)})return vec3(0.);}
-ivec2 i=ivec2(q);highp vec2 f=q-vec2(i);ivec2 u=ivec2(1,0),v=ivec2(0,1);if(o){i=ivec2(i.y+${TX0},i.x);u=v;v=ivec2(1,0);}highp vec4 t=vec4(texelFetch(yT,i,0).r,texelFetch(yT,i+u,0).r,texelFetch(yT,i+v,0).r,texelFetch(yT,i+u+v,0).r)/${n(HS)};
-highp float a=mix(t.x,t.y,f.x),b=mix(t.z,t.w,f.x);return vec3(mix(a,b,f.y)*yP.z,mix(t.y-t.x,t.w-t.z,f.y)/d,(b-a)/d);}
+uniform highp sampler2D yT;uniform highp vec4 yP;
+highp vec2 yUV(highp vec2 w){if(yP.w<.5)return vec2(-1.);highp vec2 p=(w-yP.xy)/yP.z+yP.xy,q=(p-vec2(${n(Fi.x)},${n(Fi.z)}))/${n(Fi.D)};
+if(q.x>=0.&&q.y>=0.&&q.x<${n(Fi.NX-1)}&&q.y<${n(Fi.NZ-1)})q=q.yx+vec2(${n(TX0)},0.);else{q=(p-vec2(${n(Qa.x)},${n(Qa.z)}))/${n(Qa.D)};if(q.x<0.||q.y<0.||q.x>=${n(Qa.NX-1)}||q.y>=${n(Qa.NZ-1)}||q.x>=${n(TX0-1)}&&q.y<${n(Fi.NX)})return vec2(-1.);}
+return (q+.5)/vec2(${n(Qa.NX)},${n(Qa.NZ)});}
+highp float yS(highp vec2 u){if(u.x<0.)return 0.;highp vec2 t=textureLod(yT,u,0.).rg;return t.x+t.y;}
+highp float yH(highp vec2 w){return yS(yUV(w))*yP.z;}
+/* meyil: 3 vahidlik fərqlər */highp vec2 yD(highp vec2 w){highp vec2 a=yUV(w);if(a.x<0.)return vec2(0.);highp float h=yS(a),k=3.*yP.z;return vec2(yS(yUV(w+vec2(k,0.)))-h,yS(yUV(w+vec2(0.,k)))-h)/3.;}
 `,K=T.ShaderChunk;
 const setU=u=>{u.yT={value:tx};u.yP={value:P}};
 let hooked=false;const hook=ren=>{if(hooked)return;if(!ren.capabilities.isWebGL2){P[3]=0;return}hooked=true;
   /* yalnız relyef sahəsinin yanında kamera və kəsmə dəyişir */const r0=ren.render;ren.render=function(s,c){const p=c.isPerspectiveCamera&&s.userData.yRel&&push(c);try{return r0.call(this,s,c)}finally{if(p)pop(c)}}};
 /* shader hissələri: bütün hazır materiallar bunları işlədir */{K.logdepthbuf_pars_vertex+='\n#define YREL\n'+FN;
-K.project_vertex=K.project_vertex.replace('mvPosition = modelViewMatrix * mvPosition;','highp vec4 yW=modelMatrix*mvPosition;\nmvPosition = modelViewMatrix * mvPosition;\nmvPosition.xyz+=viewMatrix[1].xyz*yG(yW.xz).x;');
-K.worldpos_vertex=K.worldpos_vertex.replace('worldPosition = modelMatrix * worldPosition;','worldPosition = modelMatrix * worldPosition;\n\tworldPosition.y+=yG(worldPosition.xz).x;');
+K.project_vertex=K.project_vertex.replace('mvPosition = modelViewMatrix * mvPosition;','highp vec4 yW=modelMatrix*mvPosition;\nmvPosition = modelViewMatrix * mvPosition;\nmvPosition.xyz+=viewMatrix[1].xyz*yH(yW.xz);');
+K.worldpos_vertex=K.worldpos_vertex.replace('worldPosition = modelMatrix * worldPosition;','worldPosition = modelMatrix * worldPosition;\n\tworldPosition.y+=yH(worldPosition.xz);');
 K.defaultnormal_vertex=K.defaultnormal_vertex.replace('transformedNormal = normalMatrix * transformedNormal;',`transformedNormal = normalMatrix * transformedNormal;
-{highp vec4 yQ=vec4(position,1.);
+/* divarların normalı yamacdan asılı deyil: yalnız üzü yuxarı olanlar hesablanır */{highp float yA=dot(transformedNormal,viewMatrix[1].xyz);if(yA>.6){highp vec4 yQ=vec4(position,1.);
 #ifdef USE_INSTANCING
 yQ=instanceMatrix*yQ;
 #endif
-highp vec3 yN=yG((modelMatrix*yQ).xz);if(yN.x>0.)transformedNormal-=dot(transformedNormal,viewMatrix[1].xyz)*(yN.y*viewMatrix[0].xyz+yN.z*viewMatrix[2].xyz);}`);
-for(const k in T.ShaderLib){const s=T.ShaderLib[k];if(k=='sprite')s.vertexShader=s.vertexShader.replace(/vec4 mvPosition = modelViewMatrix \* vec4\( 0.0, 0.0, 0.0, 1.0 \);/,m=>m+'\nmvPosition.xyz+=viewMatrix[1].xyz*yG(modelMatrix[3].xz).x;');if(/logdepthbuf_pars_vertex/.test(s.vertexShader))setU(s.uniforms)}}
+highp vec2 yN=yD((modelMatrix*yQ).xz);transformedNormal-=yA*(yN.x*viewMatrix[0].xyz+yN.y*viewMatrix[2].xyz);}}`);
+for(const k in T.ShaderLib){const s=T.ShaderLib[k];if(k=='sprite')s.vertexShader=s.vertexShader.replace(/vec4 mvPosition = modelViewMatrix \* vec4\( 0.0, 0.0, 0.0, 1.0 \);/,m=>m+'\nmvPosition.xyz+=viewMatrix[1].xyz*yH(modelMatrix[3].xz);');if(/logdepthbuf_pars_vertex/.test(s.vertexShader))setU(s.uniforms)}}
 /* oyunun öz ShaderMaterial-ları: "modelViewMatrix*…vec4(p,1.)" və "viewMatrix*vec4(p,1.)" ifadələri relyefli variantla əvəz olunur */
 const wrap=(s,key,fn)=>{let o='',i=0;for(;;){const k=s.indexOf(key,i);if(k<0)return o+s.slice(i);let q=k+key.length;const inst=s.startsWith('instanceMatrix*',q)?15:0,a=q;q+=inst;if(/\w/.test(s[k-1]||'')||!s.startsWith('vec4(',q)){o+=s.slice(i,k+key.length);i=k+key.length;continue}let d=0,e=q+4;do{if(s[e]=='(')d++;if(s[e]==')')d--;e++}while(d);const arg=s.slice(a,e);if(!/,1\.\)$/.test(arg)){o+=s.slice(i,e);i=e;continue}o+=s.slice(i,k)+fn+'('+arg+')';i=e}};
 T.Material.prototype.onBeforeCompile=function(s){if(!this.isShaderMaterial||this.userData.yOff||/\bYREL\b|logdepthbuf_pars_vertex|main\(\)\{v=uv;gl_Position=vec4/.test(s.vertexShader))return;let v=wrap(wrap(s.vertexShader,'modelViewMatrix*','yMV'),'viewMatrix*','yV');if(v===s.vertexShader)return;v=v.replace(/\bcameraPosition\b/g,'yE()');
-  s.vertexShader=FN+'highp vec4 yMV(highp vec4 p){highp vec4 m=modelViewMatrix*p;m.xyz+=viewMatrix[1].xyz*yG((modelMatrix*p).xz).x;return m;}\nhighp vec4 yV(highp vec4 p){p.y+=yG(p.xz).x;return viewMatrix*p;}\nhighp vec3 yE(){return cameraPosition-vec3(0.,yG(cameraPosition.xz).x,0.);}\n'+v;setU(s.uniforms)};
+  s.vertexShader=FN+'highp vec4 yMV(highp vec4 p){highp vec4 m=modelViewMatrix*p;m.xyz+=viewMatrix[1].xyz*yH((modelMatrix*p).xz);return m;}\nhighp vec4 yV(highp vec4 p){p.y+=yH(p.xz);return viewMatrix*p;}\nhighp vec3 yE(){return cameraPosition-vec3(0.,yH(cameraPosition.xz),0.);}\n'+v;setU(s.uniforms)};
 /* kamera: öz altındakı yer qədər qalxır, baxış istiqaməti yamac boyunca əyilir */
 const v0=new T.Vector3,v1=new T.Vector3,up=new T.Vector3(0,1,0),m4=new T.Matrix4,q0=new T.Quaternion,q1=new T.Quaternion,st=[];
 const push=c=>{const p=c.position,a=hw(p.x,p.z);v0.set(0,0,-1).applyQuaternion(c.quaternion);const l=Math.hypot(v0.x,v0.z),d=9,b=l>.05?hw(p.x+v0.x/l*d,p.z+v0.z/l*d):a;if(!a&&!b)return false;const g=(b-a)/d;
@@ -52,6 +54,7 @@ const E=64,BX=Math.ceil((X1-X0)/E),BZ=Math.ceil((Z1-Z0)/E),lo=new Float32Array(B
 for(const g of[Qa,Fi]){const{A,NX,NZ,D}=g,B=E/D,oi=(g.x-X0)/E,oj=(g.z-Z0)/E;for(let j=0;j<NZ;j++){const j1=Math.min(BZ-1,oj+(j/B|0)),j0=j%B||!j?j1:j1-1;for(let i=0;i<NX;i++){const k=j*NX+i,v=A[k]/HS,i1=Math.min(BX-1,oi+(i/B|0)),i0=i%B||!i?i1:i1-1;for(let c=j0;c<=j1;c++)for(let a=i0;a<=i1;a++){const o=c*BX+a;if(v<lo[o])lo[o]=v;if(v>hi[o])hi[o]=v}
   if(!v||!i||!j||i==NX-1||j==NZ-1)continue;const c=A[k];let e=Math.max(Math.abs(A[k-1]+A[k+1]-2*c),Math.abs(A[k-NX]+A[k+NX]-2*c),Math.abs(A[k+NX+1]+A[k-NX-1]-A[k+NX-1]-A[k-NX+1])/4)/(D*D*HS);/* yuvarlaqlaşdırma küyü əyrilik sayılmır */e-=D>8?4e-5:1e-4;const q=e>1e-9?1/Math.sqrt(e):1e9;for(let c=j0;c<=j1;c++)for(let a=i0;a<=i1;a++){const o=c*BX+a;if(q<cv[o])cv[o]=q}}}}
 /* artıq hesab bitib: boş künc dəqiq torla doldurulur (aşağıda h() oranı oxumur) */for(let j=0;j<Fi.NZ;j++)for(let i=0;i<Fi.NX;i++)Qa.A[i*Qa.NX+TX0+j]=Fi.A[j*Fi.NX+i];
+{const a=Qa.A,d=new Uint16Array(a.length*2),hf=T.DataUtils.toHalfFloat,R=Uint16Array.from({length:220},(_,i)=>hf(i)),G=Uint16Array.from({length:HS},(_,i)=>hf(i/HS));for(let i=0;i<a.length;i++){const v=a[i],q=v/HS|0;d[i*2]=R[q];d[i*2+1]=G[v-q*HS]}tx.image.data=d;tx.needsUpdate=true}
 const E2=E*8,CX=Math.ceil(BX/8),CZ=Math.ceil(BZ/8),lo2=new Float32Array(CX*CZ).fill(1e9),hi2=new Float32Array(CX*CZ);for(let j=0;j<BZ;j++)for(let i=0;i<BX;i++){const o=(j>>3)*CX+(i>>3),k=j*BX+i;if(lo[k]<lo2[o])lo2[o]=lo[k];if(hi[k]>hi2[o])hi2[o]=hi[k]}
 const sp=new T.Sphere,iS=T.Frustum.prototype.intersectsSphere;T.Frustum.prototype.intersectsSphere=function(s){const k=P[2],x=(s.center.x-P[0])/k+P[0],z=(s.center.z-P[1])/k+P[1],r=s.radius/k;if(P[3]<.5||x+r<X0||z+r<Z0||x-r>X1||z-r>Z1)return iS.call(this,s);
   const big=r>200,e=big?E2:E,W=big?CX:BX,V=big?CZ:BZ,L=big?lo2:lo,U=big?hi2:hi,i0=Math.max(0,Math.floor((x-r-X0)/e)),i1=Math.min(W-1,Math.floor((x+r-X0)/e)),j0=Math.max(0,Math.floor((z-r-Z0)/e)),j1=Math.min(V-1,Math.floor((z+r-Z0)/e));let a=1e9,b=0;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const o=j*W+i;if(L[o]<a)a=L[o];if(U[o]>b)b=U[o]}if(x-r<X0||z-r<Z0||x+r>X1||z+r>Z1)a=0;

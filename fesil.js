@@ -38,7 +38,7 @@ const year=()=>!cfg||cfg.fs=='il',key=()=>year()?SQ[cfg.fsi]:cfg.fs;
 const loadW=n=>{if(ld)return;ld=1;const L=(u,s)=>new Promise((r,j)=>new T.TextureLoader().load(u,t=>{t.encoding=T.sRGBEncoding;t.flipY=false;t.anisotropy=touch?2:4;s.value=t;r()},0,j));
  Promise.all([L('trees/qis.webp',U.uTw),L('trees/qis-far.webp',farW)]).catch(()=>{setTimeout(()=>{ld=0;loadW(n+1)},Math.min(20000,1500*(n+1)))})};
 const apply=()=>{mo=year()?(prog(cfg.fsi,frac())+12)%12:FIX[cfg.fs];const c=at('cov');U.uFa.value.set(c,at('aut'),at('blo'),0);U.uFd.value.set(...at('dec'));U.uFe.value.set(...at('evg'));
- U.uGr.value.set(...at('gr'),at('gm'));U.uSo.value.set(...at('so'),at('sm'));U.uLi.value.set(at('lit'),at('flw'));if(c<.995)loadW(0)};
+ U.uGr.value.set(...at('gr'),at('gm'));U.uSo.value.set(...at('so'),at('sm'));U.uLi.value.set(at('lit'),at('flw'));ycUp();if(c<.995)loadW(0)};
 /* ---- ağaclar: atlas xanaları 0-4 küçə ağacı, 5-9 akasiya (tökülən), 10-14 zeytun (o da tökür), 15-19 şam, 20-24 kol ---- */
 const HD='uniform vec4 uFa;uniform vec3 uFd,uFe;uniform sampler2D uTw;varying vec3 vFh;\n',
  VH=p=>`{vec2 q=floor(${p}*4.);vFh=fract(sin(vec3(dot(q,vec2(12.9898,78.233)),dot(q,vec2(39.346,11.135)),dot(q,vec2(73.156,52.235))))*43758.5453);}`,
@@ -66,7 +66,7 @@ const far=m=>wrap(m,'fs',s=>{Object.assign(s.uniforms,{uFa:U.uFa,uFd:U.uFd,uFe:U
 if(id<4.5)diffuseColor=fsLeaf(diffuseColor,k,vUv*vec2(66.,44.)+vFh.xy*90.,tw);}`)});
 /* ---- yaxın model ilə uzaq lövhənin keçidi: zolaqda ikisi də çəkilir, biri nöqtə-nöqtə itir, o biri görünür. uFz = (sərhəd, zolağın eni) ---- */
 const FZ={value:new T.Vector2(42,14)},IGN='fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))',
- fzV=(p,b)=>`{/* three Lambert materialına cameraPosition vermir (0 qalır), ona görə viewMatrix-dən */vec3 cp_=(-(transpose(mat3(viewMatrix))*viewMatrix[3].xyz));\n#ifdef YREL\ncp_.y-=yG(cp_.xz).x;\n#endif\nfloat d=distance(${p}.xz,cp_.xz)+max(0.,cp_.y-${p}.y-14.*uFs),s=(${b})?.6:1.;vFz=clamp((uFz.x*s-1.-d)/(uFz.y*s),0.,1.);}`,
+ fzV=(p,b)=>`{/* three Lambert materialına cameraPosition vermir (0 qalır), ona görə viewMatrix-dən */vec3 cp_=(-(transpose(mat3(viewMatrix))*viewMatrix[3].xyz));\n#ifdef YREL\ncp_.y-=yH(cp_.xz);\n#endif\nfloat d=distance(${p}.xz,cp_.xz)+max(0.,cp_.y-${p}.y-14.*uFs),s=(${b})?.6:1.;vFz=clamp((uFz.x*s-1.-d)/(uFz.y*s),0.,1.);}`,
  fade=(m,isFar)=>wrap(m,'fz',s=>{s.uniforms.uFz=FZ;s.uniforms.uFs=FSc;s.vertexShader='uniform vec2 uFz;uniform float uFs;varying float vFz;\n'+s.vertexShader.replace('#include <fog_vertex>',(isFar?fzV('aP','aQ.z>3.5&&aQ.z<4.5')+'\nif(aQ.w>.5)vFz=0.;':'\n#ifdef USE_INSTANCING\n'+fzV('instanceMatrix[3]','uv.y>.5&&(uv.y<.75?uv.x>.5:uv.x<.125)')+'\n#else\nvFz=1.;\n#endif')+'\n#include <fog_vertex>');
   s.fragmentShader='varying float vFz;\n'+s.fragmentShader.replace('#include <alphatest_fragment>',(isFar?`if(vFz>.38&&${IGN}<(vFz-.38)/.62)discard;`:`if(vFz<.625&&${IGN}>=vFz*1.6)discard;`)+'\n#include <alphatest_fragment>')}),FSc={value:1};
 /* ---- yer: kind 'g' ot, 's' torpaq, 'p' səki. uv: dünya koordinatı ---- */
@@ -81,14 +81,12 @@ const ground=(m,kind,uv)=>wrap(m,'fg'+kind,s=>{Object.assign(s.uniforms,{uGt:kin
 ${kind=='g'?`if(uLi.y>.015){vec4 l=fsS(${uv}+.37,uLi.y*pt*.7,1.);diffuseColor.rgb=mix(diffuseColor.rgb,l.x<.5?vec3(.62,.03,.02):l.x<.8?vec3(.75,.5,.03):vec3(.75,.75,.7),l.z*.9);}`:''}}
 `)+'#include <color_fragment>')});
 /* ---- bütün xəritənin yeri: ot, torpaq və həyət döşəməsi bir materialda. tM: osm/ortuk.webp (R ot payı, G tikinti; 32 vahid bir piksel), tD: R torpaq, G ot işıqlığı, B və A 0..1 bərabər paylanmış küy. Üç oxunuş ---- */
-const yer=(m,o)=>wrap(m,'fy',s=>{Object.assign(s.uniforms,{uSt:U.uSo,uGt:U.uGr,uLi:U.uLi,tD:o.tD,tM:o.tM});
+/* rənglər fəslə görə prosessorda hesablanır (apply): torpaq, həyət, ot */const YC={value:[new T.Vector3(),new T.Vector3(),new T.Vector3()]},ycUp=()=>{const q=(v,c,t,a)=>{const L=c[0]*.25+c[1]*.65+c[2]*.1;v.set(...[t.x,t.y,t.z].map((k,i)=>c[i]+(L*k-c[i])*a))},s=U.uSo.value,g=U.uGr.value,l=U.uLi.value.x*.18,[a,b,c]=YC.value;q(a,[.27,.198,.122],s,s.w);q(b,[.2,.182,.155],s,s.w*.35);q(c,[.092,.12,.032],g,g.w);/* payız xəzəli */c.lerp(new T.Vector3(.2,.1,.03),l)};
+const yer=(m,o)=>wrap(m,'fy',s=>{Object.assign(s.uniforms,{uC:YC,tD:o.tD,tM:o.tM});
  s.vertexShader='varying vec2 vW;varying vec2 vM;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xz;vM=(vW-vec2(${o.b[0].toFixed(1)},${o.b[1].toFixed(1)}))/vec2(${o.b[2].toFixed(1)},${o.b[3].toFixed(1)});`);
- s.fragmentShader='varying vec2 vW;varying vec2 vM;uniform sampler2D tD,tM;uniform vec4 uSt,uGt;uniform vec2 uLi;\n'+s.fragmentShader.replace('#include <map_fragment>',`{vec2 d=texture2D(tD,vW*.09).rg,n=texture2D(tD,vW*.0071+vec2(.37,.11)).ba,k=texture2D(tM,vM).rg;
+ s.fragmentShader='varying vec2 vW;varying vec2 vM;uniform sampler2D tD,tM;uniform vec3 uC[3];\n'+s.fragmentShader.replace('#include <map_fragment>',`{vec2 d=texture2D(tD,vW*.09).rg,n=texture2D(tD,vW*.0071+vec2(.37,.11)).ba,k=texture2D(tM,vM).rg;
 float w=mix(.1,.55,clamp(.0012/gl_FragCoord.w,0.,1.)),g=smoothstep(-w,w,k.r-n.x+(d.g-.5)*.35),y=smoothstep(-w,w,k.g*.5-n.y);
-vec3 so=mix(vec3(.27,.198,.122),vec3(.2,.182,.155),y)*(.62+.76*d.r)*(.84+.32*n.y),gr=vec3(.092,.12,.032)*(.35+1.3*d.g)*(.78+.44*n.y);
-so=mix(so,dot(so,vec3(.25,.65,.1))*uSt.rgb,uSt.a*(1.-y));gr=mix(gr,dot(gr,vec3(.25,.65,.1))*uGt.rgb,uGt.a);
-/* yazda lalə, payızda xəzəl: ayrı hesab yox, yalnız otun çalarında */gr=mix(gr,vec3(.2,.1,.03)*(.5+d.g),uLi.x*.3*step(.62,d.g));
-diffuseColor.rgb*=mix(so,gr,g);}`)});
+diffuseColor.rgb*=mix(mix(uC[0],uC[1],y)*(.62+.76*d.r),uC[2]*(.35+1.3*d.g),g)*(.82+.36*n.y);}`)});
 /* yol teksturasındakı yaşıl orta zolaq (mikromobillik zolağı başqa çalardadır, dəyişmir) */
 const road=m=>wrap(m,'fr',s=>{s.uniforms.uGt=U.uGr;s.fragmentShader='uniform vec4 uGt;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
 {vec3 c=diffuseColor.rgb;float k=smoothstep(1.12,1.3,c.g/max(c.r,.004))*smoothstep(1.7,2.4,c.g/max(c.b,.004))*step(c.g*.4,c.r);diffuseColor.rgb=mix(c,dot(c,vec3(.25,.65,.1))*uGt.rgb,uGt.a*k);}`)});
