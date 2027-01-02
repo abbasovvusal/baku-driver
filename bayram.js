@@ -13,15 +13,16 @@ const fireM=new T.ShaderMaterial({transparent:true,depthWrite:false,side:2,blend
 const OC=[[1,0,0],[0,1,0],[0,0,1],[-1,0,0],[0,-1,0],[0,0,-1]],OF=[[0,1,2],[2,1,3],[3,1,5],[5,1,0],[2,4,0],[3,4,2],[5,4,3],[0,4,5]];
 /* gecə lampaların ətrafında yumşaq işıq halqası */
 const haloM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{t:time,g:glow,px:{value:1}},vertexShader:'attribute float ph;attribute vec3 color;uniform float t,g,px;varying vec3 c;void main(){vec4 v=modelViewMatrix*vec4(position,1.);c=color*(.35+.65*smoothstep(-.35,.5,sin(t*2.4+ph)))*g*.55*smoothstep(420.,120.,-v.z);gl_PointSize=px*clamp(620./-v.z,2.,46.);gl_Position=projectionMatrix*v;}',fragmentShader:'varying vec3 c;void main(){float d=max(0.,1.-length(gl_PointCoord-.5)*2.);gl_FragColor=vec4(c*d*d,1.);}'});
-class Bulbs{constructor(){this.p=[];this.c=[];this.h=[];this.hp=[];this.hc=[];this.hh=[]}
+const clampC=v=>v<0?0:v>1?1:v;
+class Bulbs{constructor(){this.i=[];this.p=[];this.c=[];this.h=[];this.hp=[];this.hc=[];this.hh=[]}
   halo(){const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(this.hp,3));g.setAttribute('color',new T.Float32BufferAttribute(this.hc,3));g.setAttribute('ph',new T.Float32BufferAttribute(this.hh,1));return g}
-  add(x,y,z,r,col,ph=rn()*TAU){const k=new T.Color(col);this.hp.push(x,y,z);this.hc.push(k.r,k.g,k.b);this.hh.push(ph);for(const f of OF)for(const i of f){this.p.push(x+OC[i][0]*r,y+OC[i][1]*r,z+OC[i][2]*r);this.c.push(k.r,k.g,k.b);this.h.push(ph)}}
-  from(g,ph=-1){for(let i=0;i<g.p.length;i++)this.p.push(g.p[i]);for(const v of g.c)this.c.push(v);for(let i=0;i<g.p.length/3;i++)this.h.push(ph)}
-  geo(){const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));g.setAttribute('color',new T.Float32BufferAttribute(this.c,3));g.setAttribute('ph',new T.Float32BufferAttribute(this.h,1));g.computeBoundingSphere();return g}}
+  add(x,y,z,r,col,ph=rn()*TAU){const k=new T.Color(col);this.hp.push(x,y,z);this.hc.push(k.r,k.g,k.b);this.hh.push(ph);const n=this.p.length/3;for(const f of OF)for(const i of f)this.i.push(n+i);for(const q of OC){this.p.push(x+q[0]*r,y+q[1]*r,z+q[2]*r);this.c.push(k.r,k.g,k.b);this.h.push(ph)}}
+  from(g,ph=-1){for(let i=0,n=this.p.length/3;i<g.p.length/3;i++)this.i.push(n+i);for(let i=0;i<g.p.length;i++)this.p.push(g.p[i]);for(const v of g.c)this.c.push(v);for(let i=0;i<g.p.length/3;i++)this.h.push(ph)}
+  geo(){const g=new T.BufferGeometry;g.setIndex(this.i);g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));g.setAttribute('color',new T.BufferAttribute(Uint8Array.from(this.c,v=>Math.round(clampC(v)*255)),3,true));g.setAttribute('ph',new T.Float32BufferAttribute(this.h,1));g.computeBoundingSphere();return g}}
 const COL=[0xff3b30,0xffc93c,0x35d06a,0x3aa0ff,0xff6ad5,0xffffff];
 let sites=[],cols=[],cur='';
 /* bir yer: s=bərk hissələr, b=lampalar, f=bayraqcıqlar, r=alov */
-const site=(x,z,far)=>{const o={x,z,far,ms:[],s:new G,b:new Bulbs,f:new G,r:new G,mesh(g,m){const q=new T.Mesh(g,m);scene.add(q);o.ms.push(q);return q},
+const site=(x,z,far)=>{const o={x,z,far,ms:[],s:new G,b:new Bulbs,f:new G,r:new G,mesh(g,m){if(!g.index)g.userData.G=1;const q=new T.Mesh(g,m);scene.add(q);o.ms.push(q);return q},
   end(){if(o.s.p.length){const q=o.mesh(o.s.geo(),solidM);q.castShadow=q.receiveShadow=true}if(o.b.p.length){o.mesh(o.b.geo(),bulbM);if(o.b.hp.length){const q=new T.Points(o.b.halo(),haloM);q.renderOrder=3;q.halo=1;scene.add(q);o.ms.push(q)}}if(o.f.p.length)o.mesh(o.f.geo(),flagM);if(o.r.p.length)o.mesh(o.r.geo(),fireM).renderOrder=3;/* mənbə massivləri artıq lazım deyil */o.s=o.b=o.f=o.r=null;sites.push(o)}};return o};
 const col=(x,z,r)=>{const o={x,z,r};X.add(o);cols.push(o)};
 const cbox=(x,z,w,d,h)=>{const o={x,z,hw:w/2,hd:d/2,b:{x,z,h,hw:w/2,hl:d/2}};X.add(o);cols.push(o)};

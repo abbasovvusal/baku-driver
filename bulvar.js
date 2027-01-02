@@ -51,7 +51,7 @@ const hero=(x,z,far,rl)=>{const m={},S=[],o={x,z,rl:rl?1:2,far:far||900,ms:[],
   mesh(geo,mat,shadow,ins){/* oyunun fasad materialları (MAT) yalnız InstancedMesh ilə işləyir */const q=ins?new T.InstancedMesh(geo,mat,1):new T.Mesh(geo,mat);if(ins){q.setMatrixAt(0,new T.Matrix4);q.setColorAt(0,new T.Color(1,1,1));q.frustumCulled=false}q.castShadow=!!shadow;q.receiveShadow=!!shadow;(rl?K.raw:K).scene.add(q);o.ms.push(q);return q},
   end(){const by={};for(const k in m)by[k]=[m[k].geo()];for(const [k,g] of S)(by[k]=by[k]||[]).push(g);
     for(const k in by){const L=by[k],geo=new T.BufferGeometry;for(const a of['position','normal','color','uv']){let n=0;for(const g of L)n+=g.attributes[a].array.length;const A=new Float32Array(n);let i=0;for(const g of L){A.set(g.attributes[a].array,i);i+=g.attributes[a].array.length}geo.setAttribute(a,new T.BufferAttribute(A,a=='uv'?2:3))}
-      geo.computeBoundingSphere();const q=o.mesh(geo,k=='clear'?clear:M[k]||MAT[k],k!='clear'&&k!='lit',k!='clear'&&!M[k]);if(k=='clear')q.renderOrder=2}
+      geo.computeBoundingSphere();geo.userData.G=1;const q=o.mesh(geo,k=='clear'?clear:M[k]||MAT[k],k!='clear'&&k!='lit',k!='clear'&&!M[k]);if(k=='clear')q.renderOrder=2}
     /* yığılmış həndəsə artıq meshdədir: aralıq massivlər yaddaşda qalmasın */for(const k in m)delete m[k];S.length=0;heroes.push(o);return o}};return o};
 /* A-dan B-yə dördbucaq kəsikli tir */
 const beam=(g,A,B,t,col,t2)=>{let dx=B[0]-A[0],dy=B[1]-A[1],dz=B[2]-A[2];const l=hyp(dx,dy,dz)||1;dx/=l;dy/=l;dz/=l;let ux,uy,uz;if(Math.abs(dy)>.95){ux=1;uy=0;uz=0}else{ux=dz;uy=0;uz=-dx;const q=hyp(ux,uz)||1;ux/=q;uz/=q}
