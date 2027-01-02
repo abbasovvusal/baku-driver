@@ -32,7 +32,7 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 | `karyera.js` | karyera: səviyyələr, gündəlik tapşırıqlar, evakuator; küçə yarışının pul mükafatları |
 | `metro-yol.js` | metro ilə sürətli keçid: stansiya sxemi, qatar, çıxışda yerə qoymaq |
 | `osm/merkez.js` | Mərkəz küçələrinin eni, zolaqları, sürət hədləri, avtobus zolaqları və işıqforları (OpenStreetMap) |
-| `osm/t/` | bütün Abşeronun evləri, 2400 m-lik xanalarda |
+| `osm/e/` | bütün Abşeronun evləri, 4800 m-lik fayllarda |
 | `yenisurucu.js` | "Yeni sürücü" rejimi: PNDR qutusu, pedal gücü, kəmər və siqnal, sıxlıq səviyyələri, səhvin izahı |
 | `qapi.js` | sürücü qapısı: modeldən kəsilməsi, açılıb-örtülməsi, personajın minib-düşməsi |
 | `geympad.js` | geympad: sürüş, xəritə, foto rejimi və menyular, zərbədə titrəmə |
