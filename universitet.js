@@ -17,7 +17,7 @@ const tri=L=>{for(const t of T.ShapeUtils.triangulateShape(L.map(q=>new T.Vector
 /* divar: xana ölçüsü saxlanır ki, pəncərələr dartılmasın */
 const wall=(g,P,H,col)=>{let A=0;for(let i=0;i<P.length;i++){const a=P[i],c=P[(i+1)%P.length];A+=a[0]*c[1]-c[0]*a[1]}const s=A>0?1:-1;for(let i=0;i<P.length;i++){const a=P[i],c=P[(i+1)%P.length],l=hyp(c[0]-a[0],c[1]-a[1]);if(l<.05)continue;const n=Math.max(1,Math.round(l/3.2)),u=l<1.8?.03:n/8,nx=(c[1]-a[1])/l*s,nz=-(c[0]-a[0])/l*s;g.q([a[0],0,a[1]],[c[0],0,c[1]],[c[0],H,c[1]],[a[0],H,a[1]],col,[(a[0]+c[0])/2-nx,H/2,(a[1]+c[1])/2-nz],[0,0,u,0,u,H/25.6,0,H/25.6])}};
 /* yamacda bina üfüqi qalır: yer hündürlüyünü şeyder əlavə edir, ona görə buradan çıxılır (relyef.js) */
-const lvl=(o,m,B)=>{for(const g of o.gs){const p=g.p;for(let i=m.get(g)||0;i<p.length;i+=3)p[i+1]=p[i+1]<.01?-.25:p[i+1]+B-YM.h(p[i],p[i+2])}},mark=o=>new Map([...o.gs].map(g=>[g,g.p.length])),
+const lvl=(o,m,B)=>{for(const g of o.gs){const p=g.p;for(let i=m.get(g)||0;i<p.length;i+=3)p[i+1]=p[i+1]<.01?-3:p[i+1]+B-YM.h(p[i],p[i+2])}},mark=o=>new Map([...o.gs].map(g=>[g,g.p.length])),
  own=o=>{const f=o.g;o.gs=new Set;o.g=k=>{const g=f(k);o.gs.add(g);return g};return o};
 const flag=(o,W,a,d,h)=>{const p=W(a,0,d),st=o.g('stone');st.cyl(p[0],0,p[2],.32,.4,0xb9b4a8,{n:8});o.g('steel').cyl(p[0],.4,p[2],.07,8.4,0xc9cfd3,{n:6,r2:.045});const w=2.5,n=5;/* Azərbaycan bayrağı: göy, qırmızı, yaşıl */[0x3f9c35,0xe4002b,0x0092bc].forEach((c,j)=>{for(let i=0;i<n;i++){const q=e=>{const v=W(a+.07+e/n*w,0,d+Math.sin(e*1.35)*.16*e/n);return(y)=>[v[0],y-e/n*.12,v[2]]},A=q(i),B=q(i+1),y=7.1+j*.52;st.q(A(y),B(y),B(y+.52),A(y+.52),c);st.q(A(y),A(y+.52),B(y+.52),B(y),c)}});
   /* aypara və səkkizguşəli ulduz, bayrağın hər iki üzündə */
