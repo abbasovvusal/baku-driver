@@ -6,11 +6,11 @@ const {T,G,FL,scene,near,cBox,cCir,hyp,flat,wL,tGrass,cv,tex,hitB,touch,mtr,each
 /* qəbiristanlıq və meydançalar real ölçüdə, Ekspo və Xocəsən yarı ölçülü koordinatlarda qurulur */{const {near,cBox,cCir,flat,scene,hitB}=K.raw;
 const TAU=Math.PI*2,rnd=(a,b)=>{const t=Math.sin(a*12.9898+b*78.233)*43758.5453;return t-Math.floor(t)},mat=new T.MeshLambertMaterial({vertexColors:true}),dm=new T.Object3D,col=new T.Color;
 /* uzaqda çəkilməyən təkrar hissələr: yalnız yaxındakılar bir çəkiliş çağırışında. Sətir: [x, z, istiqamət, en miqyası, hündürlük miqyası, rəng] */
-const L0=[],inst=(geo,cap,R,step,get)=>{const m=new T.InstancedMesh(geo,mat,cap);m.count=0;m.visible=false;m.frustumCulled=false;m.receiveShadow=true;m.setColorAt(0,col.setHex(0xffffff));scene.add(m);L0.push({m,cap,R,step,get,x:1e9,z:1e9})};
+const L0=[],inst=(geo,cap,R,step,get,mt=mat)=>{const m=new T.InstancedMesh(geo,mt,cap);m.count=0;m.visible=false;m.frustumCulled=false;m.receiveShadow=true;m.setColorAt(0,col.setHex(0xffffff));scene.add(m);L0.push({m,cap,R,step,get,x:1e9,z:1e9})};
 const C=64,bucket=l=>{const H=new Map;for(const q of l){const k=Math.floor(q[0]/C)*4096+Math.floor(q[1]/C);if(!H.has(k))H.set(k,[]);H.get(k).push(q)}
   return(x,z,R,f)=>{for(let i=Math.floor((x-R)/C);i<=Math.floor((x+R)/C);i++)for(let j=Math.floor((z-R)/C);j<=Math.floor((z+R)/C);j++)for(const q of H.get(i*4096+j)||[])if(hyp(q[0]-x,q[1]-z)<R)f(q)}};
 each.push((x,z)=>{for(const o of L0){if(hyp(x-o.x,z-o.z)<o.step)continue;o.x=x;o.z=z;const l=[];o.get(x,z,o.R,q=>l.push(q));if(l.length>o.cap){for(const q of l)q.d=hyp(q[0]-x,q[1]-z);l.sort((a,b)=>a.d-b.d);l.length=o.cap}
-  l.forEach((q,i)=>{dm.position.set(q[0],0,q[1]);dm.rotation.set(0,q[2],0);dm.scale.set(q[3]||1,q[4]||1,1);dm.updateMatrix();o.m.setMatrixAt(i,dm.matrix);o.m.setColorAt(i,col.setHex(q[5]||0xffffff))});
+  l.forEach((q,i)=>{dm.position.set(q[0],q[6]||0,q[1]);dm.rotation.set(0,q[2],0);dm.scale.set(q[3]||1,q[4]||1,1);dm.updateMatrix();o.m.setMatrixAt(i,dm.matrix);o.m.setColorAt(i,col.setHex(q[5]||0xffffff))});
   o.m.count=l.length;o.m.visible=l.length>0;if(l.length){o.m.instanceMatrix.needsUpdate=true;o.m.instanceColor.needsUpdate=true}}});
 
 /* ================= QƏBİRİSTANLIQLAR ================= */
@@ -25,12 +25,12 @@ if(Q.length){const g=new FL,F=[],GP=[];
  /* hasar: 6 vahidlik bənd, sütun və daş örtük */{const f=new G;f.box(0,0,0,6,1.25,.3,0xcdbf9f);f.box(0,1.25,0,6.05,.14,.44,0xb3a587);f.box(-3,0,0,.5,1.6,.5,0xbfb08e);inst(f.geo(),touch?260:600,touch?190:300,14,bucket(F))}
  {const f=new G;for(const e of[-1,1]){f.box(e*3,0,0,.8,3.3,.8,0xcdbf9f);f.box(e*3,3.3,0,1.05,.25,1.05,0xa89a7c)}f.box(0,3.05,0,5.6,.35,.35,0x8d8268);inst(f.geo(),40,320,30,bucket(GP))}
  /* qəbir: daş haşiyə, sinə daşı, dik baş daşı. Yerlər şəbəkədən hesablanır, siyahı saxlanmır */
- {const f=new G;f.box(0,0,0,1.25,.22,2.3,0xffffff);f.box(0,.22,.12,.8,.16,1.7,0xdedede);f.box(0,.22,-.95,.85,1.25,.14,0xf4f4f4,{w2:.72});
+ {/* yamacda hər qəbir öz yerində düz durur: hündürlük bir nöqtədən götürülür, altına özül qoyulur */const lm=new T.MeshLambertMaterial({vertexColors:true});lm.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <project_vertex>',T.ShaderChunk.project_vertex.replace('yH(yW.xz)','yH((modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xz)'))};lm.customProgramCacheKey=()=>'qebir';const YG=(X,Z)=>{const Y=window.YM,c=Y.h(X,Z);return Y.on?Math.max(0,Y.h(X+.6,Z+1.1)-c,Y.h(X-.6,Z+1.1)-c,Y.h(X+.6,Z-1.1)-c,Y.h(X-.6,Z-1.1)-c):0},f=new G;if(window.YM.on)f.box(0,-1.2,0,1.35,1.2,2.4,0xa9a294);f.box(0,0,0,1.25,.22,2.3,0xffffff);f.box(0,.22,.12,.8,.16,1.7,0xdedede);f.box(0,.22,-.95,.85,1.25,.14,0xf4f4f4,{w2:.72});
   const DX=touch?4.6:3.8,DZ=touch?5.8:4.8,CO=[0x4a4d50,0x5d6063,0x8f9294,0xb9b5ab,0xc9bfa8,0xd6d2c8,0x6d655c];
   inst(f.geo(),touch?700:1900,touch?82:125,10,(x,z,R,put)=>{for(const q of Q){if(x+R<q.x0||x-R>q.x1||z+R<q.z0||z-R>q.z1)continue;
    for(let i=Math.ceil(Math.max(q.x0,x-R)/DX);i*DX<=Math.min(q.x1,x+R);i++)for(let j=Math.ceil(Math.max(q.z0,z-R)/DZ);j*DZ<=Math.min(q.z1,z+R);j++){const a=rnd(i,j);if(a<.16||i%9==0||j%14==0)continue;const X=i*DX+(a-.5)*.9,Z=j*DZ+(rnd(j,i)-.5)*.8,d=hyp(X-x,Z-z);if(d>R)continue;
-    if(!inP(q.P,X,Z)||!inP(q.P,X+1.6,Z)||!inP(q.P,X-1.6,Z)||!inP(q.P,X,Z+1.9)||!inP(q.P,X,Z-1.9)||hitB(X,Z,1.2))continue;
-    /* görünmə sərhədində tədricən yüksəlir */put([X,Z,(a-.5)*.14,.85+a*.3,Math.min(1,(R-d)/14)*(.75+rnd(i+7,j)*.6),CO[Math.floor(rnd(i,j+3)*CO.length)]])}}})}}
+    if(!inP(q.P,X,Z)||!inP(q.P,X+1.6,Z)||!inP(q.P,X-1.6,Z)||!inP(q.P,X,Z+1.9)||!inP(q.P,X,Z-1.9)||hitB(X,Z,4))continue;
+    /* görünmə sərhədində tədricən yüksəlir */put([X,Z,(a-.5)*.14,.85+a*.3,Math.min(1,(R-d)/14)*(.75+rnd(i+7,j)*.6),CO[Math.floor(rnd(i,j+3)*CO.length)],YG(X,Z)])}}},lm)}}
 
 /* ================= İDMAN MEYDANÇALARI ================= sətir: [x, z, uzunluq, en, istiqamət, tribuna tərəfi] */
 const MY=(window.MEY||[]).map(q=>[q[0]*2,q[1]*2,q[2]*2,q[3]*2,...q.slice(4)]);

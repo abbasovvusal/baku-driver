@@ -73,7 +73,7 @@ if(kd==1.)diffuseColor.rgb=vec3(.0035,.0056,.009);`).replace('#include <roughnes
  const un=(b,A)=>{const q=atob(b),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);return new A(u.buffer)};return fetch('parked/lod2.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(J=>{
   for(const m of MIX){const o=J[m[0]];if(!o)continue;const g=new T.BufferGeometry,p=Float32Array.from(un(o.p,Int16Array),v=>v/2000);g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(Float32Array.from(un(o.n,Int8Array),v=>v/127),3));g.setAttribute('aC',new T.BufferAttribute(un(o.c,Uint8Array),4,true));g.setIndex(new T.BufferAttribute(un(o.i,Uint16Array),1));LODS[m[0]].m.geometry=g;/* 52 m-dən uzaqda eyni nöqtələr, ~450 üçbucaq */const f=g.clone();for(const a in g.attributes)f.setAttribute(a,g.attributes[a]);if(o.j)f.setIndex(new T.BufferAttribute(un(o.j,Uint16Array),1));LODS[m[0]+'~'].m.geometry=f}
   lodOK=true;q0=1}).catch(e=>console.warn('azparking',e))};
-const Rg=()=>K.touch?125:190,Dt=()=>K.touch?17:34;
+const Rg=()=>K.touch?165:270,Dt=()=>K.touch?17:34;
 const run=d=>{D=d;sao=new T.InstancedMesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),D.aoMat,420);sao.frustumCulled=false;sao.renderOrder=-9.6;sao.count=0;sao.instanceMatrix.setUsage(T.DynamicDrawUsage);K.scene.add(sao);return lodLoad()};
 const cars=()=>D.tr.filter(c=>c.park);let slots=null;
 const free=c=>{if(c.bay){c.bay.slot=null;c.bay=null}c.on=false};
