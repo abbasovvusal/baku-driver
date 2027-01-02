@@ -80,6 +80,15 @@ const ground=(m,kind,uv)=>wrap(m,'fg'+kind,s=>{Object.assign(s.uniforms,{uGt:kin
  s.fragmentShader='uniform vec4 uGt;uniform vec2 uLi;\n'+GF+s.fragmentShader.replace('#include <color_fragment>',col+(kind=='s'?'':`{float pt=.35+1.3*fsG(floor(${uv}*.13));if(uLi.x>.015){vec4 l=fsS(${uv},uLi.x*pt*${kind=='p'?'.22':'.8'},1.8);diffuseColor.rgb=mix(diffuseColor.rgb,${AC},l.z);}
 ${kind=='g'?`if(uLi.y>.015){vec4 l=fsS(${uv}+.37,uLi.y*pt*.7,1.);diffuseColor.rgb=mix(diffuseColor.rgb,l.x<.5?vec3(.62,.03,.02):l.x<.8?vec3(.75,.5,.03):vec3(.75,.75,.7),l.z*.9);}`:''}}
 `)+'#include <color_fragment>')});
+/* ---- bütün xəritənin yeri: ot, torpaq və həyət döşəməsi bir materialda. tM: osm/ortuk.webp (R ot payı, G tikinti; 32 vahid bir piksel), tD: R torpaq, G ot işıqlığı, B və A 0..1 bərabər paylanmış küy. Üç oxunuş ---- */
+const yer=(m,o)=>wrap(m,'fy',s=>{Object.assign(s.uniforms,{uSt:U.uSo,uGt:U.uGr,uLi:U.uLi,tD:o.tD,tM:o.tM});
+ s.vertexShader='varying vec2 vW;varying vec2 vM;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xz;vM=(vW-vec2(${o.b[0].toFixed(1)},${o.b[1].toFixed(1)}))/vec2(${o.b[2].toFixed(1)},${o.b[3].toFixed(1)});`);
+ s.fragmentShader='varying vec2 vW;varying vec2 vM;uniform sampler2D tD,tM;uniform vec4 uSt,uGt;uniform vec2 uLi;\n'+s.fragmentShader.replace('#include <map_fragment>',`{vec2 d=texture2D(tD,vW*.09).rg,n=texture2D(tD,vW*.0071+vec2(.37,.11)).ba,k=texture2D(tM,vM).rg;
+float w=mix(.1,.55,clamp(.0012/gl_FragCoord.w,0.,1.)),g=smoothstep(-w,w,k.r-n.x+(d.g-.5)*.35),y=smoothstep(-w,w,k.g*.5-n.y);
+vec3 so=mix(vec3(.27,.198,.122),vec3(.2,.182,.155),y)*(.62+.76*d.r)*(.84+.32*n.y),gr=vec3(.092,.12,.032)*(.35+1.3*d.g)*(.78+.44*n.y);
+so=mix(so,dot(so,vec3(.25,.65,.1))*uSt.rgb,uSt.a*(1.-y));gr=mix(gr,dot(gr,vec3(.25,.65,.1))*uGt.rgb,uGt.a);
+/* yazda lalə, payızda xəzəl: ayrı hesab yox, yalnız otun çalarında */gr=mix(gr,vec3(.2,.1,.03)*(.5+d.g),uLi.x*.3*step(.62,d.g));
+diffuseColor.rgb*=mix(so,gr,g);}`)});
 /* yol teksturasındakı yaşıl orta zolaq (mikromobillik zolağı başqa çalardadır, dəyişmir) */
 const road=m=>wrap(m,'fr',s=>{s.uniforms.uGt=U.uGr;s.fragmentShader='uniform vec4 uGt;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
 {vec3 c=diffuseColor.rgb;float k=smoothstep(1.12,1.3,c.g/max(c.r,.004))*smoothstep(1.7,2.4,c.g/max(c.b,.004))*step(c.g*.4,c.r);diffuseColor.rgb=mix(c,dot(c,vec3(.25,.65,.1))*uGt.rgb,uGt.a*k);}`)});
@@ -129,7 +138,7 @@ const c1=new T.Color,c2=new T.Color;
 const tint=t=>{const w=1-Math.min(1,t.g*1.15),o={...t};if(w<=0)return o;for(const k in SKY){const q=at(k)*w;if(q<.01)continue;const S=SKY[k];['top','mid','hor','sun'].forEach((n,i)=>{o[n]=c1.set(o[n]).lerp(c2.set(S[i]),q*(n=='sun'?.6:.7)*(t.g>.02?.6:1)).getHex()});o.si*=1+(S[4]-1)*q;o.hi*=1+(S[5]-1)*q}return o};
 /* saatı "standart günə" çevir: çıxış 6.2, batış 18.8 */
 const warp=h=>{const a=at('sr'),b=at('ss');return h<a?h*6.2/a:h<b?6.2+(h-a)*12.6/(b-a):18.8+(h-b)*5.2/(24-b)};
-return{SQ,SN,SNV,snowM,near,far,fade,setFade(d,w,s){FZ.value.set(d,w);FSc.value=s},ground,road,tint,warp,at,apply,U,load:()=>loadW(0),get mo(){return mo},get key(){return key()},get year(){return year()},
+return{SQ,SN,SNV,snowM,near,far,fade,setFade(d,w,s){FZ.value.set(d,w);FSc.value=s},ground,yer,road,tint,warp,at,apply,U,load:()=>loadW(0),get mo(){return mo},get key(){return key()},get year(){return year()},
  init(c,f){cfg=c;frac=f;if(cfg.fs!='il'&&!SN[cfg.fs])cfg.fs='il';if(!(cfg.fsi>=0&&cfg.fsi<4))/* ilk dəfə: cihazın tarixindəki fəsil */cfg.fsi=Math.floor(((new Date).getMonth()+10)%12/3);cfg.fsi|=0;apply()},
  label:()=>SN[key()],
  wx(){const p=WP[key()],r=Math.random();return r<p[0]?'clear':r<p[0]+p[1]?'rain':r<p[0]+p[1]+p[2]?'wind':r<p[0]+p[1]+p[2]+(p[3]||0)?'snow':'fog'},
