@@ -31,6 +31,7 @@ Oyun statik saytdır, quraşdırma tələb etmir.
 | `trees/`, `trees.js` | ağaclar, kollar və ot (Poly Haven, CC0) |
 | `karyera.js` | karyera: səviyyələr, gündəlik tapşırıqlar, evakuator; küçə yarışının pul mükafatları |
 | `metro-yol.js` | metro ilə sürətli keçid: stansiya sxemi, qatar, çıxışda yerə qoymaq |
+| `yenisurucu.js` | "Yeni sürücü" rejimi: PNDR qutusu, pedal gücü, kəmər və siqnal, sıxlıq səviyyələri, səhvin izahı |
 | `qapi.js` | sürücü qapısı: modeldən kəsilməsi, açılıb-örtülməsi, personajın minib-düşməsi |
 | `geympad.js` | geympad: sürüş, xəritə, foto rejimi və menyular, zərbədə titrəmə |
 | `onlayn.js`, `peerjs.min.js` | dostlarla onlayn oyun: otaq kodu, dostların maşınları və adları (PeerJS 1.5.5, MIT) |
