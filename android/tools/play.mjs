@@ -33,6 +33,8 @@ await ev('document.getElementById("go").click()');await sleep(4000);shot('loadin
 const t=Date.now(),say=setInterval(()=>ev('document.getElementById("ld").innerText.replace(/\\s+/g," ").slice(-60)').then(x=>console.log(Math.round((Date.now()-t)/1000)+'s',x),()=>{}),2e4);ok('city loads',await until('!document.getElementById("hud").hidden&&document.getElementById("ld").hidden',600),Math.round((Date.now()-t)/1000)+' s');
 clearInterval(say);await sleep(8000);shot('play');
 console.log(sh('dumpsys','meminfo',ID).split('\n').filter(l=>/TOTAL/.test(l)).join('\n'));
+// the full map strokes every road at once
+await ev('document.getElementById("mini").click()');await sleep(6000);ok('map opens',await ev('!document.getElementById("mapv").hidden'));shot('map');await back();ok('back closes the map',await until('document.getElementById("mapv").hidden',20));
 await back();ok('back pauses',await until('!document.getElementById("pause").hidden',20));shot('pause');
 await back();ok('back resumes',await until('document.getElementById("pause").hidden&&!document.getElementById("hud").hidden',20));
 sh('input','keyevent','3');await sleep(3000);sh('am','start','-n',`${ID}/io.github.abbasovvusal.bakusurucusu.MainActivity`);await sleep(4000);
