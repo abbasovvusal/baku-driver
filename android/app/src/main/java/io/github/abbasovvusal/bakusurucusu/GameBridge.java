@@ -80,6 +80,11 @@ public class GameBridge {
     }
 
     @JavascriptInterface
+    public void ready() {
+        act.runOnUiThread(() -> ((MainActivity) act).ready());
+    }
+
+    @JavascriptInterface
     public void landscape(boolean on) {
         act.runOnUiThread(() -> ((MainActivity) act).orient(on));
     }

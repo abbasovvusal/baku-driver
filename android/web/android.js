@@ -23,6 +23,8 @@ const turn=()=>{let l=1;try{l=JSON.parse(localStorage.getItem('baki-surucu')||'{
 const doc=u=>{const d=document.createElement('div');d.id='appDoc';d.style.cssText='position:fixed;inset:0;z-index:98;background:#2b1038;display:flex;flex-direction:column;touch-action:auto';const b=document.createElement('button'),f=document.createElement('iframe');b.className='go';b.style.cssText='flex:none;min-height:46px;border-radius:0';b.textContent='Bağla';b.onclick=()=>d.remove();f.src=u;f.style.cssText='flex:1;border:0;width:100%';d.append(f,b);document.body.append(d)};
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&/^(mexfilik|lisenziyalar)\.html$/.test(a.getAttribute('href'))){e.preventDefault();doc(a.getAttribute('href'))}else if(e.target.closest&&e.target.closest('#sLand'))setTimeout(turn)});
 addEventListener('DOMContentLoaded',()=>{turn();const d=document.querySelector('#menu details');if(d){const a=document.createElement('a');a.href='lisenziyalar.html';a.style.color='inherit';a.textContent='Bütün lisenziya mətnləri';d.append(' ',a,'.')}});
+/* AÇILIŞ ŞƏKLİ: qaraj hazır olana qədər tətbiqin öz şəkli görünür (OpeningView.java) */
+{const t=setInterval(()=>{const g=$('go');if(!g||g.disabled||!open('menu'))return;clearInterval(t);requestAnimationFrame(()=>requestAnimationFrame(()=>N.ready()))},100)}
 /* GERİ düyməsi: true = oyun özü həll etdi, false = tətbiqdən çıx */
 window.__back=()=>{const d=$('appDoc');if(d)d.remove();else if(open('ld'))return true;
   else if(open('onl'))$('onX').click();

@@ -6,6 +6,8 @@ const adb=(...a)=>run('adb',a,{maxBuffer:1e8}),sh=(...a)=>adb('shell',...a).toSt
 let n=0,bad=0;const shot=name=>{writeFileSync(`${out}/${String(++n).padStart(2,'0')}-${name}.png`,adb('exec-out','screencap','-p'))};
 const ok=(name,v,info='')=>{console.log(Math.round(performance.now()/1000)+'s',v?'PASS':'FAIL',name,info);if(!v)bad++};
 sh('am','start','-W','-n',`${ID}/io.github.abbasovvusal.bakusurucusu.MainActivity`);
+const opening=()=>sh('dumpsys','activity','top').includes('.OpeningView{');
+ok('opening picture',opening());await sleep(700);shot('opening');
 let pid='',page;for(let i=0;i<60&&!page;i++){await sleep(2000);try{pid=sh('pidof',ID).trim();adb('forward','tcp:9333',`localabstract:webview_devtools_remote_${pid}`);page=(await(await fetch('http://127.0.0.1:9333/json')).json()).find(p=>p.type=='page')}catch{}}
 if(!page)throw Error('no page');
 const ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise((r,x)=>{ws.onopen=r;ws.onerror=x});
@@ -16,7 +18,7 @@ const until=async(x,s)=>{for(let i=0;i<s;i++){if(await ev(x))return true;await s
 await cdp('Runtime.enable');await cdp('Log.enable');
 console.log(await ev('navigator.userAgent'));
 ok('garage opens',await until('!document.getElementById("go").disabled&&!document.getElementById("menu").hidden',180));
-await sleep(6000);shot('garage');
+await sleep(6000);shot('garage');ok('opening picture leaves',!opening());
 ok('landscape',await ev('innerWidth>innerHeight'),await ev('innerWidth+"x"+innerHeight+" dpr "+devicePixelRatio'));
 ok('offline',await ev('fetch("https://abbasovvusal.github.io/baku-driver/",{mode:"no-cors"}).then(()=>false,()=>true)'));
 ok('bundled font',await ev('document.fonts.load("800 20px \'Fira Sans Extra Condensed\'","ə").then(f=>f.length>0)'));

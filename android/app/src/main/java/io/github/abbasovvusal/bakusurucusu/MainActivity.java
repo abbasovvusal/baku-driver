@@ -55,6 +55,7 @@ public class MainActivity extends Activity {
     private FrameLayout root;
     private WebView web;
     private GameBridge bridge;
+    private OpeningView opening;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -72,6 +73,10 @@ public class MainActivity extends Activity {
         bridge = new GameBridge(this);
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
         open();
+        opening = new OpeningView(this);
+        root.addView(opening, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        // If the page never says it is ready, the player still gets to it.
+        root.postDelayed(this::ready, 20000);
     }
 
     private void open() {
@@ -139,6 +144,7 @@ public class MainActivity extends Activity {
             root.removeView(web);
             web.destroy();
             web = null;
+            ready();
             if (isFinishing() || isDestroyed()) return true;
             new AlertDialog.Builder(MainActivity.this)
                     .setMessage("Telefonun yaddaşı çatmadı və oyun dayandı. Yerin yadda saxlanılıb.")
@@ -148,6 +154,14 @@ public class MainActivity extends Activity {
                     .show();
             return true;
         }
+    }
+
+    /** The garage is ready: the opening picture fades away. */
+    void ready() {
+        OpeningView o = opening;
+        if (o == null) return;
+        opening = null;
+        o.animate().alpha(0f).setDuration(350).withEndAction(() -> root.removeView(o)).start();
     }
 
     void openOutside(Uri u) {
