@@ -73,7 +73,7 @@ c=mix(c,hor,fg);}gl_FragColor=vec4(clamp(c,0.,3.),1.);`+TAIL+'}';
 const seaU=Object.assign({sT:{value:sTx},uS,uQ},U),seaM=v=>new T.ShaderMaterial({depthWrite:false,userData:{yOff:1},uniforms:Object.assign({},seaU),vertexShader:v||'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',fragmentShader:seaFS});
 const seaMesh=new T.Mesh(new T.PlaneGeometry(90000,90000).rotateX(-Math.PI/2),seaM());seaMesh.renderOrder=-20;seaMesh.userData.su=1;scene.add(seaMesh);
 /* ---------- sakit su: kanal, hovuz, fəvvarə çanağı. aC = (mərkəz x, z, radius); radius 0 = kanal ---------- */
-const calm=new T.ShaderMaterial({side:2,uniforms:Object.assign({},U),vertexShader:'attribute vec3 aC;varying vec3 w,vE;varying vec3 vC;void main(){w=(modelMatrix*vec4(position,1.)).xyz;vC=aC;vE=cameraPosition-w;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
+const calm=new T.ShaderMaterial({side:2,uniforms:Object.assign({},U),vertexShader:'attribute vec3 aC;varying vec3 w,vE;varying vec3 vC;void main(){w=(modelMatrix*vec4(position,1.)).xyz;vC=vec3((modelMatrix*vec4(aC.x,0.,aC.y,1.)).xz,aC.z*length(modelMatrix[0].xyz));vE=cameraPosition-w;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
 fragmentShader:'varying vec3 w,vE,vC;\n'+HEAD+`void main(){float D=length(vE);vec3 e=vE/D;e.y=max(abs(e.y),.03);vec2 p=w.xz,o=p-vC.xy;float R0=vC.z,po=step(.1,R0),r1=length(o)/max(R0,.1);
 vec2 g=((texture2D(nT,p*.075+t*vec2(.018,.011)).rg-.5)*.13+(texture2D(nT,p.yx*.19-t*vec2(.022,.03)).rg-.5)*.11);
 /* şırnaqların düşdüyü yerdən yayılan halqalar */if(po>.5)g=g*1.5+o/max(length(o),.05)*sin(length(o)*7.5-t*9.)*.11*(1.-smoothstep(.35,1.,r1))+(texture2D(nT,p*.5+t*vec2(.11,-.09)).rg-.5)*.34*(1.-smoothstep(.2,.7,r1));

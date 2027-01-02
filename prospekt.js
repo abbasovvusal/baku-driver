@@ -16,10 +16,10 @@ const q={},L=roadAt(road,0,q)&&road.len||road.len;
 for(let s=14;s<L-10;s+=31){roadAt(road,s,q);if(inJ(q.x,q.z)||inGS(q.x,q.z,3))continue;const h=Math.atan2(q.fx,q.fz),e=prop('avf',q.x,q.z,h,{r:.4,m:.5,brk:9,pole:1,kind:'metal'});e.lamp=lampP.length/3;e.ly=7;
   for(const l of[-7,7]){lampP.push(q.x-q.fz*l,7.2,q.z+q.fx*l);lampH.push(h+(l>0?-1:1)*Math.PI/2)}}
 /* prospektlə köməkçi yol arasında (və səkinin kənarında) həmişəyaşıl zolaq */
-for(const sg of[-1,1])for(let s=8;s<L-6;s+=touch?9:6.5){roadAt(road,s,q);if(q.x>2660)break;const l=sg*(road.w/2+2.05),x=q.x-q.fz*l,z=q.z+q.fx*l,n=near(x,z,1);if(inJ(x,z)||n&&n.e<1.5||rn()<.1)continue;seatTree(x,z,rn()<.62?'pine':'bush',new T.Color(.42,.62,.56))}
+for(const sg of[-1,1])for(let s=8;s<L-6;s+=touch?9:6.5){roadAt(road,s,q);if(q.x>5320)break;const l=sg*(road.w/2+2.05),x=q.x-q.fz*l,z=q.z+q.fx*l,n=near(x,z,1);if(inJ(x,z)||n&&n.e<1.5||rn()<.1)continue;seatTree(x,z,rn()<.62?'pine':'bush',new T.Color(.42,.62,.56))}
 
 /* ---------- Keşlə: dəmir yolu prospektin üstündən ---------- */
-{const X=1141,Z=-982,fx=.52,fz=.8542,rx=-fz,rz=fx,at=(s,l=0)=>({x:X+fx*s+rx*l,z:Z+fz*s+rz*l}),S0=-180,S1=250,tr=[-7.5,-2.5,2.5,7.5],st0=[];
+{const X=2282,Z=-1964,fx=.52,fz=.8542,rx=-fz,rz=fx,at=(s,l=0)=>({x:X+fx*s+rx*l,z:Z+fz*s+rz*l}),S0=-180,S1=250,tr=[-7.5,-2.5,2.5,7.5],st0=[];
  const t=tex(cv(512,256,(g,w,h)=>{g.fillStyle='#8f887d';g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){g.fillStyle=['#a49c8f66','#6f695f66','#b8b0a266'][i%3];g.fillRect(rn()*w,rn()*h,3,3)}const px=u=>(u/22+.5)*w;for(const c of tr)for(let y=0;y<h;y+=32){g.fillStyle='#6b6257';g.fillRect(px(c-1.35),y+6,px(c+1.35)-px(c-1.35),12);g.fillStyle='#00000033';g.fillRect(px(c-1.35),y+18,px(c+1.35)-px(c-1.35),3)}for(const c of tr)for(const s of[-.76,.76]){g.fillStyle='#4a3a30';g.fillRect(px(c+s)-3,0,6,h);g.fillStyle='#d5d8da';g.fillRect(px(c+s)-1.2,0,2.4,h)}}));
  const f=new FL,pts=[];for(let s=S0;s<=S1;s+=10)pts.push(at(s));f.strip(pts,-11,11,5.2);const b=new FL;b.strip([at(-20),at(0),at(20)],-14.2,28.2,5);
  flat(b.geo(),new T.MeshLambertMaterial({color:0xa59c8d,side:2}),-14.6);flat(f.geo(),new T.MeshStandardMaterial({map:t,side:2,roughness:.95,envMapIntensity:.2}),-14.5);
@@ -43,13 +43,14 @@ for(const sg of[-1,1])for(let s=8;s<L-6;s+=touch?9:6.5){roadAt(road,s,q);if(q.x>
  K.each.push((x,z)=>{const v=hyp(x-X,z-Z)<900;tg.visible=v;if(v)pos()})}
 
 /* ---------- Koroğlu: 98 metrlik pilonlu asma körpü (52 kanat) ---------- */
-{const g=GS.find(g=>g.k=='kor');if(g){const P=g.p,i0=P.findIndex(p=>p.s>=0),sg=hyp(P[i0+12].x-2745,P[i0+12].z+1985)<hyp(P[i0-12].x-2745,P[i0-12].z+1985)?1:-1;
- const at=s=>{const i=clamp((s-P[0].s)/3,0,P.length-1.001),k=i|0,t=i-k,a=P[k],b=P[k+1];return{x:lerp(a.x,b.x,t),z:lerp(a.z,b.z,t),rx:a.rx,rz:a.rz,fx:a.fx,fz:a.fz}},S=sg*37,c=at(S),H=70,W=0xf4f5f5,o=hero(c.x,c.z,3200),w=o.g('white'),pt=(l,y)=>[c.x+c.rx*l,y,c.z+c.rz*l],h=Math.atan2(c.fx,c.fz);
- for(const s of[-1,1]){const f=pt(s*17,0);o.g('stone').box(f[0],0,f[2],4.6,1.1,5,0xc9c4b8,{r:h});cCir(f[0],f[2],2.7);beam(w,pt(s*17,.6),pt(s*8.9,24),3,W,2.5);beam(w,pt(s*8.9,24),pt(s*1.1,44),2.5,W,2.1);reserved.push({x:f[0],z:f[2],r:5})}
- beam(w,pt(0,42.5),pt(0,H),3.3,W,1.7);beam(w,pt(-14.6,4.4),pt(14.6,4.4),1.6,W);beam(w,pt(-5.6,33),pt(5.6,33),1.5,W);o.g('lit').box(pt(0,0)[0],H,pt(0,0)[2],1.1,.8,1.1,0xff5a4a,{r:h});
- for(let i=0;i<13;i++)for(const e of[-1,1])for(const s of[-1,1]){const u=S+e*(9+i*6.6);if(Math.abs(u)>g.D-3)continue;const a=at(u),y=gsHs(g,u)+.9,l=s*(g.dw+.05);beam(w,[a.x+a.rx*l,y,a.z+a.rz*l],pt(s*.7,46+i*1.75),.17,0xffffff)}
+{const g=GS.find(g=>g.k=='kor');if(g){const P=g.p,i0=P.findIndex(p=>p.s>=0),sg=hyp(P[i0+12].x-5490,P[i0+12].z+3970)<hyp(P[i0-12].x-5490,P[i0-12].z+3970)?1:-1;
+ const at=s=>{const i=clamp((s-P[0].s)/3,0,P.length-1.001),k=i|0,t=i-k,a=P[k],b=P[k+1];return{x:lerp(a.x,b.x,t),z:lerp(a.z,b.z,t),rx:a.rx,rz:a.rz,fx:a.fx,fz:a.fz}},S=sg*74,c=at(S),H=98,W=0xf4f5f5,o=hero(c.x,c.z,3200),w=o.g('white'),pt=(l,y)=>[c.x+c.rx*l,y,c.z+c.rz*l],h=Math.atan2(c.fx,c.fz);
+ for(const s of[-1,1]){const f=pt(s*17,0);o.g('stone').box(f[0],0,f[2],4.6,1.1,5,0xc9c4b8,{r:h});cCir(f[0],f[2],2.7);beam(w,pt(s*17,.6),pt(s*9.6,33),3.4,W,2.9);beam(w,pt(s*9.6,33),pt(s*1.2,62),2.9,W,2.4);reserved.push({x:f[0],z:f[2],r:5})}
+ beam(w,pt(0,59.5),pt(0,H),3.7,W,1.9);beam(w,pt(-14.6,4.4),pt(14.6,4.4),1.6,W);beam(w,pt(-6.1,46),pt(6.1,46),1.7,W);o.g('lit').box(pt(0,0)[0],H,pt(0,0)[2],1.1,.8,1.1,0xff5a4a,{r:h});
+ for(let i=0;i<13;i++)for(const e of[-1,1])for(const s of[-1,1]){const u=S+e*(14+i*12);if(Math.abs(u)>g.D-3)continue;const a=at(u),y=gsHs(g,u)+.9,l=s*(g.dw+.05);beam(w,[a.x+a.rx*l,y,a.z+a.rz*l],pt(s*.7,64+i*2.5),.17,0xffffff)}
  o.end()}}
 
+/* qüllələr yarı ölçülü koordinatlardadır: K.H çevirir */{const {near,cBox,cCir,reserved,lampP,scene}=K.H,{hero,solid}=K.kitH;
 /* ---------- qüllələr (hündürlük SOCAR qülləsi kimi real ölçünün ~0.7-si) ---------- */
 const roofP=(g,P,ys,col)=>{for(const [i,j,k] of T.ShapeUtils.triangulateShape(P.map(q=>new T.Vector2(q[0],q[1])),[])){const v=n=>[P[n][0],ys[n],P[n][1]],A=v(i),B=v(j),D=v(k);g.q(A,B,D,D,col,[(A[0]+B[0]+D[0])/3,-50,(A[2]+B[2]+D[2])/3])}};
 const base=(o,P,m,h)=>{const Q=off(P,m);slab(o.g('stone'),off(Q,1.2),0,.35,0xc8c2b6);walls(o.g('glassW'),Q,.35,h,0xffffff);slab(o.g('white'),off(Q,.6),h,.6,0xf0f0ee,0xb4b2ac);solid(Q)};
@@ -78,4 +79,4 @@ if(C.sofaz){const c=cen(C.sofaz),o=hero(...c,6000),H=96,R=t=>12.6-1.6*Math.pow(t
 if(C.gym){const P=C.gym,c=cen(P),o=hero(...c,4000),n=P.length;solid(P);const N=96,rp=u=>{const f=u*n,i=Math.floor(f)%n,t=f-Math.floor(f),a=P[i],b=P[(i+1)%n];return[lerp(a[0],b[0],t),lerp(a[1],b[1],t)]};
  o.srf('white',seg(N),4,(u,v)=>{const p=rp(u%1),k=1+.035*Math.sin(u*TAU*24)*(.4+v),y=v*(17+3*Math.sin(u*TAU*3));return[c[0]+(p[0]-c[0])*k,y,c[1]+(p[1]-c[1])*k]},0xe9edf2);o.srf('steel',seg(48),6,(u,v)=>{const p=rp(u%1),r=Math.cos(v*Math.PI/2),y0=17+3*Math.sin(u*TAU*3)*(1-v);return[c[0]+(p[0]-c[0])*r,y0-.3+Math.sin(v*Math.PI/2)*9,c[1]+(p[1]-c[1])*r]},0xcdd5dc);
  for(let i=0;i<48;i++){const u=i/48,p=rp(u),k=1.045,y=17+3*Math.sin(u*TAU*3);o.g('lit').box(c[0]+(p[0]-c[0])*k,.6,c[1]+(p[1]-c[1])*k,.5,y-2,.5,[0xd9508a,0x3f8fd6,0x56b46b,0xe7a63a][i%4])}o.end()}
-};
+}};

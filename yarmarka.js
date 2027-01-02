@@ -20,7 +20,7 @@ const loc=(x,z,h)=>{const c=Math.cos(h),s=Math.sin(h);return(a,y,d)=>[x+a*c+d*s,
 const bx=(g,W,h)=>(a,y,d,w,hh,dd,c,q={})=>{const p=W(a,0,d);g.box(p[0],y,p[2],w,hh,dd,c,{...q,r:h})};
 const clr=(x,z,r,e=4.2)=>{if(!onLand(x,z)||hitCol(x,z,r))return false;const n=near(x,z,3);return!n||n.e>r+e-1.6};
 /* fair: bir yarmarkanın yığılan vəziyyəti */
-let fairs=[];const FOU=K.D.fount.map(f=>f.e?f.e.reduce((a,q)=>[a[0]+q[0]/f.e.length,a[1]+q[1]/f.e.length],[0,0]):f[0]);
+let fairs=[];const FOU=K.D.fount.map(f=>f.e?f.e.reduce((a,q)=>[a[0]+q[0]/f.e.length,a[1]+q[1]/f.e.length],[0,0]):f[0]).map(q=>[q[0]*2,q[1]*2]);
 const mkFair=(x,z,R)=>{const o=site(x,z,touch?300:620),f={x,z,R,o,sg:new G,pl:new G,spots:[],paths:[],sk:null,spin:[]};
   f.sign=(n,W,a,y,d,w,h)=>f.sg.q(W(a-w/2,y,d),W(a+w/2,y,d),W(a+w/2,y+h,d),W(a-w/2,y+h,d),0xffffff,W(a,y,d-1),uvOf(n));
   f.pool=(x,z,r)=>f.pl.q([x-r,.07,z-r],[x+r,.07,z-r],[x+r,.07,z+r],[x-r,.07,z+r],0xffffff,[x,-1,z],[0,0,1,0,1,1,0,1]);
@@ -93,7 +93,7 @@ const FM=mat=>{const F=K.PL('fount'),x=F.x,z=F.z,f=mkFair(x-10,z,48),P=(a,r)=>[x
   const path=(r,a0,a1)=>{const L=[];for(let a=a0;a<=a1;a+=6)L.push(P(a*D,r));return L.filter(q=>clr(q[0],q[1],.5,2.6))};f.paths.push(path(23.4,-118,80),path(27.6,-112,66),path(12.2,-150,110));f.end(mat);f.n=n};
 
 /* ================= BULVAR: Kukla teatrı ilə Paraşüt qülləsi arasında ================= */
-const BV=mat=>{const O=[-650,974],U=[.79,-.613],N=[.613,.79],P=(a,p)=>[O[0]+U[0]*a+N[0]*p,O[1]+U[1]*a+N[1]*p],hN=Math.atan2(N[0],N[1]),hU=Math.atan2(U[0],U[1]),f=mkFair(...P(32,20),50),o=f.o,g=o.s;
+const BV=mat=>{const O=[-1300,1948],U=[.79,-.613],N=[.613,.79],P=(a,p)=>[O[0]+U[0]*a+N[0]*p,O[1]+U[1]*a+N[1]*p],hN=Math.atan2(N[0],N[1]),hU=Math.atan2(U[0],U[1]),f=mkFair(...P(32,20),50),o=f.o,g=o.s;
   /* buz meydançası 36 x 21 m */{const cx=13.5,cp=18.2,A=18,Bq=10.5,R=4,c=[];for(let q=0;q<4;q++)for(let i=0;i<=5;i++){const t=(q+i/5)*Math.PI/2;c.push([Math.cos(t)*R+(q==0||q==3?A-R:R-A),Math.sin(t)*R+(q<2?Bq-R:R-Bq)])}
     const W=(q,y)=>{const p=P(cx+q[0],cp+q[1]);return[p[0],y,p[1]]},ice=new G,m=[0,0],uvI=q=>[.5+q[0]/36,.5+q[1]/36];for(let i=0;i<c.length;i++){const a=c[i],b=c[(i+1)%c.length],l=hyp(b[0]-a[0],b[1]-a[1]);ice.q(W(m,.12),W(a,.12),W(b,.12),W(b,.12),0xffffff,W(m,-5),[.5,.5,...uvI(a),...uvI(b),...uvI(b)]);if(l<.05)continue;const s=q=>[q[0]*(1+.25/hyp(...q)),q[1]*(1+.25/hyp(...q))],e2=q=>[q[0]*(1+.03/hyp(...q)),q[1]*(1+.03/hyp(...q))],a2=s(a),b2=s(b),ref=W([(a[0]+b[0])/2*1.008,(a[1]+b[1])/2*1.008],.5);g.q(W(a,.1),W(b,.1),W(b,1.05),W(a,1.05),0xf4f8fb,W(a2,.5));g.q(W(a2,0),W(b2,0),W(b2,1.05),W(a2,1.05),0x2f6fae,W(m,.5));g.q(W(e2(a2),.72),W(e2(b2),.72),W(e2(b2),.92),W(e2(a2),.92),0xffffff,W(m,.5));g.q(W(a,1.05),W(b,1.05),W(b2,1.05),W(a2,1.05),0xc62f2b,W(m,-9));
       const M=W([(a[0]+b[0])/2,(a[1]+b[1])/2],0),v0=W(a,0),v1=W(b,0),k2=Math.max(1,Math.ceil(l/8));for(let j=0;j<k2;j++){const t=(j+.5)/k2;cbox(lerp(v0[0],v1[0],t),lerp(v0[2],v1[2],t),l/k2+.2,.5,-Math.atan2(v1[2]-v0[2],v1[0]-v0[0]))}const nb=Math.max(1,Math.round(l/1.6));for(let j=0;j<nb;j++){const t=j/nb;o.b.add(lerp(v0[0],v1[0],t),1.14,lerp(v0[2],v1[2],t),.075,j%2?0xffffff:0x9fd6ff)}}

@@ -1,0 +1,72 @@
+plugins { id 'com.android.application' }
+
+// The game itself lives in the repository root. Every build copies it from there, so the app always ships the current game.
+def game = rootProject.file('..')
+def gameOut = layout.buildDirectory.dir('game')
+def version = (new File(game, 'index.html').getText('UTF-8') =~ /id="ver">Versiya ([0-9.]+)</)
+if (!version.find()) throw new GradleException('Version label not found in index.html')
+
+android {
+    namespace = 'io.github.abbasovvusal.bakusurucusu'
+    compileSdk = 36
+    defaultConfig {
+        applicationId = 'io.github.abbasovvusal.bakusurucusu'
+        minSdk = 29
+        targetSdk = 36
+        // Minutes since 1 January 2027: Google Play needs a higher number for every upload.
+        versionCode = ((System.currentTimeMillis() - 1798761600000L) / 60000L) as int
+        versionName = version.group(1)
+    }
+    buildFeatures { buildConfig = true }
+    buildTypes {
+        // release = Google Play bundle, signed outside CI with the upload key.
+        release { minifyEnabled = false }
+        // sinaq = test APK. Its own id lets it live next to the Google Play version.
+        sinaq {
+            initWith release
+            applicationIdSuffix = '.sinaq'
+            versionNameSuffix = '-sinaq'
+            matchingFallbacks = ['release']
+        }
+        debug { applicationIdSuffix = '.debug' }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    sourceSets { main { assets.srcDirs = [gameOut] } }
+    lint { abortOnError = true }
+}
+
+def copyGame = tasks.register('copyGame', Sync) {
+    from(game) {
+        exclude 'android/**', '.git/**', '.github/**', '.nojekyll', 'README.md', 'TODO.md', 'index.html'
+        into 'game'
+    }
+    from(rootProject.file('web')) { into 'game' }
+    into gameOut
+    inputs.file(new File(game, 'index.html'))
+    doLast {
+        def swap = { String s, String a, String b ->
+            if (s.split(java.util.regex.Pattern.quote(a), -1).length != 2) throw new GradleException("index.html: expected exactly one: $a")
+            s.replace(a, b)
+        }
+        def s = new File(game, 'index.html').getText('UTF-8')
+        s = swap(s, 'https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@500;700;800&display=swap', 'fonts/fira.css')
+        s = swap(s, '<script src="three.min.js"></script>', '<script src="android.js"></script>\n<script src="three.min.js"></script>')
+        def out = gameOut.get().dir('game').asFile
+        new File(out, 'index.html').setText(s, 'UTF-8')
+        def esc = { String t -> t.replace('&', '&amp;').replace('<', '&lt;') }
+        def names = new File(game, 'LICENSES').listFiles().sort { it.name } + [new File(game, 'people/LICENSE.txt'), rootProject.file('web/fonts/OFL.txt')]
+        new File(out, 'lisenziyalar.html').setText('<!DOCTYPE html><html lang="az"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lisenziyalar</title>' +
+            '<style>body{margin:0;padding:16px;background:#2b1038;color:#fff;font:14px/1.45 sans-serif}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.45 monospace}</style>' +
+            '<pre>' + esc(new File(game, 'CREDITS.md').getText('UTF-8')) + '</pre>' +
+            names.collect { '<h2>' + it.parentFile.name + '/' + it.name + '</h2><pre>' + esc(it.getText('UTF-8')) + '</pre>' }.join('') + '</html>', 'UTF-8')
+    }
+}
+androidComponents.onVariants(androidComponents.selector().all()) { v ->
+    afterEvaluate {
+        def n = v.name.capitalize()
+        tasks.matching { it.name in ["merge${n}Assets".toString(), "lintVitalAnalyze${n}".toString(), "lintAnalyze${n}".toString(), "generate${n}LintVitalReportModel".toString(), "generate${n}LintReportModel".toString()] }.configureEach { dependsOn copyGame }
+    }
+}

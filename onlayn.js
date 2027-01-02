@@ -3,7 +3,7 @@
    Tanışlıq PeerJS-in pulsuz serverindən keçir (peerjs.min.js, yalnız lazım olanda yüklənir), oyun məlumatı WebRTC ilə gedir.
    Hər oyunçunun trafiki, piyadaları və polisi özünündür; ortaq olan yalnız oyunçuların maşınları, saat və havadır. */
 window.mkOnlayn=A=>{
-const {T,$,scene,cam,cfg,SPEC,clamp,lerp,hyp,angd}=A,VER=2,MAX=6,PRE='baki-surucusu-',PAGES='https://abbasovvusal.github.io/baku-driver/';
+const {T,$,scene,cam,cfg,SPEC,clamp,lerp,hyp,angd}=A,VER=3,MAX=6,PRE='baki-surucusu-',PAGES='https://abbasovvusal.github.io/baku-driver/';
 const COL=['#ff6b2c','#2fa8ff','#3ccf6e','#ffd23a','#e45cff','#ff5c7a'],now=()=>performance.now();
 /* Claude daxilində oyunçuların birbaşa bağlantısı bağlıdır */
 const inClaude=(()=>{try{return!!window.claude||window.top!==window||typeof RTCPeerConnection=='undefined'}catch(e){return true}})();
@@ -159,7 +159,7 @@ const started=()=>{if(!wantStart)return;wantStart=false;if(st!='in')return;const
 
 /* ---------- PƏNCƏRƏ ---------- */
 let typed='',tip='';const box=$('onl'),el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e};
-const link=()=>(/^https:/.test(location.protocol)&&!inClaude?location.origin+location.pathname:PAGES)+'#otaq-'+code;
+const link=()=>(/^https:/.test(location.protocol)&&!inClaude&&!window.APP?location.origin+location.pathname:PAGES)+'#otaq-'+code;
 const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
 const share=async()=>{const url=link(),text='Bakı sürücüsü oyununda mənə qoşul. Otaq kodu: '+code;if(navigator.share&&A.TOUCH)try{await navigator.share({text,url});return}catch(e){if(e.name=='AbortError')return}tip=await copy(text+'\n'+url)?'Link kopyalandı, dostuna göndər.':url;ui()};
 const fin=()=>hr?hr.l.every(e=>e[2]):true,btn=(id,textContent,onclick,o={})=>el('button',{id,textContent,onclick,...o});

@@ -3,6 +3,7 @@
    Konturlar və yerlər realdır; hasar, qəbirlər, tribunalar və fasadlar sadələşdirilib və təxminidir. game.js çağırır. each: hər kadrda (x,z) kameranın yeri ilə çağırılan siyahı */
 window.YERLER=(K,kit,k2,k3,B,MTH)=>{
 const {T,G,FL,scene,near,cBox,cCir,hyp,flat,wL,tGrass,cv,tex,hitB,touch,mtr,each}=K,{M,hero,beam,walls,cap,slab,off,solid,sign}=kit,{loc,bxr,band}=k2,{sides,rowf}=k3;
+/* qəbiristanlıq və meydançalar real ölçüdə, Ekspo və Xocəsən yarı ölçülü koordinatlarda qurulur */{const {near,cBox,cCir,flat,scene,hitB}=K.raw;
 const TAU=Math.PI*2,rnd=(a,b)=>{const t=Math.sin(a*12.9898+b*78.233)*43758.5453;return t-Math.floor(t)},mat=new T.MeshLambertMaterial({vertexColors:true}),dm=new T.Object3D,col=new T.Color;
 /* uzaqda çəkilməyən təkrar hissələr: yalnız yaxındakılar bir çəkiliş çağırışında. Sətir: [x, z, istiqamət, en miqyası, hündürlük miqyası, rəng] */
 const L0=[],inst=(geo,cap,R,step,get)=>{const m=new T.InstancedMesh(geo,mat,cap);m.count=0;m.visible=false;m.frustumCulled=false;m.receiveShadow=true;m.setColorAt(0,col.setHex(0xffffff));scene.add(m);L0.push({m,cap,R,step,get,x:1e9,z:1e9})};
@@ -13,7 +14,7 @@ each.push((x,z)=>{for(const o of L0){if(hyp(x-o.x,z-o.z)<o.step)continue;o.x=x;o
   o.m.count=l.length;o.m.visible=l.length>0;if(l.length){o.m.instanceMatrix.needsUpdate=true;o.m.instanceColor.needsUpdate=true}}});
 
 /* ================= QƏBİRİSTANLIQLAR ================= */
-const Q=(window.QBR||[]).map(p=>{const P=[];for(let i=0;i<p.length;i+=2)P.push([p[i],p[i+1]]);const X=P.map(q=>q[0]),Z=P.map(q=>q[1]);return{P,x0:Math.min(...X),x1:Math.max(...X),z0:Math.min(...Z),z1:Math.max(...Z)}});
+const Q=(window.QBR||[]).map(p=>{const P=[];for(let i=0;i<p.length;i+=2)P.push([p[i]*2,p[i+1]*2]);const X=P.map(q=>q[0]),Z=P.map(q=>q[1]);return{P,x0:Math.min(...X),x1:Math.max(...X),z0:Math.min(...Z),z1:Math.max(...Z)}});
 const inP=(L,x,z)=>{let c=false,b=L[L.length-1];for(const a of L){if(a[1]>z!=b[1]>z&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c;b=a}return c};
 if(Q.length){const g=new FL,F=[],GP=[];
  for(const q of Q){for(const t of T.ShapeUtils.triangulateShape(q.P.map(c=>new T.Vector2(c[0],c[1])),[]))g.tri(...t.map(i=>q.P[i]));
@@ -32,7 +33,7 @@ if(Q.length){const g=new FL,F=[],GP=[];
     /* görünmə sərhədində tədricən yüksəlir */put([X,Z,(a-.5)*.14,.85+a*.3,Math.min(1,(R-d)/14)*(.75+rnd(i+7,j)*.6),CO[Math.floor(rnd(i,j+3)*CO.length)]])}}})}}
 
 /* ================= İDMAN MEYDANÇALARI ================= sətir: [x, z, uzunluq, en, istiqamət, tribuna tərəfi] */
-const MY=window.MEY||[];
+const MY=(window.MEY||[]).map(q=>[q[0]*2,q[1]*2,q[2]*2,q[3]*2,...q.slice(4)]);
 if(MY.length){const P=[],U=[],GO=[],TR=[];
  for(const [x,z,L,W,h,t] of MY){const u=[Math.sin(h),Math.cos(h)],f=(a,b)=>[x+u[0]*a*L/2+u[1]*b*W/2,0,z+u[1]*a*L/2-u[0]*b*W/2],q=[f(-1,-1),f(1,-1),f(1,1),f(-1,1)],uv=[[0,0],[0,1],[1,1],[1,0]];
   const s=(q[1][0]-q[0][0])*(q[2][2]-q[0][2])-(q[1][2]-q[0][2])*(q[2][0]-q[0][0])>0;for(const i of s?[0,2,1,0,3,2]:[0,1,2,0,2,3]){P.push(...q[i]);U.push(...uv[i])}
@@ -44,6 +45,7 @@ if(MY.length){const P=[],U=[],GO=[],TR=[];
  {const f=new G;for(const e of[-1,1]){f.box(e*2.6,0,0,.12,2.2,.12,0xf4f4f2);f.box(e*2.6,0,1.3,.08,1.1,.08,0xd5d8d8)}f.box(0,2.12,0,5.3,.12,.12,0xf4f4f2);f.box(0,0,1.3,5.2,.08,.08,0xd5d8d8);for(let i=-4;i<=4;i++)f.box(i*.58,0,1.3,.03,1.1,.03,0xe6e8e8);inst(f.geo(),60,touch?200:320,20,bucket(GO))}
  {const f=new G;for(let i=0;i<5;i++){f.box(0,0,-2.2+i*1.1,20,.55+i*.5,1.1,0xb7b4ac);f.box(0,.55+i*.5,-2.05+i*1.1,19.6,.22,.42,i%2?0x2f6fb0:0xd9dde0)}f.box(0,2.5,2.62,20,1.3,.12,0x9aa3a8);inst(f.geo(),12,520,30,bucket(TR))}}
 
+}
 /* ================= BAKI EKSPO MƏRKƏZİ ================= real kontur; fasad şəkilsiz, təxmini işlənib */
 if(B.expo){const L=B.expo,x=7584,z=-3068,H=19,o=hero(x,z,3200),w=0xe9ecee;slab(o.g('stone'),off(L,1.8),0,.35,0xaaa9a4);walls(o.g('stone'),L,.35,H,w);cap(o.g('stone'),L,H,0xc7cbce);band(o.g('stone'),L,H-1.1,.7,1.5,0xf6f7f7);band(o.g('stone'),L,.35,.25,.9,0x6f767b);
  sides(L,20,(W,l,h)=>{const b=bxr(o,W,h),fr=Math.cos(h-Math.atan2(38,71))>.9;/* prospektə baxan tərəf */

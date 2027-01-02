@@ -12,7 +12,7 @@ Planned features for Bakı sürücüsü, done in parts.
 | 6 | Rush hours: more traffic morning and evening, empty roads at night | done |
 | 7 | New places: metro entrances, Bulvar walk, Bakı Ağ Şəhər | done: 25 metro entrances (approximate positions), Bulvar pier, boat and walkers, Ağ Şəhər boulevard with park |
 | 8 | Save game: money, cars, discovered places and the last position | done (position: see 23 below) |
-| 9 | Phone tilt steering (gyroscope): pause menu → "Sükan: telefonu əy" | done |
+| 9 | Phone tilt steering (gyroscope): pause menu → "İdarə: telefonu əy" (order: buttons by default, on-screen wheel, tilt) | done |
 | 10 | Radio: new songs, Azerbaijani DJ talk and traffic news | removed 2026-12-25 (Vusal) |
 | 11 | Real Baku buildings from OpenStreetMap (ODbL): real footprints and heights instead of generated blocks | part 1 done (city circuit area); next: whole city, then Absheron |
 | 12 | Motorcycles: 12 models in the garage (Maşınlar / Motosikllər tabs), leaning, falling after a hard crash, rider view, career prices | done |
@@ -66,3 +66,4 @@ Size: S = small, M = medium, L = large.
 | 30 | Trucks and buses (Vusal 2026-12-25): turning by wheelbase and weight for the player and traffic, side mirrors with their own rear view and a wide-angle glass, about 10% more top speed | done |
 | 42 | Driver door opens and closes when getting in and out (cars, police, ambulance, trucks, buses) | done |
 | 36 | Phone heating (Vusal 2026-12-31): hidden load removed, objects that are off screen are no longer checked every frame (gorunme.js); the picture stays the same | done |
+| 43 | New Driver mode (Vusal 2027-01-02): menu mode, PRND gearbox, analog pedals, belt, signals, look buttons, 3 traffic levels, explained mistakes, turn prompts (yenisurucu.js); full size (1:1) centre pilot, 28 May to Fountains Square (osm/merkez11.js, 0.21); next: turn bans, missing limits, signs, lessons | parts 1, 2 done |
