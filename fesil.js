@@ -62,8 +62,8 @@ const near=m=>wrap(m,'fs',s=>{Object.assign(s.uniforms,{uFa:U.uFa,uFd:U.uFd,uFe:
 if(id<24.5)diffuseColor=fsLeaf(diffuseColor,k,vUv*vec2(150.,75.)+vFh.xy*90.,tw);}`)});
 const far=m=>wrap(m,'fs',s=>{Object.assign(s.uniforms,{uFa:U.uFa,uFd:U.uFd,uFe:U.uFe,uTw:farW});s.vertexShader='varying vec3 vFh;\n'+s.vertexShader.replace('#include <fog_vertex>',VH('aP.xz')+'\n#include <fog_vertex>')/* begin_vertex trees.js-də artıq əvəz olunub */;
  s.fragmentShader=HD+FN+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-{float id=floor(vUv.x*6.),k=id<1.5?1.:id<2.5?2.:id<3.5?0.:3.;vec4 tw=vec4(0.);if(id<2.5&&uFa.x<.995)tw=texture2D(uTw,vec2(vUv.x*2.,vUv.y));
-if(id<4.5)diffuseColor=fsLeaf(diffuseColor,k,vUv*vec2(66.,44.)+vFh.xy*90.,tw);}`)});
+{float id=floor(vUv.x*7.),k=id<1.5?1.:id<2.5?2.:id<3.5||id>5.5?0.:3.;vec4 tw=vec4(0.);if(id<2.5&&uFa.x<.995)tw=texture2D(uTw,vec2(vUv.x*7./3.,vUv.y));
+if(id<4.5||id>5.5)diffuseColor=fsLeaf(diffuseColor,k,vUv*vec2(66.,44.)+vFh.xy*90.,tw);}`)});
 /* ---- yaxın model ilə uzaq lövhənin keçidi: zolaqda ikisi də çəkilir, biri nöqtə-nöqtə itir, o biri görünür. uFz = (sərhəd, zolağın eni) ---- */
 const FZ={value:new T.Vector2(42,14)},IGN='fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))',
  fzV=(p,b)=>`{/* three Lambert materialına cameraPosition vermir (0 qalır), ona görə viewMatrix-dən */vec3 cp_=(-(transpose(mat3(viewMatrix))*viewMatrix[3].xyz));\n#ifdef YREL\ncp_.y-=yG(cp_.xz).x;\n#endif\nfloat d=distance(${p}.xz,cp_.xz)+max(0.,cp_.y-${p}.y-14.*uFs),s=(${b})?.6:1.;vFz=clamp((uFz.x*s-1.-d)/(uFz.y*s),0.,1.);}`,
