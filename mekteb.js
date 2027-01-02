@@ -38,8 +38,8 @@ document.body.insertAdjacentHTML('beforeend',`<style>
 @media (orientation:portrait){html:not(.rot) #mek .qz.im{grid-template-columns:minmax(0,1fr)}html:not(.rot) #mek .st{grid-template-columns:minmax(0,1fr)}html:not(.rot) #mek .el{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #mkb{position:absolute;left:calc(12px + var(--sl));bottom:calc(56px + var(--sb));display:flex;gap:7px}#mkb button{background:#2b1038cc;border:2px solid #ffffff60;min-width:50px;font-weight:700;font-size:15px;padding:0 10px}
 #mkb button svg{width:22px;height:22px;fill:#fff;display:block;margin:auto}#mkb .on{background:#1f7a45;border-color:#fff}#mkb .bl{background:#ffa21a}#mkb .bad{background:#a3202c}
-.touch #mkb{bottom:calc(172px + var(--sb))}.rot .touch #mkb,.rot #mkb{bottom:calc(122px + var(--sb))}.rot .btns #mkb{bottom:calc(142px + var(--sb))}.tilt #mkb{bottom:calc(82px + var(--sb))!important}
-@media (max-height:480px) and (orientation:landscape){.touch #mkb{bottom:calc(122px + var(--sb))}.touch.btns #mkb{bottom:calc(142px + var(--sb))}}
+.touch #mkb{bottom:calc(66px + var(--wz) + var(--sb))}.rot .touch #mkb,.rot #mkb{bottom:calc(20px + var(--wz) + var(--sb))}.touch.btns #mkb{bottom:calc(192px + var(--sb))}.rot .btns #mkb{bottom:calc(142px + var(--sb))}.tilt #mkb{bottom:calc(82px + var(--sb))!important}
+@media (max-height:480px) and (orientation:landscape){.touch #mkb{bottom:calc(20px + var(--wz) + var(--sb))}.touch.btns #mkb{bottom:calc(142px + var(--sb))}}
 .cmp #mkb button{font-size:13px;min-height:40px;min-width:46px;padding:0 8px}
 </style>
 <section class="sheet" id="mek" hidden></section>`);
